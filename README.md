@@ -9,13 +9,14 @@ pass@k 计算（`SFT/scripts/compute_passk.py`）、CSV（`clean_results.py`）�
 
 ```
 local/
-  docs/               调研结论.md、评测方法综述.md、组会汇报
+  docs/               对拍工作流.md（审计方法与全部结论）、调研结论.md、评测方法综述.md
   common.py           路径/语言常量
   judge.py            drop-in 判题器（核心入口）
   harness/
     typespec.py       签名类型系统（Python3 签名 → TypeSpec）
     render.py         8 语言测试驱动渲染器（裁判程序生成器）
     runner.py         编译+运行执行器（host / docker 双后端）
+    dataio.py         编码输入通路（突破源码字面量的规模上限，见下）
   gen_testcases/
     extract_lcd.py     LeetCodeDataset 用例提取（93 题，Apache-2.0）
     extract_examples.py 题目描述官方示例提取（96 题）
@@ -23,13 +24,24 @@ local/
     llm_expand.py     LLM 生成补充输入（7 缺失题/设计题/低覆盖题）
     differential.py   8 语言参考解差分校验（投票定期望输出）
     validate.py       语料装配 + 金标准自检
+    scale_expand.py   按题生成约束内的大规模用例（修复规模不足类缺口）
+    clean_oob.py      清理超出题面约束的用例（逐参数解析值域）
+  audit/              覆盖度审计：用历史 LeetCode 判定反查语料覆盖度
+    pairing.py        结果↔代码配对
+    wide_cases.py     全量用例集（窄 vs 宽的对照）
+    coverage_audit.py Phase 0：窄/宽两遍重判，找判定翻转
+    historical_audit.py Phase 1：与历史判定对拍，按方向分类
+    report.py         差异报告（Markdown + CSV）
+    scale_gap.py      规模缺口与值域越界诊断
   docker/
-    Dockerfile        judge 镜像（ubuntu + 8 工具链 + uthash + 离线 NuGet）
+    Dockerfile        judge 镜像（ubuntu + 8 工具链 + uthash + sortedcontainers + 离线 NuGet）
     judge_exec.sh     容器内编译/运行入口
   testcases/
     _seed/            原始种子（lcd_/examples_/design_/llm_）
     <qid>/cases.json  最终语料（判题器直接使用）
 ```
+
+审计工具用法与全部实测结论见 `docs/对拍工作流.md`。
 
 ## 使用流程
 
@@ -78,7 +90,26 @@ python local/judge.py -submit_trans <run_name> --max_cases 30 --max_workers 4
   崩溃→RE、输出不符→WA、全过→AC。
 - 组合类输出（List[List[...]]）按行集合匹配（顺序不敏感、行为等价）。
 - 每题默认最多 30 个用例（`--max_cases`），首个失败即停；每题目标 ≥8 个有效用例。
-- 沙箱约束：`--network none`、512MB 内存、单核、进程数限制、编译/运行分别限时。
+- 沙箱约束：`--network none`、**1536MB 内存**、单核、进程数限制、编译/运行分别限时。
+  内存上限必须容得下**编译**：实测编译峰值 C 1.16GB、C++ 1.00GB，
+  原先的 512MB 会让 gcc 被 OOM 杀死并误报成 Compile Error。
+  代价是 512MB–1.5GB 的程序不再判 MLE（代价很小，换来的是不再误标正确代码）。
+  **跑批量任务时并发数要相应下调**（1.5GB × 8 worker 会压垮主机）。
+
+## 输入规模上限与编码通路
+
+驱动原本把用例**以源码字面量嵌入**，这条路有硬上限（实测）：
+
+| n | python3 | c | cpp | java | javascript | csharp | golang | rust |
+|---|---|---|---|---|---|---|---|---|
+| 5,000 | OK | OK | OK | OK | OK | OK | OK | OK |
+| 10,000 | OK | OK | OK | **CE** | OK | OK | OK | OK |
+| 20,000 | OK | OK | OK | CE | OK | OK | OK | **CE** |
+
+Java 撞 64KB 单方法字节码上限、Rust 撞常量上限，而题面约束常达 1e5——
+**这正是语料长期偏小的结构性原因**。`harness/dataio.py` 在用例超出阈值时改用
+「编码 token 流 + 运行时解析」（收益不来自压缩，而来自不再逐元素生成代码），
+实测 n=100000 在 8 种语言下全部通过。小语料仍走原字面量路径，历史结果不受影响。
 
 ## 与旧链路的对应
 
