@@ -28,6 +28,7 @@ var klassDoc = map[string]string{
 	"false_ac":  "本地 AC、LeetCode 非 AC —— 本地用例太弱（覆盖不足）",
 	"false_wa":  "本地非 AC、LeetCode AC —— 本地用例太严，或判题器有缺陷",
 	"no_corpus": "该题不在本地评测集内，无法对拍",
+	"pending":   "有 LeetCode 判定，但本地还没判过 —— 跑 judge_all_models 即可补上",
 }
 
 func pageParams(c *gin.Context) (page, size int) {
@@ -80,10 +81,14 @@ func (h *Handler) GetOverview(c *gin.Context) {
 		}
 	}
 
-	// 只统计有语料的槽位，"一致率"才有意义。
-	var comparable, agreeing int64
-	h.db.Model(&model.Slot{}).Where("has_corpus = 1").Count(&comparable)
-	h.db.Model(&model.Slot{}).Where("has_corpus = 1 AND klass = ?", "agrees").Count(&agreeing)
+	// 只统计**两边都有判定**的槽位，"一致率"才有意义：
+	// 既要排除 no_corpus（无法对拍），也要排除 pending（本地还没判）。
+	var comparable, agreeing, pending int64
+	h.db.Model(&model.Slot{}).
+		Where("has_corpus = 1 AND klass <> 'pending'").Count(&comparable)
+	h.db.Model(&model.Slot{}).
+		Where("has_corpus = 1 AND klass = ?", "agrees").Count(&agreeing)
+	h.db.Model(&model.Slot{}).Where("klass = 'pending'").Count(&pending)
 	agreeRate := 0.0
 	if comparable > 0 {
 		agreeRate = float64(agreeing) / float64(comparable)
@@ -102,6 +107,7 @@ func (h *Handler) GetOverview(c *gin.Context) {
 		"comparable_slots":    comparable,
 		"agreeing_slots":      agreeing,
 		"agree_rate":          agreeRate,
+		"pending_slots":       pending,
 		"runs":                runs,
 		"local_results":       localResults,
 		"corpus_fixes":        fixes,

@@ -55,20 +55,54 @@ go build -o local-dashboard-server.exe ./cmd/server
 置空并启动后端，然后 `cd packages/web && npm run dev`（Vite 端口 5199，
 已配置把 `/api` 代理到 8090）。
 
+## 覆盖全部模型
+
+主库 `submissions` 里有 **15 个模型**在 FT_test 100 题上的判定，但本地判题结果
+此前只有 3 个（那是覆盖度审计抽样过的 run）。所以本仪表盘以主库的**全部模型**为
+骨架，本地判定随判随填：
+
+```bash
+# 看有哪些模型、各有多少代码、判了多少
+python -m local.dashboard.scripts.judge_all_models --list
+
+# 全量跑本地判题（11 个模型 × 800 槽位 = 8768，约 4-5 小时）
+python -m local.dashboard.scripts.judge_all_models --all --max_workers 2
+
+# 只跑某几个模型 / 抽样计时
+python -m local.dashboard.scripts.judge_all_models --models gpt-4o --limit 24
+```
+
+判题**可断点续跑**：已有结果文件的槽位直接跳过，中断后重跑即可接着来。
+
+判题是长任务，跑的过程中可以用增量刷新让仪表盘看到进度（不必停服务）：
+
+```bash
+python -m local.dashboard.scripts.import_local_results --incremental
+```
+
+还没有本地判定的槽位分类为 `pending`，首页 KPI 会单独显示「待本地判定」，
+所以一眼能看出覆盖到哪了。一致率的分母**不含** `pending`（否则会被稀释）。
+
 ## 数据来源
 
-`scripts/import_local_results.py` 汇总四处，**全部只读**：
+`scripts/import_local_results.py` 汇总五处，**全部只读**：
 
 | 来源 | 用途 |
 |---|---|
-| `local/results/historical_audit/judged_cache.jsonl` | 对拍槽位（本地判 vs LeetCode 判）——核心数据 |
-| `SFT_Full/Submit_Result/*_local/` | 本地判题器直接产出的 9 字段结果 |
+| 主库 `submissions` | **骨架**：全部模型在 FT_test 上的 LeetCode 判定 |
+| 主库 `problems` | 题库元数据（标题/难度/基准标记） |
+| `local/results/all_models/` | `judge_all_models` 产出的本地判定 |
+| `SFT_Full/Submit_Result/*_local/` | 早期单模型的本地判定 |
+| `local/results/historical_audit/judged_cache.jsonl` | 对拍缓存（含非 FT_test 的题） |
 | `local/testcases/<qid>/cases.json` | 本地语料条数 |
-| `MCIBench-test/dashboard/.../mcibench.db` | 题库元数据（标题/难度/基准标记） |
 
-最后一项是**主仪表盘的库**。导入器用 `file:...?immutable=1` 打开，
+前两项来自**主仪表盘的库**。导入器用 `file:...?immutable=1` 打开，
 这样 SQLite 连 `-wal`/`-shm` 边车文件都不会创建，原目录不留任何痕迹。
 （用 `mode=ro` 仍会留下这两个文件——虽然主库内容不变，也不该在别人目录里留东西。）
+
+模型名要在两边对齐才不会把同一个模型算成两个：对拍缓存的 run 名是
+`G_baseline_Qwen3-8B_...`，主库是 `qwen3-8b`，`G_sft_Qwen3-1-7B_...` 对应
+`qwen3-1.7b-g-sft`。`model_from_run()` 负责这个映射。
 
 ## 与原仪表盘的关系
 

@@ -4,8 +4,9 @@
 // **一个配对槽位**（本地判一次 + LeetCode 判一次），核心字段是 klass ——
 // 两者判定是否一致。整个仪表盘围绕这个分类展开。
 
-/** 「本地判 vs LeetCode 判」的分类，口径与 local/audit/report.py 一致 */
-export type Klass = 'agrees' | 'same_neg' | 'false_ac' | 'false_wa' | 'no_corpus'
+/** 「本地判 vs LeetCode 判」的分类，口径与 local/audit/report.py 一致。
+ *  `pending` 是本地盘特有的：主库有 LeetCode 判定但本地还没判过这个槽位。 */
+export type Klass = 'agrees' | 'same_neg' | 'false_ac' | 'false_wa' | 'no_corpus' | 'pending'
 
 export const KLASS_LABEL: Record<Klass, string> = {
     agrees: '一致',
@@ -13,6 +14,7 @@ export const KLASS_LABEL: Record<Klass, string> = {
     false_ac: '本地过 / LC 不过',
     false_wa: '本地不过 / LC 过',
     no_corpus: '无本地语料',
+    pending: '待本地判定',
 }
 
 export const KLASS_DOC: Record<Klass, string> = {
@@ -21,6 +23,7 @@ export const KLASS_DOC: Record<Klass, string> = {
     false_ac: '本地 AC、LeetCode 非 AC —— 本地用例太弱（覆盖不足）',
     false_wa: '本地非 AC、LeetCode AC —— 本地用例太严，或判题器有缺陷',
     no_corpus: '该题不在本地评测集内，无法对拍',
+    pending: '有 LeetCode 判定，但本地还没判过 —— 跑 judge_all_models 即可补上',
 }
 
 /** Element Plus 的 tag 颜色 */
@@ -30,6 +33,7 @@ export const KLASS_TAG: Record<Klass, string> = {
     false_ac: 'danger',
     false_wa: 'warning',
     no_corpus: '',
+    pending: '',
 }
 
 export interface Problem {
@@ -113,6 +117,7 @@ export interface StatsOverview {
     comparable_slots: number
     agreeing_slots: number
     agree_rate: number
+    pending_slots: number
     runs: number
     local_results: number
     corpus_fixes: number

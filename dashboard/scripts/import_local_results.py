@@ -1,16 +1,23 @@
 # -*- coding: utf-8 -*-
 """把本地判题的数据汇总成 `local/dashboard` 用的 SQLite 库。
 
+设计
+----
+骨架来自主库 `submissions` 表在 **FT_test 100 题**上的全部模型判定（LeetCode 侧），
+再叠加本地判定的结果。这样：
+
+- 仪表盘**一上来就能列出全部模型**，不必等本地判题跑完；
+- 本地判定随判随填，缺的标记为 `pending`，一眼能看出覆盖进度。
+
 数据来源（全部只读）
 --------------------
-1. `local/results/historical_audit/judged_cache.jsonl`
-   对拍缓存：每一行是一个「本地判 vs LeetCode 判」的配对槽位。**这是核心数据**。
-2. `SFT_Full/Submit_Result/*_local/`
-   本地判题的原始结果（9 字段 LeetCode schema，与主仪表盘同构）。
-3. `local/testcases/<qid>/cases.json`
-   本地语料规模——修复工作的直接产出。
-4. `MCIBench-test/dashboard/packages/server/data/mcibench.db`（**只读**）
-   题库元数据（标题/难度/是否基准题）。只 SELECT，不写。
+1. `MCIBench-test/dashboard/.../mcibench.db`（**只读**，`immutable=1`）
+   - `submissions`  LeetCode 判定（全部模型）
+   - `problems`     题库元数据
+2. `local/results/all_models/<model>/results/`   本脚本配套的本地判题结果
+3. `SFT_Full/Submit_Result/*_local/`             早期单个模型的本地判题结果
+4. `local/results/historical_audit/judged_cache.jsonl`  对拍缓存（含非 FT_test 题）
+5. `local/testcases/<qid>/cases.json`            本地语料条数
 
 产出
 ----
@@ -34,47 +41,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
-from local.common import TESTCASES_DIR  # noqa: E402
+from local.common import LABEL_TO_KEY, load_ft_test_qids  # noqa: E402
 
 DASH = REPO / "local" / "dashboard"
 OUT_DB = DASH / "packages" / "server" / "data" / "local.db"
-CACHE = REPO / "local" / "results" / "historical_audit" / "judged_cache.jsonl"
 ORIG_DB = REPO / "MCIBench-test" / "dashboard" / "packages" / "server" / "data" / "mcibench.db"
+CACHE = REPO / "local" / "results" / "historical_audit" / "judged_cache.jsonl"
+ALL_MODELS = REPO / "local" / "results" / "all_models"
 RESULT_ROOT = REPO / "SFT_Full" / "Submit_Result"
 ACCEPTED = "Accepted"
 
-# 主仪表盘把 source_type 硬编码成 generation/translation。本地判题沿用同一套
-# 取值（gen 对应 generation，trans 对应 translation），因为对拍槽位本来就按
-# 这两个任务组织；"来源是本地还是 LeetCode"由 judge 字段表达，不混在 source_type 里。
 TASK_TO_SOURCE = {"gen": "generation", "trans": "translation"}
-
 MODEL_RE = re.compile(r"(Qwen3[-\w.]*?)(?:_server|_zxy|$)")
-
-
-def parse_model(run: str) -> str:
-    """从 run 名里取模型名，例如
-    `G_baseline_Qwen3-8B_server_pro6000_short_cand5` -> `Qwen3-8B`。"""
-    m = MODEL_RE.search(run)
-    return m.group(1) if m else run
-
-
-def parse_task(run: str) -> str:
-    """`G_`/`GT_` 用生成任务的题，`T_` 用翻译任务。"""
-    return "trans" if run.startswith("T_") else "gen"
-
-
-def classify(leetcode: str, local: str, has_corpus: bool) -> str:
-    """与 `local/audit/report.py` 的 classify 保持一致（同一套口径）。"""
-    if not has_corpus:
-        return "no_corpus"
-    if leetcode == local:
-        return "agrees"
-    if local == ACCEPTED:
-        return "false_ac"
-    if leetcode == ACCEPTED:
-        return "false_wa"
-    return "same_neg"
-
 
 SCHEMA = """
 DROP TABLE IF EXISTS problems;
@@ -82,15 +60,15 @@ CREATE TABLE problems (
     qid INTEGER PRIMARY KEY,
     title TEXT, slug TEXT, difficulty TEXT, url TEXT,
     is_benchmark INTEGER, is_generation_benchmark INTEGER, is_translation_benchmark INTEGER,
-    corpus_cases INTEGER,            -- 本地语料条数（0 表示不在本地评测集）
-    in_ft_test INTEGER               -- 是否属于 100 题评测集
+    corpus_cases INTEGER,
+    in_ft_test INTEGER
 );
 
 DROP TABLE IF EXISTS runs;
 CREATE TABLE runs (
     run TEXT PRIMARY KEY,
     model TEXT, task TEXT, source_type TEXT,
-    slots INTEGER, local_ac INTEGER, leetcode_ac INTEGER
+    slots INTEGER, local_ac INTEGER, leetcode_ac INTEGER, judged INTEGER
 );
 
 DROP TABLE IF EXISTS slots;
@@ -99,8 +77,9 @@ CREATE TABLE slots (
     run TEXT, model TEXT, task TEXT, source_type TEXT,
     qid INTEGER, lang TEXT, src_lang TEXT, tgt_lang TEXT, cand INTEGER,
     leetcode TEXT, local TEXT,
-    klass TEXT,                      -- agrees/false_ac/false_wa/same_neg/no_corpus
-    has_corpus INTEGER
+    klass TEXT,
+    has_corpus INTEGER,
+    origin TEXT                      -- 该槽位的 LeetCode 判定来自哪
 );
 
 DROP TABLE IF EXISTS local_results;
@@ -113,18 +92,13 @@ CREATE TABLE local_results (
 );
 
 DROP TABLE IF EXISTS corpus_fixes;
-CREATE TABLE corpus_fixes (
-    qid INTEGER, kind TEXT, note TEXT
-);
+CREATE TABLE corpus_fixes (qid INTEGER, kind TEXT, note TEXT);
 
 CREATE INDEX idx_slots_qid ON slots(qid);
 CREATE INDEX idx_slots_model ON slots(model);
 CREATE INDEX idx_slots_klass ON slots(klass);
-CREATE INDEX idx_slots_run ON slots(run);
-CREATE INDEX idx_lr_qid ON local_results(qid);
 """
 
-# 本次工作修过语料的题（写进库里供前端标注）
 CORPUS_FIXES = [
     (624, "A 输入保证", "删除降序子数组（违反 arrays[i] 升序保证），false_wa 9/9"),
     (1298, "A 输入保证", "status 与 candies 长度不等，删除该用例"),
@@ -150,34 +124,56 @@ CORPUS_FIXES = [
 ]
 
 
-def read_problem_meta() -> dict[int, dict]:
-    """从主仪表盘的库里**只读**取题库元数据。
+def classify(leetcode: str, local: str, has_corpus: bool) -> str:
+    """与 `local/audit/report.py` 的 classify 口径一致；多一个 pending 表示待判。"""
+    if not has_corpus:
+        return "no_corpus"
+    if not local:
+        return "pending"
+    if leetcode == local:
+        return "agrees"
+    if local == ACCEPTED:
+        return "false_ac"
+    if leetcode == ACCEPTED:
+        return "false_wa"
+    return "same_neg"
 
-    用 `immutable=1`：告诉 SQLite 这个文件不会被改动，于是它**不会创建
-    `-wal`/`-shm` 边车文件**。用 `mode=ro` 仍会在原目录留下那两个文件，
-    那就等于动了别人的目录——虽然主库内容没变，也不该留下痕迹。
+
+_QWEN_RE = re.compile(r"qwen3-(?:(\d)-(\d+)|(\d+))b")
+
+
+def model_from_run(run: str) -> str:
+    """把对拍缓存的 run 名映射成**主库 submissions 里的规范模型名**。
+
+    两边的命名不一致，不映射就会把同一个模型算成两个：
+        run 名                      submissions 里的名字
+        G_baseline_Qwen3-8B_...  -> qwen3-8b
+        G_sft_Qwen3-1-7B_...     -> qwen3-1.7b-g-sft
+        T_baseline_Qwen3-4B_...  -> qwen3-4b
     """
-    if not ORIG_DB.exists():
-        print(f"  警告：找不到 {ORIG_DB}，题目元数据将为空")
-        return {}
-    conn = sqlite3.connect(f"file:{ORIG_DB}?immutable=1", uri=True)
-    out: dict[int, dict] = {}
-    try:
-        cur = conn.execute(
-            "SELECT qid,title,slug,difficulty,is_benchmark,"
-            "is_generation_benchmark,is_translation_benchmark FROM problems")
-        for qid, title, slug, diff, isb, isg, ist in cur:
-            out[qid] = {"title": title or "", "slug": slug or "",
-                        "difficulty": diff or "",
-                        "is_benchmark": isb, "is_generation_benchmark": isg,
-                        "is_translation_benchmark": ist}
-    finally:
-        conn.close()
-    return out
+    r = run.lower()
+    m = _QWEN_RE.search(r)
+    if not m:
+        return run
+    base = (f"qwen3-{m.group(1)}.{m.group(2)}b" if m.group(1)
+            else f"qwen3-{m.group(3)}b")
+    if "sft" in r:
+        # G_ 前缀是代码生成任务的 SFT，T_ 前缀是翻译任务的 SFT。
+        return base + ("-g-sft" if r.startswith("g") else "-t-sft")
+    return base
+
+
+def parse_model(run: str) -> str:
+    return model_from_run(run)
+
+
+def open_orig() -> sqlite3.Connection:
+    """只读打开主库；immutable=1 保证不在原目录留下 -wal/-shm。"""
+    return sqlite3.connect(f"file:{ORIG_DB}?immutable=1", uri=True)
 
 
 def corpus_size(qid: int) -> int:
-    p = TESTCASES_DIR / str(qid) / "cases.json"
+    p = REPO / "local" / "testcases" / str(qid) / "cases.json"
     if not p.exists():
         return 0
     try:
@@ -186,80 +182,282 @@ def corpus_size(qid: int) -> int:
         return 0
 
 
+def load_leetcode_side(ft: list[int]) -> list[dict]:
+    """从主库取 FT_test 上全部模型的 LeetCode 判定（骨架）。"""
+    if not ORIG_DB.exists():
+        print(f"  警告：找不到主库 {ORIG_DB}")
+        return []
+    qs = ",".join(str(q) for q in ft)
+    conn = open_orig()
+    out: list[dict] = []
+    try:
+        cur = conn.execute(f"""
+            SELECT qid, model_name, language, src_lang, tgt_lang, attempt_num,
+                   ac_status, source_type
+            FROM submissions
+            WHERE qid IN ({qs}) AND attempt_num = 1
+              AND source_type = 'generation' AND language <> ''""")
+        for qid, model, label, src, tgt, cand, status, stype in cur:
+            lang = LABEL_TO_KEY.get(label)
+            if not lang:
+                continue
+            out.append({
+                "qid": int(qid), "model": model, "lang": lang,
+                "src_lang": src or "", "tgt_lang": tgt or "",
+                "cand": int(cand or 1), "task": "gen",
+                "source_type": TASK_TO_SOURCE["gen"],
+                "leetcode": status or "", "origin": "submissions",
+            })
+    finally:
+        conn.close()
+    return out
+
+
+def load_problem_meta() -> dict[int, dict]:
+    if not ORIG_DB.exists():
+        return {}
+    conn = open_orig()
+    out: dict[int, dict] = {}
+    try:
+        for qid, title, slug, diff, isb, isg, ist in conn.execute(
+                "SELECT qid,title,slug,difficulty,is_benchmark,"
+                "is_generation_benchmark,is_translation_benchmark FROM problems"):
+            out[int(qid)] = {"title": title or "", "slug": slug or "",
+                             "difficulty": diff or "", "is_benchmark": isb,
+                             "is_generation_benchmark": isg,
+                             "is_translation_benchmark": ist}
+    finally:
+        conn.close()
+    return out
+
+
+def load_local_all_models() -> list[dict]:
+    """本脚本配套的本地判题结果：all_models/<model>/results/<qid>/*.json"""
+    out: list[dict] = []
+    if not ALL_MODELS.exists():
+        return out
+    for model_dir in sorted(ALL_MODELS.iterdir()):
+        if not model_dir.is_dir():
+            continue
+        run_name = f"{model_dir.name}_local"
+        for f in sorted((model_dir / "results").rglob("*.json")):
+            m = re.match(r"^(?P<qid>\d+)_(?P<lang>[a-zA-Z0-9#]+)_(?P<cand>\d+)\.json$",
+                         f.name)
+            if not m:
+                continue
+            try:
+                j = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            out.append({
+                "run_name": run_name, "model": model_dir.name, "task": "gen",
+                "source_type": TASK_TO_SOURCE["gen"],
+                "qid": int(m.group("qid")), "lang": m.group("lang"),
+                "src_lang": "", "tgt_lang": "", "cand": int(m.group("cand")),
+                "state": j.get("state", ""), "ac_status": j.get("ac_status", ""),
+                "total_testcases": j.get("total_testcases", 0),
+                "total_correct": j.get("total_correct", 0),
+                "runtime": j.get("runtime", ""), "memory": j.get("memory", ""),
+            })
+    return out
+
+
+def load_local_early() -> list[dict]:
+    """早期 *_local 目录（布局 <run>/<qid>/<qid>_<lang>_<cand>.json）。"""
+    out: list[dict] = []
+    if not RESULT_ROOT.exists():
+        return out
+    for d in sorted(RESULT_ROOT.iterdir()):
+        if not d.is_dir() or "_local" not in d.name:
+            continue
+        run_name = d.name.replace("Submit_Results_", "").replace("_local", "")
+        model = parse_model(run_name)
+        for f in sorted(d.rglob("*.json")):
+            if f.name == "judge_meta.json":
+                continue
+            m = re.match(r"^(?P<qid>\d+)_(?P<lang>[a-zA-Z0-9#]+)_(?P<cand>\d+)\.json$",
+                         f.name)
+            if not m:
+                continue
+            try:
+                j = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            out.append({
+                "run_name": run_name, "model": model, "task": "gen",
+                "source_type": TASK_TO_SOURCE["gen"],
+                "qid": int(m.group("qid")), "lang": m.group("lang"),
+                "src_lang": "", "tgt_lang": "", "cand": int(m.group("cand")),
+                "state": j.get("state", ""), "ac_status": j.get("ac_status", ""),
+                "total_testcases": j.get("total_testcases", 0),
+                "total_correct": j.get("total_correct", 0),
+                "runtime": j.get("runtime", ""), "memory": j.get("memory", ""),
+            })
+    return out
+
+
+def load_audit_cache() -> list[dict]:
+    """对拍缓存：含非 FT_test 的题与 trans 任务，用于补充骨架之外的部分。"""
+    out: list[dict] = []
+    if not CACHE.exists():
+        return out
+    with CACHE.open(encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            task = "trans" if r["run"].startswith("T_") else "gen"
+            out.append({
+                "qid": int(r["qid"]), "model": parse_model(r["run"]),
+                "lang": r.get("lang") or "", "src_lang": r.get("src") or "",
+                "tgt_lang": r.get("tgt") or "", "cand": int(r.get("cand") or 1),
+                "task": task, "source_type": TASK_TO_SOURCE[task],
+                "leetcode": r.get("leetcode", ""), "local": r.get("local", ""),
+                "origin": "audit_cache",
+            })
+    return out
+
+
+def refresh_local_only() -> None:
+    """增量刷新：只把新出的本地判定写回 slots，不重建库。
+
+    全量重建要 DROP TABLE，那会锁住库、正在运行的仪表盘会读到一半的表。
+    判题是几小时的长任务，需要一个能**边跑边刷**的入口。
+    """
+    if not OUT_DB.exists():
+        sys.exit(f"{OUT_DB} 不存在，先跑一次全量导入")
+    local_rows = load_local_all_models() + load_local_early()
+    cache = load_audit_cache()
+
+    def key(model, task, qid, lang, src, tgt, cand):
+        return (task, model, qid, lang, src or "", tgt or "", cand)
+
+    idx: dict[tuple, str] = {}
+    for r in local_rows:
+        idx[key(r["model"], r["task"], r["qid"], r["lang"],
+                r["src_lang"], r["tgt_lang"], r["cand"])] = r["ac_status"]
+    for r in cache:
+        k = key(r["model"], r["task"], r["qid"], r["lang"],
+                r["src_lang"], r["tgt_lang"], r["cand"])
+        if k not in idx and r.get("local"):
+            idx[k] = r["local"]
+
+    conn = sqlite3.connect(OUT_DB, timeout=30)
+    try:
+        rows = list(conn.execute(
+            "SELECT id,model,task,qid,lang,src_lang,tgt_lang,cand,leetcode,has_corpus "
+            "FROM slots"))
+        upd = []
+        for sid, model, task, qid, lang, src, tgt, cand, lc, has in rows:
+            lv = idx.get(key(model, task, qid, lang, src, tgt, cand), "")
+            if not lv:
+                continue
+            upd.append((lv, classify(lc, lv, bool(has)), sid))
+        # 顺序不能反：classify 拿的是分好的 3 元组
+        upd = [(lv, kl, sid) for (lv, kl, sid) in upd]
+        conn.executemany("UPDATE slots SET local=?, klass=? WHERE id=?", upd)
+        # 本地结果表：整表重建（它本来就只是明细，重建代价很小）
+        conn.execute("DELETE FROM local_results")
+        conn.executemany(
+            "INSERT INTO local_results (run_name,model,task,source_type,qid,lang,"
+            "src_lang,tgt_lang,cand,state,ac_status,total_testcases,total_correct,"
+            "runtime,memory) VALUES (:run_name,:model,:task,:source_type,:qid,:lang,"
+            ":src_lang,:tgt_lang,:cand,:state,:ac_status,:total_testcases,"
+            ":total_correct,:runtime,:memory)", local_rows)
+        # run 汇总里的 local_ac / judged 也跟着更新
+        for model, in conn.execute("SELECT DISTINCT model FROM slots"):
+            conn.execute(
+                "UPDATE runs SET local_ac=(SELECT COUNT(*) FROM slots WHERE model=? "
+                "AND local='Accepted'), judged=(SELECT COUNT(*) FROM slots WHERE "
+                "model=? AND local<>'') WHERE model=?", (model, model, model))
+        conn.commit()
+        n = dict(conn.execute("SELECT klass,COUNT(*) FROM slots GROUP BY klass"))
+        print(f"增量刷新完成：更新 {len(upd)} 个槽位")
+        print(f"  分类分布: {n}")
+    finally:
+        conn.close()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--show", action="store_true", help="只打印统计，不写库")
+    ap.add_argument("--show", action="store_true")
+    ap.add_argument("--incremental", action="store_true",
+                    help="只把新出的本地判定写回，不重建库（可服务运行中执行）")
     args = ap.parse_args()
 
-    OUT_DB.parent.mkdir(parents=True, exist_ok=True)
-    if OUT_DB.exists() and not args.show:
-        OUT_DB.unlink()
-
-    print("读取题目元数据（只读主库）…")
-    meta = read_problem_meta()
-    print(f"  {len(meta)} 题")
-
-    print("读取对拍缓存…")
-    rows: list[dict] = []
-    if CACHE.exists():
-        with CACHE.open(encoding="utf-8") as fh:
-            for line in fh:
-                if line.strip():
-                    rows.append(json.loads(line))
-    print(f"  {len(rows)} 个槽位")
-
-    print("读取本地判题结果目录…")
-    local_rows: list[dict] = []
-    if RESULT_ROOT.exists():
-        for d in sorted(RESULT_ROOT.iterdir()):
-            if not d.is_dir() or "_local" not in d.name:
-                continue
-            run_name = d.name.replace("Submit_Results_", "").replace("_local", "")
-            # 布局是 <run>/<qid>/<qid>_<lang>_<cand>.json，按题目分子目录。
-            files = [f for f in d.rglob("*.json") if f.name != "judge_meta.json"]
-            if not files:
-                continue
-            model = parse_model(run_name)
-            for f in files:
-                m = re.match(r"^(?P<qid>\d+)_(?P<lang>[a-zA-Z0-9#]+)_"
-                             r"(?:(?P<src>[a-zA-Z0-9#]+)_(?P<tgt>[a-zA-Z0-9#]+)_)?"
-                             r"(?P<cand>\d+)\.json$", f.name)
-                if not m:
-                    continue
-                try:
-                    j = json.loads(f.read_text(encoding="utf-8"))
-                except Exception:  # noqa: BLE001
-                    continue
-                gd = m.groupdict()
-                is_trans = gd["src"] is not None
-                local_rows.append({
-                    "run_name": run_name, "model": model,
-                    "task": "trans" if is_trans else "gen",
-                    "source_type": TASK_TO_SOURCE["trans" if is_trans else "gen"],
-                    "qid": int(gd["qid"]),
-                    "lang": gd["lang"] if not is_trans else (gd["tgt"] or ""),
-                    "src_lang": gd["src"] or "", "tgt_lang": gd["tgt"] or "",
-                    "cand": int(gd["cand"]),
-                    "state": j.get("state", ""), "ac_status": j.get("ac_status", ""),
-                    "total_testcases": j.get("total_testcases", 0),
-                    "total_correct": j.get("total_correct", 0),
-                    "runtime": j.get("runtime", ""), "memory": j.get("memory", ""),
-                })
-    print(f"  {len(local_rows)} 条本地结果")
-
-    if args.show:
-        kl = Counter(classify(r["leetcode"], r["local"],
-                              corpus_size(r["qid"]) > 0) for r in rows)
-        print(f"\n分类分布: {dict(kl)}")
-        print(f"本地结果按模型: {dict(Counter(r['model'] for r in local_rows))}")
+    if args.incremental:
+        refresh_local_only()
         return
 
+    ft = load_ft_test_qids()
+    print(f"FT_test 题数 = {len(ft)}")
+
+    print("读取题库元数据（只读主库）…")
+    meta = load_problem_meta()
+    print(f"  {len(meta)} 题")
+
+    print("读取主库 LeetCode 判定（骨架，覆盖全部模型）…")
+    skeleton = load_leetcode_side(ft)
+    print(f"  {len(skeleton)} 槽位，{len({s['model'] for s in skeleton})} 个模型")
+
+    print("读取本地判题结果…")
+    local_rows = load_local_all_models() + load_local_early()
+    print(f"  {len(local_rows)} 条")
+
+    print("读取对拍缓存…")
+    cache = load_audit_cache()
+    print(f"  {len(cache)} 槽位")
+
+    # 本地判定索引：(task, model, qid, lang, src, tgt, cand) -> 结果
+    def key(model, task, qid, lang, src, tgt, cand):
+        return (task, model, qid, lang, src or "", tgt or "", cand)
+
+    local_idx: dict[tuple, dict] = {}
+    for r in local_rows:
+        local_idx[key(r["model"], r["task"], r["qid"], r["lang"],
+                      r["src_lang"], r["tgt_lang"], r["cand"])] = r
+    for r in cache:
+        k = key(r["model"], r["task"], r["qid"], r["lang"],
+                r["src_lang"], r["tgt_lang"], r["cand"])
+        if k not in local_idx and r.get("local"):
+            local_idx[k] = {"ac_status": r["local"], "state": "",
+                            "total_testcases": 0, "total_correct": 0,
+                            "runtime": "", "memory": "",
+                            "run_name": "audit_cache", "model": r["model"],
+                            "task": r["task"], "source_type": r["source_type"],
+                            "qid": r["qid"], "lang": r["lang"],
+                            "src_lang": r["src_lang"], "tgt_lang": r["tgt_lang"],
+                            "cand": r["cand"]}
+
+    # 组装槽位：骨架 ∪ 缓存
+    slots: dict[tuple, dict] = {}
+    for s in skeleton:
+        k = key(s["model"], s["task"], s["qid"], s["lang"],
+                s["src_lang"], s["tgt_lang"], s["cand"])
+        slots[k] = dict(s)
+    for r in cache:
+        k = key(r["model"], r["task"], r["qid"], r["lang"],
+                r["src_lang"], r["tgt_lang"], r["cand"])
+        if k not in slots:
+            slots[k] = dict(r)
+
+    if args.show:
+        kl = Counter(classify(s.get("leetcode", ""),
+                              local_idx.get(k, {}).get("ac_status", ""),
+                              corpus_size(s["qid"]) > 0)
+                     for k, s in slots.items())
+        print(f"\n槽位 {len(slots)}，分类分布 {dict(kl)}")
+        print(f"模型 {len({s['model'] for s in slots.values()})} 个")
+        return
+
+    OUT_DB.parent.mkdir(parents=True, exist_ok=True)
+    if OUT_DB.exists():
+        OUT_DB.unlink()
     conn = sqlite3.connect(OUT_DB)
     try:
         conn.executescript(SCHEMA)
 
-        # 题目
-        all_qids = set(meta) | {r["qid"] for r in rows} | {r["qid"] for r in local_rows}
+        all_qids = set(meta) | {s["qid"] for s in slots.values()} | {r["qid"] for r in local_rows}
         for q in sorted(all_qids):
             m = meta.get(q, {})
             cc = corpus_size(q)
@@ -268,49 +466,49 @@ def main() -> None:
                 (q, m.get("title", ""), m.get("slug", ""), m.get("difficulty", ""),
                  f"https://leetcode.com/problems/{m.get('slug','')}/" if m.get("slug") else "",
                  m.get("is_benchmark", 0), m.get("is_generation_benchmark", 0),
-                 m.get("is_translation_benchmark", 0), cc, int(cc > 0)))
+                 m.get("is_translation_benchmark", 0), cc, int(q in set(ft))))
 
-        # 槽位 + run 汇总
-        by_run: dict[str, list[dict]] = defaultdict(list)
-        for r in rows:
-            has = corpus_size(r["qid"]) > 0
-            task = parse_task(r["run"])
-            rec = (r["run"], parse_model(r["run"]), task, TASK_TO_SOURCE[task],
-                   r["qid"], r.get("lang") or "", r.get("src") or "",
-                   r.get("tgt") or "", r.get("cand") or 0,
-                   r.get("leetcode", ""), r.get("local", ""),
-                   classify(r.get("leetcode", ""), r.get("local", ""), has), int(has))
+        by_model: dict[str, list] = defaultdict(list)
+        for k, s in slots.items():
+            lr = local_idx.get(k)
+            lv = (lr or {}).get("ac_status", "") or s.get("local", "")
+            has = corpus_size(s["qid"]) > 0
             conn.execute(
                 "INSERT INTO slots (run,model,task,source_type,qid,lang,src_lang,"
-                "tgt_lang,cand,leetcode,local,klass,has_corpus) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", rec)
-            by_run[r["run"]].append(r)
+                "tgt_lang,cand,leetcode,local,klass,has_corpus,origin) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"{s['model']}_local", s["model"], s["task"], s["source_type"],
+                 s["qid"], s["lang"], s["src_lang"], s["tgt_lang"], s["cand"],
+                 s.get("leetcode", ""), lv,
+                 classify(s.get("leetcode", ""), lv, has), int(has),
+                 s.get("origin", "audit_cache")))
+            by_model[s["model"]].append((s.get("leetcode", ""), lv, s["task"],
+                                         s["source_type"]))
 
-        for run, rs in by_run.items():
-            task = parse_task(run)
-            conn.execute("INSERT OR REPLACE INTO runs VALUES (?,?,?,?,?,?,?)",
-                         (run, parse_model(run), task, TASK_TO_SOURCE[task],
-                          len(rs), sum(1 for r in rs if r.get("local") == ACCEPTED),
-                          sum(1 for r in rs if r.get("leetcode") == ACCEPTED)))
+        for model, rows in by_model.items():
+            task = "trans" if sum(1 for r in rows if r[2] == "trans") > len(rows) / 2 else "gen"
+            conn.execute("INSERT OR REPLACE INTO runs VALUES (?,?,?,?,?,?,?,?)",
+                         (f"{model}_local", model, task, TASK_TO_SOURCE[task],
+                          len(rows),
+                          sum(1 for r in rows if r[1] == ACCEPTED),
+                          sum(1 for r in rows if r[0] == ACCEPTED),
+                          sum(1 for r in rows if r[1])))
 
-        # 本地结果
         conn.executemany(
             "INSERT INTO local_results (run_name,model,task,source_type,qid,lang,"
             "src_lang,tgt_lang,cand,state,ac_status,total_testcases,total_correct,"
             "runtime,memory) VALUES (:run_name,:model,:task,:source_type,:qid,:lang,"
             ":src_lang,:tgt_lang,:cand,:state,:ac_status,:total_testcases,"
             ":total_correct,:runtime,:memory)", local_rows)
-
         conn.executemany("INSERT INTO corpus_fixes VALUES (?,?,?)", CORPUS_FIXES)
         conn.commit()
 
-        n_slots = conn.execute("SELECT COUNT(*) FROM slots").fetchone()[0]
-        n_kl = dict(conn.execute("SELECT klass,COUNT(*) FROM slots GROUP BY klass"))
-        print(f"\n写入 {OUT_DB}")
-        print(f"  文件大小 {OUT_DB.stat().st_size/1e6:.2f} MB")
+        n_kl = dict(conn.execute("SELECT klass,COUNT(*) FROM slots GROUP BY klass ORDER BY 2 DESC"))
+        n_model = conn.execute("SELECT COUNT(DISTINCT model) FROM slots").fetchone()[0]
+        print(f"\n写入 {OUT_DB}  ({OUT_DB.stat().st_size/1e6:.2f} MB)")
         print(f"  problems={conn.execute('SELECT COUNT(*) FROM problems').fetchone()[0]}"
-              f"  runs={conn.execute('SELECT COUNT(*) FROM runs').fetchone()[0]}"
-              f"  slots={n_slots}"
+              f"  models={n_model}"
+              f"  slots={conn.execute('SELECT COUNT(*) FROM slots').fetchone()[0]}"
               f"  local_results={conn.execute('SELECT COUNT(*) FROM local_results').fetchone()[0]}"
               f"  corpus_fixes={conn.execute('SELECT COUNT(*) FROM corpus_fixes').fetchone()[0]}")
         print(f"  分类分布: {n_kl}")

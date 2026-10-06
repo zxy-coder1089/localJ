@@ -24,6 +24,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.exe
+*.exe~
 
 # local.db 是导入器生成的，但它的数据源（results/ 下的对拍缓存）在顶层被忽略，
 # 所以把库本身提交进来，让新克隆开箱可用。

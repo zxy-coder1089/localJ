@@ -19,6 +19,7 @@ const KLASS_COLOR: Record<string, string> = {
   false_ac: '#f56c6c',
   false_wa: '#e6a23c',
   same_neg: '#909399',
+  pending: '#c0c4cc',
 }
 
 function drawPie() {
@@ -86,26 +87,32 @@ onMounted(async () => {
     <el-alert v-if="err" type="error" :title="`加载失败：${err}`" :closable="false" show-icon />
 
     <template v-if="ov">
-      <el-row :gutter="14" style="margin-bottom: 14px;">
-        <el-col :span="4">
+      <el-row :gutter="10" style="margin-bottom: 14px;">
+        <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n">{{ ov.ft_test_problems }}</div>
             <div class="kpi-l">评测集题目</div>
           </div></el-card>
         </el-col>
-        <el-col :span="4">
+        <el-col :span="3">
+          <el-card shadow="never"><div class="kpi">
+            <div class="kpi-n">{{ ov.models.length }}</div>
+            <div class="kpi-l">模型</div>
+          </div></el-card>
+        </el-col>
+        <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n">{{ ov.comparable_slots.toLocaleString() }}</div>
             <div class="kpi-l">可比对槽位</div>
           </div></el-card>
         </el-col>
-        <el-col :span="4">
+        <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n" style="color:#67c23a">{{ pct(ov.agree_rate) }}</div>
             <div class="kpi-l">判定一致率</div>
           </div></el-card>
         </el-col>
-        <el-col :span="4">
+        <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n" style="color:#f56c6c">
               {{ (ov.klass.find(k => k.klass === 'false_ac')?.count || 0).toLocaleString() }}
@@ -113,7 +120,7 @@ onMounted(async () => {
             <div class="kpi-l">本地过 / LC 不过</div>
           </div></el-card>
         </el-col>
-        <el-col :span="4">
+        <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n" style="color:#e6a23c">
               {{ (ov.klass.find(k => k.klass === 'false_wa')?.count || 0).toLocaleString() }}
@@ -121,7 +128,13 @@ onMounted(async () => {
             <div class="kpi-l">本地不过 / LC 过</div>
           </div></el-card>
         </el-col>
-        <el-col :span="4">
+        <el-col :span="3">
+          <el-card shadow="never"><div class="kpi">
+            <div class="kpi-n" style="color:#c0c4cc">{{ (ov.pending_slots || 0).toLocaleString() }}</div>
+            <div class="kpi-l">待本地判定</div>
+          </div></el-card>
+        </el-col>
+        <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n" style="color:#409eff">{{ ov.corpus_fixes }}</div>
             <div class="kpi-l">已修语料题数</div>
