@@ -3,7 +3,6 @@ __pycache__/
 results/
 docker/local-judge-*.tar.gz
 
-# 修复过程中留下的回滚备份。git 历史本身就承担这个作用，
+# 修复过程中留下的回滚备份。Git 历史本身就能承担这个作用，
 # 而且它们占了 13 MB（q2270 一个就 8 MB）。
 *.bak_pre_*
-

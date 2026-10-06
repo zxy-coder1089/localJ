@@ -1,0 +1,202 @@
+// ===== 本地判题仪表盘的数据模型 =====
+//
+// 与主仪表盘的关键差异：这里的主对象不是「一次 LeetCode 提交」，而是
+// **一个配对槽位**（本地判一次 + LeetCode 判一次），核心字段是 klass ——
+// 两者判定是否一致。整个仪表盘围绕这个分类展开。
+
+/** 「本地判 vs LeetCode 判」的分类，口径与 local/audit/report.py 一致 */
+export type Klass = 'agrees' | 'same_neg' | 'false_ac' | 'false_wa' | 'no_corpus'
+
+export const KLASS_LABEL: Record<Klass, string> = {
+    agrees: '一致',
+    same_neg: '双方都不过',
+    false_ac: '本地过 / LC 不过',
+    false_wa: '本地不过 / LC 过',
+    no_corpus: '无本地语料',
+}
+
+export const KLASS_DOC: Record<Klass, string> = {
+    agrees: '本地与 LeetCode 判定一致',
+    same_neg: '双方都判不通过（类型可能不同；多为环境/编译差异）',
+    false_ac: '本地 AC、LeetCode 非 AC —— 本地用例太弱（覆盖不足）',
+    false_wa: '本地非 AC、LeetCode AC —— 本地用例太严，或判题器有缺陷',
+    no_corpus: '该题不在本地评测集内，无法对拍',
+}
+
+/** Element Plus 的 tag 颜色 */
+export const KLASS_TAG: Record<Klass, string> = {
+    agrees: 'success',
+    same_neg: 'info',
+    false_ac: 'danger',
+    false_wa: 'warning',
+    no_corpus: '',
+}
+
+export interface Problem {
+    qid: number
+    title: string
+    slug: string
+    difficulty: string
+    url: string
+    is_benchmark: number
+    is_generation_benchmark: number
+    is_translation_benchmark: number
+    corpus_cases: number
+    in_ft_test: number
+}
+
+export interface Run {
+    run: string
+    model: string
+    task: string
+    source_type: string
+    slots: number
+    local_ac: number
+    leetcode_ac: number
+}
+
+export interface Slot {
+    id: number
+    run: string
+    model: string
+    task: string
+    source_type: string
+    qid: number
+    lang: string
+    src_lang: string
+    tgt_lang: string
+    cand: number
+    leetcode: string
+    local: string
+    klass: Klass
+    has_corpus: number
+}
+
+export interface LocalResult {
+    id: number
+    run_name: string
+    model: string
+    task: string
+    qid: number
+    lang: string
+    src_lang: string
+    tgt_lang: string
+    cand: number
+    state: string
+    ac_status: string
+    total_testcases: number
+    total_correct: number
+    runtime: string
+    memory: string
+}
+
+export interface CorpusFix {
+    qid: number
+    title: string
+    corpus_cases: number
+    kind: string
+    note: string
+}
+
+// ===== 接口响应 =====
+
+export interface KlassCount {
+    klass: Klass
+    count: number
+    doc: string
+}
+
+export interface StatsOverview {
+    problems: number
+    ft_test_problems: number
+    slots: number
+    comparable_slots: number
+    agreeing_slots: number
+    agree_rate: number
+    runs: number
+    local_results: number
+    corpus_fixes: number
+    klass: KlassCount[]
+    models: string[]
+    languages: string[]
+}
+
+export interface ModelAgreement {
+    model_name: string
+    total: number
+    local_ac: number
+    leetcode_ac: number
+    agrees: number
+    false_ac: number
+    false_wa: number
+    agree_rate: number
+}
+
+export interface LangAgreement {
+    lang: string
+    total: number
+    agrees: number
+    false_ac: number
+    false_wa: number
+}
+
+export interface ProblemAgreement {
+    qid: number
+    title: string
+    corpus_cases: number
+    total: number
+    agrees: number
+    false_ac: number
+    false_wa: number
+    fixed: string
+}
+
+export interface AgreementResponse {
+    by_model: ModelAgreement[]
+    by_lang: LangAgreement[]
+    by_problem: ProblemAgreement[]
+}
+
+export interface LangStat {
+    language: string
+    total: number
+    agrees: number
+    false_ac: number
+    false_wa: number
+    local_ac: number
+    leetcode_ac: number
+    agree_rate: number
+}
+
+export interface ModelStatsResponse {
+    model_name: string
+    total: number
+    agrees: number
+    agree_rate: number
+    languages: LangStat[]
+}
+
+export interface CompletionRow {
+    model_name: string
+    language: string
+    completed: number
+}
+
+export interface CompletionStatsResponse {
+    benchmark_total: number
+    rows: CompletionRow[]
+    note: string
+}
+
+export interface Paginated<T> {
+    data: T[]
+    total: number
+    page: number
+    page_size: number
+}
+
+export interface ProblemDetail {
+    problem: Problem
+    fixes: CorpusFix[]
+    slots: Pick<Slot, 'model' | 'lang' | 'task' | 'cand' | 'leetcode' | 'local' | 'klass'>[]
+}

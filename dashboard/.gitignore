@@ -1,0 +1,30 @@
+# Server
+packages/server/data/*.db
+packages/server/data/*.db-journal
+packages/server/data/*.db-shm
+packages/server/data/*.db-wal
+packages/server/config/config.yaml
+packages/server/mcibench-server.exe
+packages/server/server.exe
+
+# Web
+packages/web/node_modules/
+packages/web/dist/
+packages/web/.env
+packages/web/.env.local
+packages/web/.env.*.local
+
+# Data (Sensitive/Large)
+rawdata/
+
+# Logs and System
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.exe
+
+# local.db 是导入器生成的，但它的数据源（results/ 下的对拍缓存）在顶层被忽略，
+# 所以把库本身提交进来，让新克隆开箱可用。
+!packages/server/data/local.db

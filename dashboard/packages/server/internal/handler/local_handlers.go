@@ -1,0 +1,420 @@
+package handler
+
+import (
+	"net/http"
+	"strconv"
+	"strings"
+
+	"github.com/gin-gonic/gin"
+	"github.com/m1inato/mcibench-board/internal/config"
+	"github.com/m1inato/mcibench-board/internal/model"
+	"gorm.io/gorm"
+)
+
+// Handler 本地判题仪表盘的处理器。
+type Handler struct {
+	db  *gorm.DB
+	cfg *config.Config
+}
+
+func NewHandler(db *gorm.DB, cfg *config.Config) *Handler {
+	return &Handler{db: db, cfg: cfg}
+}
+
+// klassDoc 分类口径，与 local/audit/report.py 的 KLASS_DOC 保持一致。
+var klassDoc = map[string]string{
+	"agrees":    "本地与 LeetCode 判定一致",
+	"same_neg":  "双方都判不通过（类型可能不同；多为环境/编译差异）",
+	"false_ac":  "本地 AC、LeetCode 非 AC —— 本地用例太弱（覆盖不足）",
+	"false_wa":  "本地非 AC、LeetCode AC —— 本地用例太严，或判题器有缺陷",
+	"no_corpus": "该题不在本地评测集内，无法对拍",
+}
+
+func pageParams(c *gin.Context) (page, size int) {
+	page, _ = strconv.Atoi(c.DefaultQuery("page", "1"))
+	size, _ = strconv.Atoi(c.DefaultQuery("page_size", "20"))
+	if page < 1 {
+		page = 1
+	}
+	if size < 1 || size > 200 {
+		size = 20
+	}
+	return
+}
+
+// ---------------------------------------------------------------------------
+// 总览
+// ---------------------------------------------------------------------------
+
+type modelStat struct {
+	ModelName   string  `json:"model_name"`
+	Total       int     `json:"total"`
+	LocalAC     int     `json:"local_ac"`
+	LeetcodeAC  int     `json:"leetcode_ac"`
+	Agrees      int     `json:"agrees"`
+	FalseAC     int     `json:"false_ac"`
+	FalseWA     int     `json:"false_wa"`
+	AgreeRate   float64 `json:"agree_rate"`
+}
+
+// GetOverview 总览：题目/槽位/分类分布/模型列表。
+func (h *Handler) GetOverview(c *gin.Context) {
+	var problems, ftProblems, slots, runs, localResults, fixes int64
+	h.db.Model(&model.Problem{}).Count(&problems)
+	h.db.Model(&model.Problem{}).Where("in_ft_test = 1").Count(&ftProblems)
+	h.db.Model(&model.Slot{}).Count(&slots)
+	h.db.Model(&model.Run{}).Count(&runs)
+	h.db.Model(&model.LocalResult{}).Count(&localResults)
+	h.db.Model(&model.CorpusFix{}).Count(&fixes)
+
+	klass := []gin.H{}
+	rows, _ := h.db.Model(&model.Slot{}).
+		Select("klass, COUNT(*) as n").Group("klass").Order("n DESC").Rows()
+	if rows != nil {
+		defer rows.Close()
+		for rows.Next() {
+			var k string
+			var n int
+			_ = rows.Scan(&k, &n)
+			klass = append(klass, gin.H{"klass": k, "count": n, "doc": klassDoc[k]})
+		}
+	}
+
+	// 只统计有语料的槽位，"一致率"才有意义。
+	var comparable, agreeing int64
+	h.db.Model(&model.Slot{}).Where("has_corpus = 1").Count(&comparable)
+	h.db.Model(&model.Slot{}).Where("has_corpus = 1 AND klass = ?", "agrees").Count(&agreeing)
+	agreeRate := 0.0
+	if comparable > 0 {
+		agreeRate = float64(agreeing) / float64(comparable)
+	}
+
+	models := []string{}
+	h.db.Model(&model.Run{}).Distinct().Order("model").Pluck("model", &models)
+
+	langs := []string{}
+	h.db.Model(&model.Slot{}).Where("lang <> ''").Distinct().Order("lang").Pluck("lang", &langs)
+
+	c.JSON(http.StatusOK, gin.H{
+		"problems":            problems,
+		"ft_test_problems":    ftProblems,
+		"slots":               slots,
+		"comparable_slots":    comparable,
+		"agreeing_slots":      agreeing,
+		"agree_rate":          agreeRate,
+		"runs":                runs,
+		"local_results":       localResults,
+		"corpus_fixes":        fixes,
+		"klass":               klass,
+		"models":              models,
+		"languages":           langs,
+	})
+}
+
+// ---------------------------------------------------------------------------
+// 一致性分析（本地判 vs LeetCode 判）—— 本仪表盘的核心
+// ---------------------------------------------------------------------------
+
+// GetAgreement 按模型 × 分类的交叉表，以及按语言的分布。
+func (h *Handler) GetAgreement(c *gin.Context) {
+	task := c.Query("task")
+
+	byModel := []modelStat{}
+	q := h.db.Model(&model.Slot{}).Select(`
+		model AS model_name,
+		COUNT(*) AS total,
+		SUM(CASE WHEN local = 'Accepted' THEN 1 ELSE 0 END) AS local_ac,
+		SUM(CASE WHEN leetcode = 'Accepted' THEN 1 ELSE 0 END) AS leetcode_ac,
+		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
+		SUM(CASE WHEN klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,
+		SUM(CASE WHEN klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa`)
+	if task != "" {
+		q = q.Where("task = ?", task)
+	}
+	if err := q.Group("model").Order("total DESC").Scan(&byModel).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	for i := range byModel {
+		if byModel[i].Total > 0 {
+			byModel[i].AgreeRate = float64(byModel[i].Agrees) / float64(byModel[i].Total)
+		}
+	}
+
+	type langRow struct {
+		Lang     string `json:"lang"`
+		Total    int    `json:"total"`
+		Agrees   int    `json:"agrees"`
+		FalseAC  int    `json:"false_ac"`
+		FalseWA  int    `json:"false_wa"`
+	}
+	byLang := []langRow{}
+	lq := h.db.Model(&model.Slot{}).Select(`
+		lang, COUNT(*) AS total,
+		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
+		SUM(CASE WHEN klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,
+		SUM(CASE WHEN klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa`).
+		Where("lang <> ''")
+	if task != "" {
+		lq = lq.Where("task = ?", task)
+	}
+	lq.Group("lang").Order("total DESC").Scan(&byLang)
+
+	// 按题目：差异最多的题排前面
+	// 注意 QID 的 gorm tag：GORM 默认会把 "QID" 拆成列名 `q_id`，
+	// 而 SQL 里输出的是 `qid`，不加 tag 会静默扫成 0。
+	type probRow struct {
+		QID         int    `gorm:"column:qid" json:"qid"`
+		Title       string `json:"title"`
+		CorpusCases int    `gorm:"column:corpus_cases" json:"corpus_cases"`
+		Total       int    `json:"total"`
+		Agrees      int    `json:"agrees"`
+		FalseAC     int    `gorm:"column:false_ac" json:"false_ac"`
+		FalseWA     int    `gorm:"column:false_wa" json:"false_wa"`
+		Fixed       string `json:"fixed"`
+	}
+	byProblem := []probRow{}
+	pq := h.db.Table("slots").
+		Select(`slots.qid AS qid, MAX(problems.title) AS title,
+			MAX(problems.corpus_cases) AS corpus_cases,
+			COUNT(*) AS total,
+			SUM(CASE WHEN slots.klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
+			SUM(CASE WHEN slots.klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,
+			SUM(CASE WHEN slots.klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa,
+			COALESCE(MAX(corpus_fixes.note), '') AS fixed`).
+		Joins("LEFT JOIN problems ON problems.qid = slots.qid").
+		Joins("LEFT JOIN corpus_fixes ON corpus_fixes.qid = slots.qid").
+		Where("slots.has_corpus = 1")
+	if task != "" {
+		pq = pq.Where("slots.task = ?", task)
+	}
+	pq.Group("slots.qid").Order("(false_ac + false_wa) DESC, total DESC").Limit(100).
+		Scan(&byProblem)
+
+	c.JSON(http.StatusOK, gin.H{
+		"by_model":   byModel,
+		"by_lang":    byLang,
+		"by_problem": byProblem,
+	})
+}
+
+// GetModelStats 单个模型的分语言明细。
+func (h *Handler) GetModelStats(c *gin.Context) {
+	name := c.Param("model")
+
+	type langRow struct {
+		Lang       string  `json:"language"`
+		Total      int     `json:"total"`
+		Agrees     int     `json:"agrees"`
+		FalseAC    int     `json:"false_ac"`
+		FalseWA    int     `json:"false_wa"`
+		LocalAC    int     `json:"local_ac"`
+		LeetcodeAC int     `json:"leetcode_ac"`
+		AgreeRate  float64 `json:"agree_rate"`
+	}
+	langs := []langRow{}
+	h.db.Model(&model.Slot{}).Select(`
+		lang AS language, COUNT(*) AS total,
+		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
+		SUM(CASE WHEN klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,
+		SUM(CASE WHEN klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa,
+		SUM(CASE WHEN local = 'Accepted' THEN 1 ELSE 0 END) AS local_ac,
+		SUM(CASE WHEN leetcode = 'Accepted' THEN 1 ELSE 0 END) AS leetcode_ac`).
+		Where("model = ? AND lang <> ''", name).
+		Group("lang").Order("total DESC").Scan(&langs)
+	for i := range langs {
+		if langs[i].Total > 0 {
+			langs[i].AgreeRate = float64(langs[i].Agrees) / float64(langs[i].Total)
+		}
+	}
+
+	var total, agrees int64
+	h.db.Model(&model.Slot{}).Where("model = ?", name).Count(&total)
+	h.db.Model(&model.Slot{}).Where("model = ? AND klass = 'agrees'", name).Count(&agrees)
+	rate := 0.0
+	if total > 0 {
+		rate = float64(agrees) / float64(total)
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"model_name": name,
+		"total":      total,
+		"agrees":     agrees,
+		"agree_rate": rate,
+		"languages":  langs,
+	})
+}
+
+// ---------------------------------------------------------------------------
+// 槽位 / 题目 / 本地结果
+// ---------------------------------------------------------------------------
+
+// ListSlots 分页列出槽位，支持模型/语言/任务/分类/题号筛选。
+func (h *Handler) ListSlots(c *gin.Context) {
+	page, size := pageParams(c)
+	q := h.db.Model(&model.Slot{})
+	if v := c.Query("model"); v != "" {
+		q = q.Where("model = ?", v)
+	}
+	if v := c.Query("lang"); v != "" {
+		q = q.Where("lang = ?", v)
+	}
+	if v := c.Query("task"); v != "" {
+		q = q.Where("task = ?", v)
+	}
+	if v := c.Query("klass"); v != "" {
+		q = q.Where("klass = ?", v)
+	}
+	if v := c.Query("qid"); v != "" {
+		q = q.Where("qid = ?", v)
+	}
+	// 只关心差异时用 mismatches=1
+	if c.Query("mismatches") == "1" {
+		q = q.Where("klass IN ('false_ac','false_wa')")
+	}
+
+	var total int64
+	q.Count(&total)
+	rows := []model.Slot{}
+	if err := q.Order("id").Offset((page - 1) * size).Limit(size).
+		Find(&rows).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"data": rows, "total": total,
+		"page": page, "page_size": size})
+}
+
+// ListProblems 分页列出题目，支持搜索与"只看评测集/只看有修复"。
+func (h *Handler) ListProblems(c *gin.Context) {
+	page, size := pageParams(c)
+	q := h.db.Model(&model.Problem{})
+	if v := c.Query("q"); v != "" {
+		like := "%" + v + "%"
+		q = q.Where("CAST(qid AS TEXT) LIKE ? OR title LIKE ?", like, like)
+	}
+	if c.Query("ft_only") == "1" {
+		q = q.Where("in_ft_test = 1")
+	}
+	if c.Query("fixed_only") == "1" {
+		q = q.Where("qid IN (SELECT qid FROM corpus_fixes)")
+	}
+	var total int64
+	q.Count(&total)
+	rows := []model.Problem{}
+	if err := q.Order("qid").Offset((page - 1) * size).Limit(size).
+		Find(&rows).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"data": rows, "total": total,
+		"page": page, "page_size": size})
+}
+
+// GetProblem 单题明细：元数据、语料规模、修复记录、各模型的判定分布。
+func (h *Handler) GetProblem(c *gin.Context) {
+	qid, err := strconv.Atoi(c.Param("qid"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "qid 必须是数字"})
+		return
+	}
+	var p model.Problem
+	if err := h.db.Where("qid = ?", qid).First(&p).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "题目不存在"})
+		return
+	}
+	var fixes []model.CorpusFix
+	h.db.Where("qid = ?", qid).Find(&fixes)
+
+	type slotRow struct {
+		Model    string `json:"model"`
+		Lang     string `json:"lang"`
+		Task     string `json:"task"`
+		Cand     int    `json:"cand"`
+		Leetcode string `json:"leetcode"`
+		Local    string `json:"local"`
+		Klass    string `json:"klass"`
+	}
+	slots := []slotRow{}
+	h.db.Model(&model.Slot{}).
+		Select("model,lang,task,cand,leetcode,local,klass").
+		Where("qid = ?", qid).Order("model,lang,cand").Limit(500).Scan(&slots)
+
+	c.JSON(http.StatusOK, gin.H{
+		"problem": p, "fixes": fixes, "slots": slots,
+	})
+}
+
+// ListLocalResults 分页列出本地判题器直接产出的结果。
+func (h *Handler) ListLocalResults(c *gin.Context) {
+	page, size := pageParams(c)
+	q := h.db.Model(&model.LocalResult{})
+	if v := c.Query("qid"); v != "" {
+		q = q.Where("qid = ?", v)
+	}
+	if v := c.Query("lang"); v != "" {
+		q = q.Where("lang = ?", v)
+	}
+	if v := c.Query("ac_status"); v != "" {
+		q = q.Where("ac_status = ?", v)
+	}
+	var total int64
+	q.Count(&total)
+	rows := []model.LocalResult{}
+	if err := q.Order("qid,lang").Offset((page - 1) * size).Limit(size).
+		Find(&rows).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"data": rows, "total": total,
+		"page": page, "page_size": size})
+}
+
+// ListFixes 本次工作对语料的修复清单。
+func (h *Handler) ListFixes(c *gin.Context) {
+	type fixRow struct {
+		QID         int    `gorm:"column:qid" json:"qid"`
+		Title       string `json:"title"`
+		CorpusCases int    `gorm:"column:corpus_cases" json:"corpus_cases"`
+		Kind        string `json:"kind"`
+		Note        string `json:"note"`
+	}
+	rows := []fixRow{}
+	h.db.Table("corpus_fixes").
+		Select(`corpus_fixes.qid, COALESCE(problems.title,'') AS title,
+			COALESCE(problems.corpus_cases,0) AS corpus_cases,
+			corpus_fixes.kind, corpus_fixes.note`).
+		Joins("LEFT JOIN problems ON problems.qid = corpus_fixes.qid").
+		Order("corpus_fixes.qid").Scan(&rows)
+	c.JSON(http.StatusOK, gin.H{"data": rows})
+}
+
+// GetCompletionStats 兼容原前端的占位：按模型×语言的槽位数。
+func (h *Handler) GetCompletionStats(c *gin.Context) {
+	type row struct {
+		ModelName string `json:"model_name"`
+		Language  string `json:"language"`
+		Completed int    `json:"completed"`
+	}
+	rows := []row{}
+	h.db.Model(&model.Slot{}).
+		Select("model AS model_name, lang AS language, COUNT(*) AS completed").
+		Where("lang <> ''").Group("model, lang").Order("model_name, language").
+		Scan(&rows)
+	var ft int64
+	h.db.Model(&model.Problem{}).Where("in_ft_test = 1").Count(&ft)
+	c.JSON(http.StatusOK, gin.H{
+		"benchmark_total": ft,
+		"rows":            rows,
+		"note":            "本地仪表盘：completed 是已对拍的槽位数",
+	})
+}
+
+// GetModels 模型列表。
+func (h *Handler) GetModels(c *gin.Context) {
+	models := []string{}
+	h.db.Model(&model.Run{}).Distinct().Order("model").Pluck("model", &models)
+	c.JSON(http.StatusOK, gin.H{"models": models})
+}
+
+var _ = strings.TrimSpace

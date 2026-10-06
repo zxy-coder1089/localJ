@@ -1,0 +1,13 @@
+server:
+  # 8090：刻意避开主仪表盘的 8080，两者可以同时跑，互不干扰。
+  port: 8090
+  mode: debug  # debug / release
+
+database:
+  # 本地判题库：由 scripts/import_local_results.py 从对拍缓存 + 本地结果生成。
+  path: ./data/local.db
+
+web:
+  # 构建好的前端由后端一并托管，只需开一个端口：
+  #   cd packages/web && npm install && npm run build
+  dist_path: "../web/dist"
