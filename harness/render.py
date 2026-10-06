@@ -853,9 +853,15 @@ PRELUDE = {
     "javascript": "",
     "rust": "#[allow(dead_code)]\nstruct Solution;\n",
     # LeetCode's C runner pre-includes these (including uthash for hash tables).
+    #
+    # ctype.h 是必须的：`toupper`/`tolower`/`isdigit` 极其常用，而参考解里就有
+    # 没写 `#include <ctype.h>` 直接用的（q2129、q2288）。以前靠 GCC 的隐式声明
+    # 警告才编过；一旦打开 `-Werror=implicit-function-declaration`（对齐 GCC 14 /
+    # LeetCode 的口径），它们就会 CE。LeetCode 必然提供这个头文件，否则任何用
+    # isdigit 的 C 解法都无法提交。
     "c": ("#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n"
           "#include <math.h>\n#include <stdbool.h>\n#include <limits.h>\n#include <stdint.h>\n"
-          "#include <uthash.h>\n"),
+          "#include <ctype.h>\n#include <uthash.h>\n"),
 }
 
 _GO_DRIVER_PKGS = ['"fmt"', '"os"', '"reflect"', '"math"', '"strconv"']

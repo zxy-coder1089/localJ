@@ -43,34 +43,61 @@ func pageParams(c *gin.Context) (page, size int) {
 	return
 }
 
+// scopeWhere 返回限定统计口径的 SQL 条件。
+//
+// 库里有两批本地判定，**配置不同，不能混在一起算一致率**：
+//   - origin='submissions'：FT_test 100 题 × 全部模型，用当前语料与当前超时口径判的
+//   - origin='audit_cache'：早期覆盖度审计留下的，题面更广（378 题）但语料与超时都变了
+// 默认看前者；要看后者需显式指定 scope=audit。
+func scopeWhere(scope string) (string, []any) {
+	switch scope {
+	case "audit":
+		return "origin = ?", []any{"audit_cache"}
+	case "all":
+		return "", nil
+	default: // ft_test
+		return "origin = ?", []any{"submissions"}
+	}
+}
+
 // ---------------------------------------------------------------------------
 // 总览
 // ---------------------------------------------------------------------------
 
 type modelStat struct {
-	ModelName   string  `json:"model_name"`
-	Total       int     `json:"total"`
-	LocalAC     int     `json:"local_ac"`
-	LeetcodeAC  int     `json:"leetcode_ac"`
-	Agrees      int     `json:"agrees"`
-	FalseAC     int     `json:"false_ac"`
-	FalseWA     int     `json:"false_wa"`
-	AgreeRate   float64 `json:"agree_rate"`
+	ModelName  string  `json:"model_name"`
+	Total      int     `json:"total"`
+	LocalAC    int     `json:"local_ac"`
+	LeetcodeAC int     `json:"leetcode_ac"`
+	Agrees     int     `json:"agrees"`
+	FalseAC    int     `json:"false_ac"`
+	FalseWA    int     `json:"false_wa"`
+	AgreeRate  float64 `json:"agree_rate"`
 }
 
 // GetOverview 总览：题目/槽位/分类分布/模型列表。
 func (h *Handler) GetOverview(c *gin.Context) {
+	scope := c.DefaultQuery("scope", "ft_test")
+	where, wargs := scopeWhere(scope)
+
 	var problems, ftProblems, slots, runs, localResults, fixes int64
 	h.db.Model(&model.Problem{}).Count(&problems)
 	h.db.Model(&model.Problem{}).Where("in_ft_test = 1").Count(&ftProblems)
-	h.db.Model(&model.Slot{}).Count(&slots)
+	q := h.db.Model(&model.Slot{})
+	if where != "" {
+		q = q.Where(where, wargs...)
+	}
+	q.Count(&slots)
 	h.db.Model(&model.Run{}).Count(&runs)
 	h.db.Model(&model.LocalResult{}).Count(&localResults)
 	h.db.Model(&model.CorpusFix{}).Count(&fixes)
 
 	klass := []gin.H{}
-	rows, _ := h.db.Model(&model.Slot{}).
-		Select("klass, COUNT(*) as n").Group("klass").Order("n DESC").Rows()
+	kr := h.db.Model(&model.Slot{})
+	if where != "" {
+		kr = kr.Where(where, wargs...)
+	}
+	rows, _ := kr.Select("klass, COUNT(*) as n").Group("klass").Order("n DESC").Rows()
 	if rows != nil {
 		defer rows.Close()
 		for rows.Next() {
@@ -84,36 +111,50 @@ func (h *Handler) GetOverview(c *gin.Context) {
 	// 只统计**两边都有判定**的槽位，"一致率"才有意义：
 	// 既要排除 no_corpus（无法对拍），也要排除 pending（本地还没判）。
 	var comparable, agreeing, pending int64
-	h.db.Model(&model.Slot{}).
-		Where("has_corpus = 1 AND klass <> 'pending'").Count(&comparable)
-	h.db.Model(&model.Slot{}).
-		Where("has_corpus = 1 AND klass = ?", "agrees").Count(&agreeing)
-	h.db.Model(&model.Slot{}).Where("klass = 'pending'").Count(&pending)
+	base := func() *gorm.DB {
+		b := h.db.Model(&model.Slot{})
+		if where != "" {
+			b = b.Where(where, wargs...)
+		}
+		return b
+	}
+	base().Where("has_corpus = 1 AND klass <> 'pending'").Count(&comparable)
+	base().Where("has_corpus = 1 AND klass = ?", "agrees").Count(&agreeing)
+	base().Where("klass = 'pending'").Count(&pending)
 	agreeRate := 0.0
 	if comparable > 0 {
 		agreeRate = float64(agreeing) / float64(comparable)
 	}
 
 	models := []string{}
-	h.db.Model(&model.Run{}).Distinct().Order("model").Pluck("model", &models)
+	mq := h.db.Model(&model.Slot{})
+	if where != "" {
+		mq = mq.Where(where, wargs...)
+	}
+	mq.Distinct().Order("model").Pluck("model", &models)
 
 	langs := []string{}
-	h.db.Model(&model.Slot{}).Where("lang <> ''").Distinct().Order("lang").Pluck("lang", &langs)
+	lq := h.db.Model(&model.Slot{}).Where("lang <> ''")
+	if where != "" {
+		lq = lq.Where(where, wargs...)
+	}
+	lq.Distinct().Order("lang").Pluck("lang", &langs)
 
 	c.JSON(http.StatusOK, gin.H{
-		"problems":            problems,
-		"ft_test_problems":    ftProblems,
-		"slots":               slots,
-		"comparable_slots":    comparable,
-		"agreeing_slots":      agreeing,
-		"agree_rate":          agreeRate,
-		"pending_slots":       pending,
-		"runs":                runs,
-		"local_results":       localResults,
-		"corpus_fixes":        fixes,
-		"klass":               klass,
-		"models":              models,
-		"languages":           langs,
+		"problems":         problems,
+		"ft_test_problems": ftProblems,
+		"slots":            slots,
+		"comparable_slots": comparable,
+		"agreeing_slots":   agreeing,
+		"agree_rate":       agreeRate,
+		"pending_slots":    pending,
+		"runs":             runs,
+		"local_results":    localResults,
+		"corpus_fixes":     fixes,
+		"klass":            klass,
+		"models":           models,
+		"languages":        langs,
+		"scope":            scope,
 	})
 }
 
@@ -124,9 +165,21 @@ func (h *Handler) GetOverview(c *gin.Context) {
 // GetAgreement 按模型 × 分类的交叉表，以及按语言的分布。
 func (h *Handler) GetAgreement(c *gin.Context) {
 	task := c.Query("task")
+	scope := c.DefaultQuery("scope", "ft_test")
+	where, wargs := scopeWhere(scope)
+
+	// 用局部 base() 而不是改 h.db —— Handler 是跨请求共享的，
+	// 改它会把 scope 过滤泄漏到别的请求上。
+	base := func() *gorm.DB {
+		q := h.db.Model(&model.Slot{})
+		if where != "" {
+			q = q.Where(where, wargs...)
+		}
+		return q
+	}
 
 	byModel := []modelStat{}
-	q := h.db.Model(&model.Slot{}).Select(`
+	q := base().Select(`
 		model AS model_name,
 		COUNT(*) AS total,
 		SUM(CASE WHEN local = 'Accepted' THEN 1 ELSE 0 END) AS local_ac,
@@ -148,14 +201,14 @@ func (h *Handler) GetAgreement(c *gin.Context) {
 	}
 
 	type langRow struct {
-		Lang     string `json:"lang"`
-		Total    int    `json:"total"`
-		Agrees   int    `json:"agrees"`
-		FalseAC  int    `json:"false_ac"`
-		FalseWA  int    `json:"false_wa"`
+		Lang    string `json:"lang"`
+		Total   int    `json:"total"`
+		Agrees  int    `json:"agrees"`
+		FalseAC int    `gorm:"column:false_ac" json:"false_ac"`
+		FalseWA int    `gorm:"column:false_wa" json:"false_wa"`
 	}
 	byLang := []langRow{}
-	lq := h.db.Model(&model.Slot{}).Select(`
+	lq := base().Select(`
 		lang, COUNT(*) AS total,
 		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
 		SUM(CASE WHEN klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,
@@ -191,6 +244,9 @@ func (h *Handler) GetAgreement(c *gin.Context) {
 		Joins("LEFT JOIN problems ON problems.qid = slots.qid").
 		Joins("LEFT JOIN corpus_fixes ON corpus_fixes.qid = slots.qid").
 		Where("slots.has_corpus = 1")
+	if where != "" {
+		pq = pq.Where("slots."+where, wargs...)
+	}
 	if task != "" {
 		pq = pq.Where("slots.task = ?", task)
 	}
@@ -201,6 +257,7 @@ func (h *Handler) GetAgreement(c *gin.Context) {
 		"by_model":   byModel,
 		"by_lang":    byLang,
 		"by_problem": byProblem,
+		"scope":      scope,
 	})
 }
 

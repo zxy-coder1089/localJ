@@ -17,11 +17,18 @@ asan="${4:-}"
 SAN=""
 [ "$asan" = "asan" ] && SAN="-fsanitize=address"
 
+# GCC 14 起 -Wimplicit-int 与 -Wimplicit-function-declaration **默认就是错误**，
+# 而 LeetCode 用的是更新的工具链；本镜像里是 GCC 13，只报警告。
+# 后果：`int cmp(const void* a, const* b)`（漏了类型，隐式 int）这类写法在本地
+# 能编过、在 LeetCode 却是 Compile Error —— 实测这一项造成 253 个假 false_ac，
+# 占全部 false_ac 的 48.5%。显式打开这两个错误即可对齐。
+STRICT="-Werror=implicit-int -Werror=implicit-function-declaration"
+
 if [ "$mode" = "compile" ]; then
     case "$lang" in
         python3|javascript) exit 0 ;;
-        c)   gcc  -O2 $SAN -o driver_bin driver.c -lm ;;
-        cpp) g++  -O2 $SAN -o driver_bin driver.cpp ;;
+        c)   gcc  -O2 $STRICT $SAN -o driver_bin driver.c -lm ;;
+        cpp) g++  -O2 $STRICT $SAN -o driver_bin driver.cpp ;;
         java) javac -encoding UTF-8 Judge.java ;;
         golang) go build -o driver_bin driver.go ;;
         rust) rustc -O --edition 2021 -o driver_bin driver.rs ;;
