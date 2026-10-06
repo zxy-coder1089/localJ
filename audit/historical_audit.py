@@ -123,7 +123,8 @@ def main() -> None:
     ap.add_argument("--task", default="gen", choices=["gen", "trans"])
     ap.add_argument("--limit", type=int, default=500)
     ap.add_argument("--max_workers", type=int, default=8)
-    ap.add_argument("--run_timeout_s", type=int, default=20)
+    # 与 judge.py 保持一致：5s 更贴近 LeetCode 的 TLE 口径（见 judge.py 注释）。
+    ap.add_argument("--run_timeout_s", type=int, default=5)
     ap.add_argument("--backend", default="docker")
     ap.add_argument("--include_out_of_corpus", action="store_true",
                     help="也审计不在 FT_test 100 题内的提交（会产生假 false_wa）")

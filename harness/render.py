@@ -20,8 +20,8 @@ import re
 from pathlib import Path
 from typing import Any
 
-from local.common import load_snippet
-from local.harness import dataio
+from local.common import KEY_TO_LABEL, load_snippet
+from local.harness import dataio, validators
 from local.harness.typespec import (
     Bool,
     DesignSig,
@@ -59,6 +59,23 @@ class CParam:
     @property
     def is_out(self) -> bool:
         return self.name.startswith("return") and self.is_ptr
+
+
+def build_entries(qid: int) -> dict[str, dict]:
+    """Extract every language's entry, for declared-type representability checks.
+
+    Used by `typespec.unrepresentable_in_case` so the check honours each
+    language's own declaration (`long`/`int64`/`i64`) instead of assuming int32.
+    Missing language snippets are simply skipped; the check then falls back to
+    the conservative 32-bit assumption for that language.
+    """
+    out: dict[str, dict] = {}
+    for lang in KEY_TO_LABEL:
+        try:
+            out[lang] = extract_plain_entry(lang, load_snippet(qid, lang))
+        except Exception:  # noqa: BLE001
+            continue
+    return out
 
 
 def extract_plain_entry(lang_key: str, code: str) -> dict[str, Any]:
@@ -656,6 +673,17 @@ def render_c_case(qid: int, entry: dict, args: dict[str, Any],
     if c_ret == "void":
         exp_decl, cmp = "", ""
         call_line = f"    {call};"
+    elif validators.has_validator(qid) and c_ret == "int*":
+        # 谓词校验：不比对该返回哪个数组，只判断它是否合法（见 validators.py）。
+        # 返回数组的长度由 out 参数携带（q1304 是 returnSize）。
+        size_p = next((cp.name for cp in c_params
+                       if cp.is_out and cp.ctype == "int*"), "returnSize")
+        val_args = [cp.name for cp in c_params
+                    if not cp.is_out and not cp.is_ptr and cp.name in args]
+        exp_decl = ""
+        cmp = (f'    if (!_valid(_got, {size_p}, {", ".join(val_args)})) '
+               f'{{ printf("FAIL %d\\n", idx); return 3; }}')
+        call_line = f"    {c_ret} _got = {call};"
     else:
         exp_decl, cmp = _c_expected_and_compare(c_ret, expected, qid)
         call_line = f"    {c_ret} _got = {call};"
@@ -1447,14 +1475,30 @@ def render_plain_driver(lang_key: str, sig: PlainSig, entry: dict,
     else:
         prelude = PRELUDE[lang_key]
     parts = [prelude, _eqv_helper(lang_key, qid),
+             validators.helper(lang_key, qid),
              user_code.rstrip() + "\n", _HEADER[lang_key]]
     cmp_fn = _cmp_fn(lang_key)
     indent = "" if lang_key == "python3" else "    "
+    # 题面允许"任意合法答案"时，用谓词校验替换精确比较（见 validators.py）。
+    use_val = validators.has_validator(qid)
+    val_args = [f"_a{j}" for j in range(len(sig.params))]
+    val_call = validators.call(lang_key, qid, "_got", val_args) if use_val else ""
 
     for i, case in enumerate(cases):
         vals = [case["args"][p.name] for p in sig.params]
         exp = _ret_expr(lang_key, entry, case["expected"], sig.ret)
         if lang_key == "python3":
+            if use_val:
+                decls = "\n".join(f"_a{j} = {_py_repr(v)}"
+                                  for j, v in enumerate(vals))
+                args_s = ", ".join(val_args)
+                parts.append(
+                    decls + "\n" + _OBJ_NEW["python3"]
+                    + _CALL["python3"].format(m=method, args=args_s)
+                    + f"if not {val_call}:\n"
+                    + "    " + _FAIL["python3"]
+                    + _LIMIT_CHK["python3"])
+                continue
             args_s = ", ".join(_py_repr(v) for v in vals)
             parts.append(
                 _OBJ_NEW["python3"]
@@ -1468,14 +1512,28 @@ def render_plain_driver(lang_key: str, sig: PlainSig, entry: dict,
                 ptypes = entry.get("param_types") or []
                 decls = "\n".join(
                     f"{indent}    {_cpp_decl_type(ptypes[j]) if j < len(ptypes) else _cpp_type(sig.params[j].typ)} _a{j} = "
-                    f"{_arg_expr('cpp', entry, sig, j, v)};"
+                    f"{_arg_expr(lang_key, entry, sig, j, v)};"
                     for j, v in enumerate(vals))
+            elif use_val:
+                # 校验器要按名字拿到输入，所以这些语言也要预声明。
+                # Go 用 :=，JS/C# 用 var —— 混用会直接变成语法错误。
+                decls = "\n".join(
+                    (f"{indent}    _a{j} := {_arg_expr(lang_key, entry, sig, j, v)}"
+                     if lang_key == "golang" else
+                     f"{indent}    var _a{j} = {_arg_expr(lang_key, entry, sig, j, v)};")
+                    for j, v in enumerate(vals))
+            else:
+                decls = None
+
+            if decls is not None:
                 args_s = ", ".join(f"_a{j}" for j in range(len(vals)))
+                cond = (f"!({val_call})" if use_val
+                        else f"!{cmp_fn}(_got, {exp})")
                 parts.append(
                     f"{indent}{{\n{decls}\n"
-                    f"{indent}    {_OBJ_NEW['cpp']}"
-                    f"{indent}    {_CALL['cpp'].format(m=method, args=args_s)}"
-                    f"{indent}    if (!{cmp_fn}(_got, {exp})) {{\n"
+                    f"{indent}    {_OBJ_NEW.get(lang_key, '')}"
+                    f"{indent}    {_CALL[lang_key].format(m=method, args=args_s)}"
+                    f"{indent}    if ({cond}) {{\n"
                     f"{indent}        {_FAIL[lang_key]}{indent}    }}\n"
                     f"{indent}    {_LIMIT_CHK[lang_key]}{indent}}}\n")
             else:
@@ -1558,10 +1616,16 @@ def _render_java_driver(sig: PlainSig, entry: dict, cases: list[dict],
     enc_text = dataio.encode(sig, cases) if use_enc else ""
     parts = [PRELUDE["java"], _eqv_helper("java", qid), user_code.rstrip() + "\n",
              "public class Judge {\n"]
+    # 谓词校验器必须是 Java 的静态方法，所以要放在 class Judge 里。
+    use_val = validators.has_validator(qid)
+    if use_val:
+        parts.append(validators.helper("java", qid))
     if use_enc:
         parts.append(dataio.data_decl("java", enc_text))
         parts.append(dataio.reader_source("java", enc_text))
     parts.append("    static int limit = 1000000000, total = 0, idx = 0;\n")
+    val_args = [f"_a{j}" for j in range(len(sig.params))]
+    val_call = validators.call("java", qid, "_got", val_args) if use_val else ""
     blocks = []
     for case in cases:
         stmts: list[str] = []
@@ -1572,17 +1636,25 @@ def _render_java_driver(sig: PlainSig, entry: dict, cases: list[dict],
                     f"qid {qid}: java encoded channel cannot read this shape")
             stmts, names, exp = got
             args_s = ", ".join(names)
+        elif use_val:
+            # 谓词要按名字拿到输入 -> 预声明（Java 10+ 的 var）。
+            vals = [case["args"][p.name] for p in sig.params]
+            stmts = [f"            var _a{j} = {_arg_expr('java', entry, sig, j, v)};"
+                     for j, v in enumerate(vals)]
+            args_s = ", ".join(val_args)
+            exp = None
         else:
             vals = [case["args"][p.name] for p in sig.params]
             args_s = ", ".join(
                 _arg_expr("java", entry, sig, j, v) for j, v in enumerate(vals))
             exp = _ret_expr("java", entry, case["expected"], sig.ret)
+        cond = f"!({val_call})" if use_val else f"!_Eqv.eqv(_got, {exp})"
         blocks.append(
             "        {\n"
             + ("".join(s + "\n" for s in stmts))
             + "            var sol = new Solution();\n"
             f"            var _got = sol.{entry['method_name']}({args_s});\n"
-            f"            if (!_Eqv.eqv(_got, {exp})) {{\n"
+            f"            if ({cond}) {{\n"
             f"                System.out.println(\"FAIL \" + idx); System.exit(3);\n"
             "            }\n"
             "            idx++;\n"
@@ -1613,6 +1685,12 @@ def _render_rust_driver(sig: PlainSig, entry: dict, cases: list[dict],
     parts = [PRELUDE["rust"], rust_mode_consts(qid)]
     parts.append((rust_eqv_fns_typed(rust_ret) if typed and rust_ret.startswith("Vec<")
                   else rust_eqv_fns(sig.ret)) + "\n")
+    # 题面允许"任意合法答案"时用谓词校验替换精确比较。
+    use_val = validators.has_validator(qid)
+    if use_val:
+        parts.append(validators.helper("rust", qid) + "\n")
+    val_args = [f"_a{j}" for j in range(len(sig.params))]
+    val_call = validators.call("rust", qid, "_got", val_args) if use_val else ""
     # Large corpora cannot be expressed as Rust literals (constant limits), so
     # they go through the encoded channel instead.
     use_enc = (dataio.should_encode(sig, cases)
@@ -1640,6 +1718,17 @@ def _render_rust_driver(sig: PlainSig, entry: dict, cases: list[dict],
             cmp = (_rust_cmp_typed("_got", exp, rust_ret) if typed
                    else _rust_cmp("_got", exp, sig.ret))
             read_stmts = "".join(s + "\n" for s in stmts)
+        elif use_val:
+            # 谓词要按名字拿到输入，所以预声明参数。
+            decls = []
+            for j, p in enumerate(sig.params):
+                v = case["args"][p.name]
+                expr = (_rust_val_typed(v, rust_params[j][1]) if typed
+                        else value_expr("rust", v, p.typ))
+                decls.append(f"        let _a{j} = {expr};")
+            read_stmts = "".join(d + "\n" for d in decls)
+            args_s = ", ".join(val_args)
+            cmp = val_call
         elif typed:
             args_s = ", ".join(
                 _rust_val_typed(case["args"][p.name], rt)
@@ -1660,7 +1749,8 @@ def _render_rust_driver(sig: PlainSig, entry: dict, cases: list[dict],
 
 
 def _render_c_driver(entry: dict, cases: list[dict], user_code: str, qid: int) -> str:
-    parts = [PRELUDE["c"], user_code.rstrip() + "\n"]
+    parts = [PRELUDE["c"], validators.helper("c", qid),
+             user_code.rstrip() + "\n"]
     parts.append("int main(int argc, char** argv) {\n")
     parts.append('    int limit = argc > 1 ? atoi(argv[1]) : 1000000000;\n')
     parts.append("    int total = 0, idx = 0;\n")

@@ -47,6 +47,29 @@ _INFRA_SIGNS = (
     "dockerdesktoplinuxengine",
 )
 
+# AddressSanitizer's report banner. Used to tell "real undefined behaviour"
+# apart from an ordinary crash so it can be mapped to LeetCode's Runtime Error.
+_SANITIZER_SIGN = "AddressSanitizer"
+
+# 编译器因内存不足被 OOM killer 杀死，或工具链自己报内存耗尽。
+# 这类失败**不是提交的问题**：同一份代码在内存充足时能正常编译。若不区分，
+# 判题器会把好代码记成 "Compile Error" —— 与"docker 掉线被记成 Runtime Error"
+# 同属静默污染。实测来源：主机 VmmemWSL 占用过高时 gcc/g++ 被 kill。
+_OOM_SIGNS = (
+    "killed signal terminated program cc1",
+    "killed signal terminated program cc1plus",
+    "fatal error: killed",
+    "virtual memory exhausted",
+    "cannot allocate memory",
+    "outofmemoryexception",              # Roslyn (C#)
+    "java.lang.outofmemoryerror",        # javac
+)
+
+
+def _looks_like_compiler_oom(text: str) -> bool:
+    low = text.lower()
+    return any(s in low for s in _OOM_SIGNS)
+
 
 class InfrastructureError(RuntimeError):
     """The judging sandbox itself is unavailable (Docker daemon down, etc.).
@@ -217,11 +240,16 @@ def map_status(compile_rc: int, compile_err: str, run_rc: int, stdout: str) -> t
 def run_submission(lang_key: str, driver_text: str, limit: int,
                    compile_timeout_s: int = 120, run_timeout_s: int = 20,
                    workdir: Optional[Path] = None,
-                   backend: str = "host") -> ExecResult:
+                   backend: str = "host",
+                   asan: bool = False) -> ExecResult:
     """Render-and-run is done by the caller; this compiles+runs a driver text.
 
     backend: "host" uses local toolchains (dev); "docker" runs sandboxed in the
-    judge image with no network, 512MB cgroup limit and per-run timeouts.
+    judge image with no network, 1.5GB cgroup limit and per-run timeouts.
+
+    `asan` adds -fsanitize=address for C/C++ (no-op elsewhere). LeetCode reports
+    Runtime Error for out-of-bounds reads that a plain build silently tolerates,
+    so this is used as a *confirmation* pass on otherwise-accepted C/C++ runs.
 
     When `workdir` is omitted a private temporary directory is created and
     removed again on every exit path. It used to be leaked: judging ~6,400
@@ -243,7 +271,7 @@ def run_submission(lang_key: str, driver_text: str, limit: int,
 
         if backend == "docker":
             return _run_docker(lang_key, workdir, limit, compile_timeout_s,
-                               run_timeout_s)
+                               run_timeout_s, asan=asan)
 
         t0 = time.time()
         compile_rc, compile_err = compile_source(lang_key, workdir, src, compile_timeout_s)
@@ -267,7 +295,8 @@ def run_submission(lang_key: str, driver_text: str, limit: int,
 
 
 def _run_docker(lang_key: str, workdir: Path, limit: int,
-                compile_timeout_s: int, run_timeout_s: int) -> ExecResult:
+                compile_timeout_s: int, run_timeout_s: int,
+                asan: bool = False) -> ExecResult:
     """Compile and run inside ONE container.
 
     This used to be two `docker run` invocations -- one to compile, a second to
@@ -275,13 +304,18 @@ def _run_docker(lang_key: str, workdir: Path, limit: int,
     on Windows. Compile failure is signalled by a sentinel exit code plus a
     stderr marker so the two outcomes stay distinguishable (a user program
     exiting 90 by chance will not print the marker).
+
+    `asan` turns on AddressSanitizer for C/C++ (ignored for other languages).
     """
     base = _docker_base(workdir)
+    san = "asan" if asan else ""
+    # judge_exec.sh 的签名是 <mode> <lang> [limit] [asan]。compile 模式不需要
+    # limit，但位置参数必须占住，否则 "asan" 会落进 limit 的位置、编译拿不到标志。
     script = (
-        f"timeout {compile_timeout_s} /judge_exec.sh compile {lang_key} "
+        f"timeout {compile_timeout_s} /judge_exec.sh compile {lang_key} 0 {san} "
         f"|| {{ echo {_CE_MARKER} >&2; exit {_CE_EXIT}; }}; "
         f"exec timeout {run_timeout_s} /usr/bin/time -v "
-        f"/judge_exec.sh run {lang_key} {limit}"
+        f"/judge_exec.sh run {lang_key} {limit} {san}"
     )
     rc, out, err = _run_cmd(base + ["bash", "-c", script], workdir,
                             compile_timeout_s + run_timeout_s + 30)
@@ -290,8 +324,24 @@ def _run_docker(lang_key: str, workdir: Path, limit: int,
             f"docker daemon unreachable: {(err or out).strip()[:300]}")
     if rc == _CE_EXIT and _CE_MARKER in err:
         log = (out + "\n" + err).strip()
+        # 先排除"编译器被 OOM 杀死"：那不是提交编译不过，而是环境没内存。
+        # 记成 Compile Error 会把正确代码判错，所以宁可报错中止。
+        if _looks_like_compiler_oom(log):
+            try:
+                wd_bytes = sum(f.stat().st_size for f in workdir.iterdir()
+                               if f.is_file())
+            except OSError:
+                wd_bytes = -1
+            raise InfrastructureError(
+                f"compiler killed for memory, not a submission error "
+                f"(host memory pressure? workdir={wd_bytes}B): {log[:300]}")
         return ExecResult(status="Compile Error", exit_code=rc, stderr=log,
                           log=f"compile failed:\n{log[:2000]}")
+    if asan and _SANITIZER_SIGN in err:
+        # ASan found real undefined behaviour (out-of-bounds etc). LeetCode
+        # reports Runtime Error for these; a plain build silently tolerates them.
+        return ExecResult(status="Runtime Error", exit_code=rc, stdout=out,
+                          stderr=err, log=f"sanitizer:\n{err[:2000]}")
     status, failed = map_status(0, "", rc, out)
     runtime_ms, memory_mb = _parse_time_v(err)
     return ExecResult(status=status, exit_code=rc, stdout=out, stderr=err,

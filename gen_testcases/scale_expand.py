@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from local.common import TESTCASES_DIR, load_json, load_snippet, save_json  # noqa: E402
 from local.gen_testcases.differential import (MIN_VOTES, WIDTH_SAFE_LANGS,  # noqa: E402
                                               python_outputs, verify_with_lang)
+from local.harness.render import build_entries
 from local.harness.typespec import drop_unrepresentable, parse_python_snippet  # noqa: E402
 
 # --------------------------------------------------------------------------
@@ -101,18 +102,28 @@ def gen_2575() -> list[dict]:
 
 
 def gen_1922() -> list[dict]:
-    """q1922 countGoodNumbers: 1<=n<=1e15（受 int32 限制取到 2^31-1）。
+    """q1922 countGoodNumbers: 题面 `1 <= n <= 1e15`。
 
-    失效模式：答案要模 1e9+7 的快速幂；写成对 n 线性循环会超时，
-    快速幂里不取模的乘法会溢出。
+    失效模式：答案要模 1e9+7 的快速幂——对 n 线性循环会超时，快速幂里不取模的
+    乘法会溢出，把指数 `(n+1)/2` 截成 int 也会算错（实测 q1922 剩下的那个
+    java 槽位正是 `(int)((n+1)/2)` 的截断）。
+
+    注意：以前这里只能取到 2^31-1，因为类型系统一律按 int32 判可表示性，
+    更大的 n 会被 `drop_unrepresentable` 丢掉。现在 `declared_bits` 会读各语言的
+    **声明类型**（该题 8 种语言全是 64 位，JavaScript 是 53 位），
+    实际上限放宽到 **2^53-1**——JavaScript 能精确表示的边界，也是各语言的最小值。
     """
-    M = 2 ** 31 - 1
+    LIM = 10 ** 15                 # 题面约束上界
+    JS = 2 ** 53 - 1               # 实际可用的最紧上限
     return [
-        {"args": {"n": M}},
-        {"args": {"n": M - 1}},
-        {"args": {"n": 10 ** 9}},
-        {"args": {"n": 999999999}},
-        {"args": {"n": 65536}},
+        {"args": {"n": LIM}},              # 题面最大
+        {"args": {"n": LIM - 1}},          # 奇数：暴露 (n+1)/2 的取整
+        {"args": {"n": LIM - 2}},
+        {"args": {"n": JS}},               # 逼近 JavaScript 安全上限
+        {"args": {"n": JS - 1}},
+        {"args": {"n": 10 ** 12}},
+        {"args": {"n": 2 ** 31}},          # 刚越过 int32
+        {"args": {"n": 2 ** 31 - 1}},
     ]
 
 
@@ -185,6 +196,251 @@ def gen_1550() -> list[dict]:
     return uniq
 
 
+def gen_2179() -> list[dict]:
+    """q2179 goodTriplets(nums1, nums2): 3<=n<=1e5，两者都是 0..n-1 的排列。
+
+    失效模式有两类，都要覆盖：
+    1. **答案溢出**：全等排列下好三元组数 = C(n,3)，n=1e5 时约 1.67e14，
+       远超 int32（返回类型 8 种语言全是 64 位，JS 上限 2^53 也够）。
+    2. **超时**：O(n^2)/O(n^3) 的写法在 n=1e5 下必然超时。
+
+    int32 的越界点落在 C(n,3) 首次超过 2^31-1 的 n，程序化求出并给出前后一对，
+    这样"刚好越界/刚好不越"都有覆盖。
+    """
+    def c3(k: int) -> int:
+        return k * (k - 1) * (k - 2) // 6
+
+    nb = 3
+    while c3(nb) <= 2 ** 31 - 1:
+        nb += 1
+
+    n = 10 ** 5
+    ident = list(range(n))
+    half = ident[n // 2:] + ident[:n // 2]
+
+    def perm(k: int) -> list[int]:
+        return list(range(k))
+
+    return [
+        {"args": {"nums1": perm(n), "nums2": perm(n)}},          # 答案 C(n,3) 最大
+        {"args": {"nums1": perm(n), "nums2": ident[::-1]}},      # 答案 0
+        {"args": {"nums1": perm(n), "nums2": half}},             # 半边旋转
+        {"args": {"nums1": perm(n), "nums2": ident[1:] + [0]}},  # 单步旋转
+        {"args": {"nums1": perm(nb - 1), "nums2": perm(nb - 1)}},  # 刚好不越 int32
+        {"args": {"nums1": perm(nb), "nums2": perm(nb)}},          # 刚好越过
+        {"args": {"nums1": perm(3000), "nums2": perm(3000)}},
+    ]
+
+
+def gen_2348() -> list[dict]:
+    """q2348 zeroFilledSubarray: 1<=n<=1e5, -1e9<=nums[i]<=1e9.
+
+    失效模式：全零子数组个数 = k(k+1)/2，k=1e5 时答案 5,000,050,000，超过 int32。
+    以前这类用例会被 `drop_unrepresentable` 直接丢掉（"答案不可表示"）；
+    现在类型系统读各语言的**声明类型**后可用——该题返回类型 8 种语言全是 64 位
+    （C `long long`、Java/C# `long`、Go `int64`、Rust `i64`）。
+
+    int32 的精确边界落在 k=65535/65536 之间，成对给出：
+        65535*65536/2 = 2,147,450,880  < 2^31-1
+        65536*65537/2 = 2,147,516,416  > 2^31-1
+    """
+    n = 10 ** 5
+    return [
+        {"args": {"nums": [0] * n}},                     # 答案 5,000,050,000
+        {"args": {"nums": [0] * 65536}},                 # 刚好越过 int32
+        {"args": {"nums": [0] * 65535}},                 # 刚好不越
+        {"args": {"nums": [0] * (n // 2) + [1] + [0] * (n // 2 - 1)}},
+        {"args": {"nums": [1] * n}},                     # 答案 0
+        {"args": {"nums": [0] * (n - 1) + [10 ** 9]}},
+    ]
+
+
+def gen_2140() -> list[dict]:
+    """q2140 mostPoints(questions): 1<=n<=1e5, questions[i]=[points, brainpower]，
+    1<=points[i], brainpower[i]<=1e5。返回类型 8 语言全是 64 位。
+
+    失效模式：答案是选取若干题的最大总得分，可达 n * max(points) = 1e10，
+    超过 int32；同时 O(n^2) 的 DP 在 1e5 下超时。
+    """
+    n = 10 ** 5
+    P = 10 ** 5
+    return [
+        {"args": {"questions": [[P, 1]] * n}},          # 隔一取一 -> 5e9
+        {"args": {"questions": [[P, 0]] * n}},          # 全取 -> 1e10
+        {"args": {"questions": [[1, 0]] * n}},          # 小值对照
+        {"args": {"questions": [[P, 2]] * n}},
+        {"args": {"questions": [[P, 1] for _ in range(50000)]}},
+        {"args": {"questions": [[1, 1]] * n}},
+    ]
+
+
+def gen_2588() -> list[dict]:
+    """q2588 beautifulSubarrays(nums): 1<=n<=1e5, 0<=nums[i]<=1e6。
+    统计 XOR 为 0 的子数组个数（返回类型 8 语言全是 64 位）。
+
+    失效模式：本质是"前缀 XOR 相等的下标对"，全相同时前缀 XOR 在两值间交替，
+    答案约 n^2/4 = 2.5e9，超过 int32。O(n^2) 枚举也会超时。
+    """
+    n = 10 ** 5
+    return [
+        {"args": {"nums": [1] * n}},                      # 前缀 XOR 交替 -> 2.5e9
+        {"args": {"nums": [0] * n}},                      # 全零 -> C(n+1,2) 更大
+        {"args": {"nums": [1, 0] * (n // 2)}},
+        {"args": {"nums": [10 ** 6] * n}},
+        {"args": {"nums": list(range(1, n + 1))}},        # 前缀 XOR 基本互异
+        {"args": {"nums": [1] * 1000}},
+    ]
+
+
+def gen_2537() -> list[dict]:
+    """q2537 countGood(nums, k): 1<=n<=1e5, 1<=nums[i],k<=1e9。
+    统计"至少有 k 对相等元素"的子数组个数（返回类型 8 语言全是 64 位）。
+
+    失效模式：全相同时每个长度>=2 的子数组都满足，答案 = C(n,2) ≈ 5e9，超过 int32。
+    """
+    n = 10 ** 5
+    return [
+        {"args": {"nums": [1] * n, "k": 1}},              # 答案 C(n,2) ≈ 5e9
+        {"args": {"nums": [1] * n, "k": n}},              # 需整个数组
+        {"args": {"nums": [1, 2] * (n // 2), "k": 1}},
+        {"args": {"nums": list(range(1, n + 1)), "k": 1}},  # 无重复 -> 0
+        {"args": {"nums": [1] * 65536, "k": 1}},          # 越过 int32 的规模
+    ]
+
+
+def gen_2390() -> list[dict]:
+    """q2390 removeStars(s): 1<=s.length<=1e5。
+
+    失效模式：朴素实现每删一个 '*' 就整体搬移字符串，O(n^2) 超时；
+    题面保证"操作总能执行"，所以不能以 '*' 开头。
+
+    合法且压力最大的形态是 `a*` 重复：一半字符是星号，每次删除都紧跟一个字母。
+    """
+    n = 10 ** 5
+    pairs = n // 2
+    return [
+        {"args": {"s": "a*" * pairs}},                    # 100000 字符
+        {"args": {"s": "a" * pairs + "*" * pairs}},       # 后半全星号
+        {"args": {"s": "ab*" * (n // 3)}},
+        {"args": {"s": "a" * n}},                         # 无星号
+        {"args": {"s": "abc*" * (n // 4)}},
+    ]
+
+
+def gen_2009() -> list[dict]:
+    """q2009 minOperations(nums): 1<=n<=1e5, 1<=nums[i]<=1e9。答案 <= n。
+
+    失效模式：把数组变成"连续"的最少操作数，朴素 O(n^2) 在 1e5 下超时。
+    值域拉满还能顺带压到排序/去重实现。
+    """
+    n = 10 ** 5
+    return [
+        {"args": {"nums": list(range(1, n + 1))}},            # 已连续 -> 0
+        {"args": {"nums": [1] * n}},                          # 全同 -> n-1
+        {"args": {"nums": list(range(0, 2 * n, 2))}},         # 稀疏
+        {"args": {"nums": [10 ** 9 - i for i in range(n)]}},
+        {"args": {"nums": sorted((i * 977) % (10 ** 9) for i in range(n))}},
+        {"args": {"nums": [1, 10 ** 9] * (n // 2)}},
+    ]
+
+
+def gen_2145() -> list[dict]:
+    """q2145 numberOfArrays(differences, lower, upper):
+    n<=1e5，|differences[i]|<=1e5，|lower|,|upper|<=1e5。
+
+    失效模式：由差分还原前缀和时，前缀可累积到 n*1e5 = 1e10，**超过 int32**，
+    32 位累加器会溢出（实测该题有 3 个 Runtime Error 槽位）。
+    """
+    n = 10 ** 5
+    D = 10 ** 5
+    return [
+        {"args": {"differences": [D] * n, "lower": -D, "upper": D}},   # 前缀 1e10
+        {"args": {"differences": [-D] * n, "lower": -D, "upper": D}},
+        {"args": {"differences": [D, -D] * (n // 2), "lower": -D, "upper": D}},
+        {"args": {"differences": [D] * n, "lower": -D, "upper": D - 1}},
+        {"args": {"differences": [0] * n, "lower": -D, "upper": D}},
+        {"args": {"differences": [1] * n, "lower": -D, "upper": D}},
+    ]
+
+
+def gen_1673() -> list[dict]:
+    """q1673 mostCompetitive(nums, k): 1<=n<=1e5, 1<=k<=n。
+
+    两类缺口：
+
+    1. **规模**：单调栈，朴素贪心 O(n*k) 在 1e5 下超时。
+    2. **小值域并列**：实测模型在**值域小、元素重复多**时会选错
+       （`find_divergence.py --qid 1673` 定向搜索找到
+       `nums=[9,8,6,8,2,8,2,8,8,0,7], k=3`，参考解 [2,0,7]，模型给别的）。
+       这类只有靠"小值域随机对拍"才能发现——放大规模永远碰不到。
+    """
+    n = 10 ** 5
+    k = n // 2
+    return [
+        {"args": {"nums": list(range(n, 0, -1)), "k": k}},       # 严格递减
+        {"args": {"nums": list(range(1, n + 1)), "k": k}},       # 严格递增
+        {"args": {"nums": [9] * n, "k": k}},
+        {"args": {"nums": [i % 1000 for i in range(n)], "k": k}},
+        {"args": {"nums": list(range(n, 0, -1)), "k": n}},       # k=n 全取
+        {"args": {"nums": list(range(n, 0, -1)), "k": 1}},
+        # 定向搜索找到的并列场景（小值域，重复多）
+        {"args": {"nums": [9, 8, 6, 8, 2, 8, 2, 8, 8, 0, 7], "k": 3}},
+        {"args": {"nums": [1, 1, 1, 1, 1], "k": 3}},
+        {"args": {"nums": [2, 2, 1, 1], "k": 2}},
+        {"args": {"nums": [3, 2, 1, 3, 2, 1], "k": 4}},
+        {"args": {"nums": [0, 0, 0, 1, 0], "k": 3}},
+    ]
+
+
+def gen_1957() -> list[dict]:
+    """q1957 makeFancyString(s): 1<=s.length<=1e5，只含小写字母。
+
+    失效模式：朴素实现每步都做字符串拼接/切片，O(n^2) 超时。
+    全同字符是最坏情况（每个位置都要判断）。
+    """
+    n = 10 ** 5
+    return [
+        {"args": {"s": "a" * n}},                    # 全同，最坏
+        {"args": {"s": "ab" * (n // 2)}},
+        {"args": {"s": "aab" * (n // 3)}},
+        {"args": {"s": ("abcdefghij" * (n // 10))}},
+        {"args": {"s": "a" * (n // 2) + "b" * (n // 2)}},
+    ]
+
+
+def gen_1717() -> list[dict]:
+    """q1717 maximumGain(s, x, y): 1<=s.length<=1e5, 1<=x,y<=1e4。
+
+    失效模式：先删高分对再删低分对，朴素的"反复扫描删除"是 O(n^2)；
+    x/y 拉满让得分规模也变大。
+    """
+    n = 10 ** 5
+    return [
+        {"args": {"s": "ab" * (n // 2), "x": 10 ** 4, "y": 10 ** 4}},
+        {"args": {"s": "ba" * (n // 2), "x": 10 ** 4, "y": 10 ** 4}},
+        {"args": {"s": "a" * (n // 2) + "b" * (n // 2), "x": 10 ** 4, "y": 10 ** 4}},
+        {"args": {"s": "ab" * (n // 2), "x": 1, "y": 10 ** 4}},
+        {"args": {"s": "ab" * (n // 2), "x": 10 ** 4, "y": 1}},
+        {"args": {"s": "c" * n, "x": 10 ** 4, "y": 10 ** 4}},   # 无分数
+    ]
+
+
+def gen_1014() -> list[dict]:
+    """q1014 maxScoreSightseeingPair(values): 2<=n<=5e4, 1<=values[i]<=1000。
+
+    失效模式：得分 values[i]+values[j]+i-j 最大，朴素 O(n^2) 在 5e4 下超时
+    （5e4^2 = 2.5e9）。
+    """
+    n = 5 * 10 ** 4
+    return [
+        {"args": {"values": [1000] * n}},                  # 最坏规模
+        {"args": {"values": [1] * n}},
+        {"args": {"values": [1, 1000] * (n // 2)}},
+        {"args": {"values": list(range(1, n + 1))}},
+        {"args": {"values": [1000 - (i % 1000) for i in range(n)]}},
+    ]
+
+
 SCALE_GENERATORS: dict[int, callable] = {
     2270: gen_2270,
     2187: gen_2187,
@@ -192,6 +448,18 @@ SCALE_GENERATORS: dict[int, callable] = {
     1922: gen_1922,
     2616: gen_2616,
     1550: gen_1550,
+    2348: gen_2348,
+    2179: gen_2179,
+    2140: gen_2140,
+    2588: gen_2588,
+    2537: gen_2537,
+    2390: gen_2390,
+    2009: gen_2009,
+    2145: gen_2145,
+    1673: gen_1673,
+    1957: gen_1957,
+    1717: gen_1717,
+    1014: gen_1014,
 }
 
 
@@ -201,7 +469,9 @@ def validate(qid: int, candidates: list[dict], backend: str,
              verbose: bool) -> tuple[list[dict], dict]:
     """跑与主管线相同的校验，返回 (可入库用例, 统计)。"""
     sig = parse_python_snippet(load_snippet(qid, "python3"))
-    kept, dropped_oom = drop_unrepresentable(sig, candidates)
+    # 按各语言的**声明类型**判可表示性，否则 64 位的题（如 q1922 的 `long n`）
+    # 会在这里被误丢。
+    kept, dropped_oom = drop_unrepresentable(sig, candidates, build_entries(qid))
     stats = {"candidates": len(candidates),
              "dropped_unrepresentable": len(dropped_oom)}
 

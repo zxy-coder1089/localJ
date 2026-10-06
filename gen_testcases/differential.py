@@ -30,9 +30,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from local.common import (LANGS, SEED_DIR, load_json, load_reference,
                           load_snippet, load_ft_test_qids, save_json)
 from local.gen_testcases.design_cases import DESIGN_QIDS, design_seed_cases
-from local.harness.render import (extract_plain_entry, render_design_driver,
-                                  render_plain_driver, render_py_probe,
-                                  render_py_probe_design)
+from local.harness.render import (build_entries, extract_plain_entry,
+                                  render_design_driver, render_plain_driver,
+                                  render_py_probe, render_py_probe_design)
 from local.harness.runner import run_submission
 from local.harness.typespec import (DesignSig, PlainSig, drop_unrepresentable,
                                     parse_python_snippet)
@@ -89,7 +89,8 @@ def candidate_cases(qid: int, max_cases: int) -> tuple[list[dict], int, list[dic
         llm = SEED_DIR / f"llm_{qid}.json"
         if llm.exists():
             cases += load_json(llm)
-        kept, dropped = drop_unrepresentable(sig, cases[:max_cases])
+        kept, dropped = drop_unrepresentable(sig, cases[:max_cases],
+                                            build_entries(qid))
         return kept, 0, dropped
     cases: list[dict] = []
     n_lcd = 0
@@ -104,7 +105,8 @@ def candidate_cases(qid: int, max_cases: int) -> tuple[list[dict], int, list[dic
     llm = SEED_DIR / f"llm_{qid}.json"
     if llm.exists():
         cases += load_json(llm)
-    kept, dropped = drop_unrepresentable(sig, cases[:max_cases])
+    kept, dropped = drop_unrepresentable(sig, cases[:max_cases],
+                                            build_entries(qid))
     # LeetCodeDataset cases form a prefix of the *truncated* candidate list, so
     # clip to max_cases first, then subtract the dropped ones inside that prefix.
     n_lcd_clipped = min(n_lcd, max_cases)

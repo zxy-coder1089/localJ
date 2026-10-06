@@ -1,18 +1,27 @@
 #!/bin/bash
-# Inside-container entrypoint: judge_exec.sh <compile|run> <lang> [limit]
+# Inside-container entrypoint: judge_exec.sh <compile|run> <lang> [limit] [asan]
 # compile: builds driver.* (mounted at /w) into /w/driver_bin; exit 0 on success.
 # run:     executes the built artifact with the case limit as argv[1].
+#
+# `asan` (optional 4th arg, value "asan") adds -fsanitize=address for C/C++.
+# LeetCode reports RE for out-of-bounds reads that a plain build silently
+# tolerates (measured: q1550's C reference reads arr[-1] on every n>=3 input),
+# so an ASan confirmation pass is what aligns the two. ASan is only used as a
+# confirmation of an otherwise-accepted C/C++ run, never for the first verdict.
 set -u
 
 mode="$1"
 lang="$2"
 limit="${3:-1000000000}"
+asan="${4:-}"
+SAN=""
+[ "$asan" = "asan" ] && SAN="-fsanitize=address"
 
 if [ "$mode" = "compile" ]; then
     case "$lang" in
         python3|javascript) exit 0 ;;
-        c)   gcc  -O2 -o driver_bin driver.c -lm ;;
-        cpp) g++  -O2 -o driver_bin driver.cpp ;;
+        c)   gcc  -O2 $SAN -o driver_bin driver.c -lm ;;
+        cpp) g++  -O2 $SAN -o driver_bin driver.cpp ;;
         java) javac -encoding UTF-8 Judge.java ;;
         golang) go build -o driver_bin driver.go ;;
         rust) rustc -O --edition 2021 -o driver_bin driver.rs ;;
@@ -22,12 +31,14 @@ if [ "$mode" = "compile" ]; then
     exit $?
 fi
 
-# run mode
+# run mode. detect_leaks=0 is required: judging is not a leak check, and a
+# correct-but-leaky solution must not be reported as Runtime Error.
 case "$lang" in
     python3)    exec /usr/bin/time -v python3 driver.py "$limit" ;;
     javascript) exec /usr/bin/time -v node driver.js "$limit" ;;
     java)       exec /usr/bin/time -v java -cp . Judge "$limit" ;;
     csharp)     exec /usr/bin/time -v dotnet bin/Release/net8.0/driver_bin.dll "$limit" ;;
-    c| cpp|golang|rust) exec /usr/bin/time -v ./driver_bin "$limit" ;;
+    c|cpp|golang|rust) exec env ASAN_OPTIONS=detect_leaks=0:abort_on_error=0 \
+                          /usr/bin/time -v ./driver_bin "$limit" ;;
     *) echo "unknown lang: $lang" >&2; exit 2 ;;
 esac

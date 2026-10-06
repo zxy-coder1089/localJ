@@ -46,6 +46,18 @@ from local.harness.typespec import (DesignSig, PlainSig, UnsupportedProblemError
 
 JUDGE_VERSION = "0.1.0"
 
+# ASan 确认 pass：常规判定为 Accepted 的 C/C++ 提交再跑一次 AddressSanitizer，
+# 命中未定义行为（越界读写等）就改判 Runtime Error，以对齐 LeetCode 的口径
+# （LeetCode 对越界读报 RE，普通编译会静默容忍）。
+#
+# 实测取舍（务必按需关闭）：
+#   - 有效性：合成用例（q1550 的 arr[-1] 写法）能被正确抓成 RE ✓
+#   - 收益  ：在 1215 个"本地判 Accepted"的 C/C++ 槽位里按题分层抽样 90 条，
+#             命中 **0 条** —— 这个漏洞真实存在，但当前语料没有被触发
+#   - 代价  ：被接受的 C/C++ 提交要多一次容器往返（约 2×，占 8 语言中的 2 种）
+# 默认开启，因为"UB 被判 AC"会静默抬高分数；跑大批量任务可用 --no_asan 关掉。
+ASAN_CONFIRM = True
+
 GEN_FILE_RE = re.compile(r"^(\d+)_([A-Za-z0-9+#]+)(?:_(\d+))?\.txt$")
 TRANS_FILE_RE = re.compile(r"^(\d+)_([A-Za-z0-9+#]+)_([A-Za-z0-9+#]+)(?:_(\d+))?\.txt$")
 
@@ -72,7 +84,7 @@ def load_cases(qid: int) -> Optional[list[dict]]:
 
 
 def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
-              run_timeout_s: int,
+              run_timeout_s: int = 5,
               cases_override: Optional[list[dict]] = None) -> dict:
     """Judge one code file; returns the 9-field result dict + meta.
 
@@ -103,13 +115,16 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
     user_code = code_path.read_text(encoding="utf-8", errors="replace")
 
     from local.common import load_snippet
+    from local.harness.render import build_entries
     try:
         sig = parse_python_snippet(load_snippet(qid, "python3"))
-        # Defensive: a corpus value no target language can represent (int32
-        # overflow) makes the generated driver fail to compile, and the
-        # submission would be blamed with a spurious Compile Error. Drop such
-        # cases here so a stale corpus cannot distort the score.
-        cases, dropped_oom = drop_unrepresentable(sig, cases)
+        # Defensive: a corpus value no target language can represent makes the
+        # generated driver fail to compile, and the submission would be blamed
+        # with a spurious Compile Error. Drop such cases here so a stale corpus
+        # cannot distort the score.
+        # `entries` lets the check honour each language's DECLARED type, so a
+        # value that is 64-bit everywhere (q1922's `long n`) is kept.
+        cases, dropped_oom = drop_unrepresentable(sig, cases, build_entries(qid))
         out["_meta"]["dropped_unrepresentable"] = len(dropped_oom)
         if not cases:
             out["state"] = "UNKNOWN"
@@ -193,6 +208,25 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
         out["total_testcases"] = len(cases)
         out["total_correct"] = 0
     out["_meta"]["error"] = res.log[:500]
+
+    # ASan 确认 pass（仅 C/C++，且仅当常规判定已经是 Accepted）。
+    # LeetCode 对越界读报 Runtime Error，而普通编译会静默容忍——实测 q1550 的
+    # C 版本在任何 n>=3 的输入下都读 arr[-1]，本地却判 AC。设计上这个 pass
+    # **只能把 AC 改成 RE**，不会影响 WA/TLE/CE 等其它判定，所以对既有口径是
+    # 单向收紧。ASan 运行会变慢，因此超时结果一律忽略（保守）。
+    if (ASAN_CONFIRM and out["ac_status"] == "Accepted" and lang in ("c", "cpp")
+            and backend == "docker"):
+        try:
+            chk = run_submission(lang, drv, limit=len(cases), backend=backend,
+                                 run_timeout_s=run_timeout_s, asan=True)
+            if (chk.status == "Runtime Error"
+                    and "AddressSanitizer" in (chk.stderr or "")):
+                out["ac_status"] = "Runtime Error"
+                out["_meta"]["asan"] = "undefined behaviour detected"
+                out["_meta"]["error"] = (chk.log or "")[:500]
+        except Exception as e:  # noqa: BLE001
+            # 确认 pass 失败绝不能影响主判定。
+            out["_meta"]["asan_error"] = f"{type(e).__name__}: {e}"
     return out
 
 
@@ -214,7 +248,12 @@ def main() -> None:
     ap.add_argument("--max_cases", type=int, default=30)
     ap.add_argument("--max_workers", type=int, default=4)
     ap.add_argument("--backend", default="docker", choices=["host", "docker"])
-    ap.add_argument("--run_timeout_s", type=int, default=20)
+    # 默认 5s：LeetCode 每题约 2-10s。原先的 20s 对 TLE 保真度太宽松——实测同一批
+    # 21 个 false_ac 槽位，20s 只修好 1 个、5s 修好 8 个；而 100 题 × 8 语言
+    # 参考解在 5s 下仍全部通过（800/800）。
+    ap.add_argument("--run_timeout_s", type=int, default=5)
+    ap.add_argument("--no_asan", action="store_true",
+                    help="关闭 C/C++ 的 AddressSanitizer 确认 pass（见 ASAN_CONFIRM）")
     ap.add_argument("--out_dir", default="",
                     help="override the result root (e.g. Submit_Result/Submit_Results_<run>_local)")
     ap.add_argument("--code_root", default="",
@@ -259,6 +298,10 @@ def main() -> None:
 
     n_done = 0
     n_oom = 0
+    global ASAN_CONFIRM
+    if getattr(args, "no_asan", False):
+        ASAN_CONFIRM = False
+
     n_unsupported = 0
 
     def work(t):

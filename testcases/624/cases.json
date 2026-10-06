@@ -417,37 +417,6 @@
   "args": {
    "arrays": [
     [
-     -1,
-     -2,
-     -3
-    ],
-    [
-     -4,
-     -5
-    ],
-    [
-     -1,
-     -2,
-     -3
-    ]
-   ]
-  },
-  "expected": 4,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "arrays": [
-    [
      -10,
      0,
      10
