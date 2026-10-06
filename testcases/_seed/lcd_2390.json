@@ -1,0 +1,26 @@
+[
+ {
+  "args": {
+   "s": "a*b*c*d*e*"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "abc***"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "erase*****"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*"
+  },
+  "expected": null
+ }
+]

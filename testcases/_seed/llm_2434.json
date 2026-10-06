@@ -1,0 +1,74 @@
+[
+ {
+  "args": {
+   "s": "a"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "z"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "ba"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "ab"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "cba"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "zzzzz"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "abcde"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "edcba"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "leetcode"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aabbaa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "zyxwvutsrqponmlkjihgfedcba"
+  },
+  "expected": null
+ }
+]

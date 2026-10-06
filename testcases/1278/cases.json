@@ -1,0 +1,482 @@
+[
+ {
+  "args": {
+   "s": "abc",
+   "k": 2
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "abababa",
+   "k": 4
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "aaaa",
+   "k": 2
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "leetcode",
+   "k": 8
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "abcd",
+   "k": 2
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "racecar",
+   "k": 5
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "nnn",
+   "k": 1
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "abac",
+   "k": 3
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "racecar",
+   "k": 1
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "aabbc",
+   "k": 3
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "abacdfgdcaba",
+   "k": 3
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "palindrome",
+   "k": 2
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "aaaabbbbcccc",
+   "k": 3
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "aabbccdd",
+   "k": 4
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzz",
+   "k": 1
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "palindrome",
+   "k": 4
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "mississippi",
+   "k": 4
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz",
+   "k": 13
+  },
+  "expected": 14,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "banana",
+   "k": 2
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "abcdefg",
+   "k": 7
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "aabbaabbaabbaabb",
+   "k": 4
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "ababababab",
+   "k": 5
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "abcdefg",
+   "k": 4
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "aabbccddeeff",
+   "k": 6
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "abcdcbaabcdcba",
+   "k": 4
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "xyxyxyxyxy",
+   "k": 5
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "mamamamamama",
+   "k": 5
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "zxyxzyxzyxzyx",
+   "k": 4
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "aababababa",
+   "k": 5
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "s": "xyxyxyxyxyxyxyxyxy",
+   "k": 9
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ }
+]

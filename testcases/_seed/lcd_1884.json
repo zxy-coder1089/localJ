@@ -1,0 +1,278 @@
+[
+ {
+  "args": {
+   "n": 8
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "n": 1000
+  },
+  "expected": 45
+ },
+ {
+  "args": {
+   "n": 5
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "n": 81
+  },
+  "expected": 13
+ },
+ {
+  "args": {
+   "n": 999
+  },
+  "expected": 45
+ },
+ {
+  "args": {
+   "n": 15
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "n": 64
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "n": 450
+  },
+  "expected": 30
+ },
+ {
+  "args": {
+   "n": 600
+  },
+  "expected": 35
+ },
+ {
+  "args": {
+   "n": 6
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "n": 2
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "n": 100
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "n": 500
+  },
+  "expected": 32
+ },
+ {
+  "args": {
+   "n": 50
+  },
+  "expected": 10
+ },
+ {
+  "args": {
+   "n": 1
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "n": 10
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "n": 300
+  },
+  "expected": 24
+ },
+ {
+  "args": {
+   "n": 990
+  },
+  "expected": 44
+ },
+ {
+  "args": {
+   "n": 850
+  },
+  "expected": 41
+ },
+ {
+  "args": {
+   "n": 125
+  },
+  "expected": 16
+ },
+ {
+  "args": {
+   "n": 900
+  },
+  "expected": 42
+ },
+ {
+  "args": {
+   "n": 995
+  },
+  "expected": 45
+ },
+ {
+  "args": {
+   "n": 505
+  },
+  "expected": 32
+ },
+ {
+  "args": {
+   "n": 650
+  },
+  "expected": 36
+ },
+ {
+  "args": {
+   "n": 550
+  },
+  "expected": 33
+ },
+ {
+  "args": {
+   "n": 460
+  },
+  "expected": 30
+ },
+ {
+  "args": {
+   "n": 99
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "n": 501
+  },
+  "expected": 32
+ },
+ {
+  "args": {
+   "n": 250
+  },
+  "expected": 22
+ },
+ {
+  "args": {
+   "n": 75
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "n": 997
+  },
+  "expected": 45
+ },
+ {
+  "args": {
+   "n": 925
+  },
+  "expected": 43
+ },
+ {
+  "args": {
+   "n": 504
+  },
+  "expected": 32
+ },
+ {
+  "args": {
+   "n": 350
+  },
+  "expected": 26
+ },
+ {
+  "args": {
+   "n": 503
+  },
+  "expected": 32
+ },
+ {
+  "args": {
+   "n": 150
+  },
+  "expected": 17
+ },
+ {
+  "args": {
+   "n": 800
+  },
+  "expected": 40
+ },
+ {
+  "args": {
+   "n": 200
+  },
+  "expected": 20
+ },
+ {
+  "args": {
+   "n": 400
+  },
+  "expected": 28
+ },
+ {
+  "args": {
+   "n": 750
+  },
+  "expected": 39
+ },
+ {
+  "args": {
+   "n": 502
+  },
+  "expected": 32
+ },
+ {
+  "args": {
+   "n": 950
+  },
+  "expected": 44
+ },
+ {
+  "args": {
+   "n": 700
+  },
+  "expected": 37
+ },
+ {
+  "args": {
+   "n": 366
+  },
+  "expected": 27
+ },
+ {
+  "args": {
+   "n": 998
+  },
+  "expected": 45
+ },
+ {
+  "args": {
+   "n": 25
+  },
+  "expected": 7
+ }
+]

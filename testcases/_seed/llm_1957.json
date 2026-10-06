@@ -1,0 +1,74 @@
+[
+ {
+  "args": {
+   "s": "a"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aaa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aaaa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "ab"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aabb"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aaabbb"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "abcabc"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aaabaaaa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzzzzzzzzzzzz"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "abcdefghijklmnopqrstuvwxyz"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "expected": null
+ }
+]

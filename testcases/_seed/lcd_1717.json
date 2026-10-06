@@ -1,0 +1,1234 @@
+[
+ {
+  "args": {
+   "s": "ababababababababababababababababababababab",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 21
+ },
+ {
+  "args": {
+   "s": "abbaabba",
+   "x": 7,
+   "y": 8
+  },
+  "expected": 31
+ },
+ {
+  "args": {
+   "s": "abababab",
+   "x": 10,
+   "y": 10
+  },
+  "expected": 40
+ },
+ {
+  "args": {
+   "s": "ababab",
+   "x": 10,
+   "y": 10
+  },
+  "expected": 30
+ },
+ {
+  "args": {
+   "s": "babaabab",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "s": "aabbcc",
+   "x": 2,
+   "y": 2
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "s": "babaabab",
+   "x": 10,
+   "y": 5
+  },
+  "expected": 35
+ },
+ {
+  "args": {
+   "s": "abcde",
+   "x": 1,
+   "y": 2
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "s": "baabaa",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "s": "aaaaabbbbb",
+   "x": 7,
+   "y": 8
+  },
+  "expected": 35
+ },
+ {
+  "args": {
+   "s": "ba",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "s": "aabbcc",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "s": "ab",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "s": "abbaabba",
+   "x": 7,
+   "y": 3
+  },
+  "expected": 24
+ },
+ {
+  "args": {
+   "s": "abcabcabcabc",
+   "x": 2,
+   "y": 3
+  },
+  "expected": 8
+ },
+ {
+  "args": {
+   "s": "abababab",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "s": "aabbaaxybbaabb",
+   "x": 5,
+   "y": 4
+  },
+  "expected": 20
+ },
+ {
+  "args": {
+   "s": "ababababab",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "s": "abcde",
+   "x": 10,
+   "y": 20
+  },
+  "expected": 10
+ },
+ {
+  "args": {
+   "s": "",
+   "x": 100,
+   "y": 200
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "babaabab",
+   "x": 2,
+   "y": 3
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "s": "cdbcbbaaabab",
+   "x": 4,
+   "y": 5
+  },
+  "expected": 19
+ },
+ {
+  "args": {
+   "s": "abcde",
+   "x": 100,
+   "y": 200
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "baabbaabba",
+   "x": 500,
+   "y": 500
+  },
+  "expected": 2500
+ },
+ {
+  "args": {
+   "s": "",
+   "x": 100,
+   "y": 100
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "bbbbbbaaaa",
+   "x": 8,
+   "y": 7
+  },
+  "expected": 28
+ },
+ {
+  "args": {
+   "s": "ababababab",
+   "x": 1000,
+   "y": 1000
+  },
+  "expected": 5000
+ },
+ {
+  "args": {
+   "s": "babaab",
+   "x": 10,
+   "y": 5
+  },
+  "expected": 25
+ },
+ {
+  "args": {
+   "s": "aaaabbbbbaaaaabbbb",
+   "x": 10,
+   "y": 15
+  },
+  "expected": 115
+ },
+ {
+  "args": {
+   "s": "babababababababababababab",
+   "x": 7,
+   "y": 3
+  },
+  "expected": 84
+ },
+ {
+  "args": {
+   "s": "abababababababab",
+   "x": 10000,
+   "y": 10000
+  },
+  "expected": 80000
+ },
+ {
+  "args": {
+   "s": "babbbabbbabbbabbbabbbabb",
+   "x": 15,
+   "y": 25
+  },
+  "expected": 150
+ },
+ {
+  "args": {
+   "s": "ababbaabababababab",
+   "x": 6,
+   "y": 7
+  },
+  "expected": 62
+ },
+ {
+  "args": {
+   "s": "aabbaabbaabbba",
+   "x": 1000,
+   "y": 1000
+  },
+  "expected": 7000
+ },
+ {
+  "args": {
+   "s": "bbabaabababbabaabababbba",
+   "x": 100,
+   "y": 50
+  },
+  "expected": 1050
+ },
+ {
+  "args": {
+   "s": "babababababa",
+   "x": 10,
+   "y": 15
+  },
+  "expected": 90
+ },
+ {
+  "args": {
+   "s": "abbaabbaabba",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 17
+ },
+ {
+  "args": {
+   "s": "bbbbbaaaabbbbbaaaabbbb",
+   "x": 4,
+   "y": 6
+  },
+  "expected": 48
+ },
+ {
+  "args": {
+   "s": "bbaabbbaaabbba",
+   "x": 10,
+   "y": 5
+  },
+  "expected": 55
+ },
+ {
+  "args": {
+   "s": "babababababa",
+   "x": 7,
+   "y": 7
+  },
+  "expected": 42
+ },
+ {
+  "args": {
+   "s": "baabababababab",
+   "x": 5,
+   "y": 5
+  },
+  "expected": 35
+ },
+ {
+  "args": {
+   "s": "bababababababababababa",
+   "x": 20,
+   "y": 20
+  },
+  "expected": 220
+ },
+ {
+  "args": {
+   "s": "bababababababababababababababababababababa",
+   "x": 2,
+   "y": 3
+  },
+  "expected": 63
+ },
+ {
+  "args": {
+   "s": "babababaabababababababab",
+   "x": 1000,
+   "y": 1000
+  },
+  "expected": 12000
+ },
+ {
+  "args": {
+   "s": "aaaabbbbbaaaaabbbb",
+   "x": 6,
+   "y": 9
+  },
+  "expected": 69
+ },
+ {
+  "args": {
+   "s": "babaabababab",
+   "x": 1000,
+   "y": 500
+  },
+  "expected": 5500
+ },
+ {
+  "args": {
+   "s": "abbbabbaaa",
+   "x": 10,
+   "y": 5
+  },
+  "expected": 35
+ },
+ {
+  "args": {
+   "s": "ababababababababababababababababababababababababa",
+   "x": 1,
+   "y": 10000
+  },
+  "expected": 240000
+ },
+ {
+  "args": {
+   "s": "aaaaaabbaaabbaaa",
+   "x": 5,
+   "y": 5
+  },
+  "expected": 20
+ },
+ {
+  "args": {
+   "s": "babbbbabbbbabbbbabbb",
+   "x": 12,
+   "y": 15
+  },
+  "expected": 60
+ },
+ {
+  "args": {
+   "s": "abababababbababbaabab",
+   "x": 4,
+   "y": 4
+  },
+  "expected": 40
+ },
+ {
+  "args": {
+   "s": "ababbbbaababba",
+   "x": 100,
+   "y": 200
+  },
+  "expected": 1100
+ },
+ {
+  "args": {
+   "s": "bbabababababababbaa",
+   "x": 8,
+   "y": 6
+  },
+  "expected": 68
+ },
+ {
+  "args": {
+   "s": "aaaaaaaaaabbbbbbbbbb",
+   "x": 100,
+   "y": 100
+  },
+  "expected": 1000
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababab",
+   "x": 10000,
+   "y": 1
+  },
+  "expected": 160000
+ },
+ {
+  "args": {
+   "s": "abbaabbaabba",
+   "x": 10,
+   "y": 20
+  },
+  "expected": 110
+ },
+ {
+  "args": {
+   "s": "zazbzabzbabzbabz",
+   "x": 5,
+   "y": 6
+  },
+  "expected": 17
+ },
+ {
+  "args": {
+   "s": "bababbbabababa",
+   "x": 1,
+   "y": 10000
+  },
+  "expected": 60000
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababababab",
+   "x": 2,
+   "y": 1
+  },
+  "expected": 36
+ },
+ {
+  "args": {
+   "s": "aabbbaaabbbaaabbbaaabbbaa",
+   "x": 15,
+   "y": 5
+  },
+  "expected": 170
+ },
+ {
+  "args": {
+   "s": "bbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaa",
+   "x": 1000,
+   "y": 500
+  },
+  "expected": 12000
+ },
+ {
+  "args": {
+   "s": "bbaabbabababbaabba",
+   "x": 10,
+   "y": 5
+  },
+  "expected": 75
+ },
+ {
+  "args": {
+   "s": "ababababababababababababababababababababababababababababa",
+   "x": 10000,
+   "y": 10000
+  },
+  "expected": 280000
+ },
+ {
+  "args": {
+   "s": "xyzababxyzbaaxyzbaxyz",
+   "x": 15,
+   "y": 10
+  },
+  "expected": 50
+ },
+ {
+  "args": {
+   "s": "zababxyzab",
+   "x": 4,
+   "y": 5
+  },
+  "expected": 13
+ },
+ {
+  "args": {
+   "s": "abbbabbbabbbabbbabbbabbb",
+   "x": 20,
+   "y": 10
+  },
+  "expected": 120
+ },
+ {
+  "args": {
+   "s": "aabbbaaabbbaaabbbaab",
+   "x": 7,
+   "y": 3
+  },
+  "expected": 66
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababab",
+   "x": 10,
+   "y": 10
+  },
+  "expected": 160
+ },
+ {
+  "args": {
+   "s": "babababababababa",
+   "x": 1,
+   "y": 2
+  },
+  "expected": 16
+ },
+ {
+  "args": {
+   "s": "ababababababababababababab",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 13
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababab",
+   "x": 90,
+   "y": 100
+  },
+  "expected": 1590
+ },
+ {
+  "args": {
+   "s": "abbbbaabbbbaabbbbaab",
+   "x": 200,
+   "y": 300
+  },
+  "expected": 2000
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababababababababababababababab",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 28
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababab",
+   "x": 50,
+   "y": 50
+  },
+  "expected": 800
+ },
+ {
+  "args": {
+   "s": "babaabababab",
+   "x": 10,
+   "y": 15
+  },
+  "expected": 85
+ },
+ {
+  "args": {
+   "s": "abbbabababba",
+   "x": 500,
+   "y": 400
+  },
+  "expected": 2400
+ },
+ {
+  "args": {
+   "s": "babaababbaab",
+   "x": 10,
+   "y": 5
+  },
+  "expected": 55
+ },
+ {
+  "args": {
+   "s": "xyxzyzyzxzyz",
+   "x": 100,
+   "y": 200
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "ababbaababba",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 17
+ },
+ {
+  "args": {
+   "s": "ababababababababababababababababab",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 17
+ },
+ {
+  "args": {
+   "s": "xyxyxyxyxy",
+   "x": 3,
+   "y": 3
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "ababababababababababababababababababababababababababababa",
+   "x": 2,
+   "y": 3
+  },
+  "expected": 84
+ },
+ {
+  "args": {
+   "s": "babababababababababababababababa",
+   "x": 1000,
+   "y": 500
+  },
+  "expected": 15500
+ },
+ {
+  "args": {
+   "s": "abbaabbaabbaabbaabbaabbaabbaabba",
+   "x": 25,
+   "y": 30
+  },
+  "expected": 475
+ },
+ {
+  "args": {
+   "s": "ababababababababababab",
+   "x": 5,
+   "y": 5
+  },
+  "expected": 55
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababab",
+   "x": 1,
+   "y": 100
+  },
+  "expected": 1501
+ },
+ {
+  "args": {
+   "s": "abaabbaabbabab",
+   "x": 10000,
+   "y": 1
+  },
+  "expected": 70000
+ },
+ {
+  "args": {
+   "s": "babbababbababbababbababb",
+   "x": 5,
+   "y": 4
+  },
+  "expected": 45
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzzzzzzzzzzzz",
+   "x": 1000,
+   "y": 2000
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "bababababababababa",
+   "x": 1,
+   "y": 2
+  },
+  "expected": 18
+ },
+ {
+  "args": {
+   "s": "aaaaaaaaaabbbbbbbbbbbbaaaaaaaaaaabbbbbbbbbbbbb",
+   "x": 15,
+   "y": 25
+  },
+  "expected": 425
+ },
+ {
+  "args": {
+   "s": "bbaabbababababababababab",
+   "x": 1,
+   "y": 9999
+  },
+  "expected": 109989
+ },
+ {
+  "args": {
+   "s": "abbaabbaabbaabba",
+   "x": 10,
+   "y": 10
+  },
+  "expected": 80
+ },
+ {
+  "args": {
+   "s": "aabbaaabaabbaaabaabbaabb",
+   "x": 1,
+   "y": 1
+  },
+  "expected": 10
+ },
+ {
+  "args": {
+   "s": "bbbababbaabbababbaabbbaabababbbabababababababa",
+   "x": 8000,
+   "y": 9000
+  },
+  "expected": 180000
+ },
+ {
+  "args": {
+   "s": "babababababababababababababababa",
+   "x": 7,
+   "y": 7
+  },
+  "expected": 112
+ },
+ {
+  "args": {
+   "s": "babababababababababababababababababababababababababababa",
+   "x": 1000,
+   "y": 1000
+  },
+  "expected": 28000
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababab",
+   "x": 10,
+   "y": 9
+  },
+  "expected": 160
+ },
+ {
+  "args": {
+   "s": "bbababababababababababababababab",
+   "x": 100,
+   "y": 90
+  },
+  "expected": 1500
+ },
+ {
+  "args": {
+   "s": "abbaabbaabbaabbaabbaabbaabbaabba",
+   "x": 6,
+   "y": 4
+  },
+  "expected": 94
+ },
+ {
+  "args": {
+   "s": "ababbbababababba",
+   "x": 20,
+   "y": 15
+  },
+  "expected": 135
+ },
+ {
+  "args": {
+   "s": "babbbbabbbbabbaa",
+   "x": 8,
+   "y": 6
+  },
+  "expected": 36
+ },
+ {
+  "args": {
+   "s": "abbaabbaabbaabbaabba",
+   "x": 8,
+   "y": 3
+  },
+  "expected": 75
+ },
+ {
+  "args": {
+   "s": "aabababababa",
+   "x": 20,
+   "y": 15
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "ababbaababbaababba",
+   "x": 7,
+   "y": 9
+  },
+  "expected": 79
+ },
+ {
+  "args": {
+   "s": "ababbbabababbaababababab",
+   "x": 20,
+   "y": 10
+  },
+  "expected": 210
+ },
+ {
+  "args": {
+   "s": "ababbbbaabab",
+   "x": 5,
+   "y": 10
+  },
+  "expected": 45
+ },
+ {
+  "args": {
+   "s": "bbbbbaaaaabbbbbbaaaaabbbbb",
+   "x": 1000,
+   "y": 500
+  },
+  "expected": 10000
+ },
+ {
+  "args": {
+   "s": "baaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbb",
+   "x": 500,
+   "y": 1000
+  },
+  "expected": 12500
+ },
+ {
+  "args": {
+   "s": "babababababababa",
+   "x": 1,
+   "y": 100
+  },
+  "expected": 800
+ },
+ {
+  "args": {
+   "s": "bbaaabaaaaba",
+   "x": 20,
+   "y": 10
+  },
+  "expected": 60
+ },
+ {
+  "args": {
+   "s": "ababababababababababababab",
+   "x": 7,
+   "y": 8
+  },
+  "expected": 103
+ },
+ {
+  "args": {
+   "s": "aabbbaababaababbbbababba",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 32
+ },
+ {
+  "args": {
+   "s": "baaababababababaabaababb",
+   "x": 10,
+   "y": 20
+  },
+  "expected": 200
+ },
+ {
+  "args": {
+   "s": "babababababababaabab",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 29
+ },
+ {
+  "args": {
+   "s": "bababababababababababababababa",
+   "x": 1,
+   "y": 2
+  },
+  "expected": 30
+ },
+ {
+  "args": {
+   "s": "abbbbbbbbbaaaaaaaa",
+   "x": 20,
+   "y": 18
+  },
+  "expected": 164
+ },
+ {
+  "args": {
+   "s": "baabbaabbaabbaabbaabbaabbaabbaab",
+   "x": 30,
+   "y": 25
+  },
+  "expected": 475
+ },
+ {
+  "args": {
+   "s": "abcabcabcabc",
+   "x": 5,
+   "y": 5
+  },
+  "expected": 20
+ },
+ {
+  "args": {
+   "s": "ababababababababab",
+   "x": 100,
+   "y": 1
+  },
+  "expected": 900
+ },
+ {
+  "args": {
+   "s": "baabbaabbaabbaabbaab",
+   "x": 4,
+   "y": 3
+  },
+  "expected": 39
+ },
+ {
+  "args": {
+   "s": "bbaaabbaaabbaa",
+   "x": 1,
+   "y": 10000
+  },
+  "expected": 60000
+ },
+ {
+  "args": {
+   "s": "bbbbbaaaaabbbbbaaaaabbbbbaaaaa",
+   "x": 100,
+   "y": 1
+  },
+  "expected": 1005
+ },
+ {
+  "args": {
+   "s": "abababababababababababa",
+   "x": 50,
+   "y": 25
+  },
+  "expected": 550
+ },
+ {
+  "args": {
+   "s": "aababababaab",
+   "x": 100,
+   "y": 100
+  },
+  "expected": 500
+ },
+ {
+  "args": {
+   "s": "babababababa",
+   "x": 2000,
+   "y": 2000
+  },
+  "expected": 12000
+ },
+ {
+  "args": {
+   "s": "babbbabbaabababbababbaabbbbaabab",
+   "x": 20,
+   "y": 15
+  },
+  "expected": 255
+ },
+ {
+  "args": {
+   "s": "babababababaab",
+   "x": 8,
+   "y": 7
+  },
+  "expected": 55
+ },
+ {
+  "args": {
+   "s": "babababababababa",
+   "x": 100,
+   "y": 90
+  },
+  "expected": 790
+ },
+ {
+  "args": {
+   "s": "aabbbaabbaabbbaabbaabbba",
+   "x": 2,
+   "y": 3
+  },
+  "expected": 31
+ },
+ {
+  "args": {
+   "s": "babababababababababababababababababa",
+   "x": 1,
+   "y": 2
+  },
+  "expected": 36
+ },
+ {
+  "args": {
+   "s": "aabbaabbccddeeffgg",
+   "x": 10,
+   "y": 20
+  },
+  "expected": 60
+ },
+ {
+  "args": {
+   "s": "aaaabbbbbaaaaabbb",
+   "x": 5,
+   "y": 3
+  },
+  "expected": 38
+ },
+ {
+  "args": {
+   "s": "ababbaababbaab",
+   "x": 6,
+   "y": 4
+  },
+  "expected": 40
+ },
+ {
+  "args": {
+   "s": "babaababababba",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 20
+ },
+ {
+  "args": {
+   "s": "abababababababababababab",
+   "x": 9999,
+   "y": 1
+  },
+  "expected": 119988
+ },
+ {
+  "args": {
+   "s": "baabaabaabaabaabaabaabaabaabaabaab",
+   "x": 5000,
+   "y": 4000
+  },
+  "expected": 59000
+ },
+ {
+  "args": {
+   "s": "abababababababababab",
+   "x": 1,
+   "y": 2
+  },
+  "expected": 19
+ },
+ {
+  "args": {
+   "s": "bababababa",
+   "x": 2,
+   "y": 3
+  },
+  "expected": 15
+ },
+ {
+  "args": {
+   "s": "abbaabbaabbaabbaabbaabba",
+   "x": 10,
+   "y": 15
+  },
+  "expected": 175
+ },
+ {
+  "args": {
+   "s": "babababababababababababababababababababababababa",
+   "x": 5000,
+   "y": 4000
+  },
+  "expected": 119000
+ },
+ {
+  "args": {
+   "s": "bbaabaaaabbbbbaaaab",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 25
+ },
+ {
+  "args": {
+   "s": "ababababababababababababababababababababababababa",
+   "x": 2000,
+   "y": 2000
+  },
+  "expected": 48000
+ },
+ {
+  "args": {
+   "s": "baababababababababababababababab",
+   "x": 4,
+   "y": 4
+  },
+  "expected": 64
+ },
+ {
+  "args": {
+   "s": "babababababababababababababababababababababababababababa",
+   "x": 3,
+   "y": 2
+  },
+  "expected": 83
+ },
+ {
+  "args": {
+   "s": "ababbbabaabbbbab",
+   "x": 7,
+   "y": 3
+  },
+  "expected": 42
+ },
+ {
+  "args": {
+   "s": "abbaabbaabbaabbaabbaabbaabbaabba",
+   "x": 1000,
+   "y": 1000
+  },
+  "expected": 16000
+ },
+ {
+  "args": {
+   "s": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz",
+   "x": 1000,
+   "y": 2000
+  },
+  "expected": 2000
+ },
+ {
+  "args": {
+   "s": "abbbabaababaabbaaaabbbbaaabbabab",
+   "x": 5,
+   "y": 6
+  },
+  "expected": 93
+ },
+ {
+  "args": {
+   "s": "abababababababababababababababab",
+   "x": 1000,
+   "y": 1000
+  },
+  "expected": 16000
+ },
+ {
+  "args": {
+   "s": "babababababababababababa",
+   "x": 5,
+   "y": 5
+  },
+  "expected": 60
+ },
+ {
+  "args": {
+   "s": "ababaababbabbaab",
+   "x": 3,
+   "y": 4
+  },
+  "expected": 30
+ },
+ {
+  "args": {
+   "s": "babababababababababababababababababababababababababababa",
+   "x": 8,
+   "y": 5
+  },
+  "expected": 221
+ }
+]

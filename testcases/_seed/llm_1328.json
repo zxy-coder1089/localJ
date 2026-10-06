@@ -1,0 +1,74 @@
+[
+ {
+  "args": {
+   "palindrome": "a"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "aa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "aba"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "abba"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "abcba"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "aabaa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "zzzzzzzzzz"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "abccba"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "racecar"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "aabbaa"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "z"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "aaaaaaaaabaaaaaaaaa"
+  },
+  "expected": null
+ }
+]

@@ -1,0 +1,947 @@
+[
+ {
+  "args": {
+   "text": "jumped over the lazy dog",
+   "brokenLetters": "zg"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "text": "nopqrstuvwxyz",
+   "brokenLetters": "xyz"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "xyzzzz",
+   "brokenLetters": "x"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "leet code",
+   "brokenLetters": "lt"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "programming is fun",
+   "brokenLetters": "fn"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "this is a test",
+   "brokenLetters": "xyz"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "mississippi",
+   "brokenLetters": "sip"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "python java cplusplus",
+   "brokenLetters": "ypx"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "same same same",
+   "brokenLetters": "aem"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "a b c d e",
+   "brokenLetters": ""
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "text": "aa bb cc dd ee ff gg hh ii jj kk ll mm nn oo pp qq rr ss tt uu vv ww xx yy zz",
+   "brokenLetters": "xyz"
+  },
+  "expected": 23
+ },
+ {
+  "args": {
+   "text": "abcdefghijk",
+   "brokenLetters": "abcde"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "leet code",
+   "brokenLetters": "e"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "single",
+   "brokenLetters": "s"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "unique words",
+   "brokenLetters": ""
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "single",
+   "brokenLetters": ""
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "abc def ghi",
+   "brokenLetters": "xyz"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "text": "python programming",
+   "brokenLetters": "p"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "a b c d e f g h i j k l m n o p q r s t u v w x y z",
+   "brokenLetters": ""
+  },
+  "expected": 26
+ },
+ {
+  "args": {
+   "text": "a quick brown fox",
+   "brokenLetters": ""
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "abcd efgh ijkl mnop qrst uvwx yz",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "python programming",
+   "brokenLetters": "th"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "abcdefghij",
+   "brokenLetters": ""
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "hello hello hello",
+   "brokenLetters": "lo"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "hello world",
+   "brokenLetters": "ad"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "every good boy does fine",
+   "brokenLetters": "f"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "hello world abcdefghijklmnopqrstuvwxyz",
+   "brokenLetters": ""
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "text": "a b c d e f g",
+   "brokenLetters": "xyz"
+  },
+  "expected": 7
+ },
+ {
+  "args": {
+   "text": "extreme example with all letters",
+   "brokenLetters": "abcdefghijklmnopqrstuvwxyz"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "this is a simple test",
+   "brokenLetters": "sti"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "singleword",
+   "brokenLetters": "w"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "abcdefghij klmnopqrstuvwxyz",
+   "brokenLetters": "xyz"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "university of california berkeley",
+   "brokenLetters": "bcdfg"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "congratulations on your success",
+   "brokenLetters": "cns"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "every good boy does fine",
+   "brokenLetters": "bd"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "hello world from the other side",
+   "brokenLetters": "dfr"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "complexity arises from multiple factors",
+   "brokenLetters": "ae"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "all the letters of the alphabet",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "keyboard malfunctioning example",
+   "brokenLetters": "kmb"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "short long longer longestword",
+   "brokenLetters": "nlg"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "repeated letters letters letters",
+   "brokenLetters": "r"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "quick brown fox jumps over the lazy dog",
+   "brokenLetters": "xyz"
+  },
+  "expected": 6
+ },
+ {
+  "args": {
+   "text": "data structures and algorithms",
+   "brokenLetters": "dts"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "abcdef ghijklm nopqrst uvwxyz",
+   "brokenLetters": "mnop"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "multiple broken letters test",
+   "brokenLetters": "mlpt"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "abcdefghij klmnopqrstuvwxyz",
+   "brokenLetters": "jkl"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "mississippi river",
+   "brokenLetters": "is"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "no broken letters here",
+   "brokenLetters": "qwxz"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "programming is fun",
+   "brokenLetters": "funs"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "all unique characters",
+   "brokenLetters": ""
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "text": "quick brown fox jumps over the lazy dog",
+   "brokenLetters": ""
+  },
+  "expected": 8
+ },
+ {
+  "args": {
+   "text": "hello world hello universe",
+   "brokenLetters": "d"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "text": "supercalifragilisticexpialidocious",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "special symbols are not included !@#$%^&*()",
+   "brokenLetters": ""
+  },
+  "expected": 6
+ },
+ {
+  "args": {
+   "text": "brokenkeyboard faultydevice",
+   "brokenLetters": "bdf"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "sequential typing test",
+   "brokenLetters": "qseq"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "unique letters in words",
+   "brokenLetters": "aeiouy"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "python code implementation",
+   "brokenLetters": "py"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "a b c d e f g h i j k l m n o p q r s t u v w x y z",
+   "brokenLetters": "qz"
+  },
+  "expected": 24
+ },
+ {
+  "args": {
+   "text": "a b c d e f g h i j k l m n o p q r s t u v w x y z",
+   "brokenLetters": "abcdefghijkl"
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "text": "complex words like supercalifragilisticexpialidocious",
+   "brokenLetters": "xyz"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "this is a simple test case",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "one two three four five six seven eight nine ten",
+   "brokenLetters": "on"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "lets write some code",
+   "brokenLetters": "wrs"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "multiple broken letters scenario",
+   "brokenLetters": "aeiouy"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "complex problem solving required",
+   "brokenLetters": "abc"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "this is a simple test",
+   "brokenLetters": "s"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "all characters must be checked",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "quick brown fox jumps over lazy dog",
+   "brokenLetters": "qz"
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "text": "various broken keys test",
+   "brokenLetters": "var"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "quick brown fox jumps over the lazy dog",
+   "brokenLetters": "qz"
+  },
+  "expected": 6
+ },
+ {
+  "args": {
+   "text": "a quick brown fox jumps over the lazy dog",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "beautiful scenery on the mountain top",
+   "brokenLetters": "mnt"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "vowels are often omitted",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "mississippi river flows smoothly",
+   "brokenLetters": "m"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "hello world from another dimension",
+   "brokenLetters": "ad"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "singlewordwithoutspaces",
+   "brokenLetters": "s"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "abcdefghijklmnopqrstuvwxyz",
+   "brokenLetters": "xyz"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "fuzzy wuzzy was a bear",
+   "brokenLetters": "f"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "algorithms and data structures",
+   "brokenLetters": "da"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "make america great again",
+   "brokenLetters": "mag"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "hello hello hello world",
+   "brokenLetters": "d"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "text": "a aa aaa aaaa aaaaa",
+   "brokenLetters": "a"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "mississippi river",
+   "brokenLetters": "m"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "many many words with many repeated letters",
+   "brokenLetters": "mny"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "abcdefghijklmnopqrstuvwxyz abcdefghijklmnopqrstuvwxyz",
+   "brokenLetters": ""
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "special characters are not considered",
+   "brokenLetters": "!@#$%^&*()"
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "text": "alibaba cloud is amazing",
+   "brokenLetters": "aim"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "boundary conditions and edge cases",
+   "brokenLetters": "bace"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "the quick brown fox jumps over the lazy dog",
+   "brokenLetters": ""
+  },
+  "expected": 9
+ },
+ {
+  "args": {
+   "text": "algorithm data structures",
+   "brokenLetters": "abcde"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "xylophone xylophone xylophone",
+   "brokenLetters": "xy"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "complex problem solving",
+   "brokenLetters": "cps"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "longer words with various letters",
+   "brokenLetters": "wv"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "every good boy does fine",
+   "brokenLetters": "boyd"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "the quick brown fox jumps over the lazy dog",
+   "brokenLetters": "qxyz"
+  },
+  "expected": 6
+ },
+ {
+  "args": {
+   "text": "programming in python is fun",
+   "brokenLetters": "pqf"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "this is a test case with many words",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "repeated letters in words",
+   "brokenLetters": "r"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "mississippi river",
+   "brokenLetters": "r"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "edge cases require attention",
+   "brokenLetters": "ecr"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "short words",
+   "brokenLetters": "aef"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "all characters are broken here",
+   "brokenLetters": "abcdefghijklmnopqrstuvwxyz"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "this is a simple test",
+   "brokenLetters": "st"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "multiple words with repeated letters",
+   "brokenLetters": "w"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "text": "python is a versatile programming language",
+   "brokenLetters": "p"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "this is a simple test case",
+   "brokenLetters": ""
+  },
+  "expected": 6
+ },
+ {
+  "args": {
+   "text": "short words",
+   "brokenLetters": "ow"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "distinct distinct letters letters",
+   "brokenLetters": "distnl"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "the quick brown fox jumps over the lazy dog",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "let us escape from this困境",
+   "brokenLetters": "et"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "broken keyboards are annoying sometimes",
+   "brokenLetters": "bks"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "various combinations",
+   "brokenLetters": "vbc"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "every good boy does fine and gets chocolate",
+   "brokenLetters": "xyz"
+  },
+  "expected": 6
+ },
+ {
+  "args": {
+   "text": "hello world from mars",
+   "brokenLetters": "mr"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "various punctuations are missing",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "quick brown fox jumps over the lazy dog",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "unique words in this sentence",
+   "brokenLetters": "uie"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "multiple words with repeated letters",
+   "brokenLetters": "r"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "one two three four five",
+   "brokenLetters": "one"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "computer science",
+   "brokenLetters": "xyz"
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "text": "this is a simple test case",
+   "brokenLetters": "s"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "multiple spaces between words   are not allowed",
+   "brokenLetters": ""
+  },
+  "expected": 7
+ },
+ {
+  "args": {
+   "text": "special characters !@#$%^&*()",
+   "brokenLetters": "s"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "banana apple orange",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "abcdefghijklmnopqrstuvwxyz",
+   "brokenLetters": "nopqrstuvwxyz"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "abcdef ghijklm nopqrstuvwxyz",
+   "brokenLetters": "aeiou"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "spaceship traveling fast",
+   "brokenLetters": "spfc"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "unique characters only",
+   "brokenLetters": "uqnc"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "every good boy does fine",
+   "brokenLetters": "egbf"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "repeated repeated words words",
+   "brokenLetters": "dpw"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "text": "abcdefghijklmnopqrstuvwxy z",
+   "brokenLetters": "z"
+  },
+  "expected": 1
+ },
+ {
+  "args": {
+   "text": "complex problems require careful thought",
+   "brokenLetters": "th"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "text": "all words can be typed",
+   "brokenLetters": ""
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "text": "abcdefg hijklm nopqrstuvwxyz",
+   "brokenLetters": "xyz"
+  },
+  "expected": 2
+ }
+]

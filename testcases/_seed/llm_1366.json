@@ -1,0 +1,130 @@
+[
+ {
+  "args": {
+   "votes": [
+    "A"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "AB",
+    "BA"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "ABC",
+    "ACB",
+    "ABC",
+    "ACB",
+    "ACB"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "WXYZ",
+    "XYZW"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "ZMNAGUEDSJYLBOPHRQICWFXTVK"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "ZYXWVUTSRQPONMLKJIHGFEDCBA"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "ABC",
+    "ABC",
+    "ABC",
+    "ABC",
+    "ABC"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "AB",
+    "AB",
+    "BA",
+    "BA",
+    "BA"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "AAB",
+    "AAB"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "CBA",
+    "BCA",
+    "CAB",
+    "ACB",
+    "BAC"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "ABCD",
+    "BCDA",
+    "CDAB",
+    "DABC"
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "votes": [
+    "XYZ",
+    "YZX",
+    "ZXY",
+    "XYZ",
+    "YZX",
+    "ZXY",
+    "XYZ",
+    "YZX",
+    "ZXY",
+    "XYZ"
+   ]
+  },
+  "expected": null
+ }
+]

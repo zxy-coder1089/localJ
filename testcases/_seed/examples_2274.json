@@ -1,0 +1,25 @@
+[
+ {
+  "args": {
+   "bottom": 2,
+   "top": 9,
+   "special": [
+    4,
+    6
+   ]
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "bottom": 6,
+   "top": 8,
+   "special": [
+    7,
+    6,
+    8
+   ]
+  },
+  "expected": 0
+ }
+]

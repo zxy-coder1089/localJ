@@ -1,0 +1,990 @@
+[
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "k": 5
+  },
+  "expected": 10,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ],
+   "k": 1
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "k": 1
+  },
+  "expected": 5,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "k": 3
+  },
+  "expected": 5,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "k": 3
+  },
+  "expected": 8,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    5
+   ],
+   "k": 2
+  },
+  "expected": 7,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "k": 10
+  },
+  "expected": 20,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8,
+    9,
+    9,
+    9
+   ],
+   "k": 3
+  },
+  "expected": 18,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "k": 4
+  },
+  "expected": 6,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    10,
+    10,
+    20,
+    20,
+    30,
+    30,
+    40,
+    40,
+    50,
+    50
+   ],
+   "k": 5
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ],
+   "k": 2
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "k": 0
+  },
+  "expected": 5,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "k": 0
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    2,
+    2,
+    3,
+    4,
+    5,
+    5
+   ],
+   "k": 2
+  },
+  "expected": 8,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "k": 10
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    5
+   ],
+   "k": 2
+  },
+  "expected": 9,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ],
+   "k": 4
+  },
+  "expected": 5,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    15,
+    15
+   ],
+   "k": 3
+  },
+  "expected": 20,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "k": 15
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    15,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    19,
+    20,
+    20
+   ],
+   "k": 3
+  },
+  "expected": 16,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "k": 10
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    3,
+    6,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "k": 5
+  },
+  "expected": 5,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10
+   ],
+   "k": 1
+  },
+  "expected": 14,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    10,
+    10,
+    10
+   ],
+   "k": 5
+  },
+  "expected": 30,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    2,
+    2,
+    3,
+    4,
+    5,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10,
+    10
+   ],
+   "k": 4
+  },
+  "expected": 15,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "k": 3
+  },
+  "expected": 8,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180,
+    190
+   ],
+   "k": 10
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    10,
+    10,
+    10,
+    11,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    15,
+    15,
+    16,
+    16
+   ],
+   "k": 5
+  },
+  "expected": 31,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    10
+   ],
+   "k": 10
+  },
+  "expected": 70,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "k": 10
+  },
+  "expected": 20,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ }
+]

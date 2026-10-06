@@ -1,0 +1,22 @@
+[
+ {
+  "args": {
+   "answers": [
+    1,
+    1,
+    2
+   ]
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "answers": [
+    10,
+    10,
+    10
+   ]
+  },
+  "expected": 11
+ }
+]

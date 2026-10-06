@@ -1,0 +1,6 @@
+# 源文件统一按 LF 存储，避免 Windows 上 core.autocrlf 造成的整文件假 diff。
+# 语料 JSON 尤其重要：它们是生成产物，换行符一变整个文件都会被标记为改动。
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.tar.gz binary

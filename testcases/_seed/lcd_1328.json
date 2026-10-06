@@ -1,0 +1,14 @@
+[
+ {
+  "args": {
+   "palindrome": "a"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "palindrome": "z"
+  },
+  "expected": null
+ }
+]

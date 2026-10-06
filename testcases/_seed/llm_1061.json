@@ -1,0 +1,98 @@
+[
+ {
+  "args": {
+   "s1": "a",
+   "s2": "b",
+   "baseStr": "c"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "abc",
+   "s2": "def",
+   "baseStr": "ghijklmnopqrstuvwxyz"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "zzzzzzzzzz",
+   "s2": "aaaaaaaaaa",
+   "baseStr": "zzzzzzzzzz"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "abcdefghijklmnopqrstuvwxyz",
+   "s2": "bcdefghijklmnopqrstuvwxyza",
+   "baseStr": "abcdefghijklmnopqrstuvwxyz"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "qwertyuiopasdfghjklzxcvbnm",
+   "s2": "mnbvcxzlkjhgfdsapoiuytrewq",
+   "baseStr": "qwertyuiopasdfghjklzxcvbnm"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "ab",
+   "s2": "ba",
+   "baseStr": "ababababab"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "mnopqr",
+   "s2": "stuvwx",
+   "baseStr": "mnopqrstuvwx"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "k",
+   "s2": "z",
+   "baseStr": "kz"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "aaaaabbbbb",
+   "s2": "bbbbbaaaaa",
+   "baseStr": "aaaaabbbbb"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "cba",
+   "s2": "fed",
+   "baseStr": "abcdef"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "zyxwvutsrqponmlkjihgfedcba",
+   "s2": "abcdefghijklmnopqrstuvwxyz",
+   "baseStr": "zyxwvutsrqponmlkjihgfedcba"
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "s1": "xyz",
+   "s2": "abc",
+   "baseStr": "xyzabc"
+  },
+  "expected": null
+ }
+]

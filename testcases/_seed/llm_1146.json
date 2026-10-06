@@ -1,0 +1,359 @@
+[
+ {
+  "ops": [
+   "SnapshotArray",
+   "set",
+   "snap",
+   "get"
+  ],
+  "args": [
+   [
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [],
+   [
+    0,
+    0
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "snap",
+   "get"
+  ],
+  "args": [
+   [
+    1
+   ],
+   [],
+   [
+    0,
+    0
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "set",
+   "set",
+   "snap",
+   "get",
+   "get"
+  ],
+  "args": [
+   [
+    2
+   ],
+   [
+    0,
+    1000000000
+   ],
+   [
+    1,
+    0
+   ],
+   [],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "set",
+   "snap",
+   "set",
+   "snap",
+   "get"
+  ],
+  "args": [
+   [
+    3
+   ],
+   [
+    2,
+    5
+   ],
+   [],
+   [
+    2,
+    7
+   ],
+   [],
+   [
+    2,
+    1
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "snap",
+   "snap",
+   "snap",
+   "get"
+  ],
+  "args": [
+   [
+    1
+   ],
+   [],
+   [],
+   [],
+   [
+    0,
+    2
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "set",
+   "get",
+   "snap",
+   "get"
+  ],
+  "args": [
+   [
+    1
+   ],
+   [
+    0,
+    42
+   ],
+   [
+    0,
+    0
+   ],
+   [],
+   [
+    0,
+    0
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "set",
+   "snap",
+   "set",
+   "get",
+   "get"
+  ],
+  "args": [
+   [
+    4
+   ],
+   [
+    3,
+    9
+   ],
+   [],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "set",
+   "snap",
+   "set",
+   "set",
+   "snap",
+   "get"
+  ],
+  "args": [
+   [
+    5
+   ],
+   [
+    0,
+    1
+   ],
+   [],
+   [
+    0,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [],
+   [
+    0,
+    1
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "snap",
+   "set",
+   "get",
+   "snap",
+   "get"
+  ],
+  "args": [
+   [
+    2
+   ],
+   [],
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    0
+   ],
+   [],
+   [
+    1,
+    1
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "set",
+   "snap",
+   "set",
+   "snap",
+   "set",
+   "snap",
+   "get"
+  ],
+  "args": [
+   [
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [],
+   [
+    0,
+    2
+   ],
+   [],
+   [
+    0,
+    3
+   ],
+   [],
+   [
+    0,
+    0
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "set",
+   "set",
+   "snap",
+   "get",
+   "get"
+  ],
+  "args": [
+   [
+    3
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "expected": null
+ },
+ {
+  "ops": [
+   "SnapshotArray",
+   "snap",
+   "set",
+   "snap",
+   "get",
+   "set",
+   "get"
+  ],
+  "args": [
+   [
+    2
+   ],
+   [],
+   [
+    0,
+    5
+   ],
+   [],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "expected": null
+ }
+]

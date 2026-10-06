@@ -1,0 +1,86 @@
+[
+ {
+  "args": {
+   "word": "0",
+   "m": 1
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "9",
+   "m": 1000000000
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "1",
+   "m": 2
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "10",
+   "m": 3
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "1111111111",
+   "m": 1
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "1234567890",
+   "m": 5
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "9876543210",
+   "m": 1000000000
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "0000000000",
+   "m": 7
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "55555555555555555555",
+   "m": 11
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "100000000000000000000",
+   "m": 1000000000
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "123456789012345678901234567890",
+   "m": 999999937
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "word": "99999999999999999999999999999999999999999999999999",
+   "m": 1000000000
+  },
+  "expected": null
+ }
+]

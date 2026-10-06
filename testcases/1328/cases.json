@@ -1,0 +1,212 @@
+[
+ {
+  "args": {
+   "palindrome": "a"
+  },
+  "expected": "",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "z"
+  },
+  "expected": "",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "a"
+  },
+  "expected": "",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "aa"
+  },
+  "expected": "ab",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "aba"
+  },
+  "expected": "abb",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "abba"
+  },
+  "expected": "aaba",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "abcba"
+  },
+  "expected": "aacba",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "aabaa"
+  },
+  "expected": "aabab",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "zzzzzzzzzz"
+  },
+  "expected": "azzzzzzzzz",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "abccba"
+  },
+  "expected": "aaccba",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "racecar"
+  },
+  "expected": "aacecar",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "aabbaa"
+  },
+  "expected": "aaabaa",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "z"
+  },
+  "expected": "",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "palindrome": "aaaaaaaaabaaaaaaaaa"
+  },
+  "expected": "aaaaaaaaabaaaaaaaab",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ }
+]

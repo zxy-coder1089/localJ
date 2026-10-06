@@ -1,0 +1,751 @@
+[
+ {
+  "args": {
+   "s": "jjjj",
+   "letter": "k"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "foobar",
+   "letter": "o"
+  },
+  "expected": 33
+ },
+ {
+  "args": {
+   "s": "mississippi",
+   "letter": "i"
+  },
+  "expected": 36
+ },
+ {
+  "args": {
+   "s": "python",
+   "letter": "y"
+  },
+  "expected": 16
+ },
+ {
+  "args": {
+   "s": "abcabcabc",
+   "letter": "a"
+  },
+  "expected": 33
+ },
+ {
+  "args": {
+   "s": "hello",
+   "letter": "l"
+  },
+  "expected": 40
+ },
+ {
+  "args": {
+   "s": "world",
+   "letter": "d"
+  },
+  "expected": 20
+ },
+ {
+  "args": {
+   "s": "zzzz",
+   "letter": "z"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "b",
+   "letter": "a"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "solution",
+   "letter": "o"
+  },
+  "expected": 25
+ },
+ {
+  "args": {
+   "s": "aaaaabbbbb",
+   "letter": "b"
+  },
+  "expected": 50
+ },
+ {
+  "args": {
+   "s": "a",
+   "letter": "a"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "abcdefg",
+   "letter": "h"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "zzzzzz",
+   "letter": "z"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "aabbcc",
+   "letter": "b"
+  },
+  "expected": 33
+ },
+ {
+  "args": {
+   "s": "aabbccddeeff",
+   "letter": "c"
+  },
+  "expected": 16
+ },
+ {
+  "args": {
+   "s": "abcdefg",
+   "letter": "a"
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzz",
+   "letter": "z"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "abcdefg",
+   "letter": "x"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "characterization",
+   "letter": "c"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "examplewithrepeatedletterzzzz",
+   "letter": "z"
+  },
+  "expected": 13
+ },
+ {
+  "args": {
+   "s": "qwertypoiuytrewqasdfghjklzxcvbnmasdfghjklzxcvbnm",
+   "letter": "q"
+  },
+  "expected": 4
+ },
+ {
+  "args": {
+   "s": "oneletterone",
+   "letter": "n"
+  },
+  "expected": 16
+ },
+ {
+  "args": {
+   "s": "parameter",
+   "letter": "r"
+  },
+  "expected": 22
+ },
+ {
+  "args": {
+   "s": "alphabet",
+   "letter": "p"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "determinethepercentage",
+   "letter": "e"
+  },
+  "expected": 31
+ },
+ {
+  "args": {
+   "s": "programming",
+   "letter": "m"
+  },
+  "expected": 18
+ },
+ {
+  "args": {
+   "s": "supercalifragilisticexpialidocious",
+   "letter": "i"
+  },
+  "expected": 20
+ },
+ {
+  "args": {
+   "s": "abracadabra",
+   "letter": "a"
+  },
+  "expected": 45
+ },
+ {
+  "args": {
+   "s": "development",
+   "letter": "e"
+  },
+  "expected": 27
+ },
+ {
+  "args": {
+   "s": "abcdefghij",
+   "letter": "a"
+  },
+  "expected": 10
+ },
+ {
+  "args": {
+   "s": "abcdefghijk",
+   "letter": "a"
+  },
+  "expected": 9
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "letter": "z"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "abcdefghij",
+   "letter": "j"
+  },
+  "expected": 10
+ },
+ {
+  "args": {
+   "s": "visualization",
+   "letter": "i"
+  },
+  "expected": 23
+ },
+ {
+  "args": {
+   "s": "programming",
+   "letter": "g"
+  },
+  "expected": 18
+ },
+ {
+  "args": {
+   "s": "development",
+   "letter": "d"
+  },
+  "expected": 9
+ },
+ {
+  "args": {
+   "s": "charactercounting",
+   "letter": "c"
+  },
+  "expected": 17
+ },
+ {
+  "args": {
+   "s": "percentage",
+   "letter": "e"
+  },
+  "expected": 30
+ },
+ {
+  "args": {
+   "s": "classification",
+   "letter": "f"
+  },
+  "expected": 7
+ },
+ {
+  "args": {
+   "s": "environment",
+   "letter": "n"
+  },
+  "expected": 27
+ },
+ {
+  "args": {
+   "s": "xyz",
+   "letter": "z"
+  },
+  "expected": 33
+ },
+ {
+  "args": {
+   "s": "charactercountexample",
+   "letter": "e"
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "s": "testtesttesttest",
+   "letter": "t"
+  },
+  "expected": 50
+ },
+ {
+  "args": {
+   "s": "computation",
+   "letter": "i"
+  },
+  "expected": 9
+ },
+ {
+  "args": {
+   "s": "performance",
+   "letter": "n"
+  },
+  "expected": 9
+ },
+ {
+  "args": {
+   "s": "understanding",
+   "letter": "d"
+  },
+  "expected": 15
+ },
+ {
+  "args": {
+   "s": "consistencyiskey",
+   "letter": "i"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "xyxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyzxzyzyz",
+   "letter": "y"
+  },
+  "expected": 33
+ },
+ {
+  "args": {
+   "s": "algorithm",
+   "letter": "g"
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "s": "representation",
+   "letter": "r"
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "s": "communication",
+   "letter": "m"
+  },
+  "expected": 15
+ },
+ {
+  "args": {
+   "s": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz",
+   "letter": "z"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "s": "mississippi",
+   "letter": "s"
+  },
+  "expected": 36
+ },
+ {
+  "args": {
+   "s": "thisisaverylongstringwithrandomcharacters",
+   "letter": "t"
+  },
+  "expected": 9
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "letter": "z"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "letter": "z"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "variable",
+   "letter": "b"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "pythonprogramming",
+   "letter": "p"
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "s": "xyzzxyzz",
+   "letter": "z"
+  },
+  "expected": 50
+ },
+ {
+  "args": {
+   "s": "abcdefghijklmnopqrstuvwxyz",
+   "letter": "a"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "s": "qwertyuiopasdfghjklzxcvbnm",
+   "letter": "m"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "s": "xylophone",
+   "letter": "p"
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "s": "characterization",
+   "letter": "t"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "letter": "z"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "synchronous",
+   "letter": "s"
+  },
+  "expected": 18
+ },
+ {
+  "args": {
+   "s": "congratulations",
+   "letter": "t"
+  },
+  "expected": 13
+ },
+ {
+  "args": {
+   "s": "mississippi",
+   "letter": "x"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "example",
+   "letter": "a"
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "s": "development",
+   "letter": "l"
+  },
+  "expected": 9
+ },
+ {
+  "args": {
+   "s": "averylongstringwithvariouscharacters",
+   "letter": "a"
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "s": "zyxwvutsrqponmlkjihgfedcba",
+   "letter": "z"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "s": "thequickbrownfoxjumpsoverthelazydog",
+   "letter": "e"
+  },
+  "expected": 8
+ },
+ {
+  "args": {
+   "s": "uniquecharacters",
+   "letter": "u"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "hello world",
+   "letter": "l"
+  },
+  "expected": 27
+ },
+ {
+  "args": {
+   "s": "hellotheregeneralkenobi",
+   "letter": "l"
+  },
+  "expected": 13
+ },
+ {
+  "args": {
+   "s": "asynchronous",
+   "letter": "y"
+  },
+  "expected": 8
+ },
+ {
+  "args": {
+   "s": "helloalibabacloud",
+   "letter": "a"
+  },
+  "expected": 17
+ },
+ {
+  "args": {
+   "s": "mathematics",
+   "letter": "a"
+  },
+  "expected": 18
+ },
+ {
+  "args": {
+   "s": "function",
+   "letter": "u"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "expression",
+   "letter": "s"
+  },
+  "expected": 20
+ },
+ {
+  "args": {
+   "s": "thisisaverylongstringthatshouldtestthemaximumlengthoftheinputwhichisonehundredcharacters",
+   "letter": "s"
+  },
+  "expected": 7
+ },
+ {
+  "args": {
+   "s": "lkjashdflkjhaskldjfhlasjdhflkajshdfjklsahjfdlkjahs",
+   "letter": "l"
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "s": "xyxyxyxyxyxyxyxyxyxyxyxy",
+   "letter": "x"
+  },
+  "expected": 50
+ },
+ {
+  "args": {
+   "s": "programminglanguage",
+   "letter": "g"
+  },
+  "expected": 21
+ },
+ {
+  "args": {
+   "s": "abcdefghij",
+   "letter": "m"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "percentageletter",
+   "letter": "t"
+  },
+  "expected": 18
+ },
+ {
+  "args": {
+   "s": "encyclopedia",
+   "letter": "o"
+  },
+  "expected": 8
+ },
+ {
+  "args": {
+   "s": "alphanumericcharacters123",
+   "letter": "a"
+  },
+  "expected": 16
+ },
+ {
+  "args": {
+   "s": "thisisaverylongstringindeedtoseeifitworks",
+   "letter": "s"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "alphabet",
+   "letter": "z"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "programminglanguage",
+   "letter": "a"
+  },
+  "expected": 15
+ },
+ {
+  "args": {
+   "s": "statistics",
+   "letter": "s"
+  },
+  "expected": 30
+ },
+ {
+  "args": {
+   "s": "xylophone",
+   "letter": "x"
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "s": "encyclopedia",
+   "letter": "e"
+  },
+  "expected": 16
+ },
+ {
+  "args": {
+   "s": "nolettersmatch",
+   "letter": "z"
+  },
+  "expected": 0
+ },
+ {
+  "args": {
+   "s": "elephant",
+   "letter": "l"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "character",
+   "letter": "c"
+  },
+  "expected": 22
+ },
+ {
+  "args": {
+   "s": "banana",
+   "letter": "a"
+  },
+  "expected": 50
+ },
+ {
+  "args": {
+   "s": "congratulations",
+   "letter": "o"
+  },
+  "expected": 13
+ },
+ {
+  "args": {
+   "s": "longstringwithvariouscharacters",
+   "letter": "v"
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "s": "algorithm",
+   "letter": "l"
+  },
+  "expected": 11
+ },
+ {
+  "args": {
+   "s": "abcabcabcabcabcabcabcabcabcabc",
+   "letter": "b"
+  },
+  "expected": 33
+ },
+ {
+  "args": {
+   "s": "alabama",
+   "letter": "b"
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzz",
+   "letter": "z"
+  },
+  "expected": 100
+ },
+ {
+  "args": {
+   "s": "sequence",
+   "letter": "q"
+  },
+  "expected": 12
+ },
+ {
+  "args": {
+   "s": "banana",
+   "letter": "n"
+  },
+  "expected": 33
+ }
+]

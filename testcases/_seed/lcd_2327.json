@@ -1,0 +1,770 @@
+[
+ {
+  "args": {
+   "n": 8,
+   "delay": 3,
+   "forget": 6
+  },
+  "expected": 6
+ },
+ {
+  "args": {
+   "n": 500,
+   "delay": 100,
+   "forget": 400
+  },
+  "expected": 5820125
+ },
+ {
+  "args": {
+   "n": 4,
+   "delay": 1,
+   "forget": 3
+  },
+  "expected": 6
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 5,
+   "forget": 10
+  },
+  "expected": 743819361
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 1,
+   "forget": 999
+  },
+  "expected": 344211603
+ },
+ {
+  "args": {
+   "n": 10,
+   "delay": 2,
+   "forget": 5
+  },
+  "expected": 30
+ },
+ {
+  "args": {
+   "n": 10,
+   "delay": 3,
+   "forget": 5
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "n": 15,
+   "delay": 4,
+   "forget": 7
+  },
+  "expected": 19
+ },
+ {
+  "args": {
+   "n": 6,
+   "delay": 2,
+   "forget": 4
+  },
+  "expected": 5
+ },
+ {
+  "args": {
+   "n": 5,
+   "delay": 1,
+   "forget": 4
+  },
+  "expected": 14
+ },
+ {
+  "args": {
+   "n": 7,
+   "delay": 2,
+   "forget": 3
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "n": 100,
+   "delay": 10,
+   "forget": 50
+  },
+  "expected": 22517820
+ },
+ {
+  "args": {
+   "n": 200,
+   "delay": 50,
+   "forget": 150
+  },
+  "expected": 27250
+ },
+ {
+  "args": {
+   "n": 900,
+   "delay": 300,
+   "forget": 650
+  },
+  "expected": 45500
+ },
+ {
+  "args": {
+   "n": 550,
+   "delay": 150,
+   "forget": 450
+  },
+  "expected": 203375
+ },
+ {
+  "args": {
+   "n": 950,
+   "delay": 400,
+   "forget": 700
+  },
+  "expected": 11625
+ },
+ {
+  "args": {
+   "n": 800,
+   "delay": 150,
+   "forget": 600
+  },
+  "expected": 79177860
+ },
+ {
+  "args": {
+   "n": 900,
+   "delay": 150,
+   "forget": 300
+  },
+  "expected": 935294905
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 1,
+   "forget": 10
+  },
+  "expected": 694661098
+ },
+ {
+  "args": {
+   "n": 700,
+   "delay": 110,
+   "forget": 550
+  },
+  "expected": 887595495
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 250,
+   "forget": 550
+  },
+  "expected": 5350
+ },
+ {
+  "args": {
+   "n": 500,
+   "delay": 100,
+   "forget": 200
+  },
+  "expected": 5264525
+ },
+ {
+  "args": {
+   "n": 200,
+   "delay": 2,
+   "forget": 199
+  },
+  "expected": 349361643
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 1,
+   "forget": 500
+  },
+  "expected": 28219034
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 1,
+   "forget": 2
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "n": 750,
+   "delay": 250,
+   "forget": 500
+  },
+  "expected": 31625
+ },
+ {
+  "args": {
+   "n": 999,
+   "delay": 50,
+   "forget": 400
+  },
+  "expected": 112339611
+ },
+ {
+  "args": {
+   "n": 950,
+   "delay": 300,
+   "forget": 600
+  },
+  "expected": 81225
+ },
+ {
+  "args": {
+   "n": 750,
+   "delay": 200,
+   "forget": 600
+  },
+  "expected": 635625
+ },
+ {
+  "args": {
+   "n": 900,
+   "delay": 200,
+   "forget": 500
+  },
+  "expected": 9051525
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 125,
+   "forget": 500
+  },
+  "expected": 6406900
+ },
+ {
+  "args": {
+   "n": 800,
+   "delay": 200,
+   "forget": 300
+  },
+  "expected": 843250
+ },
+ {
+  "args": {
+   "n": 550,
+   "delay": 110,
+   "forget": 440
+  },
+  "expected": 8292625
+ },
+ {
+  "args": {
+   "n": 700,
+   "delay": 150,
+   "forget": 450
+  },
+  "expected": 7127075
+ },
+ {
+  "args": {
+   "n": 500,
+   "delay": 5,
+   "forget": 100
+  },
+  "expected": 121345145
+ },
+ {
+  "args": {
+   "n": 750,
+   "delay": 120,
+   "forget": 450
+  },
+  "expected": 913950185
+ },
+ {
+  "args": {
+   "n": 300,
+   "delay": 60,
+   "forget": 280
+  },
+  "expected": 907415
+ },
+ {
+  "args": {
+   "n": 500,
+   "delay": 150,
+   "forget": 400
+  },
+  "expected": 42450
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 50,
+   "forget": 550
+  },
+  "expected": 979826832
+ },
+ {
+  "args": {
+   "n": 750,
+   "delay": 125,
+   "forget": 550
+  },
+  "expected": 450909175
+ },
+ {
+  "args": {
+   "n": 550,
+   "delay": 70,
+   "forget": 400
+  },
+  "expected": 326052608
+ },
+ {
+  "args": {
+   "n": 800,
+   "delay": 400,
+   "forget": 750
+  },
+  "expected": 350
+ },
+ {
+  "args": {
+   "n": 120,
+   "delay": 20,
+   "forget": 100
+  },
+  "expected": 207054
+ },
+ {
+  "args": {
+   "n": 400,
+   "delay": 30,
+   "forget": 150
+  },
+  "expected": 689207212
+ },
+ {
+  "args": {
+   "n": 800,
+   "delay": 100,
+   "forget": 600
+  },
+  "expected": 153808266
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 200,
+   "forget": 300
+  },
+  "expected": 10000
+ },
+ {
+  "args": {
+   "n": 900,
+   "delay": 300,
+   "forget": 600
+  },
+  "expected": 45450
+ },
+ {
+  "args": {
+   "n": 950,
+   "delay": 150,
+   "forget": 850
+  },
+  "expected": 488545869
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 250,
+   "forget": 400
+  },
+  "expected": 5200
+ },
+ {
+  "args": {
+   "n": 650,
+   "delay": 130,
+   "forget": 520
+  },
+  "expected": 15497300
+ },
+ {
+  "args": {
+   "n": 700,
+   "delay": 350,
+   "forget": 560
+  },
+  "expected": 210
+ },
+ {
+  "args": {
+   "n": 950,
+   "delay": 140,
+   "forget": 650
+  },
+  "expected": 285835661
+ },
+ {
+  "args": {
+   "n": 850,
+   "delay": 300,
+   "forget": 500
+  },
+  "expected": 28975
+ },
+ {
+  "args": {
+   "n": 650,
+   "delay": 90,
+   "forget": 500
+  },
+  "expected": 926898505
+ },
+ {
+  "args": {
+   "n": 550,
+   "delay": 250,
+   "forget": 450
+  },
+  "expected": 1475
+ },
+ {
+  "args": {
+   "n": 800,
+   "delay": 200,
+   "forget": 500
+  },
+  "expected": 1423700
+ },
+ {
+  "args": {
+   "n": 750,
+   "delay": 250,
+   "forget": 550
+  },
+  "expected": 31675
+ },
+ {
+  "args": {
+   "n": 550,
+   "delay": 80,
+   "forget": 450
+  },
+  "expected": 2109288
+ },
+ {
+  "args": {
+   "n": 500,
+   "delay": 200,
+   "forget": 400
+  },
+  "expected": 5250
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 50,
+   "forget": 900
+  },
+  "expected": 770071855
+ },
+ {
+  "args": {
+   "n": 750,
+   "delay": 120,
+   "forget": 500
+  },
+  "expected": 914080410
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 150,
+   "forget": 450
+  },
+  "expected": 619250
+ },
+ {
+  "args": {
+   "n": 999,
+   "delay": 300,
+   "forget": 750
+  },
+  "expected": 246900
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 50,
+   "forget": 950
+  },
+  "expected": 770074505
+ },
+ {
+  "args": {
+   "n": 950,
+   "delay": 190,
+   "forget": 760
+  },
+  "expected": 65412725
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 10,
+   "forget": 500
+  },
+  "expected": 104566774
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 120,
+   "forget": 480
+  },
+  "expected": 11476850
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 400,
+   "forget": 700
+  },
+  "expected": 20400
+ },
+ {
+  "args": {
+   "n": 900,
+   "delay": 100,
+   "forget": 800
+  },
+  "expected": 892948851
+ },
+ {
+  "args": {
+   "n": 500,
+   "delay": 50,
+   "forget": 450
+  },
+  "expected": 344465040
+ },
+ {
+  "args": {
+   "n": 200,
+   "delay": 40,
+   "forget": 150
+  },
+  "expected": 219220
+ },
+ {
+  "args": {
+   "n": 300,
+   "delay": 50,
+   "forget": 250
+  },
+  "expected": 8177885
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 500,
+   "forget": 900
+  },
+  "expected": 400
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 100,
+   "forget": 500
+  },
+  "expected": 165273270
+ },
+ {
+  "args": {
+   "n": 750,
+   "delay": 200,
+   "forget": 500
+  },
+  "expected": 632925
+ },
+ {
+  "args": {
+   "n": 850,
+   "delay": 130,
+   "forget": 550
+  },
+  "expected": 523316449
+ },
+ {
+  "args": {
+   "n": 450,
+   "delay": 90,
+   "forget": 360
+  },
+  "expected": 3944850
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 150,
+   "forget": 700
+  },
+  "expected": 188312873
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 999,
+   "forget": 1000
+  },
+  "expected": 2
+ },
+ {
+  "args": {
+   "n": 400,
+   "delay": 10,
+   "forget": 350
+  },
+  "expected": 610381426
+ },
+ {
+  "args": {
+   "n": 800,
+   "delay": 150,
+   "forget": 350
+  },
+  "expected": 77362035
+ },
+ {
+  "args": {
+   "n": 700,
+   "delay": 190,
+   "forget": 560
+  },
+  "expected": 426390
+ },
+ {
+  "args": {
+   "n": 550,
+   "delay": 220,
+   "forget": 330
+  },
+  "expected": 6215
+ },
+ {
+  "args": {
+   "n": 900,
+   "delay": 250,
+   "forget": 600
+  },
+  "expected": 651750
+ },
+ {
+  "args": {
+   "n": 700,
+   "delay": 70,
+   "forget": 630
+  },
+  "expected": 66046770
+ },
+ {
+  "args": {
+   "n": 950,
+   "delay": 400,
+   "forget": 850
+  },
+  "expected": 11775
+ },
+ {
+  "args": {
+   "n": 750,
+   "delay": 150,
+   "forget": 600
+  },
+  "expected": 26594875
+ },
+ {
+  "args": {
+   "n": 400,
+   "delay": 100,
+   "forget": 350
+  },
+  "expected": 192050
+ },
+ {
+  "args": {
+   "n": 300,
+   "delay": 10,
+   "forget": 299
+  },
+  "expected": 236977941
+ },
+ {
+  "args": {
+   "n": 800,
+   "delay": 200,
+   "forget": 600
+  },
+  "expected": 1434000
+ },
+ {
+  "args": {
+   "n": 900,
+   "delay": 200,
+   "forget": 700
+  },
+  "expected": 9092125
+ },
+ {
+  "args": {
+   "n": 700,
+   "delay": 100,
+   "forget": 500
+  },
+  "expected": 766847687
+ },
+ {
+  "args": {
+   "n": 650,
+   "delay": 175,
+   "forget": 525
+  },
+  "expected": 378875
+ },
+ {
+  "args": {
+   "n": 600,
+   "delay": 80,
+   "forget": 400
+  },
+  "expected": 816019201
+ },
+ {
+  "args": {
+   "n": 1000,
+   "delay": 500,
+   "forget": 999
+  },
+  "expected": 499
+ },
+ {
+  "args": {
+   "n": 300,
+   "delay": 100,
+   "forget": 200
+  },
+  "expected": 5150
+ }
+]

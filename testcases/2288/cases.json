@@ -1,0 +1,194 @@
+[
+ {
+  "args": {
+   "sentence": "there are $1 $2 and 5$ candies in the shop",
+   "discount": 50
+  },
+  "expected": "there are $0.50 $1.00 and 5$ candies in the shop",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "1 2 $3 4 $5 $6 7 8$ $9 $10$",
+   "discount": 100
+  },
+  "expected": "1 2 $0.00 4 $0.00 $0.00 7 8$ $0.00 $10$",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "$0",
+   "discount": 0
+  },
+  "expected": "$0.00",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "$1",
+   "discount": 0
+  },
+  "expected": "$1.00",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "$1",
+   "discount": 100
+  },
+  "expected": "$0.00",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "a",
+   "discount": 0
+  },
+  "expected": "a",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "a b c",
+   "discount": 100
+  },
+  "expected": "a b c",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "$1234567890",
+   "discount": 50
+  },
+  "expected": "$617283945.00",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "word $1234567890 word",
+   "discount": 1
+  },
+  "expected": "word $1222222211.10 word",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "$1 $2 $3 $4 $5 $6 $7 $8 $9 $10",
+   "discount": 33
+  },
+  "expected": "$0.67 $1.34 $2.01 $2.68 $3.35 $4.02 $4.69 $5.36 $6.03 $6.70",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "price is $9999999999",
+   "discount": 99
+  },
+  "expected": "price is $99999999.99",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "sentence": "$1$ $2 $3$",
+   "discount": 25
+  },
+  "expected": "$1$ $1.50 $3$",
+  "votes": [
+   "python3",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ }
+]

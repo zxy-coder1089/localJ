@@ -1,0 +1,74 @@
+[
+ {
+  "args": {
+   "num": 6
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 9
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 66
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 69
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 96
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 99
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 666
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 999
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 6699
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 9966
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 9696
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "num": 9999
+  },
+  "expected": null
+ }
+]

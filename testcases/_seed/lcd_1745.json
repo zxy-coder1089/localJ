@@ -1,0 +1,992 @@
+[
+ {
+  "args": {
+   "s": "abcba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abcdcba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabbaa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aaaaa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abacdfgdcaba"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbbaa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "noonnoon"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aaa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabb"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecar"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "noon"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "deeee"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abc"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abcbdd"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abcd"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbcc"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "madamimadam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabaacaab"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "bcbddxy"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbccddeeeffgghhii"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbccddeeefffggghhhiiii"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "kayakmadamracecar"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "levelracecar"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "civicnooncivicnoon"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aaaaaabbaaaaa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "madamnoonmadamnoonmadam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotordetartratedrotor"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "tattarrattatmadamracecar"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abcabcabc"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "rotorlevelrotor"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "deifiedcivicdeified"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorrefer"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "madamadam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aaaabbbbcccc"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "levellevellevellevellevellevel"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "deifieddeifieddeified"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "xyzzyxabcba"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "tacocatdeified"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "leveloneone"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbccddeeefffggghhhhiiiiijjjjkkkkllllmmmmnnnnoooo"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "levelmadamrotor"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abccbaabccba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abcdmadamracecar"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "levellevellevellevel"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "repaperdeified"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "noonnoonnoonnoon"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarlevel"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "revilerleveldeified"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbaabbaa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "deifieddeifieddeifieddeifieddeified"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "kayakracecarkayak"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abbbcbbaabbcbba"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "levelrotorabcddcba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabbccddeeeffgghhiiiii"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "leveldeifiedlevel"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "noonnoonnoonnoonnoonnoon"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abacabaabacabaabacabaabacaba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorreferrotorrefer"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abccbaabccbaabccba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abacdfgdcabaaa"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbaccd"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbccddeeefffggghhhiiiiijjjjkkkkllllmmmmnnnnooooppppqqqrrrssstttuuuuvvvwwwxxxxyyyyzzzz"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "madammadammadam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarracecarracecar"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "madammadam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aibohphobiamadamaibohphobia"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarbanana"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abaabbab"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarabacaba"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abcdeedcba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabbccddeeeeddcbaabbccdd"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "deeeeefeee"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorleveldeifiedleveldeifiedrotor"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbccddeeeeedddccbbaa"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abccbaabccbaabccbaabccbaabccbaabccbaabccbaabccba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "deifiedcivic"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abcbaabcbabcba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "civicracecar"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "wasitacaroracatisaw"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorcentralpalindromerotor"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abcdcbaabdcbaabcdcba"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aibohphobia"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "leveldeifiedcivic"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "referredder"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "level"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabbccdd"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "rotorleveltwol"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "levellevellevel"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorpusher"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abccbaabc"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "referreferrefer"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "xyzyzyxyz"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "madamrotorlevel"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "madam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "mammadmam"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "ababababababa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarlevelmadam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abababab"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "civiccivicciviccivicciviccivic"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "wasitacaroracitisawreferredder"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "xxyyxyyxxyyxyyxxyyxyy"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abababa"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarracecarracecarracecarracecar"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "referredderreferredderreferredder"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "levelonevenflow"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "referreferreferreferreferrefer"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "deifiedrotor"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abcbaababcbcabcba"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "banana"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "levelonevenone"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "rotorrotorrotorrotorrotor"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabbccddeeffgg"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "detartrated"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abbcbba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabbabba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarannakayak"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "amanaplanacanalpanama"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "refermadamrefermadam"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "racecarleveldadlevel"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abbaeaeabba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarracecar"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorreferredder"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "noonnoonnoon"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "levelrefercivic"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "deified"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abbaabbaabba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "levelmadamatadammadam"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abcdedcba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotormadamrotor"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorrotorrotor"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "xyxzyxyxzyx"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "rotorresistor"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "xylophonelevel"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "deifiedrotordeified"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "racecarrotorrotorcarcerac"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "abccbaabcba"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "noonnoonnoonnoonnoonnoonnoonnoonnoonnoonnoonnoonnoon"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abcddcba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "civic"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotor"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "civicnoon"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "madamatadammadam"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "repaperrepaperrepaper"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorracecarracecar"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "civicciviccivic"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorabanana"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "aabbccddeeefff"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "referdeifiedrefer"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotorotator"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "aabbccddeeffgghh"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "leveltwol"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "rotorresistorresistor"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "levelracecarlevel"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "rotordetartratedleveldeifiedrotor"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "madammadammadammadammadam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "deifiedrotorlevel"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "refercivicrefer"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "abccbaabccbaabccbaabccbaabccba"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "leveldeified"
+  },
+  "expected": false
+ },
+ {
+  "args": {
+   "s": "rotorlevelmadam"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "neveroddoreven"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "redividerleveldeified"
+  },
+  "expected": true
+ },
+ {
+  "args": {
+   "s": "refer"
+  },
+  "expected": true
+ }
+]

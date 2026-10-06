@@ -1,0 +1,162 @@
+[
+ {
+  "args": {
+   "prizePositions": [
+    1
+   ],
+   "k": 0
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1
+   ],
+   "k": 1000000000
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "k": 0
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "k": 0
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "k": 1000000000
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ],
+   "k": 2
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6
+   ],
+   "k": 1
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1000000000
+   ],
+   "k": 0
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    1000000000
+   ],
+   "k": 1000000000
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "k": 3
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "k": 0
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "prizePositions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    1000000000
+   ],
+   "k": 4
+  },
+  "expected": null
+ }
+]

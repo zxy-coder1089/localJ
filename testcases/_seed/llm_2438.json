@@ -1,0 +1,186 @@
+[
+ {
+  "args": {
+   "n": 1,
+   "queries": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 2,
+   "queries": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 3,
+   "queries": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 4,
+   "queries": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 5,
+   "queries": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 6,
+   "queries": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 7,
+   "queries": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 8,
+   "queries": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 15,
+   "queries": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 16,
+   "queries": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 1000000000,
+   "queries": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "n": 536870912,
+   "queries": [
+    [
+     0,
+     29
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     29,
+     29
+    ]
+   ]
+  },
+  "expected": null
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "args": {
+   "time": [
+    1,
+    2,
+    3
+   ],
+   "totalTrips": 5
+  },
+  "expected": 3
+ },
+ {
+  "args": {
+   "time": [
+    2
+   ],
+   "totalTrips": 1
+  },
+  "expected": 2
+ }
+]

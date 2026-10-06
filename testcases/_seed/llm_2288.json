@@ -1,0 +1,86 @@
+[
+ {
+  "args": {
+   "sentence": "there are $1 $2 and 5$ candies in the shop",
+   "discount": 50
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "1 2 $3 4 $5 $6 7 8$ $9 $10$",
+   "discount": 100
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "$0",
+   "discount": 0
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "$1",
+   "discount": 0
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "$1",
+   "discount": 100
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "a",
+   "discount": 0
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "a b c",
+   "discount": 100
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "$1234567890",
+   "discount": 50
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "word $1234567890 word",
+   "discount": 1
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "$1 $2 $3 $4 $5 $6 $7 $8 $9 $10",
+   "discount": 33
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "price is $9999999999",
+   "discount": 99
+  },
+  "expected": null
+ },
+ {
+  "args": {
+   "sentence": "$1$ $2 $3$",
+   "discount": 25
+  },
+  "expected": null
+ }
+]

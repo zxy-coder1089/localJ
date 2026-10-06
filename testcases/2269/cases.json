@@ -1,0 +1,223 @@
+[
+ {
+  "args": {
+   "num": 100000,
+   "k": 2
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 240,
+   "k": 2
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 1111,
+   "k": 2
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 430043,
+   "k": 2
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 99999,
+   "k": 5
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 123456,
+   "k": 3
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 987654,
+   "k": 1
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 1111,
+   "k": 1
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 987654321,
+   "k": 4
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 999999999,
+   "k": 9
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 111222333,
+   "k": 5
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 100100100,
+   "k": 4
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 111111111,
+   "k": 1
+  },
+  "expected": 9,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 7777777,
+   "k": 7
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 12301230,
+   "k": 4
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 1000000000,
+   "k": 9
+  },
+  "expected": 1,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ },
+ {
+  "args": {
+   "num": 333333333,
+   "k": 4
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "javascript"
+  ]
+ }
+]
