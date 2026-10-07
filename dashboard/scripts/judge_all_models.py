@@ -123,6 +123,9 @@ def main() -> None:
     ap.add_argument("--max_workers", type=int, default=2)
     ap.add_argument("--run_timeout_s", type=int, default=5)
     ap.add_argument("--limit", type=int, default=0, help="每个模型最多判多少槽位（抽样计时用）")
+    ap.add_argument("--langs", default="", help="逗号分隔的语言键，只判这些（如 c,cpp）")
+    ap.add_argument("--force", action="store_true",
+                    help="已有结果也重判（编译器/语料口径变了时必须加）")
     ap.add_argument("--no_asan", action="store_true")
     args = ap.parse_args()
 
@@ -167,6 +170,10 @@ def main() -> None:
         code_dir = OUT_ROOT / model / "codes"
         out_dir = OUT_ROOT / model / "results"
         files = sorted(code_dir.glob("*.txt"))
+        if args.langs:
+            want = {x.strip() for x in args.langs.split(",") if x.strip()}
+            files = [f for f in files if parse_code_filename(f.name)
+                     and parse_code_filename(f.name)["lang"] in want]
         if args.limit:
             files = files[:args.limit]
         todo = []
@@ -175,7 +182,8 @@ def main() -> None:
             if not meta:
                 continue
             rp = result_path(out_dir, meta, meta["task"])
-            if not rp.exists():                 # 断点续跑
+            # --force：口径变了（如编译器标志）时旧结果全部作废
+            if args.force or not rp.exists():
                 todo.append((f, meta, rp))
         print(f"\n[{mi}/{len(models)}] {model}: 代码 {n_code} 个，"
               f"本次待判 {len(todo)} 个（已完成 {len(files) - len(todo)}）")
@@ -184,11 +192,22 @@ def main() -> None:
 
         t0 = time.time()
         done = 0
+        retried = 0
 
         def work(t):
+            """判一个槽位。Compile Error 会被重试一次——
+            实测批量运行里有瞬时 CE（主机内存压力下编译器被 OOM 杀死），
+            抽查 6 个重判后全部变成 Accepted。不重试就会写出假结果。"""
+            nonlocal retried
             f, meta, rp = t
-            out = judge_one(f, meta["task"], args.max_cases, "docker",
-                            args.run_timeout_s)
+            out = None
+            for attempt in (1, 2):
+                out = judge_one(f, meta["task"], args.max_cases, "docker",
+                                args.run_timeout_s)
+                if out["ac_status"] != "Compile Error" or attempt == 2:
+                    break
+                retried += 1
+                time.sleep(1.0)
             m = out.pop("_meta")
             rp.parent.mkdir(parents=True, exist_ok=True)
             rp.write_text(json.dumps(out, ensure_ascii=False, indent=1),
@@ -213,9 +232,12 @@ def main() -> None:
         (OUT_ROOT / model / "judge_meta.json").write_text(json.dumps({
             "model": model, "task": "gen", "attempt": args.attempt,
             "max_cases": args.max_cases, "run_timeout_s": args.run_timeout_s,
-            "judged": done, "finished_at": datetime.now().isoformat(timespec="seconds"),
+            "judged": done, "ce_retried": retried, "langs": args.langs or "all",
+            "forged": bool(args.force),
+            "finished_at": datetime.now().isoformat(timespec="seconds"),
         }, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"  {model} 完成 {done} 个，用时 {(time.time()-t0)/60:.1f} min")
+        print(f"  {model} 完成 {done} 个（CE 重试 {retried} 次），"
+              f"用时 {(time.time()-t0)/60:.1f} min")
 
     print(f"\n全部结束，总用时 {(time.time()-grand)/60:.1f} min")
     print(f"结果在 {OUT_ROOT}")
