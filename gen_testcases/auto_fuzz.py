@@ -39,6 +39,7 @@ from local.gen_testcases.differential import python_outputs  # noqa: E402
 from local.harness.render import extract_plain_entry, render_plain_driver  # noqa: E402
 from local.harness.typespec import (DesignSig, Int, ListT, Str,  # noqa: E402
                                     parse_python_snippet)
+from local.gen_testcases.shrink import shrink_case  # noqa: E402
 from local.judge import judge_one  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
@@ -215,6 +216,67 @@ def gen_args(qid: int, sig, rules: dict, r: random.Random, mode: str) -> dict:
     return out
 
 
+def violates_constraints(qid: int, case: dict, rules: dict | None = None) -> str | None:
+    """检查用例是否违反题面约束，违反则返回原因字符串。
+
+    **收缩必须过这一关。** 随机生成时长度天然在范围内，但 shrink 会一路砍到
+    最小——例如 q2270 的 `2 <= nums.length`，收缩出的 `nums=[6]` 长度是 1，
+    这种用例会让"假设 n≥2"的正确解被判错，等于自己制造 A 项里修过的那类污染。
+    """
+    rules = rules if rules is not None else parse_rules(qid)
+    for p in _sig_params(qid):
+        if p.name not in case["args"]:
+            continue
+        v = case["args"][p.name]
+        rl = rules.get(p.name, {})
+        mn, mx = rl.get("min_len"), rl.get("max_len")
+        if mn is None and mx is None:
+            continue
+        if isinstance(v, list):
+            if mn is not None and len(v) < mn:
+                return f"{p.name}.length={len(v)} < {mn}"
+            if mx is not None and len(v) > mx:
+                return f"{p.name}.length={len(v)} > {mx}"
+            lo, hi = rl.get("min_v"), rl.get("max_v")
+            if lo is not None or hi is not None:
+                flat = []
+                for x in v:
+                    flat.extend(x if isinstance(x, list) else [x])
+                for x in flat:
+                    if isinstance(x, int):
+                        if lo is not None and x < lo:
+                            return f"{p.name}[i]={x} < {lo}"
+                        if hi is not None and x > hi:
+                            return f"{p.name}[i]={x} > {hi}"
+        elif isinstance(v, str):
+            if mn is not None and len(v) < mn:
+                return f"{p.name}.length={len(v)} < {mn}"
+            if mx is not None and len(v) > mx:
+                return f"{p.name}.length={len(v)} > {mx}"
+        elif isinstance(v, int):
+            # 标量：只在题面明确给了该参数的界时才查
+            if p.name in rules:
+                lo, hi = rl.get("min_v"), rl.get("max_v")
+                if lo is not None and v < lo:
+                    return f"{p.name}={v} < {lo}"
+                if hi is not None and v > hi:
+                    return f"{p.name}={v} > {hi}"
+    return None
+
+
+_SIG_CACHE: dict[int, list] = {}
+
+
+def _sig_params(qid: int):
+    if qid not in _SIG_CACHE:
+        try:
+            sig = parse_python_snippet(load_snippet(qid, "python3"))
+            _SIG_CACHE[qid] = list(getattr(sig, "params", ()))
+        except Exception:  # noqa: BLE001
+            _SIG_CACHE[qid] = []
+    return _SIG_CACHE[qid]
+
+
 # ---------------------------------------------------------------- 主流程
 
 def audit_false_ac(min_slots: int = 1) -> list[tuple[int, int]]:
@@ -253,6 +315,9 @@ def main() -> None:
                     choices=["small", "boundary", "large"])
     ap.add_argument("--seed", type=int, default=20261006)
     ap.add_argument("--max_hits", type=int, default=3)
+    ap.add_argument("--shrink", action="store_true",
+                    help="把找到的用例收敛到最小后再报告（推荐）")
+    ap.add_argument("--shrink_workers", type=int, default=4)
     args = ap.parse_args()
 
     if args.from_audit:
@@ -265,6 +330,7 @@ def main() -> None:
 
     rng = random.Random(args.seed)
     total_hits = 0
+    found_cases: dict[int, list] = {}
     summary = []
     for qid, nslot in todo:
         try:
@@ -317,10 +383,37 @@ def main() -> None:
         if hits:
             total_hits += len(hits)
             print(f"q{qid} {tag}: **找到 {len(hits)} 个分歧**")
-            for h in hits[:2]:
-                print(f"    {h['model']}/{h['lang']} #{h['idx']} -> {h['status']}")
+            # 收缩：判据是「追加进现有语料后模型是否仍失败」，见 shrink.py 的说明。
+            # 收缩同时会**验证**该候选在语料上下文里确实成立，不成立的会被丢掉。
+            if args.shrink:
+                corpus = []
+                cp = REPO / "local" / "testcases" / str(qid) / "cases.json"
+                if cp.exists():
+                    corpus = json.loads(cp.read_text(encoding="utf-8"))
+                keep = []
+                for h in hits:
+                    cf = (ALL_MODELS / h["model"] / "codes" /
+                          f"{qid}_{KEY_TO_LABEL[h['lang']]}_1.txt")
+                    if not cf.exists():
+                        continue
+                    s = shrink_case(qid, {"args": h["args"]}, cf, h["lang"],
+                                    corpus, workers=args.shrink_workers,
+                                    valid=lambda c: violates_constraints(qid, c) is None)
+                    if s is None:
+                        print(f"    {h['model']}/{h['lang']}: 在语料上下文里不成立，丢弃")
+                        continue
+                    s["_model"], s["_lang"] = h["model"], h["lang"]
+                    keep.append(s)
+                hits = keep
+                if not hits:
+                    print(f"q{qid} {tag}: 收缩后没有有效用例")
+                    continue
+            for h in hits[:3]:
+                print(f"    {h.get('_model', h.get('model'))}/"
+                      f"{h.get('_lang', h.get('lang'))} -> {h.get('status', '')}")
                 print(f"      args     = {json.dumps(h['args'], ensure_ascii=False)[:130]}")
-                print(f"      参考期望 = {json.dumps(h['expected'], ensure_ascii=False)[:90]}")
+                print(f"      期望     = {json.dumps(h.get('expected'), ensure_ascii=False)[:70]}")
+            found_cases[qid] = hits
             summary.append((qid, nslot, len(hits)))
         else:
             print(f"q{qid} {tag}: 未发现分歧")
@@ -328,6 +421,18 @@ def main() -> None:
     print(f"\n=== 小结：{total_hits} 个分歧，涉及 {len(summary)} 题 ===")
     for qid, nslot, nh in summary:
         print(f"  q{qid:<6} 原 {nslot:>3} 个槽位 -> 找到 {nh} 个分歧用例")
+
+    # 把（收缩后的）用例落盘，供后续入库
+    out = REPO / "local" / "results" / "auto_fuzz_cases.json"
+    if args.shrink and found_cases:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(
+            {str(q): [{"args": h["args"], "expected": h.get("expected"),
+                       "model": h.get("_model"), "lang": h.get("_lang")}
+                      for h in hs] for q, hs in found_cases.items()},
+            ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"\n收缩后的用例已写入 {out}")
+        print("入库：python -m local.gen_testcases.apply_found --file <上面这个文件>")
 
 
 if __name__ == "__main__":
