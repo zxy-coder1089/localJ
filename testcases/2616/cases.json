@@ -301021,5 +301021,22 @@
    "rust",
    "csharp"
   ]
+ },
+ {
+  "args": {
+   "nums": [
+    0
+   ],
+   "p": 10
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

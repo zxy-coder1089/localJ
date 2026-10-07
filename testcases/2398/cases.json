@@ -1074,5 +1074,25 @@
    "golang",
    "rust"
   ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    3
+   ],
+   "runningCosts": [
+    12
+   ],
+   "budget": 8
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

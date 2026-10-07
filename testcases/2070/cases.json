@@ -1728,5 +1728,60 @@
    "golang",
    "rust"
   ]
+ },
+ {
+  "args": {
+   "items": [
+    [
+     4,
+     3,
+     6,
+     8,
+     5,
+     9
+    ]
+   ],
+   "queries": [
+    7
+   ]
+  },
+  "expected": [
+   3
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "items": [
+    [
+     0,
+     0,
+     4,
+     1,
+     10
+    ]
+   ],
+   "queries": [
+    6
+   ]
+  },
+  "expected": [
+   0
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

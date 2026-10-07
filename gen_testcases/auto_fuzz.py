@@ -56,6 +56,9 @@ _RE_LEN1 = re.compile(rf"(\w+)\.length\s*<=\s*({_NUM})")
 _RE_ELEM = re.compile(rf"({_NUM})\s*<=\s*(\w+)\[[^\]]*\](?:\[[^\]]*\])?\s*<=\s*({_NUM})")
 _RE_SCALAR = re.compile(rf"({_NUM})\s*<=\s*(\w+)\s*<=\s*({_NUM})")
 _RE_ALIAS = re.compile(rf"(\w+)\.length\s*==\s*(\w+)")
+# 嵌套行长度：`ranges[i].length == 2`。漏了它，shrink 会砍出 [[0,6,0]]
+# 这种 3 元素行，而题面要求每行恰好 2 个。
+_RE_ROWLEN = re.compile(rf"(\w+)\[i\]\.length\s*(==|<=|>=|<|>)\s*({_NUM})")
 
 
 def _exp(n: int) -> int:
@@ -114,6 +117,9 @@ def parse_rules(qid: int) -> dict:
         r.setdefault("max_v", b)
     for m in _RE_ALIAS.finditer(block):
         rules.setdefault(m.group(2), {})["len_from"] = m.group(1)
+    for m in _RE_ROWLEN.finditer(block):
+        rules.setdefault(m.group(1), {})["row_op"] = m.group(2)
+        rules[m.group(1)]["row_len"] = _exp(int(m.group(3)))
 
     for pat, cs in CHARSETS:
         if pat.search(text):
@@ -248,6 +254,20 @@ def violates_constraints(qid: int, case: dict, rules: dict | None = None) -> str
                             return f"{p.name}[i]={x} < {lo}"
                         if hi is not None and x > hi:
                             return f"{p.name}[i]={x} > {hi}"
+            # 嵌套行的长度约束（如 ranges[i].length == 2）
+            op, want = rl.get("row_op"), rl.get("row_len")
+            if op and want is not None:
+                for row in v:
+                    if not isinstance(row, list):
+                        continue
+                    n = len(row)
+                    bad = ((op == "==" and n != want) or
+                           (op == "<=" and n > want) or
+                           (op == ">=" and n < want) or
+                           (op == "<" and n >= want) or
+                           (op == ">" and n <= want))
+                    if bad:
+                        return f"{p.name}[i].length={n} {op} {want} 不成立"
         elif isinstance(v, str):
             if mn is not None and len(v) < mn:
                 return f"{p.name}.length={len(v)} < {mn}"

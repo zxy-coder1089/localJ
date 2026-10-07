@@ -600626,5 +600626,22 @@
    "rust",
    "csharp"
   ]
+ },
+ {
+  "args": {
+   "word": "4",
+   "m": 7
+  },
+  "expected": [
+   0
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

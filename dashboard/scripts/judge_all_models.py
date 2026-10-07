@@ -126,6 +126,8 @@ def main() -> None:
     ap.add_argument("--langs", default="", help="逗号分隔的语言键，只判这些（如 c,cpp）")
     ap.add_argument("--force", action="store_true",
                     help="已有结果也重判（编译器/语料口径变了时必须加）")
+    ap.add_argument("--qids", default="",
+                    help="只重判这些题（逗号分隔）；语料改动后只需重判受影响的题")
     ap.add_argument("--no_asan", action="store_true")
     args = ap.parse_args()
 
@@ -170,6 +172,10 @@ def main() -> None:
         code_dir = OUT_ROOT / model / "codes"
         out_dir = OUT_ROOT / model / "results"
         files = sorted(code_dir.glob("*.txt"))
+        if args.qids:
+            want_q = {int(x) for x in args.qids.split(",") if x.strip().isdigit()}
+            files = [f for f in files
+                     if (parse_code_filename(f.name) or {}).get("qid") in want_q]
         if args.langs:
             want = {x.strip() for x in args.langs.split(",") if x.strip()}
             files = [f for f in files if parse_code_filename(f.name)

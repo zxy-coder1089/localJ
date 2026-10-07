@@ -981,5 +981,25 @@
    "golang",
    "rust"
   ]
+ },
+ {
+  "args": {
+   "buses": [
+    8
+   ],
+   "passengers": [
+    0
+   ],
+   "capacity": 6
+  },
+  "expected": 8,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

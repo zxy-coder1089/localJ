@@ -600795,5 +600795,41 @@
    "rust",
    "csharp"
   ]
+ },
+ {
+  "args": {
+   "differences": [
+    -9
+   ],
+   "lower": 8,
+   "upper": 1
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "differences": [
+    -7
+   ],
+   "lower": 12,
+   "upper": 8
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

@@ -574,5 +574,33 @@
    "rust",
    "csharp"
   ]
+ },
+ {
+  "args": {
+   "n": 8
+  },
+  "expected": 160000,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "n": 5
+  },
+  "expected": 2000,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

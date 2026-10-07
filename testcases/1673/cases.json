@@ -901212,5 +901212,20 @@
    "rust",
    "csharp"
   ]
+ },
+ {
+  "args": {
+   "nums": [
+    6
+   ],
+   "k": 3
+  },
+  "expected": [
+   6
+  ],
+  "votes": [
+   "python3",
+   "rust"
+  ]
  }
 ]
