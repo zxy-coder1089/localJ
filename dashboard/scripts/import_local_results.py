@@ -54,6 +54,25 @@ ACCEPTED = "Accepted"
 TASK_TO_SOURCE = {"gen": "generation", "trans": "translation"}
 MODEL_RE = re.compile(r"(Qwen3[-\w.]*?)(?:_server|_zxy|$)")
 
+# 不进仪表盘的模型。原始判题结果照旧保留在 local/results/all_models/ 下，
+# 这里只是**不展示**——而且要把"排除了谁、为什么"写进库让前端显示出来，
+# 否则看数的人不知道少了哪几块。
+EXCLUDED_MODELS: dict[str, str] = {
+    "deepseek-v3.2":
+        "数据问题：本地判 71 个编译失败、LeetCode 判 275 个（3.87 倍），"
+        "且异常只出现在需要编译的语言（C/C++/Java/C#/Go/Rust 各差 16-47 个），"
+        "JS/Python 完全正常。同一份代码两边的编译结论本该一致，"
+        "说明 LeetCode 收到的并非库里这份代码。"
+        "它的 241 个 false_ac 里 195 个（81%）是这类水分，一致率不可采信。",
+    "qwen3-4b-g-sft":
+        "数据缺失：gen_codes 里找不到它在 FT_test 100 题 attempt=1 的代码，"
+        "782 个槽位全部无法本地判定（一直是 pending），只有 LeetCode 侧的数据。",
+    "qwen3-32b":
+        "疑似同类问题（较轻）：本地判 49 个编译失败、LeetCode 判 75 个（1.53 倍），"
+        "74 个 false_ac 里 32 个（43%）由 CE 驱动。量级远小于 deepseek，"
+        "但比值明显偏离 1.0，暂不计入统计。",
+}
+
 SCHEMA = """
 DROP TABLE IF EXISTS problems;
 CREATE TABLE problems (
@@ -93,6 +112,9 @@ CREATE TABLE local_results (
 
 DROP TABLE IF EXISTS corpus_fixes;
 CREATE TABLE corpus_fixes (qid INTEGER, kind TEXT, note TEXT);
+
+DROP TABLE IF EXISTS excluded_models;
+CREATE TABLE excluded_models (model TEXT PRIMARY KEY, reason TEXT);
 
 CREATE INDEX idx_slots_qid ON slots(qid);
 CREATE INDEX idx_slots_model ON slots(model);
@@ -429,17 +451,27 @@ def main() -> None:
                             "src_lang": r["src_lang"], "tgt_lang": r["tgt_lang"],
                             "cand": r["cand"]}
 
-    # 组装槽位：骨架 ∪ 缓存
+    # 组装槽位：骨架 ∪ 缓存，排除掉已判定为数据有问题的模型
     slots: dict[tuple, dict] = {}
+    skipped = 0
     for s in skeleton:
+        if s["model"] in EXCLUDED_MODELS:
+            skipped += 1
+            continue
         k = key(s["model"], s["task"], s["qid"], s["lang"],
                 s["src_lang"], s["tgt_lang"], s["cand"])
         slots[k] = dict(s)
     for r in cache:
+        if r["model"] in EXCLUDED_MODELS:
+            skipped += 1
+            continue
         k = key(r["model"], r["task"], r["qid"], r["lang"],
                 r["src_lang"], r["tgt_lang"], r["cand"])
         if k not in slots:
             slots[k] = dict(r)
+    if skipped:
+        print(f"  已排除 {len(EXCLUDED_MODELS)} 个模型的 {skipped} 个槽位："
+              f"{', '.join(EXCLUDED_MODELS)}")
 
     if args.show:
         kl = Counter(classify(s.get("leetcode", ""),
@@ -501,6 +533,8 @@ def main() -> None:
             ":src_lang,:tgt_lang,:cand,:state,:ac_status,:total_testcases,"
             ":total_correct,:runtime,:memory)", local_rows)
         conn.executemany("INSERT INTO corpus_fixes VALUES (?,?,?)", CORPUS_FIXES)
+        conn.executemany("INSERT INTO excluded_models VALUES (?,?)",
+                         list(EXCLUDED_MODELS.items()))
         conn.commit()
 
         n_kl = dict(conn.execute("SELECT klass,COUNT(*) FROM slots GROUP BY klass ORDER BY 2 DESC"))

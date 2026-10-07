@@ -110,6 +110,11 @@ export interface KlassCount {
     doc: string
 }
 
+export interface ExcludedModel {
+    model: string
+    reason: string
+}
+
 export interface StatsOverview {
     problems: number
     ft_test_problems: number
@@ -124,6 +129,8 @@ export interface StatsOverview {
     klass: KlassCount[]
     models: string[]
     languages: string[]
+    scope: string
+    excluded_models: ExcludedModel[]
 }
 
 export interface ModelAgreement {

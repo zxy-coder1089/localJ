@@ -140,6 +140,10 @@ func (h *Handler) GetOverview(c *gin.Context) {
 	}
 	lq.Distinct().Order("lang").Pluck("lang", &langs)
 
+	// 被排除的模型——必须让前端显示出来，否则读数是"少了三块"而看不出来。
+	excluded := []model.ExcludedModel{}
+	h.db.Model(&model.ExcludedModel{}).Order("model").Find(&excluded)
+
 	c.JSON(http.StatusOK, gin.H{
 		"problems":         problems,
 		"ft_test_problems": ftProblems,
@@ -155,6 +159,7 @@ func (h *Handler) GetOverview(c *gin.Context) {
 		"models":           models,
 		"languages":        langs,
 		"scope":            scope,
+		"excluded_models":  excluded,
 	})
 }
 

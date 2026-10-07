@@ -97,7 +97,10 @@ onMounted(async () => {
         <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n">{{ ov.models.length }}</div>
-            <div class="kpi-l">模型</div>
+            <div class="kpi-l">
+              模型<span v-if="ov.excluded_models?.length"
+                       style="color:#e6a23c">（另排除 {{ ov.excluded_models.length }}）</span>
+            </div>
           </div></el-card>
         </el-col>
         <el-col :span="3">
@@ -141,6 +144,21 @@ onMounted(async () => {
           </div></el-card>
         </el-col>
       </el-row>
+
+      <el-card v-if="ov.excluded_models && ov.excluded_models.length" shadow="never"
+               style="margin-bottom: 14px; border-left: 3px solid #e6a23c;">
+        <template #header>
+          <span style="font-weight:600">已排除 {{ ov.excluded_models.length }} 个模型</span>
+          <span style="font-size:12px;opacity:.65;margin-left:8px">
+            原始判题结果仍保留在 local/results/all_models/ 下，此处只是不计入统计
+          </span>
+        </template>
+        <div v-for="e in ov.excluded_models" :key="e.model"
+             style="padding:8px 0;border-bottom:1px dashed #ebeef5;">
+          <b style="color:#e6a23c">{{ e.model }}</b>
+          <div style="font-size:12px;line-height:1.7;opacity:.8;margin-top:3px">{{ e.reason }}</div>
+        </div>
+      </el-card>
 
       <el-card shadow="never" style="margin-bottom: 14px;">
         <template #header>

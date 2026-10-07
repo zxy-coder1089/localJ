@@ -87,3 +87,14 @@ type CorpusFix struct {
 }
 
 func (CorpusFix) TableName() string { return "corpus_fixes" }
+
+// ExcludedModel 被排除出统计的模型及原因。
+//
+// 排除不是删除——原始判题结果仍在 local/results/all_models/ 下。
+// 但**必须把"排除了谁、为什么"显示出来**，否则看数的人不知道少了哪几块。
+type ExcludedModel struct {
+	Model  string `gorm:"column:model;primaryKey" json:"model"`
+	Reason string `gorm:"column:reason" json:"reason"`
+}
+
+func (ExcludedModel) TableName() string { return "excluded_models" }
