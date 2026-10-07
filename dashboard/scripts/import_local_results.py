@@ -348,7 +348,8 @@ def refresh_local_only() -> None:
     """
     if not OUT_DB.exists():
         sys.exit(f"{OUT_DB} 不存在，先跑一次全量导入")
-    local_rows = load_local_all_models() + load_local_early()
+    # 同样要注意顺序：新的在后，见 main() 里的说明。
+    local_rows = load_local_early() + load_local_all_models()
     cache = load_audit_cache()
 
     def key(model, task, qid, lang, src, tgt, cand):
@@ -423,7 +424,12 @@ def main() -> None:
     print(f"  {len(skeleton)} 槽位，{len({s['model'] for s in skeleton})} 个模型")
 
     print("读取本地判题结果…")
-    local_rows = load_local_all_models() + load_local_early()
+    # 顺序要紧：`load_local_all_models()` 是当前口径的新结果，
+    # `load_local_early()` 是 SFT_Full 里早期的单模型结果（旧语料、旧超时、旧编译器）。
+    # 两者对 **qwen3-8b** 会撞同一批键（qid,lang,cand），而下面建索引时是"后写覆盖先写"，
+    # 所以必须把**新的放后面**，否则旧结果会把新结果盖掉。
+    # 这个 bug 曾让 qwen3-8b 显示成 49.1%、188 个 false_wa——其实全是旧数据。
+    local_rows = load_local_early() + load_local_all_models()
     print(f"  {len(local_rows)} 条")
 
     print("读取对拍缓存…")
