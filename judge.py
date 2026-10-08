@@ -88,6 +88,32 @@ def load_cases(qid: int) -> Optional[list[dict]]:
     return None
 
 
+def _clamp_failed(failed: int, n: int) -> int:
+    """把 `failed_case` 夹到 `[0, n)`。
+
+    A-006b（审查代理 A 实测复现、主代理复核确认）：`failed_case` 是**从 stdout 解析
+    出来的、用户可控的整数**，没有任何上界校验。A 的复现件用
+    `atexit.register(lambda: print("FAIL 999"))` —— driver 打印 `FAIL 0` 并 `exit(3)`
+    之后，atexit 处理器再打印 `FAIL 999`；因为 `map_status` 现在取**最后一条** FAIL 行
+    （A-006 的修法），于是得到：
+
+        ac_status=Wrong Answer, total_testcases=26, **total_correct=999**
+
+    `total_correct > total_testcases` 是不可能值，会污染指标与 `correct += failed_case`
+    的分块累计。
+
+    **注意**：这个缺陷是我修 A-006 时引入的 —— 取第一条时该反例给 0（正确值），
+    取最后一条时给 999。两个方向都可被蓄意利用，所以**根治办法是夹取**，
+    而不是在"取第一条/最后一条"之间选。
+
+    夹到 `n`（而不是 `n-1`）：driver 在**第 k 例失败**前已经通过了 k 例，
+    索引 k 对应的 `total_correct` 就是 k；k == n 时全部通过（那种情况走 Accepted 分支）。
+    """
+    if failed is None:
+        return 0
+    return max(0, min(int(failed), int(n)))
+
+
 def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
               run_timeout_s: int = 5,
               cases_override: Optional[list[dict]] = None) -> dict:
@@ -221,7 +247,7 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
                 correct += len(sub)
                 continue
             if res.status == "Wrong Answer" and res.failed_case is not None:
-                correct += res.failed_case
+                correct += _clamp_failed(res.failed_case, len(sub))
             break
         out["ac_status"] = res.status
         # 耗时**累加**（各块串行执行，总耗时就是它们之和）、内存取**峰值**
@@ -273,7 +299,7 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
         out["total_correct"] = len(cases)
     elif res.status == "Wrong Answer" and res.failed_case is not None:
         out["total_testcases"] = len(cases)
-        out["total_correct"] = res.failed_case
+        out["total_correct"] = _clamp_failed(res.failed_case, len(cases))
     else:
         out["total_testcases"] = len(cases)
         out["total_correct"] = 0

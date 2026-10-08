@@ -24,6 +24,8 @@ r"""「任意合法答案」的答案校验器。
 """
 from __future__ import annotations
 
+import re
+
 # qid -> 校验器名
 ANSWER_VALIDATORS: dict[int, str] = {
     1304: "sum_zero",
@@ -612,3 +614,74 @@ GO_IMPORTS: dict[str, list[str]] = {
 def go_imports(qid: int) -> list[str]:
     """该校验器在 Go 下额外需要的包（无校验器时为空）。"""
     return GO_IMPORTS.get(ANSWER_VALIDATORS.get(qid, ""), [])
+
+
+# --------------------------------------------------------------------------
+# 输入快照
+# --------------------------------------------------------------------------
+# **调用提交之前必须保存输入的副本，checker 只能用副本。**
+#
+# 否则提交可以原地改写输入再返回它，checker 看到的就是被改过的版本，
+# 失去了"必须保留原始元素"的依据。实测 q922：
+#
+#     class Solution:
+#         def sortArrayByParityII(self, nums):
+#             for i in range(len(nums)):
+#                 nums[i] = 0 if i % 2 == 0 else 1
+#             return nums          # 返回 [0,1,0,1]，不是 [2,3,6,7] 的重排
+#
+# 这段代码曾判 **Accepted** —— 它把 nums 改成了满足奇偶位置要求的样子，
+# 而 checker 拿的就是那个被改过的 nums。
+#
+# 实现方式：**把输入声明复制一份、把变量名从 _a{j} 改成 _s{j}**，
+# 让字面量重新求值一次。这样：
+#   - 类型自动正确（复用原来的声明，不必按语言写模板）
+#   - 数组/列表/Vec/切片/标量都各自得到独立副本
+#   - 标量本来就不可变，多算一次也无害
+#
+# 起初我按语言写了拷贝模板（`.clone()` / `append(...)` / `Clone() as int[]`），
+# 结果对**标量**输入全部语法错误（cpp/csharp/golang 共 10 个参考解编译失败），
+# 而 Java 因为另有渲染函数根本没接上。改成复用声明后这些问题一并消失。
+def snapshot_decls(decls: str, n: int) -> tuple[str, list[str]]:
+    """由输入声明生成快照声明。
+
+    `decls` 是输入声明块（每行形如 `T _a{j} = ...;`）。
+    返回 (快照声明块, 供 checker 使用的变量名列表)。
+
+    三处细节都是被审查代理 A-007 指出的**静默失效条件**，这里逐个处理：
+
+    ① **变量名用词边界匹配**。原先用 `"_a1" in line` / `line.replace("_a1", ...)`，
+       而 `_a1` 是 `_a10`/`_a11` 的**子串** —— 参数 ≥11 个时 j=1 的快照块里会多出
+       重复的 `_s10/_s11` 声明，C/C++/Java/C# 直接编译错误（代理用 12 参数合成例
+       实测复现）。
+    ② **只替换声明名（每行第一次出现）**。原先 `line.replace` 会改到**值里的
+       字面量**：`_a0 = "literal containing _a0 text"` 会变成
+       `_s0 = "literal containing _s0 text"`，快照值被篡改，等于没有保真证据。
+    ③ **匹配不到就报错，不静默退回**。原先没有匹配行时返回 `_a{j}`（未快照的
+       原对象）且不报错、不记日志 —— 于是"checker 用快照"这句话在那种情况下是假的，
+       而且没人会发现。现在直接 raise。
+
+    仍**未解决**（已在审查记录登记）：C 的 `char* p = buf;` 这一形态复制出来的是
+    **别名**而非副本，字符串/字符串数组的原地改写仍会污染证据。当前 4 个校验器
+    都没有字符串输入，所以不可达；新增字符串参数的校验器前必须先处理。
+    """
+    snaps: list[str] = []
+    names: list[str] = []
+    for j in range(n):
+        name = f"_a{j}"
+        pat = re.compile(rf"\b{re.escape(name)}\b")     # ① 词边界
+        lines = []
+        for line in decls.splitlines():
+            if "=" in line and pat.search(line):
+                # ② 只替换声明名（第一次出现），不动值里的字面量
+                lines.append(pat.sub(f"_s{j}", line, count=1))
+        if not lines:
+            # ③ 宁可大声失败，也不要静默给出"没快照"的证据
+            raise ValueError(
+                f"快照失败：输入声明里找不到 `{name} = ...` 这一行。"
+                f"checker 必须拿到调用前的副本，静默退回未快照的原对象会让"
+                f"「用快照」这句话变成假的。声明块：\n{decls}")
+        snaps.append("\n".join(lines))
+        names.append(f"_s{j}")
+    return "\n".join(snaps), names
+

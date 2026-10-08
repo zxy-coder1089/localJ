@@ -684,6 +684,26 @@ def render_c_case(qid: int, entry: dict, args: dict[str, Any],
         # ——否则 `_valid(_got, returnSize, n, &returnSize)` 参数过多。
         out_names = {cp.name for cp in c_params if cp.is_out}
         val_args = [a for a in call_args if a.strip("&") not in out_names]
+        # **快照**：C 的参数是原始数组，提交能原地改写它。校验器必须拿到
+        # 调用前的副本，否则被改过的输入会当自己的证据（见 validators.SNAPSHOT）。
+        # 做法是用**同一份初始值**再声明一个数组 —— decls 里已有字面量，
+        # 这里把 `T name[] = {...}` 复制一份改成 `_sN`。
+        snap_decls = []
+        for a in val_args:
+            for d in decls:
+                if re.search(rf"\b{re.escape(a)}\[\]\s*=", d):
+                    snap_decls.append(re.sub(rf"\b{re.escape(a)}\[\]",
+                                             f"_s_{a}[]", d, count=1))
+                elif re.search(rf"\b{re.escape(a)}\s*=", d) and \
+                        re.search(r"\b(int|long long|double|bool|char)\b", d):
+                    # 标量：不可变，直接复制一份
+                    snap_decls.append(re.sub(rf"\b{re.escape(a)}\s*=",
+                                             f"_s_{a} =", d, count=1))
+        if snap_decls:
+            decls = decls + snap_decls
+            val_args = [f"_s_{a}" if any(f"_s_{a} " in x or f"_s_{a}[" in x
+                                         or f"_s_{a}=" in x for x in snap_decls)
+                        else a for a in val_args]
         exp_decl = ""
         if c_ret == "int**":
             # 二维返回：长度在 returnSize，每行长度在 returnColumnSizes
@@ -706,7 +726,7 @@ def render_c_case(qid: int, entry: dict, args: dict[str, Any],
         + call_line + "\n"
         + (cmp + "\n" if cmp else "")
         + "        idx++;\n"
-        + '        if (++total >= limit) { printf("OK\\n"); return 0; }\n'
+        + '        if (++total >= limit) { printf("OK\\n"); return 42; }\n'
         "    }\n"
     )
 
@@ -845,6 +865,11 @@ _LEETCODE_PY_IMPORTS = (
     # 3-arg pow() with 2-arg variants; `from builtins import pow` restores it.
     # `import bisect` comes last so `bisect.bisect_left` works despite the
     # same-named function exported by the star import.
+    #
+    # 这里曾加过 `import copy`，注释说"校验器用 deepcopy 保存输入快照"——
+    # **注释与实现不符**：快照的实际机制是"复用输入声明、让字面量重新求值"
+    # （见 validators.snapshot_decls），deepcopy 从未被调用。审查代理 A-010 指出
+    # 这种残留会让维护者误判 checker 的实参来源，故移除。
 )
 
 PRELUDE = {
@@ -956,6 +981,63 @@ def go_import_block(user_code: str, harvested: list[str] | None = None,
                 have.add(pkg.split('"')[1])
                 pkgs.append(pkg)
     return "import (\n" + "".join(f"\t{pkg}\n" for pkg in pkgs) + ")\n"
+
+
+def hoist_java_imports(code: str) -> tuple[list[str], str]:
+    """Java：把用户自带的 `import ...;` 提到文件最前面。
+
+    合法 Java 源码里 `import` 必须出现在**任何类型声明之前**。而驱动把 prelude
+    与 `class _Eqv {` 放在用户代码前面，于是用户自带的 import 落到 class 之后，
+    javac 直接报：
+
+        Judge.java:50: error: class, interface, enum, or record expected
+            import java.util.*;
+
+    **实测影响**（审查代理 C 报、主代理用真实 javac 对照实验确认）：
+      - java 槽位里「提交自带 import」组 **26/26 = 100% 本地 Compile Error**
+      - 「不带 import」组只有 8.2%
+      - 同一份 q1366 参考解：无 import → Accepted；首行加一行 import → Compile Error
+      - 当前基线 **12/59 个 false_wa（20%）** 因此是判题器假失败
+        （java gpt-4o 10 + java qwen3-coder 1 + csharp gpt-4o 1）
+
+    覆盖的形态（复核代理 C 的 N1 指出第一版漏了后三种，**尾随注释一种就足以复现**）：
+      - 普通 / `static` import
+      - **尾随行注释**：`import java.util.*;   // needed`
+      - **CRLF 行尾**（复核实测 1093/1093 个 Java 提交在字节层含 CRLF；
+        原先靠 `read_text()` 的通用换行翻译掩盖，但那不是我们能依赖的前提）
+      - 一行多个 import（`import a.B; import c.D;`）
+      - **不误删文本块内的行**：Java 文本块（`\"\"\" ... \"\"\"`）里若有一行恰好长得像
+        `import x;`，把它移出去会**静默改变字符串内容**。所以先按 `\"\"\"` 切分，
+        只在不含文本块的区段里匹配。
+    """
+    # 1) 先按 Java 文本块（"""）切分，只在**非文本块**的区段里摘 import。
+    #    文本块里若有一行恰好长得像 `import x;`，把它移出去会静默改变字符串内容。
+    parts = re.split(r'("""(?:.|\n)*?""")', code)
+    imports: list[str] = []
+    out_segs: list[str] = []
+    for i, seg in enumerate(parts):
+        if i % 2 == 1:                       # 文本块本体，原样保留
+            out_segs.append(seg)
+            continue
+        kept: list[str] = []
+        for line in seg.splitlines(keepends=True):
+            # 该行含哪些 `import ...;`
+            found = re.findall(
+                r"import[ \t]+(?:static[ \t]+)?[A-Za-z_][\w.*]*[ \t]*;", line)
+            # 判定"纯 import 行"：去掉行尾注释、再逐个移除匹配到的 import，
+            # 剩下的必须只有空白或多余分号。这样
+            #   `import a; import b;` -> 剩 " "         -> 纯
+            #   `import a;;`          -> 剩 ";"          -> 纯（多余分号，javac 接受）
+            #   `int x=1; import a;`  -> 剩 "int x=1; "  -> 不纯，不动
+            rest = re.sub(r"//[^\r\n]*", "", line)
+            for f in found:
+                rest = rest.replace(f, "", 1)
+            if found and not rest.strip().strip(";"):
+                imports.extend(f.strip() for f in found)
+                continue
+            kept.append(line)
+        out_segs.append("".join(kept))
+    return imports, "".join(out_segs)
 
 
 def clean_cs_user_code(code: str) -> tuple[list[str], str]:
@@ -1429,22 +1511,13 @@ _FAIL = {
     "javascript": 'console.log("FAIL " + idx); process.exit(3);\n',
 }
 
-_OK = {
-    "python3": 'print("OK")\n',
-    "cpp": 'printf("OK\\n"); return 0;\n',
-    "java": 'System.out.println("OK");\n',
-    "csharp": 'Console.WriteLine("OK");\n',
-    "golang": 'fmt.Println("OK")\n',
-    "javascript": 'console.log("OK");\n',
-}
-
 _LIMIT_CHK = {
-    "python3": "idx += 1\n_total += 1\nif _total >= _limit:\n    print(\"OK\")\n    _sys.exit(0)\n",
-    "cpp": 'idx++;\nif (++total >= limit) { printf("OK\\n"); return 0; }\n',
-    "java": 'idx++;\nif (++total >= limit) { System.out.println("OK"); return; }\n',
-    "csharp": 'idx++;\nif (++total >= limit) { Console.WriteLine("OK"); return; }\n',
-    "golang": "idx++\ntotal++\nif total >= limit {\n    fmt.Println(\"OK\")\n    return\n}\n",
-    "javascript": 'idx++;\nif (++total >= limit) { console.log("OK"); return; }\n',
+    "python3": "idx += 1\n_total += 1\nif _total >= _limit:\n    print(\"OK\")\n    _sys.exit(42)\n",
+    "cpp": 'idx++;\nif (++total >= limit) { printf("OK\\n"); return 42; }\n',
+    "java": 'idx++;\nif (++total >= limit) { System.out.println("OK"); System.exit(42); }\n',
+    "csharp": 'idx++;\nif (++total >= limit) { Console.WriteLine("OK"); Environment.Exit(42); }\n',
+    "golang": "idx++\ntotal++\nif total >= limit {\n    fmt.Println(\"OK\")\n    os.Exit(42)\n}\n",
+    "javascript": 'idx++;\nif (++total >= limit) { console.log("OK"); process.exit(42); }\n',
 }
 
 _CALL = {
@@ -1457,12 +1530,12 @@ _CALL = {
 }
 
 _TAIL = {
-    "python3": 'print("OK")\n',
-    "cpp": 'printf("OK\\n"); return 0;\n}\n',
-    "java": 'System.out.println("OK");\n    }\n}\n',
-    "csharp": 'Console.WriteLine("OK");\n    }\n}\n',
-    "golang": 'fmt.Println("OK")\n}\n',
-    "javascript": 'console.log("OK");\n',
+    "python3": 'print("OK")\n_sys.exit(42)\n',
+    "cpp": 'printf("OK\\n"); return 42;\n}\n',
+    "java": 'System.out.println("OK"); System.exit(42);\n    }\n}\n',
+    "csharp": 'Console.WriteLine("OK"); Environment.Exit(42);\n    }\n}\n',
+    "golang": 'fmt.Println("OK"); os.Exit(42)\n}\n',
+    "javascript": 'console.log("OK"); process.exit(42);\n',
 }
 
 
@@ -1508,21 +1581,38 @@ def render_plain_driver(lang_key: str, sig: PlainSig, entry: dict,
     indent = "" if lang_key == "python3" else "    "
     # 题面允许"任意合法答案"时，用谓词校验替换精确比较（见 validators.py）。
     use_val = validators.has_validator(qid)
-    val_args = [f"_a{j}" for j in range(len(sig.params))]
-    val_call = validators.call(lang_key, qid, "_got", val_args) if use_val else ""
+    # 校验器拿到的是 **_s{j}（调用前的输入快照）**，不是 _a{j}：
+    # 提交可以原地改写输入，用 _a{j} 就等于让被改过的输入当自己的证据。
+    val_args = [f"_s{j}" for j in range(len(sig.params))]
+
+    def _snap_from(decls_text: str, n: int) -> tuple[str, list[str]]:
+        """由输入声明生成快照声明（复用声明，类型自动正确 —— 见 validators）。"""
+        if not use_val:
+            return "", [f"_a{j}" for j in range(n)]
+        try:
+            return validators.snapshot_decls(decls_text, n)
+        except ValueError as e:
+            # A-007④ 的诊断残留（复核代理 A 指出）：裸 ValueError 会走 judge_one
+            # 的通用 except，结果 state 仍是 SUCCESS、error 只进 _meta 而**不入库**，
+            # 于是生产上和"提交编译不过"无法区分。改抛 UnsupportedProblemError，
+            # 这样 state=UNSUPPORTED 会被写进结果 JSON，能区分出来。
+            raise UnsupportedProblemError(str(e)) from e
 
     for i, case in enumerate(cases):
         vals = [case["args"][p.name] for p in sig.params]
         exp = _ret_expr(lang_key, entry, case["expected"], sig.ret)
         if lang_key == "python3":
             if use_val:
-                decls = "\n".join(f"_a{j} = {_py_repr(v)}"
-                                  for j, v in enumerate(vals))
-                args_s = ", ".join(val_args)
+                adecls = "\n".join(f"_a{j} = {_py_repr(v)}"
+                                   for j, v in enumerate(vals))
+                sdecls, val_args = _snap_from(adecls, len(vals))
+                decls = adecls + ("\n" + sdecls if sdecls else "")
+                vcall = validators.call(lang_key, qid, "_got", val_args)
+                args_s = ", ".join(f"_a{j}" for j in range(len(vals)))
                 parts.append(
                     decls + "\n" + _OBJ_NEW["python3"]
                     + _CALL["python3"].format(m=method, args=args_s)
-                    + f"if not {val_call}:\n"
+                    + f"if not {vcall}:\n"
                     + "    " + _FAIL["python3"]
                     + _LIMIT_CHK["python3"])
                 continue
@@ -1554,8 +1644,12 @@ def render_plain_driver(lang_key: str, sig: PlainSig, entry: dict,
 
             if decls is not None:
                 args_s = ", ".join(f"_a{j}" for j in range(len(vals)))
-                cond = (f"!({val_call})" if use_val
-                        else f"!{cmp_fn}(_got, {exp})")
+                cond = f"!{cmp_fn}(_got, {exp})"
+                if use_val:
+                    # 快照必须在**调用之前**取（见 validators.snapshot_decls）
+                    snap, vargs = _snap_from(decls, len(vals))
+                    decls = decls + ("\n" + snap if snap else "")
+                    cond = f"!({validators.call(lang_key, qid, '_got', vargs)})"
                 parts.append(
                     f"{indent}{{\n{decls}\n"
                     f"{indent}    {_OBJ_NEW.get(lang_key, '')}"
@@ -1636,15 +1730,32 @@ def _render_java_driver(sig: PlainSig, entry: dict, cases: list[dict],
     """Java needs chunked static methods: large expected arrays can exceed
     javac's 64KB method bytecode limit (e.g. qid 47 with 30 permutation cases)."""
     user_code = re.sub(r"\bpublic\s+class\b", "class", user_code)
+    # C-004：用户自带的 import 必须提到 prelude 之前（否则落到 class 之后 → javac 报错）
+    java_imports, user_code = hoist_java_imports(user_code)
     # Large corpora cannot be expressed as Java literals (64 KB per-method
     # bytecode limit), so they go through the encoded channel instead.
     use_enc = (dataio.should_encode(sig, cases)
                and dataio.supported("java", entry, sig))
     enc_text = dataio.encode(sig, cases) if use_enc else ""
-    parts = [PRELUDE["java"], _eqv_helper("java", qid), user_code.rstrip() + "\n",
+    parts = [PRELUDE["java"] + "".join(s + "\n" for s in java_imports),
+             _eqv_helper("java", qid), user_code.rstrip() + "\n",
              "public class Judge {\n"]
     # 谓词校验器必须是 Java 的静态方法，所以要放在 class Judge 里。
     use_val = validators.has_validator(qid)
+    if use_enc and use_val:
+        # A-002：编码通路的分支只负责"读出用例数据"，**不会**生成谓词校验的调用
+        # （`val_call_j` 只在 `elif use_val` 里赋值），于是后面引用它时抛
+        # UnboundLocalError，被 judge 记成 Compile Error。
+        #
+        # 清理死代码时这处从"javac 报错"变成了"Python 异常"，**结果相同但诊断更差**
+        # （复核代理 C 指出）。这里显式失败，把原因说清楚：当前 4 个有校验器的题
+        # （922/1304/1317/2610）的语料都远小于编码阈值，所以走不到；
+        # 一旦它们的语料变大，就会在这里**大声**失败，而不是静默给出错误语义。
+        raise UnsupportedProblemError(
+            f"qid {qid}: Java 驱动同时需要「编码通路」与「谓词校验器」，"
+            f"但编码分支不生成校验调用（会漏掉多解判定）。"
+            f"请先把该题语料拆小、或让编码通路支持校验器。"
+            f"编码尺寸={len(enc_text)}")
     if use_val:
         parts.append(validators.helper("java", qid))
     if use_enc:
@@ -1652,7 +1763,6 @@ def _render_java_driver(sig: PlainSig, entry: dict, cases: list[dict],
         parts.append(dataio.reader_source("java", enc_text))
     parts.append("    static int limit = 1000000000, total = 0, idx = 0;\n")
     val_args = [f"_a{j}" for j in range(len(sig.params))]
-    val_call = validators.call("java", qid, "_got", val_args) if use_val else ""
     blocks = []
     for case in cases:
         stmts: list[str] = []
@@ -1666,16 +1776,23 @@ def _render_java_driver(sig: PlainSig, entry: dict, cases: list[dict],
         elif use_val:
             # 谓词要按名字拿到输入 -> 预声明（Java 10+ 的 var）。
             vals = [case["args"][p.name] for p in sig.params]
-            stmts = [f"            var _a{j} = {_arg_expr('java', entry, sig, j, v)};"
-                     for j, v in enumerate(vals)]
-            args_s = ", ".join(val_args)
+            adecls = "\n".join(
+                f"            var _a{j} = {_arg_expr('java', entry, sig, j, v)};"
+                for j, v in enumerate(vals))
+            # 输入快照：提交能原地改写数组，checker 必须用调用前的副本
+            snap, vargs = validators.snapshot_decls(adecls, len(vals))
+            stmts = ((adecls + "\n" + snap).splitlines() if snap
+                     else adecls.splitlines())
+            args_s = ", ".join(f"_a{j}" for j in range(len(vals)))
+            val_call_j = validators.call("java", qid, "_got", vargs)
             exp = None
         else:
             vals = [case["args"][p.name] for p in sig.params]
             args_s = ", ".join(
                 _arg_expr("java", entry, sig, j, v) for j, v in enumerate(vals))
             exp = _ret_expr("java", entry, case["expected"], sig.ret)
-        cond = f"!({val_call})" if use_val else f"!_Eqv.eqv(_got, {exp})"
+        cond = (f"!({val_call_j})" if use_val
+                else f"!_Eqv.eqv(_got, {exp})")
         blocks.append(
             "        {\n"
             + ("".join(s + "\n" for s in stmts))
@@ -1685,7 +1802,7 @@ def _render_java_driver(sig: PlainSig, entry: dict, cases: list[dict],
             f"                System.out.println(\"FAIL \" + idx); System.exit(3);\n"
             "            }\n"
             "            idx++;\n"
-            "            if (++total >= limit) { System.out.println(\"OK\"); return; }\n"
+            "            if (++total >= limit) { System.out.println(\"OK\"); System.exit(42); }\n"
             "        }\n")
     n_chunks = max(1, (len(blocks) + _JAVA_CHUNK - 1) // _JAVA_CHUNK)
     for c in range(n_chunks):
@@ -1699,7 +1816,7 @@ def _render_java_driver(sig: PlainSig, entry: dict, cases: list[dict],
     parts.append("        limit = args.length > 0 ? Integer.parseInt(args[0]) : 1000000000;\n")
     for c in range(n_chunks):
         parts.append(f"        run{c}();\n")
-    parts.append('        System.out.println("OK");\n    }\n}\n')
+    parts.append('        System.out.println("OK"); System.exit(42);\n    }\n}\n')
     return "".join(parts)
 
 
@@ -1726,6 +1843,22 @@ def _render_rust_driver(sig: PlainSig, entry: dict, cases: list[dict],
     use_enc = (dataio.should_encode(sig, cases)
                and dataio.supported("rust", entry, sig))
     enc_text = dataio.encode(sig, cases) if use_enc else ""
+    if use_enc and use_val:
+        # A-003：**比 A-002 更危险**。编码分支下面的比较用的是 `cmp`，
+        # 而 `if use_enc:` 会覆盖 `elif use_val:` —— 结果是 `_valid` 被定义、
+        # 却**从不调用**，改用与语料 expected 的精确比较。
+        # 那会把「题面允许任意合法答案」的题（q922/q1304/q1317/q2610）里
+        # **合法的多解判成 Wrong Answer**：不崩溃、不报错，只是静默判错。
+        #
+        # 复核代理 A 实测渲染 q922 的大语料得到
+        # `if !(eqv_Vec_i32(&_got, &_exp))`，`_valid` 出现了但没人调用。
+        # 当前 4 题的语料都远小于编码阈值，所以走不到；这里显式失败，
+        # 避免将来语料变大后静默给出错误的判定口径。
+        raise UnsupportedProblemError(
+            f"qid {qid}: Rust 驱动同时需要「编码通路」与「谓词校验器」。"
+            f"编码分支会绕过校验器、改用精确比较，从而把合法多解判成 WA —— "
+            f"这是静默的错误判定。请先把该题语料拆小、或让编码通路支持校验器。"
+            f"编码尺寸={len(enc_text)}")
     if use_enc:
         parts.append(dataio.data_decl("rust", enc_text))
         parts.append(dataio.reader_source("rust", enc_text) + "\n")
@@ -1779,8 +1912,8 @@ def _render_rust_driver(sig: PlainSig, entry: dict, cases: list[dict],
         parts.append(f"    {{\n{read_stmts}        let _got = Solution::{method}({args_s});\n")
         parts.append(f"        if !({cmp}) {{\n")
         parts.append('            println!("FAIL {}", idx);\n            std::process::exit(3);\n        }\n')
-        parts.append("        idx += 1; total += 1;\n        if total >= limit { println!(\"OK\"); return; }\n    }\n")
-    parts.append('    println!("OK");\n}\n')
+        parts.append("        idx += 1; total += 1;\n        if total >= limit { println!(\"OK\"); std::process::exit(42); }\n    }\n")
+    parts.append('    println!("OK"); std::process::exit(42);\n}\n')
     return "".join(parts)
 
 
@@ -1792,7 +1925,7 @@ def _render_c_driver(entry: dict, cases: list[dict], user_code: str, qid: int) -
     parts.append("    int total = 0, idx = 0;\n")
     for case in cases:
         parts.append(render_c_case(qid, entry, case["args"], case["expected"]))
-    parts.append('    printf("OK\\n");\n    return 0;\n}\n')
+    parts.append('    printf("OK\\n");\n    return 42;\n}\n')
     return "".join(parts)
 
 
@@ -1918,9 +2051,17 @@ def render_design_driver(lang_key: str, qid: int, user_code: str,
                                             go_import_block(user_code, go_specs))
     else:
         prelude = PRELUDE[lang_key]
+    java_imports: list[str] = []
+    cs_usings: list[str] = []
     if lang_key == "java":
         user_code = re.sub(r"\bpublic\s+class\b", "class", user_code)
-    parts = [prelude]
+        # C-004（设计题路径同样受影响）
+        java_imports, user_code = hoist_java_imports(user_code)
+    elif lang_key == "csharp":
+        # C-004 的 C# 同源问题：`clean_cs_user_code` 此前只在**普通驱动**里调用
+        # （L1550），设计题路径完全没做 using 提升 → 自带 using 的设计题提交被判 CE。
+        cs_usings, user_code = clean_cs_user_code(user_code)
+    parts = [prelude + "".join(s + "\n" for s in java_imports + cs_usings)]
     if lang_key in EQV_HELPERS:
         parts.append(_eqv_helper(lang_key, qid))
     if lang_key == "rust":
@@ -1960,25 +2101,25 @@ def render_design_driver(lang_key: str, qid: int, user_code: str,
             parts.append(_design_op_stmt(lang_key, qid, table, py_methods, op,
                                          args[i], expected[i]))
         parts.append({
-            "python3": "idx += 1\n_total += 1\nif _total >= _limit:\n    print(\"OK\")\n    _sys.exit(0)\n",
-            "cpp": '    idx++;\n    if (++total >= limit) { printf("OK\\n"); return 0; }\n    }\n',
-            "java": '    idx++;\n    if (++total >= limit) { System.out.println("OK"); return; }\n    }\n',
-            "csharp": '    idx++;\n    if (++total >= limit) { Console.WriteLine("OK"); return; }\n    }\n',
-            "golang": "    idx++\n    total++\n    if total >= limit {\n        fmt.Println(\"OK\")\n        return\n    }\n    }\n",
-            "javascript": '    idx++;\n    if (++total >= limit) { console.log("OK"); return; }\n    }\n',
-            "rust": '    idx += 1;\n    total += 1;\n    if total >= limit { println!("OK"); return; }\n    }\n',
-            "c": '    idx++;\n    if (++total >= limit) { printf("OK\\n"); return 0; }\n    }\n',
+            "python3": "idx += 1\n_total += 1\nif _total >= _limit:\n    print(\"OK\")\n    _sys.exit(42)\n",
+            "cpp": '    idx++;\n    if (++total >= limit) { printf("OK\\n"); return 42; }\n    }\n',
+            "java": '    idx++;\n    if (++total >= limit) { System.out.println("OK"); System.exit(42); }\n    }\n',
+            "csharp": '    idx++;\n    if (++total >= limit) { Console.WriteLine("OK"); Environment.Exit(42); }\n    }\n',
+            "golang": "    idx++\n    total++\n    if total >= limit {\n        fmt.Println(\"OK\")\n        os.Exit(42)\n    }\n    }\n",
+            "javascript": '    idx++;\n    if (++total >= limit) { console.log("OK"); process.exit(42); }\n    }\n',
+            "rust": '    idx += 1;\n    total += 1;\n    if total >= limit { println!("OK"); std::process::exit(42); }\n    }\n',
+            "c": '    idx++;\n    if (++total >= limit) { printf("OK\\n"); return 42; }\n    }\n',
         }[lang_key])
 
     parts.append({
-        "python3": 'print("OK")\n',
-        "cpp": '    printf("OK\\n"); return 0;\n}\n',
-        "java": '        System.out.println("OK");\n    }\n}\n',
-        "csharp": '        Console.WriteLine("OK");\n    }\n}\n',
-        "golang": '    fmt.Println("OK")\n}\n',
-        "javascript": 'console.log("OK");\n',
-        "rust": '    println!("OK");\n}\n',
-        "c": '    printf("OK\\n"); return 0;\n}\n',
+        "python3": 'print("OK")\n_sys.exit(42)\n',
+        "cpp": '    printf("OK\\n"); return 42;\n}\n',
+        "java": '        System.out.println("OK"); System.exit(42);\n    }\n}\n',
+        "csharp": '        Console.WriteLine("OK"); Environment.Exit(42);\n    }\n}\n',
+        "golang": '    fmt.Println("OK"); os.Exit(42)\n}\n',
+        "javascript": 'console.log("OK"); process.exit(42);\n',
+        "rust": '    println!("OK"); std::process::exit(42);\n}\n',
+        "c": '    printf("OK\\n"); return 42;\n}\n',
     }[lang_key])
     return "".join(parts)
 

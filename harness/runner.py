@@ -215,37 +215,63 @@ def run_binary(lang_key: str, workdir: Path, limit: int,
     return _run_cmd(cmd, workdir, timeout_s)
 
 
-def map_status(compile_rc: int, compile_err: str, run_rc: int, stdout: str) -> tuple[str, Optional[int]]:
-    """Map compile/run outcomes to (ac_status, failed_case)."""
+RC_DONE = 42          # 驱动"跑完全部用例"的约定退出码（见 map_status 的说明）
+
+
+def map_status(compile_rc: int, compile_err: str, run_rc: int, stdout: str,
+               n_cases: Optional[int] = None) -> tuple[str, Optional[int]]:
+    """Map compile/run outcomes to (ac_status, failed_case).
+
+    **完成判定只看退出码 RC_DONE(42)，不看 stdout。**
+
+    此前是「退出码 0 且 stdout 最后一行 == "OK"」。那是可以伪造的：提交与驱动
+    **同进程**，提交自己 `print("OK"); exit(0)` 即可在**零用例验证**的情况下拿到
+    Accepted（审查代理 A 实测 T4；主代理复现 Accepted 1/1）。当时那句
+    "取最后一行避免用户代码自己打印 OK"的注释是错的——它只防住"中途打印 OK"，
+    防不住"把 OK 当最后一行"。
+
+    改用约定退出码后，提交的**自然**提前退出（`exit(0)`、`return` 出 main、
+    abort、崩溃）都不会产生 42，所以「随便打印一句」不再能伪造完成。
+
+    **残余风险（不掩盖）**：提交与驱动同进程，**蓄意** `exit(42)` 仍可伪造。
+    根治需要判题器侧自己掌握结论（"编译一次、运行时读数据"的架构，见
+    harness/dataio.py 的编码通路）。这里只把门槛从"一句 print"提高到"蓄意伪造"。
+
+    stdout 仍然保留 "OK" 一行，仅用于日志可读性，**不参与判定**。
+    """
     if compile_rc != 0:
         return "Compile Error", None
     if run_rc == 124:
         return "Time Limit Exceeded", None
     if run_rc == 137:
         return "Memory Limit Exceeded", None
-    if run_rc == 0:
-        # 退出码 0 **不足以**判定通过：必须看到驱动打印的完成标记 "OK"。
-        # 用户代码若在跑完之前 exit(0)/return 出 main，驱动的用例循环被打断，
-        # 进程同样以 0 退出，但一个用例都没验证过。实测 q922 提交写成
-        # `int* sortArrayByParityII(...) { exit(0); }`（不产出任何答案）
-        # 曾被判 Accepted 26/26。
-        # 判 Runtime Error 而非 Wrong Answer：与 LeetCode 一致——它的 runner
-        # 拿不到返回值，属于运行异常。取**最后一行**而非任意位置，避免用户代码
-        # 自己打印 "OK" 造成误判。
-        last = next((l.strip() for l in reversed(stdout.splitlines())
-                     if l.strip()), "")
-        if last == "OK":
-            return "Accepted", None
-        return "Runtime Error", None
+    if run_rc == RC_DONE:
+        return "Accepted", None
     if run_rc == 3:
+        # `FAIL <idx>` 的 idx 是**从共享 stdout 解析出来的、用户可控的整数**。
+        #
+        # 两个方向都被实测利用过：
+        #   - 提交在 driver 之前打印 `FAIL k`（A-006）：取第一条会给错值
+        #   - 提交用 atexit 在 driver 之后打印 `FAIL 999`（A-006b，A 实测复现）：
+        #     取最后一条会给出 `total_correct=999 > total_testcases=26`
+        #
+        # 所以两者都不够。这里改成：**只在 `n_cases` 已知时接受落在 [0, n_cases]
+        # 内的行，取最后一条**。driver 的 FAIL 是失败那一刻打印、随后立即 exit(3)，
+        # 落在范围内且必然是最后一条合法的；越界的伪造行被直接忽略。
+        #
+        # 残余风险（不掩盖）：提交若在 driver 之后打印一个**范围内**的假 idx，
+        # 仍能带偏 total_correct。彻底根治要把判定结论放到提交写不到的通道
+        # （与 A-001 的架构问题同源）。AC/WA 分类不受影响，只有 total_correct。
         failed = None
         for line in stdout.splitlines():
             if line.startswith("FAIL"):
                 parts = line.split()
-                if len(parts) > 1 and parts[1].isdigit():
-                    failed = int(parts[1])
-                break
+                if len(parts) > 1 and parts[1].lstrip("-").isdigit():
+                    k = int(parts[1])
+                    if n_cases is None or 0 <= k <= n_cases:
+                        failed = k
         return "Wrong Answer", failed
+    # 退出码 0 落在这里：程序正常结束但**没跑完**用例（驱动被打断）。
     return "Runtime Error", None
 
 
@@ -297,7 +323,7 @@ def run_submission(lang_key: str, driver_text: str, limit: int,
         t0 = time.time()
         run_rc, stdout, run_err = run_binary(lang_key, workdir, limit, run_timeout_s)
         runtime_ms = (time.time() - t0) * 1000
-        status, failed = map_status(0, "", run_rc, stdout)
+        status, failed = map_status(0, "", run_rc, stdout, n_cases=limit)
         return ExecResult(status=status, exit_code=run_rc, stdout=stdout, stderr=run_err,
                           runtime_ms=runtime_ms, failed_case=failed,
                           log=f"run stderr:\n{run_err[:2000]}")
@@ -354,7 +380,10 @@ def _run_docker(lang_key: str, workdir: Path, limit: int,
         # reports Runtime Error for these; a plain build silently tolerates them.
         return ExecResult(status="Runtime Error", exit_code=rc, stdout=out,
                           stderr=err, log=f"sanitizer:\n{err[:2000]}")
-    status, failed = map_status(0, "", rc, out)
+    # n_cases=limit：Docker 路径**才是实际使用的路径**，必须同样做范围过滤，
+    # 否则 A-006b 的越界伪造（FAIL 999）在这里原样透出（我第一版漏了这处，
+    # 端到端复现仍是 total_correct=26 而不是正确的 0）。
+    status, failed = map_status(0, "", rc, out, n_cases=limit)
     runtime_ms, memory_mb = _parse_time_v(err)
     return ExecResult(status=status, exit_code=rc, stdout=out, stderr=err,
                       runtime_ms=runtime_ms, memory_mb=memory_mb,
