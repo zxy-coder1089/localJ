@@ -36,6 +36,11 @@ from typing import Optional
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root
 from local.common import KEY_TO_LABEL, LABEL_TO_KEY, TESTCASES_DIR, load_json  # noqa: E402
 from local.gen_testcases.design_cases import DESIGN_QIDS  # noqa: E402
+
+# 放在**模块级**（而不是 judge_one 内部）是为了让它可被测试打补丁 ——
+# 分块路径的回归测试要临时调小预算来强制走那条路径（见 tests/test_chunked_judging.py）。
+from local.gen_testcases.differential import (DRIVER_SIZE_BUDGET,  # noqa: E402
+                                              chunk_indices)
 from local.harness.render import (extract_plain_entry, render_design_driver,  # noqa: E402
                                   render_plain_driver)
 from local.harness.runner import (DOCKER_IMAGE, InfrastructureError,  # noqa: E402
@@ -160,13 +165,39 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
     # 4.7 MB driver): python3 hit the 512 MB run cap and Roslyn OOM'd compiling
     # C#. Chunk the corpus so each driver stays within budget -- results merge as
     # "first failing case wins", matching the single-driver semantics.
-    from local.gen_testcases.differential import chunk_indices
-    groups = chunk_indices(cases)
+    # 显式传预算（而不是用 chunk_indices 的默认值），这样测试可以临时调小它
+    # 来**强制走分块路径** —— 否则分块相关的问题永远不会被测到。
+    groups = chunk_indices(cases, DRIVER_SIZE_BUDGET)
     if len(groups) > 1:
+        # 分块：把语料切成多块分别判，语义是"第一个失败的用例说了算"。
+        #
+        # 分块会**改变两件事**，这里逐一处理（此前都被忽略了）：
+        #
+        # 1) 超时预算。不分块时整题共享 run_timeout_s；分块后若每块各自拿到完整
+        #    预算，总时限就被放大 len(groups) 倍，同一份代码会因分块与否而
+        #    TLE/AC 不同。
+        #
+        #    规则：**时限是整题的，不是单例的** —— 与不分块路径一致。
+        #    实现用一个**总截止时间**，每块只拿到"到截止还剩多少"。
+        #    （按用例数比例分配是不行的：小块各有下限，累积起来仍会把总量放大
+        #    —— 实测 12 块时合计 15s vs 预算 5s，被回归测试抓到。）
+        #
+        # 2) 进程状态。每块是独立进程，模型若有全局/静态状态，行为与"单进程跑
+        #    完全部用例"不同。这一点无法在不放弃分块的前提下消除，所以**记录
+        #    在结果里**（_meta.chunk_state_reset），并在文档中说明。
+        #    根治方案是"编译一次、运行时读数据"（见 harness/dataio.py 的编码
+        #    通路，目前只接了 java/rust）。当前语料已无题需要分块（预算提到
+        #    6 MB 后），所以这条只对将来的大语料生效。
+        deadline = time.monotonic() + run_timeout_s
+        total_runtime_ms = 0.0
+        peak_mem_mb = 0.0
+        chunk_rows: list[dict] = []
         res = None
         correct = 0
-        for idxs in groups:
+        for ci, idxs in enumerate(groups):
             sub = [cases[i] for i in idxs]
+            # 距截止还剩多少；下限 1s 保证块能启动（否则会凭空 TLE）
+            share = max(1, int(deadline - time.monotonic() + 0.999))
             try:
                 if qid in DESIGN_QIDS:
                     d = render_design_driver(lang, qid, user_code, sub)
@@ -177,7 +208,15 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
                 out["_meta"]["error"] = f"driver render failed: {type(e).__name__}: {e}"
                 return out
             res = run_submission(lang, d, limit=len(sub), backend=backend,
-                                 run_timeout_s=run_timeout_s)
+                                 run_timeout_s=share)
+            total_runtime_ms += res.runtime_ms or 0.0
+            peak_mem_mb = max(peak_mem_mb, res.memory_mb or 0.0)
+            chunk_rows.append({
+                "chunk": ci, "cases": len(sub), "timeout_s": share,
+                "status": res.status, "runtime_ms": round(res.runtime_ms or 0.0, 1),
+                "memory_mb": round(res.memory_mb or 0.0, 1),
+                "failed_case": res.failed_case,
+            })
             if res.status == "Accepted":
                 correct += len(sub)
                 continue
@@ -185,12 +224,43 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
                 correct += res.failed_case
             break
         out["ac_status"] = res.status
-        out["runtime"] = f"{res.runtime_ms:.0f} ms"
-        out["memory"] = f"{res.memory_mb:.1f} MB"
+        # 耗时**累加**（各块串行执行，总耗时就是它们之和）、内存取**峰值**
+        out["runtime"] = f"{total_runtime_ms:.0f} ms"
+        out["memory"] = f"{peak_mem_mb:.1f} MB"
         out["total_testcases"] = len(cases)
         out["total_correct"] = correct
         out["_meta"]["error"] = res.log[:500]
         out["_meta"]["chunks"] = len(groups)
+        out["_meta"]["chunk_detail"] = chunk_rows
+        out["_meta"]["chunk_state_reset"] = True
+
+        # ASan 确认 pass —— **分块路径此前直接 return，完全跳过了它**，
+        # 于是同一份 C/C++ 代码"语料够大就绕过越界检测"。这里补上：
+        # 逐块跑 ASan，任一块检出未定义行为即改判 Runtime Error。
+        # 与不分块时一样，只会把 AC 收紧成 RE。
+        if (ASAN_CONFIRM and out["ac_status"] == "Accepted"
+                and lang in ("c", "cpp") and backend == "docker"):
+            asan_note = ""
+            for idxs in groups:
+                sub = [cases[i] for i in idxs]
+                try:
+                    if qid in DESIGN_QIDS:
+                        d = render_design_driver(lang, qid, user_code, sub)
+                    else:
+                        d = render_plain_driver(lang, sig, entry, sub,
+                                                user_code, qid)
+                    chk = run_submission(lang, d, limit=len(sub), backend=backend,
+                                         run_timeout_s=run_timeout_s, asan=True)
+                    if (chk.status == "Runtime Error"
+                            and "AddressSanitizer" in (chk.stderr or "")):
+                        out["ac_status"] = "Runtime Error"
+                        out["_meta"]["asan"] = "undefined behaviour detected"
+                        out["_meta"]["error"] = (chk.log or "")[:500]
+                        break
+                except Exception as e:  # noqa: BLE001
+                    asan_note = f"{type(e).__name__}: {e}"
+            if asan_note:
+                out["_meta"]["asan_error"] = asan_note
         return out
 
     res = run_submission(lang, drv, limit=len(cases), backend=backend,

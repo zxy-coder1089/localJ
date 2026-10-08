@@ -130,13 +130,31 @@ def coerce_expected(raw, ret) -> object:
 
 
 # Rendering embeds each case's args as a SOURCE LITERAL, and the container
-# compiles that source under a 512 MB cap at roughly 120x the source size
+# compiles that source under a memory cap at roughly 120x the source size
 # (measured: 782 KB -> 94 MB, 3126 KB -> 346 MB, 4660 KB -> MLE). That is the
 # structural reason the corpus has always been tiny: large inputs could not be
 # expressed at all. Chunking keeps each rendered driver under the budget, so a
 # corpus CAN hold large-scale cases.
-DRIVER_SIZE_BUDGET = 2_000_000   # bytes of embedded args per rendered driver
-                                 # -> ~240 MB peak, comfortably under the 512 MB cap
+#
+# 预算按**内存上限**标定，上限变了就要重新标定。原值 2 MB 是按 512 MB 标的
+# （-> ~240 MB，约 47%）。上限提高到 1536 MB 后，2026-10 实测了全部 8 种语言的
+# 峰值（最重的语料 q2179 4.80 MB / q2145 3.96 MB）：
+#
+#     语言       驱动 MB   峰值 MB   比值
+#     c/cpp      5.61      4.6/6.8   ~1
+#     golang     5.61      11.8      2
+#     csharp     5.61      36.6      7
+#     rust       4.80      52.8      11
+#     javascript 5.61      79.8      14
+#     java       4.80      116.0     24
+#     python3    3.96      542.7     137   <- 决定上限的是它
+#
+# 所以 python3 约 137 MB/驱动MB。取 6 MB -> python3 峰值约 820 MB（上限的 53%），
+# 与原来 47% 的安全比例相当。提到 6 MB 的直接好处：**当前没有任何语料需要分块**
+# （最大 4.80 MB），从而避免分块带来的进程状态重置（见 judge.py）。
+# 以后语料再长，应按上表重新实测，不要只按比例推算。
+DRIVER_SIZE_BUDGET = 6_000_000   # bytes of embedded args per rendered driver
+                                 # -> python3 峰值约 820 MB / 1536 MB 上限
 
 
 def _case_bytes(c: dict) -> int:
