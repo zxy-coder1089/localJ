@@ -372,6 +372,15 @@ fn _valid<T: Into<i64>>(got: &Vec<i32>, n: T) -> bool {
     # q2610 findMatrix —— 题面 "If there are multiple answers, return
     # **any** of them"。合法 = 把 nums 分成若干行，每行内元素互异
     # （行序、行内元素序、以及不同的分组方式都允许）。
+    # q2610 findMatrix —— 题面 "If there are multiple answers, return
+    # **any** of them"，但有**三个**条件，缺一不可：
+    #   1. 只含 nums 里的元素（多重集相等）
+    #   2. 每行内元素互异
+    #   3. **行数最少** —— 最少行数 = 元素的最大出现次数
+    # 第一版漏了第 3 条，接受了行数偏多的答案：实测 q2610 有 6 个槽位从
+    # agrees（我们判 WA、LC 也判 WA）变成 false_ac（我们判 AC）。
+    # 而我的测试恰好只测了"元素不对 / 行内重复"，没测"行数太多"，所以没抓到
+    # —— 这正是"接近正确但不合法"这一类必须配全的原因。
     "find_matrix": {
         "python3": """
 def _valid(got, nums):
@@ -384,7 +393,10 @@ def _valid(got, nums):
         if len(set(row)) != len(row):
             return False
         flat.extend(row)
-    return sorted(flat) == sorted(nums)
+    if sorted(flat) != sorted(nums):
+        return False
+    from collections import Counter
+    return len(got) == (max(Counter(nums).values()) if nums else 0)
 """,
         "javascript": """
 function _valid(got, nums) {
@@ -395,11 +407,13 @@ function _valid(got, nums) {
         if (new Set(row).size !== row.length) return false;
         flat.push(...row);
     }
-    const a = flat.sort((x, y) => x - y);
-    const b = [...nums].sort((x, y) => x - y);
+    const a = flat.slice().sort((x, y) => x - y);
+    const b = nums.slice().sort((x, y) => x - y);
     if (a.length !== b.length) return false;
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
-    return true;
+    const cnt = new Map();
+    for (const x of nums) cnt.set(x, (cnt.get(x) || 0) + 1);
+    return got.length === (cnt.size ? Math.max(...cnt.values()) : 0);
 }
 """,
         "cpp": """
@@ -414,21 +428,26 @@ static bool _valid(const std::vector<std::vector<int>>& got,
     std::sort(_flat.begin(), _flat.end());
     std::vector<int> _b(nums);
     std::sort(_b.begin(), _b.end());
-    return _flat == _b;
+    if (_flat != _b) return false;
+    std::map<int, int> _c;
+    int _mx = 0;
+    for (size_t _i = 0; _i < nums.size(); ++_i) {
+        int _v = ++_c[nums[_i]];
+        if (_v > _mx) _mx = _v;
+    }
+    return (int)got.size() == _mx;
 }
 """,
         "c": """
 static int _valid(int **got, int gotLen, int *gotCols, int *nums, int numsSize) {
     int _total = 0;
     for (int _r = 0; _r < gotLen; ++_r) {
-        /* 行内互异 */
         for (int _i = 0; _i < gotCols[_r]; ++_i)
             for (int _j = _i + 1; _j < gotCols[_r]; ++_j)
                 if (got[_r][_i] == got[_r][_j]) return 0;
         _total += gotCols[_r];
     }
     if (_total != numsSize) return 0;
-    /* 多重集相等：各自排序后逐位比 */
     int *_a = (int *)malloc(sizeof(int) * (_total > 0 ? _total : 1));
     int *_b = (int *)malloc(sizeof(int) * (numsSize > 0 ? numsSize : 1));
     int _k = 0;
@@ -448,7 +467,15 @@ static int _valid(int **got, int gotLen, int *gotCols, int *nums, int numsSize) 
     int _ok = 1;
     for (int _i = 0; _i < _total; ++_i) if (_a[_i] != _b[_i]) { _ok = 0; break; }
     free(_a); free(_b);
-    return _ok;
+    if (!_ok) return 0;
+    /* 条件 3：行数 = 元素的最大出现次数 */
+    int _mx = 0;
+    for (int _i = 0; _i < numsSize; ++_i) {
+        int _c = 0;
+        for (int _j = 0; _j < numsSize; ++_j) if (nums[_j] == nums[_i]) _c++;
+        if (_c > _mx) _mx = _c;
+    }
+    return gotLen == _mx;
 }
 """,
         "java": """
@@ -468,7 +495,15 @@ static boolean _valid(java.util.List<java.util.List<Integer>> got, int[] nums) {
     for (int x : nums) b.add(x);
     java.util.Collections.sort(flat);
     java.util.Collections.sort(b);
-    return flat.equals(b);
+    if (!flat.equals(b)) return false;
+    java.util.Map<Integer, Integer> cnt = new java.util.HashMap<Integer, Integer>();
+    int mx = 0;
+    for (int x : nums) {
+        int v = cnt.getOrDefault(x, 0) + 1;
+        cnt.put(x, v);
+        if (v > mx) mx = v;
+    }
+    return got.size() == mx;
 }
 """,
         "csharp": """
@@ -486,7 +521,15 @@ static class _Valid {
         flat.Sort();
         b.Sort();
         for (int i = 0; i < flat.Count; i++) if (flat[i] != b[i]) return false;
-        return true;
+        var cnt = new System.Collections.Generic.Dictionary<int, int>();
+        int mx = 0;
+        foreach (int x in nums) {
+            cnt.TryGetValue(x, out int v);
+            v++;
+            cnt[x] = v;
+            if (v > mx) mx = v;
+        }
+        return got.Count == mx;
     }
 }
 """,
@@ -507,7 +550,13 @@ func _valid(got [][]int, nums []int) bool {
     sort.Ints(a)
     sort.Ints(b)
     for i := range a { if a[i] != b[i] { return false } }
-    return true
+    cnt := map[int]int{}
+    mx := 0
+    for _, x := range nums {
+        cnt[x]++
+        if cnt[x] > mx { mx = cnt[x] }
+    }
+    return len(got) == mx
 }
 """,
         "rust": """
@@ -525,7 +574,16 @@ fn _valid(got: &Vec<Vec<i32>>, nums: Vec<i32>) -> bool {
     let mut b = nums.clone();
     a.sort();
     b.sort();
-    a == b
+    if a != b { return false; }
+    let mut cnt: std::collections::HashMap<i32, usize> =
+        std::collections::HashMap::new();
+    let mut mx = 0usize;
+    for &x in nums.iter() {
+        let e = cnt.entry(x).or_insert(0);
+        *e += 1;
+        if *e > mx { mx = *e; }
+    }
+    got.len() == mx
 }
 """,
     },
