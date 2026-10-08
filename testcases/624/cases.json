@@ -1135,25 +1135,5 @@
    "golang",
    "rust"
   ]
- },
- {
-  "args": {
-   "arrays": [
-    [
-     -12,
-     -4,
-     0
-    ]
-   ]
-  },
-  "expected": 0,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "java",
-   "rust",
-   "csharp"
-  ]
  }
 ]

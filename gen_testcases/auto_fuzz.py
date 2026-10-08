@@ -56,9 +56,28 @@ _RE_LEN1 = re.compile(rf"(\w+)\.length\s*<=\s*({_NUM})")
 _RE_ELEM = re.compile(rf"({_NUM})\s*<=\s*(\w+)\[[^\]]*\](?:\[[^\]]*\])?\s*<=\s*({_NUM})")
 _RE_SCALAR = re.compile(rf"({_NUM})\s*<=\s*(\w+)\s*<=\s*({_NUM})")
 _RE_ALIAS = re.compile(rf"(\w+)\.length\s*==\s*(\w+)")
+# 反序：m == arrays.length
+_RE_ALIAS_REV = re.compile(rf"(\w+)\s*==\s*(\w+)\.length")
 # 嵌套行长度：`ranges[i].length == 2`。漏了它，shrink 会砍出 [[0,6,0]]
 # 这种 3 元素行，而题面要求每行恰好 2 个。
 _RE_ROWLEN = re.compile(rf"(\w+)\[i\]\.length\s*(==|<=|>=|<|>)\s*({_NUM})")
+# 标量上界引用另一参数的长度：`1 <= k <= nums.length`
+_RE_SCALAR_LEN = re.compile(rf"({_NUM})\s*<=\s*(\w+)\s*<=\s*(\w+)\.length")
+# 链式长度相等：`n == nums1.length == nums2.length`
+_RE_CHAIN = re.compile(r"(\w+)(?:\.length)?\s*==\s*(\w+)\.length\s*==\s*(\w+)\.length")
+
+
+def _lenof(v) -> int:
+    """题面里的 `.length` 对整数是指它的**字符串长度**。
+
+    q2269 的 `1 <= k <= num.length (taking num as a string)` 里 num 是 Int，
+    直接 len(num) 会抛 TypeError。实测这一条让该题 200/200 次生成全部失败。
+    """
+    if isinstance(v, (list, str)):
+        return len(v)
+    if isinstance(v, int):
+        return len(str(abs(v)))
+    return 0
 
 
 def _exp(n: int) -> int:
@@ -117,9 +136,32 @@ def parse_rules(qid: int) -> dict:
         r.setdefault("max_v", b)
     for m in _RE_ALIAS.finditer(block):
         rules.setdefault(m.group(2), {})["len_from"] = m.group(1)
+    # 反序写法：`m == arrays.length`。约束里两种顺序都出现，只认一种会漏掉
+    # q624 这种——实测漏掉后 m=1 的非法输入混进了语料，坏了 3 个槽位。
+    for m in _RE_ALIAS_REV.finditer(block):
+        scalar, lst = m.group(1), m.group(2)
+        r = rules.setdefault(lst, {})
+        r.setdefault("len_from", scalar)
+        sc = rules.get(scalar, {})
+        if "min_v" in sc:
+            r.setdefault("min_len", sc["min_v"])
+        if "max_v" in sc:
+            r.setdefault("max_len", sc["max_v"])
     for m in _RE_ROWLEN.finditer(block):
         rules.setdefault(m.group(1), {})["row_op"] = m.group(2)
         rules[m.group(1)]["row_len"] = _exp(int(m.group(3)))
+    # 标量上界是另一参数的长度：记下来，校验时按实际长度比。
+    for m in _RE_SCALAR_LEN.finditer(block):
+        r = rules.setdefault(m.group(2), {})
+        r["min_v"] = _exp(int(m.group(1)))
+        r["max_from_len"] = m.group(3)
+    # 链式相等：n == a.length == b.length -> a、b 的长度都等于 n（也就是彼此相等）
+    for m in _RE_CHAIN.finditer(block):
+        a, b, c = m.group(1), m.group(2), m.group(3)
+        names = [x for x in (a, b, c) if x in _param_names(qid)]
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)):
+                rules.setdefault(names[j], {})["len_eq"] = names[i]
 
     for pat, cs in CHARSETS:
         if pat.search(text):
@@ -177,7 +219,13 @@ def gen_args(qid: int, sig, rules: dict, r: random.Random, mode: str) -> dict:
         n = _rng_len(r, rl, mode)
         if isinstance(p.typ, Int):
             if p.name in rules:
-                out[p.name] = _rng_int(r, rl, mode)
+                val = _rng_int(r, rl, mode)
+                # 上界写成另一参数的长度时必须夹住，否则会生成 k > nums.length
+                # 这类违反题面约束的输入（q1673 实测就是这么错的）。
+                from_len = rl.get("max_from_len")
+                if from_len and from_len in out:
+                    val = max(1, min(val, _lenof(out[from_len])))
+                out[p.name] = val
             else:
                 out[p.name] = n if mode != "small" else min(n, 12)
         elif isinstance(p.typ, Str):
@@ -195,9 +243,16 @@ def gen_args(qid: int, sig, rules: dict, r: random.Random, mode: str) -> dict:
                 # List[List[int]]
                 rows = []
                 inner_rl = rl
+                # 题面若规定行长度（`items[i].length == 2`），每行都必须正好那么长；
+                # 否则会生成大量非法输入——实测 q2070/q2580/q2140 有 195-198/200 非法。
+                fixed_row = (rl.get("row_len")
+                             if rl.get("row_op") == "==" else None)
                 for _ in range(max(n, 1)):
-                    k = r.randint(1, max(1, min(inner_rl.get("max_v", 8), 8))) \
-                        if mode != "large" else 8
+                    if fixed_row is not None:
+                        k = fixed_row
+                    else:
+                        k = (r.randint(1, max(1, min(inner_rl.get("max_v", 8), 8)))
+                             if mode != "large" else 8)
                     if rules.get("_sorted"):
                         row = sorted(_rng_int(r, inner_rl, mode) for _ in range(k))
                     else:
@@ -236,8 +291,17 @@ def violates_constraints(qid: int, case: dict, rules: dict | None = None) -> str
         v = case["args"][p.name]
         rl = rules.get(p.name, {})
         mn, mx = rl.get("min_len"), rl.get("max_len")
-        if mn is None and mx is None:
+        # 注意不能因为 mn/mx 为空就 continue——像 q2070 的 items 只有
+        # `items[i].length == 2` 这条规则，没有任何 min_len/max_len，
+        # 早退会让它完全不被校验（这个 bug 真实放过了 [[4,3,6,8,5,9]]）。
+        if not rl:
             continue
+        # 跨参数长度相等：`n == nums1.length == nums2.length`
+        eq = rl.get("len_eq")
+        if eq and eq in case["args"]:
+            other = case["args"][eq]
+            if _lenof(v) != _lenof(other):
+                return f"{p.name}.length={len(v)} != {eq}.length={len(other)}"
         if isinstance(v, list):
             if mn is not None and len(v) < mn:
                 return f"{p.name}.length={len(v)} < {mn}"
@@ -281,7 +345,17 @@ def violates_constraints(qid: int, case: dict, rules: dict | None = None) -> str
                     return f"{p.name}={v} < {lo}"
                 if hi is not None and v > hi:
                     return f"{p.name}={v} > {hi}"
+                # 上界写成另一参数的长度：`1 <= k <= nums.length`
+                from_len = rl.get("max_from_len")
+                if from_len and from_len in case["args"]:
+                    n = _lenof(case["args"][from_len])
+                    if v > n:
+                        return f"{p.name}={v} > {from_len}.length={n}"
     return None
+
+
+def _param_names(qid: int) -> set:
+    return {p.name for p in _sig_params(qid)}
 
 
 _SIG_CACHE: dict[int, list] = {}
