@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from local.audit.scale_gap import (_desc_text, _expand_flattened,  # noqa: E402
-                                   constraints_block)
+                                   _normalize_bounds, constraints_block)
 from local.common import KEY_TO_LABEL, load_snippet  # noqa: E402
 from local.gen_testcases.differential import python_outputs  # noqa: E402
 from local.harness.render import extract_plain_entry, render_plain_driver  # noqa: E402
@@ -108,7 +108,9 @@ def parse_rules(qid: int) -> dict:
     不过这一关，`large` 模式就会把"最大规模"当成 105 条。
     """
     text = _desc_text(qid)
-    block = constraints_block(text)
+    # 必须先归一化：题面 dump 丢了上标，`5 * 10^4` 到达成 `5 * 104`，
+    # 不处理会被正则截断成 `5`——q1014 的长度上限、q2398 的 n 上限都因此错了。
+    block = _normalize_bounds(constraints_block(text))
     rules: dict[str, dict] = {"_charset": None, "_sorted": False, "_perm": False}
 
     for m in _RE_LEN.finditer(block):
@@ -134,6 +136,14 @@ def parse_rules(qid: int) -> dict:
         r = rules.setdefault(name, {})
         r.setdefault("min_v", a)
         r.setdefault("max_v", b)
+    # 人工核验过的约束（见 constraints.VERIFIED）：机器解析不了的语义写在那里，
+    # 生成与校验必须共用，否则检查器收紧了而生成器照旧造非法输入。
+    from local.gen_testcases.constraints import VERIFIED
+    for k, v in VERIFIED.get(qid, {}).items():
+        if k.startswith('_'):
+            rules[k] = v
+        else:
+            rules.setdefault(k, {}).update(v)
     for m in _RE_ALIAS.finditer(block):
         rules.setdefault(m.group(2), {})["len_from"] = m.group(1)
     # 反序写法：`m == arrays.length`。约束里两种顺序都出现，只认一种会漏掉
@@ -225,6 +235,11 @@ def gen_args(qid: int, sig, rules: dict, r: random.Random, mode: str) -> dict:
                 from_len = rl.get("max_from_len")
                 if from_len and from_len in out:
                     val = max(1, min(val, _lenof(out[from_len])))
+                # 上界是另一参数长度的一半：`0 <= p <= nums.length/2`（q2616）。
+                # 这条规则加进检查器后生成器也必须遵守，否则生成与校验不一致。
+                half_of = rl.get("max_half_of")
+                if half_of and half_of in out:
+                    val = max(0, min(val, _lenof(out[half_of]) // 2))
                 out[p.name] = val
             else:
                 out[p.name] = n if mode != "small" else min(n, 12)
@@ -257,6 +272,20 @@ def gen_args(qid: int, sig, rules: dict, r: random.Random, mode: str) -> dict:
                         row = sorted(_rng_int(r, inner_rl, mode) for _ in range(k))
                     else:
                         row = [_rng_int(r, inner_rl, mode) for _ in range(k)]
+                    # 人工核验的行**元素**约束（如 q2140 的
+                    # `1 <= pointsi, brainpoweri <= 105`——它们指 questions[i]
+                    # 的第 0、1 个元素，不是顶层参数，机器解析不出这层对应关系）。
+                    # 生成器必须与检查器用同一套规则，否则又会造出非法输入。
+                    specs = (rules.get("_rows") or {}).get(p.name)
+                    if specs:
+                        for idx, spec in enumerate(specs):
+                            if idx >= len(row):
+                                break
+                            lo = spec.get("min", row[idx])
+                            hi = spec.get("max", row[idx])
+                            if mode == "small":
+                                hi = min(hi, max(lo, 4))
+                            row[idx] = max(lo, min(row[idx], hi))
                     rows.append(row)
                 out[p.name] = rows
             elif isinstance(inner, Str):

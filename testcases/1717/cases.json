@@ -324,23 +324,6 @@
  },
  {
   "args": {
-   "s": "",
-   "x": 100,
-   "y": 200
-  },
-  "expected": 0,
-  "votes": [
-   "python3",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
    "s": "babaabab",
    "x": 2,
    "y": 3
@@ -397,40 +380,6 @@
    "y": 500
   },
   "expected": 2500,
-  "votes": [
-   "python3",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "s": "",
-   "x": 100,
-   "y": 100
-  },
-  "expected": 0,
-  "votes": [
-   "python3",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "s": "",
-   "x": 1,
-   "y": 1
-  },
-  "expected": 0,
   "votes": [
    "python3",
    "cpp",

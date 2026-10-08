@@ -644,44 +644,6 @@
  {
   "args": {
    "nums": [
-    9,
-    8,
-    7,
-    6,
-    5,
-    4,
-    3,
-    2,
-    1,
-    0,
-    -1,
-    -2,
-    -3,
-    -4,
-    -5,
-    -6,
-    -7,
-    -8,
-    -9,
-    -10
-   ],
-   "p": 5
-  },
-  "expected": 1,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "nums": [
     2,
     3,
     1,
@@ -301011,23 +300973,6 @@
     0
    ],
    "p": 50000
-  },
-  "expected": 0,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "java",
-   "rust",
-   "csharp"
-  ]
- },
- {
-  "args": {
-   "nums": [
-    0
-   ],
-   "p": 10
   },
   "expected": 0,
   "votes": [

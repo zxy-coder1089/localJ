@@ -507,34 +507,6 @@
  },
  {
   "args": {
-   "n": 9007199254740991
-  },
-  "expected": 548233864,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "java",
-   "rust",
-   "csharp"
-  ]
- },
- {
-  "args": {
-   "n": 9007199254740990
-  },
-  "expected": 709646777,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "java",
-   "rust",
-   "csharp"
-  ]
- },
- {
-  "args": {
    "n": 1000000000000
   },
   "expected": 857412984,
