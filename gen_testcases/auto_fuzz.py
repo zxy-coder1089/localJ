@@ -181,6 +181,49 @@ def parse_rules(qid: int) -> dict:
         rules["_sorted"] = True
     if re.search(r"permutation of", text, re.I):
         rules["_perm"] = True
+
+    # ---- B-005：与检查器**合并**规则，消除"生成器与检查器不一致"----
+    #
+    # 本函数是**另一套解析器**（自带正则 + 自己的 CHARSETS），与
+    # `constraints.parse` 长期不一致（审查代理 B 实测 19 道题的参数规则不同）：
+    #   - q120/q624/q1277：元素界 `a <= X[i][j] <= b` 生成器认得、检查器不认
+    #   - q2145/q1963/q1278/q2070/q2255：长度规则生成器有、检查器没有
+    # 方向很关键：**生成器宽、检查器严**时，差集里的非法输入会被造出来再被 check
+    # 挡掉（浪费对拍预算）；反过来**检查器宽**时就直接漏检。
+    #
+    # 与其重写成一套（风险大），这里把检查器的规则**并进来**，让生成器
+    # 「至少和检查器一样严」：同名参数下，取两者的**并集**；
+    # 数值区间取**交集**（更严的一侧生效），这样不会因为合并而放松生成范围。
+    try:
+        from local.gen_testcases.constraints import parse as _c_parse
+        cr = _c_parse(qid)
+        for k, v in cr.items():
+            if k.startswith("_"):
+                # 结构开关取并集
+                if isinstance(v, bool) and v:
+                    rules[k] = True
+                elif k == "_charset" and v:
+                    prev = rules.get("_charset") or ""
+                    rules["_charset"] = "".join(dict.fromkeys(prev + v))
+                elif k == "_unparsed":
+                    rules.setdefault(k, [])
+                    for line in v:
+                        if line not in rules[k]:
+                            rules[k].append(line)
+                continue
+            if not isinstance(v, dict):
+                continue
+            dst = rules.setdefault(k, {})
+            for kk, vv in v.items():
+                if kk in ("min_len", "min_v") and kk in dst:
+                    dst[kk] = max(dst[kk], vv)      # 下界取更严
+                elif kk in ("max_len", "max_v") and kk in dst:
+                    dst[kk] = min(dst[kk], vv)      # 上界取更严
+                else:
+                    dst.setdefault(kk, vv)
+    except Exception:  # noqa: BLE001
+        # 合并失败不能让生成停摆；但要留下痕迹
+        rules.setdefault("_unparsed", []).append("(constraints.parse 合并失败)")
     return rules
 
 
@@ -307,80 +350,18 @@ def gen_args(qid: int, sig, rules: dict, r: random.Random, mode: str) -> dict:
 
 
 def violates_constraints(qid: int, case: dict, rules: dict | None = None) -> str | None:
-    """检查用例是否违反题面约束，违反则返回原因字符串。
+    """检查用例是否违反题面约束；违反则返回原因字符串。
 
-    **收缩必须过这一关。** 随机生成时长度天然在范围内，但 shrink 会一路砍到
-    最小——例如 q2270 的 `2 <= nums.length`，收缩出的 `nums=[6]` 长度是 1，
-    这种用例会让"假设 n≥2"的正确解被判错，等于自己制造 A 项里修过的那类污染。
+    **委托给 constraints.check** —— 全流程唯一的检查入口。
+    这个函数原先是另一份独立实现，后果是检查器收紧了而生成器照旧造非法输入：
+    实测 q2070/q2580/q2140 曾各有 195-198/200 条非法。两份实现还各自出过错
+    （这里的 VERIFIED 表把 q2140 的 brainpower 上限写成 4，导致误删 24 条语料）。
+
+    返回第一个违规原因（保持原签名），完整列表见 constraints.check。
     """
-    rules = rules if rules is not None else parse_rules(qid)
-    for p in _sig_params(qid):
-        if p.name not in case["args"]:
-            continue
-        v = case["args"][p.name]
-        rl = rules.get(p.name, {})
-        mn, mx = rl.get("min_len"), rl.get("max_len")
-        # 注意不能因为 mn/mx 为空就 continue——像 q2070 的 items 只有
-        # `items[i].length == 2` 这条规则，没有任何 min_len/max_len，
-        # 早退会让它完全不被校验（这个 bug 真实放过了 [[4,3,6,8,5,9]]）。
-        if not rl:
-            continue
-        # 跨参数长度相等：`n == nums1.length == nums2.length`
-        eq = rl.get("len_eq")
-        if eq and eq in case["args"]:
-            other = case["args"][eq]
-            if _lenof(v) != _lenof(other):
-                return f"{p.name}.length={len(v)} != {eq}.length={len(other)}"
-        if isinstance(v, list):
-            if mn is not None and len(v) < mn:
-                return f"{p.name}.length={len(v)} < {mn}"
-            if mx is not None and len(v) > mx:
-                return f"{p.name}.length={len(v)} > {mx}"
-            lo, hi = rl.get("min_v"), rl.get("max_v")
-            if lo is not None or hi is not None:
-                flat = []
-                for x in v:
-                    flat.extend(x if isinstance(x, list) else [x])
-                for x in flat:
-                    if isinstance(x, int):
-                        if lo is not None and x < lo:
-                            return f"{p.name}[i]={x} < {lo}"
-                        if hi is not None and x > hi:
-                            return f"{p.name}[i]={x} > {hi}"
-            # 嵌套行的长度约束（如 ranges[i].length == 2）
-            op, want = rl.get("row_op"), rl.get("row_len")
-            if op and want is not None:
-                for row in v:
-                    if not isinstance(row, list):
-                        continue
-                    n = len(row)
-                    bad = ((op == "==" and n != want) or
-                           (op == "<=" and n > want) or
-                           (op == ">=" and n < want) or
-                           (op == "<" and n >= want) or
-                           (op == ">" and n <= want))
-                    if bad:
-                        return f"{p.name}[i].length={n} {op} {want} 不成立"
-        elif isinstance(v, str):
-            if mn is not None and len(v) < mn:
-                return f"{p.name}.length={len(v)} < {mn}"
-            if mx is not None and len(v) > mx:
-                return f"{p.name}.length={len(v)} > {mx}"
-        elif isinstance(v, int):
-            # 标量：只在题面明确给了该参数的界时才查
-            if p.name in rules:
-                lo, hi = rl.get("min_v"), rl.get("max_v")
-                if lo is not None and v < lo:
-                    return f"{p.name}={v} < {lo}"
-                if hi is not None and v > hi:
-                    return f"{p.name}={v} > {hi}"
-                # 上界写成另一参数的长度：`1 <= k <= nums.length`
-                from_len = rl.get("max_from_len")
-                if from_len and from_len in case["args"]:
-                    n = _lenof(case["args"][from_len])
-                    if v > n:
-                        return f"{p.name}={v} > {from_len}.length={n}"
-    return None
+    from local.gen_testcases.constraints import check
+    bad = check(qid, case, rules=rules)
+    return bad[0] if bad else None
 
 
 def _param_names(qid: int) -> set:

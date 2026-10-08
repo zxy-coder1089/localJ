@@ -54,12 +54,150 @@ _RE_ROWLEN = re.compile(rf"(\w+)\[i\]\.length\s*(==|<=|>=|<|>)\s*({_NUM})")
 # 多名字共享一个区间：`1 <= pointsi, brainpoweri <= 105`
 _RE_MULTI = re.compile(rf"({_NUM})\s*<=\s*((?:\w+\s*,\s*)+\w+)\s*<=\s*({_NUM})")
 
+# 结构性判据用：**明确的非约束行**白名单。只有命中这些才不记入 `_unparsed`。
+# 白名单要尽量短 —— 每多一条就少发现一类"未知"。
+_RE_NON_CONSTRAINT = re.compile(
+    r"^\s*$"
+    r"|^\s*(?:Follow[- ]?up|Note|Notes|Example|Examples|Explanation|Hint)s?\s*:"
+    r"|^\s*Constraints\s*:?\s*$"
+    r"|^\s*Custom\s+Test\s+Cases?\b"
+    r"|^\s*\d+\s*<=\s*\w+\s*<=\s*\d+\s*$",      # 已被规则消费的纯区间（兜底）
+    re.I)
+
+# "The test cases are generated ..." 这类**看起来像散文、其实可能带数值上界**的行。
+# 我第一版把整类都当非约束行白名单，结果吞掉了 q2197 的
+#   `The test cases are generated such that the values in the final array
+#    are less than or equal to 108.`
+# —— 它是一条**真实的数值上界**，却既没实现、也不受闸门保护（B 的 B3-002）。
+# 现在只有当这行**不含**数字比较/上界措辞时才当非约束行。
+_RE_PROSE_GENERATED = re.compile(
+    r"^\s*The\s+(?:test\s+)?cases\s+are\s+generated", re.I)
+_RE_NUMERIC_GUARANTEE = re.compile(
+    r"<=|>=|\bat\s+most\b|\bat\s+least\b|\bless\s+than\b|\bgreater\s+than\b"
+    r"|\bup\s+to\b|\bno\s+more\s+than\b|\bno\s+less\s+than\b|\d", re.I)
+
+
+def _is_non_constraint_line(line: str) -> bool:
+    """这一行是否**明确不是**约束（可以不计入"未知"）。"""
+    if _RE_NON_CONSTRAINT.search(line):
+        return True
+    # B3-002：`...cases are generated ...` 只有在**不含数值保证**时才算非约束行
+    if _RE_PROSE_GENERATED.search(line):
+        return not _RE_NUMERIC_GUARANTEE.search(line)
+    return False
+
+
+def _mentions_non_str_param(qid: int, line: str) -> bool:
+    """这一行提到的**主语**参数里，是否有非字符串类型的。
+
+    用于拦掉"把数值属性误当字符集"的情况（B2-003 的 q1323）：
+        `num consists of only 6 and 9 digits.`   # num 是 int → 交给"未知"
+        `s consists of lowercase letters.`       # s 是 str → 正常走字符集
+
+    **两处必须小心**（审查代理 B 的 B3-001 实测）：
+
+    ① **按词边界匹配，不能用子串**。我第一版写的是 `p.name.lower() in low`，
+       q2575 的 `word consists of digits from 0 to 9` 里 **'m' 落在 "from" 里**，
+       于是被误判成"提到非字符串参数 m" → 字符集规则整条被弃用
+       （`check(2575, {"word":"12a"})` 返回空 = 合法 ✗），还把该题拉进未知集。
+
+    ② **只看主语**。句子里出现的名字未必是这条约束的主语：`nums.length is even`
+       提到 nums，但约束的对象是长度。这里取 `consists of / contains / is / are`
+       之前的片段作为主语区，减少误判。
+    """
+    # ② 取主语片段（没有这些关键词就退回整行）
+    m = re.search(r"^(.{0,80}?)\b(?:consists?\s+of|contains?|is|are)\b",
+                  line, re.I)
+    subject = m.group(1) if m else line
+    for p in _params(qid):
+        # ① 词边界，而不是子串
+        if not re.search(rf"\b{re.escape(p.name)}\b", subject, re.I):
+            continue
+        typ = (getattr(p, "typ", None) or "")
+        tname = getattr(typ, "__name__", None) or str(typ)
+        # ListT 之类容器：名字里没有 "str"，但元素可能是 str —— 只有在**明确**
+        # 非字符串（Int/bool/float）时才判 True，避免把 List[str] 误杀。
+        tl = tname.lower()
+        if "str" in tl:
+            continue
+        if any(k in tl for k in ("int", "float", "bool")):
+            return True
+    return False
+
+
 CHARSETS = [
-    (re.compile(r"lowercase English letters", re.I), "abcdefghijklmnopqrstuvwxyz"),
-    (re.compile(r"uppercase English letters", re.I), "ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
-    (re.compile(r"English letters", re.I), "abcdefghijklmnopqrstuvwxyz"),
     (re.compile(r"digits", re.I), "0123456789"),
+    # 下面两条是**必须补的**：漏掉它们会造出**过窄**的字符集 → **误拒合法用例**。
+    # 审查代理 B-006 明确警告过"一旦启用会对 q2288/q2390/q1935 产生误拒"，
+    # 我第一版确实漏了，在 100 题现有语料上冒出 **57 条误拒**：
+    #   q1935 23 条（空格） / q2390 12 条（*） / q2288 11 条（空格、$）
+    #   q2129  9 条（大写、空格） / q2138 2 条（真违例，应保留）
+    # 宁可**取并集**（偏宽 → 只漏检、不误拒）也不要取窄集合误拒合法输入。
+    (re.compile(r"stars?\s*\*|asterisks?", re.I), "*"),
+    (re.compile(r"separated by a single space", re.I), " "),
 ]
+# 题面里用引号列出的字面字符：`' '`、`"$"`、`'-'` 等
+_RE_QUOTED_CHAR = re.compile(r"['\"]([^'\"\w])['\"]")
+
+
+def _charset_of(line: str) -> str | None:
+    """从一行题面里取出**允许的字符集**；认不出返回 None。
+
+    大小写要**单独**匹配，不能用 `uppercase English letters` 这种相邻模式：
+    q2129 的原文是 `uppercase and lowercase English letters`，两个词不相邻 →
+    匹配不上 → 集合里缺大写 → 该题 6 条含大写的**合法**用例被误拒（实测）。
+
+    规则：
+      - 有大小写限定词 → 按限定词取（q1717 `lowercase English letters`
+        → **只有小写**，所以 `AAA` 仍是违例）
+      - 没有限定词但说了 `English letters` → 大小写都算
+    """
+    # lowercase 与 lower case（**两个词**）都要认 —— B 的 B2-004 指出
+    # q1472 原文是 lower case English letters，只认一个词会落到
+    # English letters 分支、字符集多出 A-Z（过宽 → 漏检）。
+    cs = ""
+    has_case_word = False
+    if re.search(r"\blower\s*case\b", line, re.I):
+        cs += "abcdefghijklmnopqrstuvwxyz"
+        has_case_word = True
+    if re.search(r"\bupper\s*case\b", line, re.I):
+        cs += "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        has_case_word = True
+    if not has_case_word and re.search(r"\bEnglish letters\b", line, re.I):
+        cs += "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    for pat, extra in CHARSETS:
+        if pat.search(line) and extra not in cs:
+            cs += extra
+    for ch in _RE_QUOTED_CHAR.findall(line):
+        cs += ch
+    return cs or None
+
+# 唯一性保证。**这些行不含不等号**，所以此前连 `_unparsed` 都不进 —— 于是
+# q1298/q2225/q2332 的违例用例被 scan_corpus 报成"0 条非法"（审查代理 B-002）。
+#
+# 三种措辞（都从题面原文抄来）：
+#   `All values of keys[i] are unique.`        （q1298）
+#   `All matches[i] are unique.`               （q2225）
+#   `Each element in passengers is unique.`    （q2332）
+# 注意这是**两条不同的规则**（我第一版把它们合成一条，导致 q1298 的行内重复检不出）：
+#   `All values of X[i] are unique.` -> 每一行**内部**的元素互不相同（q1298）
+#   `All X[i] are unique.`           -> 各**行**互不相同（q2225）
+_RE_UNIQ_ROW_ELEMS = re.compile(
+    r"All\s+values\s+of\s+(?P<name>\w+)\[i\]\s+are\s+unique", re.I)
+_RE_UNIQ_ROWS = re.compile(
+    r"All\s+(?P<name>\w+)\[i\]\s+are\s+unique", re.I)
+_RE_UNIQ_ELEM = re.compile(
+    r"Each\s+element\s+in\s+(?P<name>\w+)\s+is\s+unique", re.I)
+
+# 还有一类"没有约束关键字"的保证行：既不含不等号、也不含 unique/sorted/consists。
+# 它们同样不能被当成"没有约束"。这里列出一组**必须被识别**的措辞；命中其一却没被
+# 上面任何规则消费，就记入 `_unparsed`（= 未知，不默认通过）。
+_GUARANTEE_HINT = re.compile(
+    r"\bis\s+(?:either|an?\s+integer|unique|positive|non-negative)"
+    r"|\bare\s+unique|\bat\s+most\b|\bdistinct\b|\bpermutation\b"
+    r"|\bsorted\b|\bconsists?\s+of\b|\bonly\s+contains\b|\bfrom\s+\d+\s+to\s+\d+",
+    re.I)
+
 
 
 def _exp(n: int) -> int:
@@ -67,8 +205,52 @@ def _exp(n: int) -> int:
     return -_expand_flattened(-n) if n < 0 else _expand_flattened(n)
 
 
+def _lenval(v):
+    """长度比较用：list/str → 长度；**int → 它的值**；其它 → None（不可比）。
+
+    B-007 的正确修法在这里 —— 关键是**整数取"值"，不是取"十进制位数"**：
+
+        题面 `n == status.length == candies.length`（q1298）
+        题面 `m == arrays.length`           （q624，m 是整数参数）
+
+    这里 `n`/`m` 的**数值**就应该等于长度。旧 `_lenof` 返回 `len(str(abs(n)))`，
+    于是 `n=2` 被算成长度 1 → `status.length=2 != n.length=1` ✗
+
+    我第一版改成了"整数返回 None（不可比）"，那更糟：它让 q624 的
+    `arrays.length=1 != m.length=None` 变成**误报**，把合法用例判非法。
+    """
+    if isinstance(v, (list, str)):
+        return len(v)
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return v
+    return None
+
+
+def _first_dup(seq: list):
+    """返回第一个重复元素（无重复返回 None）。用于唯一性检查。"""
+    seen = set()
+    for x in seq:
+        try:
+            if x in seen:
+                return x
+            seen.add(x)
+        except TypeError:              # 不可哈希（嵌套 list）→ 转 tuple
+            k = tuple(x) if isinstance(x, list) else repr(x)
+            if k in seen:
+                return x
+            seen.add(k)
+    return None
+
+
+def _seqlen(v):
+    """**仅用于需要"序列长度"语义且不该接受整数的场合**。"""
+    return len(v) if isinstance(v, (list, str)) else None
+
+
 def _lenof(v) -> int:
-    """题面里的 `.length`：整数指它的字符串长度。"""
+    """**只在明确需要"整数按字符串长度"时使用**（目前仅 q2269 的特例）。"""
     if isinstance(v, (list, str)):
         return len(v)
     if isinstance(v, int):
@@ -79,16 +261,39 @@ def _lenof(v) -> int:
 # 人工核验过的约束。键为题号，值为规则；这里的规则**覆盖**自动解析的结果。
 # 只在机器解析不了、或解析错了的时候才写。
 VERIFIED: dict[int, dict] = {
+    1298: {
+        # 题面：Each box is contained in one box at most.
+        # 措辞里没有 unique，自动解析不出来 → 写进人工核验表。
+        # 审查代理 B 独立判定现语料 **13/29** 条违反它（跨行重复）。
+        "containedBoxes": {"uniq_global": True},
+    },
     2140: {
-        # 题面：`1 <= pointsi, brainpoweri <= 105`。pointsi/brainpoweri 是
-        # `questions[i] = [pointsi, brainpoweri]` 的行元素，不是顶层参数，
-        # 自动解析无法知道这个对应关系。实测语料里有 55 行 brainpower=0。
+        # 题面原文：`1 <= pointsi, brainpoweri <= 105`，**两个元素都是 1..10^5**。
+        # pointsi/brainpoweri 是 `questions[i] = [pointsi, brainpoweri]` 的行元素，
+        # 不是顶层参数，自动解析无法知道这个对应关系，所以需要人工映射。
+        #
+        # ⚠️ 这里曾把 brainpower 的上限写成 **4**（凭空编造，无任何依据），
+        # 后果是 scan_corpus 把 q2140 的语料从 30 条删到 6 条，其中至少 11 条
+        # 是合法的（如 [[5,10],[10,5],[15,1]]、[[1,99],[2,98],...]）。
+        # 教训：表名叫 VERIFIED 就必须**逐条对照题面原文核验**，
+        # 写下没核验过的数字比不写更危险——它会以"已核验"的名义通过所有检查。
         "_rows": {"questions": [{"min": 1, "max": 100000},
-                                {"min": 1, "max": 4}]},
+                                {"min": 1, "max": 100000}]},
     },
     2616: {
         # 题面：`0 <= p <= (nums.length)/2`。自动解析给出 p 的无界上界。
-        "p": {"min_v_from": 0, "max_half_of": "nums"},
+        #
+        # B-007：这里原本写的是 `min_v_from: 0` —— **一个没人读取的死键**。
+        # `check` 只消费 `min_v/max_v/max_len/max_from_len/max_half_of`，
+        # 所以「0 <= p」这一半**从未生效**（实测 `check(2616, {"nums":[0],"p":-1})`
+        # 返回空 = 合法 ✗）。改成 `min_v` 才真正执行。
+        "p": {"min_v": 0, "max_half_of": "nums"},
+        # B2-005：**`_verified_lines` 是"人工核验过的原始题面行"清单**。
+        # 这一行已被上面的 `min_v` + `max_half_of` **完整覆盖**（`check(p=-1)` 会拒），
+        # 但它仍留在 `_unparsed` 里 → 发布闸门**永久误拦** q2616。
+        # 把核验过的行逐条列在这里（而不是靠启发式判断"是否已覆盖"），
+        # `unparsed()` 会排除它们 —— 精确、可审计。
+        "_verified_lines": ["0 <= p <= (nums.length)/2"],
     },
     1014: {
         # 题面：`1 <= values[i] <= 1000`（自动解析已能处理，此处仅作显式记录）
@@ -150,14 +355,59 @@ def parse(qid: int) -> dict:
             elif re.search(r"permutation of", line, re.I):
                 rules["_perm"] = True
                 consumed = True
-            elif re.search(r"consists of|only consists|from 0 to 9|letters", line, re.I):
-                for pat, cs in CHARSETS:
-                    if pat.search(line):
-                        rules.setdefault("_charset", cs)
+            else:
+                m = _RE_UNIQ_ROW_ELEMS.search(line)
+                if m:
+                    _set(rules, m.group("name"), uniq_row_elems=True)
+                    consumed = True
+                else:
+                    m = _RE_UNIQ_ROWS.search(line)
+                    if m:
+                        _set(rules, m.group("name"), uniq_rows=True)
                         consumed = True
-                        break
-        if not consumed and re.search(r"<=|>=|==|<|>", line):
-            # 含不等号但没匹配上 —— 显式记为未验证，不默认通过
+                    else:
+                        m = _RE_UNIQ_ELEM.search(line)
+                        if m:
+                            _set(rules, m.group("name"), uniq_elem=True)
+                            consumed = True
+            if not consumed:
+                # 字符集：**必须用赋值**。此前写的是
+                # `rules.setdefault("_charset", cs)`，而 `_charset` 在函数开头已被
+                # 初始化为 None —— setdefault 只在键**不存在**时生效，于是 100 题
+                # 全是 None，字符集约束从未生效（审查代理 B-006）。
+                # 另外 CHARSETS 是"首个匹配"语义，而题面可能同时提到多类字符
+                # （q2288 的 letters + digits + 空格 + `$`），所以要取**并集**，
+                # 否则启用后会误拒合法用例。
+                cs_hit = _charset_of(line)
+                # B2-003：字符集只对**字符串参数**有意义。
+                # q1323 的 `num consists of only 6 and 9 digits.` 里 num 是 **Int**，
+                # 说的是"十进制数字只含 6 和 9"（数值属性），却被这里当成字符集消费掉，
+                # 于是规则完全失效、`unparsed(1323)` 也为空 → 连闸门都不拦。
+                # 判据：这一行提到的参数里有非字符串类型的 → 不算字符集，留给"未知"。
+                if cs_hit is not None and _mentions_non_str_param(qid, line):
+                    cs_hit = None
+                if cs_hit is not None:
+                    prev = rules.get("_charset") or ""
+                    merged = "".join(dict.fromkeys(prev + cs_hit))
+                    rules["_charset"] = merged
+                    consumed = True
+        if not consumed and not _is_non_constraint_line(line):
+            # **结构性判据**（审查代理 B 的 B2-003 建议）：
+            # Constraints 段里**没有被任何规则消费**的行都算"未知"。
+            #
+            # 此前用的是关键词表（含运算符 或 命中手写 `_GUARANTEE_HINT`），
+            # 于是漏掉了：
+            #   q2288 `All prices will be positive numbers without leading zeros.`
+            #         （`_GUARANTEE_HINT` 只认 `is ... positive`，这里是 `will be positive`）
+            #   q2288 `sentence does not have leading or trailing spaces.`
+            #   q1323 `num consists of only 6 and 9 digits.`
+            #         （被字符集分支当 "digits" 消费成 0-9，而 num 是 Int → 规则完全失效）
+            #   q2179 `nums1 and nums2 are permutations of [0, 1, ..., n - 1].`
+            #         （复数 `permutations of` 不被 `permutation of` 命中）
+            # 漏掉的后果不是"漏检"而是**闸门也不拦** —— 于是它们被当成"没有约束"。
+            #
+            # 关键词表的问题在于"你只能列出你想到的措辞"。改成结构性判据后，
+            # 只有明确的非约束行（Follow-up / Note / 空行）被白名单放过。
             rules["_unparsed"].append(line)
 
     # 人工核验覆盖
@@ -197,15 +447,54 @@ def _rev(rules: dict, m) -> None:
         r.setdefault("max_len", sc["max_v"])
 
 
-def check(qid: int, case: dict, sig_params=None, rules: dict | None = None
-          ) -> list[str]:
-    """返回违规原因列表；空列表 = 通过。未验证的约束**不阻止**通过，
-    但由 `is_verified()` 单独报告，调用方可据此拒绝发布。"""
+def check(qid: int, case: dict, sig_params=None, rules: dict | None = None,
+          strict_unparsed: bool = False) -> list[str]:
+    """返回违规原因列表；空列表 = 通过。
+
+    **这是全流程唯一的检查入口**：生成、收缩、扫描、入库都必须走它。
+    早先 `auto_fuzz.violates_constraints` 是另一份实现，检查器收紧了生成器
+    却照旧造非法输入；现在那个函数直接委托到这里（见 auto_fuzz）。
+
+    `strict_unparsed` 默认 **False**，这是有意的：
+
+      「解析不出来的约束」是**未知**，不等于"这条用例违反了它"。把未知当成违规会让
+      45 道题的**全部**用例都判不通过 —— `scan_corpus --apply` 会把它们的语料删光
+      （本函数第一版就是这么写的，被自测立刻抓到）。
+
+      所以三层分开：
+        - `check()`           只报**实际检查出来**的违规
+        - `unparsed(q)`       "有未知约束"走独立通道
+        - **发布闸门**（`apply_found`、`scan_corpus --apply`）见 `unparsed(q)` 非空就
+          **拒绝发布**该题，除非显式 `--allow-unparsed`
+      调用方若确实要"未验证即不通过"的语义（入库前逐条复核），显式传 True。
+
+    规范 7.2 的要求（"解析不出来属于未知，不是合法"）由**发布闸门**满足，
+    而不是由 check 把未知当成违规来满足。
+    """
     rules = rules if rules is not None else parse(qid)
-    if sig_params is None:
-        sig_params = _params(qid)
     args = case.get("args", {})
     bad: list[str] = []
+
+    if sig_params is None:
+        sig_params = _params(qid)
+
+    if strict_unparsed:
+        for line in rules.get("_unparsed", []):
+            bad.append(f"题面约束未能解析，按未知处理（不默认通过）：{line}")
+
+    # B2-004/B2-008：**设计题也走参数级检查**。
+    # 设计题的用例是 `{"ops": [...], "args": [[..], ..]}`，参数挂在每个方法上，
+    # 不在顶层 `params` 里 → 此前 `_params(qid)` 为空，参数级规则**一个都不跑**
+    # （q1472 的 4 条 URL 违例因此永远检不出）。
+    # 这里把两种形态统一成 `(Param, 值)` 序列，**下面同一个循环**处理。
+    # 跨参数比较（len_eq / len_from / max_from_len）只在普通题做 ——
+    # 设计题的 `args` 是列表，按名索引不成立，所以给它一个空查找表。
+    if isinstance(args, dict):
+        a_lookup = args
+        pairs = [(p, args[p.name]) for p in sig_params if p.name in args]
+    else:
+        a_lookup = {}
+        pairs = design_arg_pairs(qid, case)
 
     # 人工核验的行内约束
     for name, rows in (rules.get("_rows") or {}).items():
@@ -220,16 +509,93 @@ def check(qid: int, case: dict, sig_params=None, rules: dict | None = None
                 if "max" in spec and row[idx] > spec["max"]:
                     bad.append(f"{name}[i][{idx}]={row[idx]} > {spec['max']}")
 
-    for p in sig_params:
-        if p.name not in args:
-            continue
-        v = args[p.name]
+    cs = rules.get("_charset")
+    for p, v in pairs:
         rl = rules.get(p.name, {})
+
+        # ---- 字符集（B-006：此前解析出来却从没人执行）----
+        if cs:
+            if isinstance(v, str):
+                strs = [v]
+            elif isinstance(v, list):
+                strs = [x for x in _flatten(v) if isinstance(x, str)]
+            else:
+                strs = []          # 整数等标量没有字符集概念，跳过
+
+            for s in strs:
+                off = sorted({ch for ch in s if ch not in cs})
+                if off:
+                    bad.append(f"{p.name} 含字符集外的字符 {off!r}"
+                               f"（题面限定 {cs!r}）")
+                    break
+
+        # ---- 唯一性（B-002：q1298/q2225/q2332 的违例此前完全检不出）----
+        if rl.get("uniq_global") and isinstance(v, list) \
+                and all(isinstance(r, list) for r in v):
+            # `Each box is contained in one box at most.`（q1298）
+            # 这是**跨行**的全局唯一：所有 containedBoxes[i] 的值合起来不能重复。
+            # 措辞特殊（没有 "unique" 字样），自动解析不出来，所以写在 VERIFIED 里。
+            # 审查代理 B 的 B2-004 独立判定 q1298 有 **13/29** 条违反它。
+            seen_g: set = set()
+            for row in v:
+                for x in row:
+                    if x in seen_g:
+                        bad.append(f"{p.name} 的值 {x!r} 在多个 box 里出现"
+                                   f"（题面：Each box is contained in one box at most）")
+                        break
+                    seen_g.add(x)
+                else:
+                    continue
+                break
+        if rl.get("uniq_row_elems") and isinstance(v, list) \
+                and all(isinstance(r, list) for r in v):
+            for row in v:
+                dup = _first_dup(row)
+                if dup is not None:
+                    bad.append(f"{p.name} 的某行内有重复元素 {dup!r}"
+                               f"（题面保证 All values of {p.name}[i] are unique）")
+                    break
+        if rl.get("uniq_rows") and isinstance(v, list) \
+                and all(isinstance(r, list) for r in v):
+            seen_rows = set()
+            for row in v:
+                key = tuple(row)
+                if key in seen_rows:
+                    bad.append(f"{p.name} 有重复的行 {row!r}（题面保证各行唯一）")
+                    break
+                seen_rows.add(key)
+        if rl.get("uniq_elem") and isinstance(v, list):
+            flat = [x for x in _flatten(v)]
+            dup = _first_dup(flat)
+            if dup is not None:
+                bad.append(f"{p.name} 有重复元素 {dup!r}（题面保证元素唯一）")
+
+        # ---- 结构性保证：排列 / 有序（B-010：有序要按**行**查）----
+        if isinstance(v, list) and v:
+            if rules.get("_perm") and all(isinstance(x, int) for x in v):
+                if sorted(v) != list(range(len(v))):
+                    bad.append(f"{p.name} 不是 [0..{len(v)-1}] 的排列")
+            if rules.get("_sorted"):
+                if all(isinstance(r, list) for r in v):
+                    # 行形式（q624：`arrays[i] is sorted in ascending order`）——
+                    # 此前被 `all(isinstance(x,int))` 守卫排除，导致行序违例检不出。
+                    for row in v:
+                        if all(isinstance(x, int) for x in row) and row != sorted(row):
+                            bad.append(f"{p.name} 的某行未按升序排列（题面保证有序）")
+                            break
+                elif all(isinstance(x, int) for x in v) and v != sorted(v):
+                    bad.append(f"{p.name} 未按升序排列（题面保证有序）")
+
         if not rl:
             continue
         eq = rl.get("len_eq")
-        if eq and eq in args and _lenof(v) != _lenof(args[eq]):
-            bad.append(f"{p.name}.length={_lenof(v)} != {eq}.length={_lenof(args[eq])}")
+        if eq and eq in a_lookup and _lenval(v) != _lenval(args[eq]):
+            bad.append(f"{p.name}.length={_lenval(v)} != {eq}.length={_lenval(args[eq])}")
+        # ---- 长度跟随另一参数（B-008：生成器用了这个键，检查器却不执行）----
+        src = rl.get("len_from")
+        if src and src in a_lookup and _lenval(v) != _lenval(args[src]):
+            bad.append(f"{p.name}.length={_lenval(v)} != {src}.length="
+                       f"{_lenval(args[src])}（题面要求二者相等）")
 
         if isinstance(v, list):
             n = len(v)
@@ -266,11 +632,11 @@ def check(qid: int, case: dict, sig_params=None, rules: dict | None = None
             if "max_v" in rl and v > rl["max_v"]:
                 bad.append(f"{p.name}={v} > {rl['max_v']}")
             src = rl.get("max_from_len")
-            if src and src in args and v > _lenof(args[src]):
-                bad.append(f"{p.name}={v} > {src}.length={_lenof(args[src])}")
+            if src and src in a_lookup and v > (_lenval(args[src]) or 0):
+                bad.append(f"{p.name}={v} > {src}.length={_lenval(args[src])}")
             src = rl.get("max_half_of")
-            if src and src in args and v > _lenof(args[src]) // 2:
-                bad.append(f"{p.name}={v} > {src}.length/2={_lenof(args[src])//2}")
+            if src and src in a_lookup and v > (_lenval(args[src]) or 0) // 2:
+                bad.append(f"{p.name}={v} > {src}.length/2={(_lenval(args[src]) or 0)//2}")
     return bad
 
 
@@ -302,6 +668,63 @@ def _params(qid: int):
     return _PARAMS[qid]
 
 
+# 设计题的参数表：`{方法名: [Param, ...]}`。
+# 审查代理 B（B2-004/B2-008）：`_params(1146/1472/2080/2241)` 全为 **0**，
+# 因为设计题的签名是 `DesignSig`（方法调用序列），参数挂在**每个方法**上，
+# 不在顶层 `params` 里 —— 于是 `check` 的参数级规则（字符集/唯一性/长度/取值）
+# 对 4 道设计题**一个都不跑**。q1472 的 4 条 URL 为 `"p1".."p4"`、
+# 违反题面 `'.' or lower case English letters`，永远检不出。
+_DESIGN_METHODS: dict[int, dict[str, list]] = {}
+
+
+def _design_methods(qid: int) -> dict[str, list]:
+    if qid not in _DESIGN_METHODS:
+        out: dict[str, list] = {}
+        try:
+            from local.common import load_snippet
+            from local.harness.typespec import parse_python_snippet
+            sig = parse_python_snippet(load_snippet(qid, "python3"))
+            for name, params, _ret in (getattr(sig, "methods", ()) or ()):
+                out[name] = list(params)
+        except Exception:  # noqa: BLE001
+            pass
+        _DESIGN_METHODS[qid] = out
+    return _DESIGN_METHODS[qid]
+
+
+def design_arg_pairs(qid: int, case: dict) -> list[tuple]:
+    """把设计题用例展开成 `(Param, 值)` 序列，供 `check` 的参数级规则使用。
+
+    用例形态：`{"ops": [...], "args": [[..], [..], ...], "expected": [...]}`
+    —— 第 k 个 op 的参数是 `args[k]`。**构造器那一步（ops[0]）也要查**
+    （q1472 的 `homepage`、q1146 的 `length` 都在构造器里）。
+    """
+    methods = _design_methods(qid)
+    ops = case.get("ops") or []
+    args = case.get("args") or []
+    pairs: list[tuple] = []
+    for i, (op, a) in enumerate(zip(ops, args)):
+        # 第 0 个 op 是**类名**（`BrowserHistory`/`SnapshotArray`），
+        # 对应构造器 `__init__`。此前没做这个映射，于是构造器的参数
+        # （q1472 的 `homepage`、q1146 的 `length`）完全没被检查 ✗
+        key = op if op in methods else ("__init__" if i == 0 else op)
+        ps = methods.get(key)
+        if not ps:
+            continue
+        vals = a if isinstance(a, list) else [a]
+        for p, v in zip(ps, vals):
+            pairs.append((p, v))
+    return pairs
+
+
 def unparsed(qid: int) -> list[str]:
-    """返回未能解析的约束行——调用方应据此拒绝发布用例。"""
-    return parse(qid).get("_unparsed", [])
+    """返回**尚未核验**的约束行——调用方应据此拒绝发布用例。
+
+    B2-005：`VERIFIED[qid]["_verified_lines"]` 里逐条列出的行是**人工核验过**的
+    （规则已在 `VERIFIED` 的参数条目里实现、且 `check` 会执行），它们不算"未知"。
+    此前不看这个清单，导致 q2616 的唯一未解析行（已被 `min_v`+`max_half_of`
+    完整覆盖）把该题**永久**挡在发布闸门外。
+    """
+    rules = parse(qid)
+    verified = set(VERIFIED.get(qid, {}).get("_verified_lines") or ())
+    return [line for line in rules.get("_unparsed", []) if line not in verified]

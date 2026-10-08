@@ -43,6 +43,18 @@ CASES: list[tuple[int, dict, bool, str]] = [
      "题面 `1 <= pointsi, brainpoweri <= 105`，brainpower=0 非法"),
     (2140, {"args": {"questions": [[10, 1]]}}, True, "brainpower=1 是下界"),
     (2140, {"args": {"questions": [[0, 2]]}}, False, "points=0 非法"),
+
+    # ---- B-011：这两条专治「真实发生过的那次回归」----
+    # 曾经 `VERIFIED[2140]` 把 brainpower 上界**凭空写成 4**（题面是两个 10^5），
+    # 于是 scan_corpus --apply 把 q2140 语料从 30 条删到 6 条、删掉了合法用例。
+    # 当时的 22 个手写样例**全部通过** —— 因为没有一个样例的 brainpower > 4。
+    # 审查代理 B 用猴子补丁证明了这个测试缺口，这两条把它堵上。
+    (2140, {"args": {"questions": [[5, 100000]]}}, True,
+     "**回归守卫**：brainpower=100000 等于题面上界。旧表把上界误写成 4 会判非法"),
+    (2140, {"args": {"questions": [[100001, 1]]}}, False,
+     "points=100001 超过上界 10^5"),
+    (2140, {"args": {"questions": [[5, 10], [10, 5], [15, 1]]}}, True,
+     "**回归守卫**：这就是被旧表误删的那条合法用例之一"),
     (1014, {"args": {"values": [50000, 1]}}, False,
      "题面 `1 <= values[i] <= 1000`"),
     (1014, {"args": {"values": [1000, 1]}}, True, "正好等于上界"),
