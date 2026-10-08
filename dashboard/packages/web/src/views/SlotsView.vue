@@ -21,7 +21,7 @@ const f = ref({
   mismatches: false,
 })
 
-const KLASSES: Klass[] = ['agrees', 'same_neg', 'false_ac', 'false_wa', 'no_corpus', 'pending']
+const KLASSES: Klass[] = ['agrees', 'same_neg', 'false_ac', 'false_wa', 'no_corpus', 'no_lc', 'pending']
 const LANGS = ['python3', 'c', 'cpp', 'java', 'javascript', 'csharp', 'golang', 'rust']
 
 function statusType(s: string) {

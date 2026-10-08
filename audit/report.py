@@ -28,6 +28,9 @@ KLASS_DOC = {
     "false_ac": "本地 AC、LeetCode 非 AC —— 本地用例太弱（覆盖不足）",
     "false_wa": "本地非 AC、LeetCode AC —— 本地用例太严，或判题器有缺陷",
     "no_corpus": "该题不在本地评测集内，无法对拍（应排除）",
+    # 与仪表盘口径一致：LeetCode 侧没有判定记录时不参与一致性统计。
+    # 此前会被算成 false_ac（本地 AC + LC 空），等于把"不知道"当成"不过"。
+    "no_lc": "LeetCode 侧没有判定记录 —— 无对照，不参与一致性统计",
 }
 
 
@@ -36,6 +39,9 @@ def classify(leetcode: str, local: str, qid: int) -> str:
         # judge_one reports "Wrong Answer" for a missing corpus; without this
         # guard those slots masquerade as local-vs-LeetCode conflicts.
         return "no_corpus"
+    if local and not leetcode:
+        # 没有对照就没有一致性可言，单独归类而不是算成 false_ac。
+        return "no_lc"
     if leetcode == local:
         return "agrees"
     if local == ACCEPTED:

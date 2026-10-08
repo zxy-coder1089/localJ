@@ -5,8 +5,11 @@
 // 两者判定是否一致。整个仪表盘围绕这个分类展开。
 
 /** 「本地判 vs LeetCode 判」的分类，口径与 local/audit/report.py 一致。
- *  `pending` 是本地盘特有的：主库有 LeetCode 判定但本地还没判过这个槽位。 */
-export type Klass = 'agrees' | 'same_neg' | 'false_ac' | 'false_wa' | 'no_corpus' | 'pending'
+ *  `pending` 是本地盘特有的：主库有 LeetCode 判定但本地还没判过这个槽位。
+ *  `no_lc` 相反：本地判过，但 LeetCode 侧没有判定记录 —— 无对照，
+ *  不参与一致性统计（此前被算成 false_ac，等于把"不知道"当成"不过"）。 */
+export type Klass = 'agrees' | 'same_neg' | 'false_ac' | 'false_wa'
+    | 'no_corpus' | 'no_lc' | 'pending'
 
 export const KLASS_LABEL: Record<Klass, string> = {
     agrees: '一致',
@@ -14,6 +17,7 @@ export const KLASS_LABEL: Record<Klass, string> = {
     false_ac: '本地过 / LC 不过',
     false_wa: '本地不过 / LC 过',
     no_corpus: '无本地语料',
+    no_lc: '无 LC 判定',
     pending: '待本地判定',
 }
 
@@ -23,6 +27,7 @@ export const KLASS_DOC: Record<Klass, string> = {
     false_ac: '本地 AC、LeetCode 非 AC —— 本地用例太弱（覆盖不足）',
     false_wa: '本地非 AC、LeetCode AC —— 本地用例太严，或判题器有缺陷',
     no_corpus: '该题不在本地评测集内，无法对拍',
+    no_lc: 'LeetCode 侧没有判定记录 —— 无对照，不参与一致性统计',
     pending: '有 LeetCode 判定，但本地还没判过 —— 跑 judge_all_models 即可补上',
 }
 
@@ -33,6 +38,7 @@ export const KLASS_TAG: Record<Klass, string> = {
     false_ac: 'danger',
     false_wa: 'warning',
     no_corpus: '',
+    no_lc: '',
     pending: '',
 }
 

@@ -98,7 +98,10 @@ CREATE TABLE slots (
     leetcode TEXT, local TEXT,
     klass TEXT,
     has_corpus INTEGER,
-    origin TEXT                      -- 该槽位的 LeetCode 判定来自哪
+    origin TEXT,                     -- 兼容旧查询，等于 lc_origin
+    lc_origin TEXT,                  -- 该槽位的 **LeetCode** 判定来自哪
+    local_origin TEXT,               -- 该槽位的 **本地** 判定来自哪
+    stale INTEGER                    -- 本地判定是否来自旧口径（需重判）
 );
 
 DROP TABLE IF EXISTS local_results;
@@ -147,11 +150,19 @@ CORPUS_FIXES = [
 
 
 def classify(leetcode: str, local: str, has_corpus: bool) -> str:
-    """与 `local/audit/report.py` 的 classify 口径一致；多一个 pending 表示待判。"""
+    """与 `local/audit/report.py` 的 classify 口径一致；多一个 pending 表示待判。
+
+    `no_lc` 是新增的：主库里有 20 个槽位的 LeetCode 判定为空（提交没被 LC 记录）。
+    这种槽位**不能**参与一致性统计——没有对照就没有一致性可言。
+    此前它们被算成 false_ac（本地 AC + LC 空 -> 走 local == ACCEPTED 分支），
+    等于把"不知道"当成了"不过"。
+    """
     if not has_corpus:
         return "no_corpus"
     if not local:
         return "pending"
+    if not leetcode:
+        return "no_lc"
     if leetcode == local:
         return "agrees"
     if local == ACCEPTED:
@@ -429,7 +440,17 @@ def main() -> None:
     # 两者对 **qwen3-8b** 会撞同一批键（qid,lang,cand），而下面建索引时是"后写覆盖先写"，
     # 所以必须把**新的放后面**，否则旧结果会把新结果盖掉。
     # 这个 bug 曾让 qwen3-8b 显示成 49.1%、188 个 false_wa——其实全是旧数据。
-    local_rows = load_local_early() + load_local_all_models()
+    #
+    # 同时给每条打上 **local_origin**：本地判定的来源必须与 LeetCode 来源分开记录。
+    # 此前两者解耦（origin 记的是 LC 来源），前端无法识别本地判定其实来自旧缓存——
+    # qwen3-1.7b-g-sft 的 778 条就是这样被当成"当前口径"的。
+    early_rows = load_local_early()
+    for r in early_rows:
+        r["local_origin"] = "early"
+    fresh_rows = load_local_all_models()
+    for r in fresh_rows:
+        r["local_origin"] = "all_models"
+    local_rows = early_rows + fresh_rows
     print(f"  {len(local_rows)} 条")
 
     print("读取对拍缓存…")
@@ -455,7 +476,9 @@ def main() -> None:
                             "task": r["task"], "source_type": r["source_type"],
                             "qid": r["qid"], "lang": r["lang"],
                             "src_lang": r["src_lang"], "tgt_lang": r["tgt_lang"],
-                            "cand": r["cand"]}
+                            "cand": r["cand"],
+                            # 对拍缓存里的本地判定是旧口径（旧语料/旧超时/旧编译器）
+                            "local_origin": "audit_cache"}
 
     # 组装槽位：骨架 ∪ 缓存，排除掉已判定为数据有问题的模型
     slots: dict[tuple, dict] = {}
@@ -511,15 +534,22 @@ def main() -> None:
             lr = local_idx.get(k)
             lv = (lr or {}).get("ac_status", "") or s.get("local", "")
             has = corpus_size(s["qid"]) > 0
+            # 本地判定的来源：优先取索引里的（那才真正提供了 lv），
+            # 否则用槽位自带的。空字符串表示本地没判过。
+            l_origin = (lr or {}).get("local_origin") or ""
+            # 只有 all_models 是当前口径；early / audit_cache 都是旧配置
+            stale = int(bool(l_origin) and l_origin != "all_models")
             conn.execute(
                 "INSERT INTO slots (run,model,task,source_type,qid,lang,src_lang,"
-                "tgt_lang,cand,leetcode,local,klass,has_corpus,origin) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "tgt_lang,cand,leetcode,local,klass,has_corpus,origin,lc_origin,"
+                "local_origin,stale) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (f"{s['model']}_local", s["model"], s["task"], s["source_type"],
                  s["qid"], s["lang"], s["src_lang"], s["tgt_lang"], s["cand"],
                  s.get("leetcode", ""), lv,
                  classify(s.get("leetcode", ""), lv, has), int(has),
-                 s.get("origin", "audit_cache")))
+                 s.get("origin", "audit_cache"), s.get("origin", "audit_cache"),
+                 l_origin, stale))
             by_model[s["model"]].append((s.get("leetcode", ""), lv, s["task"],
                                          s["source_type"]))
 

@@ -29,6 +29,10 @@ var klassDoc = map[string]string{
 	"false_wa":  "本地非 AC、LeetCode AC —— 本地用例太严，或判题器有缺陷",
 	"no_corpus": "该题不在本地评测集内，无法对拍",
 	"pending":   "有 LeetCode 判定，但本地还没判过 —— 跑 judge_all_models 即可补上",
+	// 主库里有 20 个槽位的 LeetCode 判定为空（提交没被 LC 记录）。
+	// 没有对照就没有一致性可言，所以**不参与**统计——此前它们被算成
+	// false_ac（本地 AC + LC 空），等于把"不知道"当成了"不过"。
+	"no_lc": "LeetCode 侧没有判定记录 —— 无对照，不参与一致性统计",
 }
 
 func pageParams(c *gin.Context) (page, size int) {
@@ -45,18 +49,30 @@ func pageParams(c *gin.Context) (page, size int) {
 
 // scopeWhere 返回限定统计口径的 SQL 条件。
 //
-// 库里有两批本地判定，**配置不同，不能混在一起算一致率**：
-//   - origin='submissions'：FT_test 100 题 × 全部模型，用当前语料与当前超时口径判的
-//   - origin='audit_cache'：早期覆盖度审计留下的，题面更广（378 题）但语料与超时都变了
-// 默认看前者；要看后者需显式指定 scope=audit。
+// 库里有两个**独立**的来源维度，此前被混成一个 `origin`：
+//   lc_origin    —— 该槽位的 **LeetCode** 判定来自哪
+//   local_origin —— 该槽位的 **本地** 判定来自哪
+// 原来只有 `origin` 记 LeetCode 来源，本地判定却可能是从旧缓存补的，
+// 前端据此判断"当前版本"就会把过期数据当成现役。
+//
+// 实测：`lc_origin='submissions'` 的 7946 个槽位里，有 778 个的本地判定
+// 其实来自 `audit_cache`（全部属于 qwen3-1.7b-g-sft）——该模型在
+// `results/all_models/` 下**根本没有结果**，本地判定只存在于旧缓存。
+//
+// 所以"当前口径"必须**同时**要求：
+//   lc_origin='submissions' AND local_origin='all_models'
 func scopeWhere(scope string) (string, []any) {
 	switch scope {
 	case "audit":
-		return "origin = ?", []any{"audit_cache"}
+		return "lc_origin = ?", []any{"audit_cache"}
+	case "stale":
+		// 本地判定来自旧口径，需要重判
+		return "stale = 1", nil
 	case "all":
 		return "", nil
-	default: // ft_test
-		return "origin = ?", []any{"submissions"}
+	default: // ft_test —— 当前口径：两侧都必须是现役来源
+		return "lc_origin = ? AND local_origin = ?",
+			[]any{"submissions", "all_models"}
 	}
 }
 
@@ -281,6 +297,16 @@ func (h *Handler) GetModelStats(c *gin.Context) {
 		AgreeRate  float64 `json:"agree_rate"`
 	}
 	langs := []langRow{}
+	// 必须与总览用**同一个**范围过滤。此前这里只有 `model = ?`，
+	// 于是详情页把 audit_cache 的旧结果一起算进来——qwen3-1.7b 在总览是 94.8%，
+	// 到详情页会变成 46% 左右（混入了旧口径的失败）。
+	sw, sargs := scopeWhere(c.Query("scope"))
+	where := "model = ? AND lang <> ''"
+	wargs := []any{name}
+	if sw != "" {
+		where += " AND " + sw
+		wargs = append(wargs, sargs...)
+	}
 	h.db.Model(&model.Slot{}).Select(`
 		lang AS language, COUNT(*) AS total,
 		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
@@ -288,7 +314,7 @@ func (h *Handler) GetModelStats(c *gin.Context) {
 		SUM(CASE WHEN klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa,
 		SUM(CASE WHEN local = 'Accepted' THEN 1 ELSE 0 END) AS local_ac,
 		SUM(CASE WHEN leetcode = 'Accepted' THEN 1 ELSE 0 END) AS leetcode_ac`).
-		Where("model = ? AND lang <> ''", name).
+		Where(where, wargs...).
 		Group("lang").Order("total DESC").Scan(&langs)
 	for i := range langs {
 		if langs[i].Total > 0 {
@@ -297,8 +323,9 @@ func (h *Handler) GetModelStats(c *gin.Context) {
 	}
 
 	var total, agrees int64
-	h.db.Model(&model.Slot{}).Where("model = ?", name).Count(&total)
-	h.db.Model(&model.Slot{}).Where("model = ? AND klass = 'agrees'", name).Count(&agrees)
+	h.db.Model(&model.Slot{}).Where(where, wargs...).Count(&total)
+	h.db.Model(&model.Slot{}).Where(where+" AND klass = 'agrees'", wargs...).
+		Count(&agrees)
 	rate := 0.0
 	if total > 0 {
 		rate = float64(agrees) / float64(total)
@@ -321,6 +348,11 @@ func (h *Handler) GetModelStats(c *gin.Context) {
 func (h *Handler) ListSlots(c *gin.Context) {
 	page, size := pageParams(c)
 	q := h.db.Model(&model.Slot{})
+	// 与总览用同一个范围过滤，否则槽位列表会出现总览里没有的旧口径记录。
+	sw, sargs := scopeWhere(c.Query("scope"))
+	if sw != "" {
+		q = q.Where(sw, sargs...)
+	}
 	if v := c.Query("model"); v != "" {
 		q = q.Where("model = ?", v)
 	}
@@ -465,10 +497,15 @@ func (h *Handler) GetCompletionStats(c *gin.Context) {
 		Completed int    `json:"completed"`
 	}
 	rows := []row{}
-	h.db.Model(&model.Slot{}).
+	// 同样要限定范围：否则"完成度"会把旧口径的槽位也算成已完成。
+	sw, sargs := scopeWhere(c.Query("scope"))
+	q := h.db.Model(&model.Slot{}).
 		Select("model AS model_name, lang AS language, COUNT(*) AS completed").
-		Where("lang <> ''").Group("model, lang").Order("model_name, language").
-		Scan(&rows)
+		Where("lang <> ''")
+	if sw != "" {
+		q = q.Where(sw, sargs...)
+	}
+	q.Group("model, lang").Order("model_name, language").Scan(&rows)
 	var ft int64
 	h.db.Model(&model.Problem{}).Where("in_ft_test = 1").Count(&ft)
 	c.JSON(http.StatusOK, gin.H{
