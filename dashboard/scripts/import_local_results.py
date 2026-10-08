@@ -80,7 +80,10 @@ CREATE TABLE problems (
     title TEXT, slug TEXT, difficulty TEXT, url TEXT,
     is_benchmark INTEGER, is_generation_benchmark INTEGER, is_translation_benchmark INTEGER,
     corpus_cases INTEGER,
-    in_ft_test INTEGER
+    in_ft_test INTEGER,
+    -- dev = 语料被改动过（改进就是用它的错误驱动的）
+    -- holdout = 语料从未改动 —— **只有它上面的指标才是无偏的**
+    split TEXT
 );
 
 DROP TABLE IF EXISTS runs;
@@ -203,6 +206,27 @@ def parse_model(run: str) -> str:
 def open_orig() -> sqlite3.Connection:
     """只读打开主库；immutable=1 保证不在原目录留下 -wal/-shm。"""
     return sqlite3.connect(f"file:{ORIG_DB}?immutable=1", uri=True)
+
+
+SPLIT: dict[int, str] = {}
+
+
+def load_split() -> dict[int, str]:
+    """读开发集/留出集划分（见 local/gen_testcases/make_split.py）。
+
+    所有语料改进都是用 dev 题的错误驱动的，只有在 **holdout** 上报的指标
+    才是无偏的 —— 否则只是用同一批数据自证。
+    """
+    p = REPO / "local" / "testcases" / "_split.json"
+    if not p.exists():
+        return {}
+    m = json.loads(p.read_text(encoding="utf-8"))
+    out = {}
+    for q in m.get("dev", []):
+        out[int(q)] = "dev"
+    for q in m.get("holdout", []):
+        out[int(q)] = "holdout"
+    return out
 
 
 def corpus_size(qid: int) -> int:
@@ -426,6 +450,11 @@ def main() -> None:
     ft = load_ft_test_qids()
     print(f"FT_test 题数 = {len(ft)}")
 
+    global SPLIT
+    SPLIT = load_split()
+    print(f"开发/留出划分：dev {sum(1 for v in SPLIT.values() if v=='dev')} 题，"
+          f"holdout {sum(1 for v in SPLIT.values() if v=='holdout')} 题")
+
     print("读取题库元数据（只读主库）…")
     meta = load_problem_meta()
     print(f"  {len(meta)} 题")
@@ -523,11 +552,12 @@ def main() -> None:
             m = meta.get(q, {})
             cc = corpus_size(q)
             conn.execute(
-                "INSERT OR REPLACE INTO problems VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "INSERT OR REPLACE INTO problems VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (q, m.get("title", ""), m.get("slug", ""), m.get("difficulty", ""),
                  f"https://leetcode.com/problems/{m.get('slug','')}/" if m.get("slug") else "",
                  m.get("is_benchmark", 0), m.get("is_generation_benchmark", 0),
-                 m.get("is_translation_benchmark", 0), cc, int(q in set(ft))))
+                 m.get("is_translation_benchmark", 0), cc, int(q in set(ft)),
+                 SPLIT.get(q, "")))
 
         by_model: dict[str, list] = defaultdict(list)
         for k, s in slots.items():

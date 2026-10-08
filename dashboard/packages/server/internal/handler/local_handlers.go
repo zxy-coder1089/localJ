@@ -35,6 +35,56 @@ var klassDoc = map[string]string{
 	"no_lc": "LeetCode 侧没有判定记录 —— 无对照，不参与一致性统计",
 }
 
+// metricsBlock 一组"一致率"指标。**两个一致率定义必须分开命名**：
+//
+//	comparable_slots / exact_agree_rate  —— 精确状态一致率（agrees / 可比）
+//	binary_agree_rate                    —— 把 same_neg 也算一致（AC/非AC 二元）
+//
+// 二者差别很大（95.6% vs 97.4%），混用会让人以为在说同一件事。
+// 另外报两个方向性指标，它们比一致率更有诊断价值：
+//
+//	miss_rate    漏检率 = false_ac / (false_ac + same_neg)
+//	             LC 判失败的槽位里，我们放过了多少（本地用例太弱）
+//	false_reject_rate 误拒率 = false_wa / (false_wa + same_neg)
+//	             我们判失败的槽位里，有多少是 LC 接受的（本地太严或判题器有缺陷）
+type metricsBlock struct {
+	Comparable       int     `json:"comparable_slots"`
+	Agrees           int     `json:"agrees"`
+	SameNeg          int     `json:"same_neg"`
+	FalseAC          int     `json:"false_ac"`
+	FalseWA          int     `json:"false_wa"`
+	NoLC             int     `json:"no_lc"`
+	ExactAgreeRate   float64 `json:"exact_agree_rate"`
+	BinaryAgreeRate  float64 `json:"binary_agree_rate"`
+	MissRate         float64 `json:"miss_rate"`
+	FalseRejectRate  float64 `json:"false_reject_rate"`
+}
+
+func (h *Handler) metrics(where string, wargs ...any) metricsBlock {
+	var m metricsBlock
+	q := h.db.Model(&model.Slot{}).Select(`
+		COUNT(*) AS comparable,
+		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
+		SUM(CASE WHEN klass = 'same_neg' THEN 1 ELSE 0 END) AS same_neg,
+		SUM(CASE WHEN klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,
+		SUM(CASE WHEN klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa,
+		SUM(CASE WHEN klass = 'no_lc' THEN 1 ELSE 0 END) AS no_lc`).
+		Where(where, wargs...)
+	// no_lc 没有对照，不进分母
+	q.Where("klass <> 'no_lc'").Scan(&m)
+	if m.Comparable > 0 {
+		m.ExactAgreeRate = float64(m.Agrees) / float64(m.Comparable)
+		m.BinaryAgreeRate = float64(m.Agrees+m.SameNeg) / float64(m.Comparable)
+	}
+	if d := m.FalseAC + m.SameNeg; d > 0 {
+		m.MissRate = float64(m.FalseAC) / float64(d)
+	}
+	if d := m.FalseWA + m.SameNeg; d > 0 {
+		m.FalseRejectRate = float64(m.FalseWA) / float64(d)
+	}
+	return m
+}
+
 func pageParams(c *gin.Context) (page, size int) {
 	page, _ = strconv.Atoi(c.DefaultQuery("page", "1"))
 	size, _ = strconv.Atoi(c.DefaultQuery("page_size", "20"))
@@ -160,6 +210,19 @@ func (h *Handler) GetOverview(c *gin.Context) {
 	excluded := []model.ExcludedModel{}
 	h.db.Model(&model.ExcludedModel{}).Order("model").Find(&excluded)
 
+	// 指标块：两个一致率定义 + 漏检率/误拒率（见 metricsBlock 的注释）。
+	// 并且**按开发集/留出集分开报** —— 所有语料改进都是用 dev 题的错误驱动的，
+	// 只有 holdout 上的数字才是无偏的。
+	sel := "klass <> 'no_lc'"
+	if where != "" {
+		sel = where + " AND klass <> 'no_lc'"
+	}
+	all := h.metrics(sel, wargs...)
+	dev := h.metrics(sel+" AND qid IN (SELECT qid FROM problems WHERE split = ?)",
+		append(append([]any{}, wargs...), "dev")...)
+	hold := h.metrics(sel+" AND qid IN (SELECT qid FROM problems WHERE split = ?)",
+		append(append([]any{}, wargs...), "holdout")...)
+
 	c.JSON(http.StatusOK, gin.H{
 		"problems":         problems,
 		"ft_test_problems": ftProblems,
@@ -174,6 +237,9 @@ func (h *Handler) GetOverview(c *gin.Context) {
 		"klass":            klass,
 		"models":           models,
 		"languages":        langs,
+		"metrics":          all,
+		"metrics_dev":      dev,
+		"metrics_holdout":  hold,
 		"scope":            scope,
 		"excluded_models":  excluded,
 	})
