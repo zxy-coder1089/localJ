@@ -38,6 +38,83 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
 from local.common import KEY_TO_LABEL, LANG_LABELS, load_ft_test_qids  # noqa: E402
+
+
+# --------------------------------------------------------------------------
+# C-007 / C-008 / C-009：版本与配置留痕
+# --------------------------------------------------------------------------
+# 此前结果文件只有 LeetCode 的 9 个字段，**没有任何版本信息**，而且续跑只看
+# `rp.exists()`（C-009）。后果：
+#   - 无法判断某个槽位是用哪个 judge 版本、哪份语料、多大超时判出来的（C-007）
+#   - 语料/judge 改了以后不加 `--force` 就会复用**过期结果**
+# 这三个辅助函数给每条结果附上指纹与配置，供续跑判失效、供事后追溯。
+_JUDGE_FP_CACHE: str | None = None
+
+
+def _judge_fingerprint() -> str:
+    """判题器源码的指纹（改一行就会变）。"""
+    global _JUDGE_FP_CACHE
+    if _JUDGE_FP_CACHE is None:
+        import hashlib
+        h = hashlib.sha256()
+        for rel in ("local/judge.py", "local/harness/render.py",
+                    "local/harness/runner.py", "local/harness/validators.py",
+                    "local/harness/typespec.py", "local/harness/dataio.py"):
+            p = REPO / rel
+            h.update(rel.encode())
+            if p.exists():
+                h.update(p.read_bytes())
+        _JUDGE_FP_CACHE = h.hexdigest()[:16]
+    return _JUDGE_FP_CACHE
+
+
+def _corpus_cases(qid: int) -> int | None:
+    """该题当前语料的条数（用于判断结果是否对应同一份语料）。"""
+    try:
+        p = REPO / "local" / "testcases" / str(qid) / "cases.json"
+        if not p.exists():
+            return None
+        return len(json.loads(p.read_text(encoding="utf-8")))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _corpus_total() -> int:
+    try:
+        tot = 0
+        for q in load_ft_test_qids():
+            n = _corpus_cases(q)
+            if n:
+                tot += n
+        return tot
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def _result_is_current(rp, qid: int, args) -> bool:
+    """C-009：旧结果是否**仍可复用**。
+
+    不再只看文件存在 —— 还要比对：
+      - 判题器指纹（render/runner/validators 等改过就得重判）
+      - 该题语料条数（语料改了就得重判）
+      - `run_timeout_s` / `max_cases`（判定配置不同就不可比）
+    旧格式（无 `_judge_version`）一律视为**过期**，因为无法证明它对应什么版本。
+    """
+    try:
+        d = json.loads(rp.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return False
+    if d.get("_judge_version") != _judge_fingerprint():
+        return False
+    cfg = d.get("_config") or {}
+    if cfg.get("max_cases") != args.max_cases:
+        return False
+    if cfg.get("run_timeout_s") != args.run_timeout_s:
+        return False
+    cur = _corpus_cases(qid)
+    if cur is not None and cfg.get("corpus_cases") not in (None, cur):
+        return False
+    return True
 from local.harness.runner import InfrastructureError, docker_available  # noqa: E402
 from local.judge import judge_one, parse_code_filename, result_path  # noqa: E402
 
@@ -188,11 +265,18 @@ def main() -> None:
             if not meta:
                 continue
             rp = result_path(out_dir, meta, meta["task"])
-            # --force：口径变了（如编译器标志）时旧结果全部作废
-            if args.force or not rp.exists():
+            # --force：口径变了（如编译器标志）时旧结果全部作废。
+            #
+            # C-009：不再只按 `rp.exists()` 跳过。旧结果必须**版本仍然有效**
+            # （judge 指纹 + 该题语料条数 + 超时/上限配置都一致）才复用；
+            # 旧格式没有版本字段，一律视为过期。这样"语料或判题器改了却忘了
+            # 加 --force"不会再静默复用过期结果。
+            if args.force or not _result_is_current(rp, meta["qid"], args):
                 todo.append((f, meta, rp))
+        stale_n = len(files) - len(todo)
         print(f"\n[{mi}/{len(models)}] {model}: 代码 {n_code} 个，"
-              f"本次待判 {len(todo)} 个（已完成 {len(files) - len(todo)}）")
+              f"本次待判 {len(todo)} 个（已完成 {stale_n}；"
+              f"计入口径：judge 指纹 + 语料条数 + 超时/上限）")
         if not todo:
             continue
 
@@ -214,8 +298,24 @@ def main() -> None:
                     break
                 retried += 1
                 time.sleep(1.0)
-            m = out.pop("_meta")
+            m = out.pop("_meta", None)
             rp.parent.mkdir(parents=True, exist_ok=True)
+            # C-008：`_meta` 此前被 **pop 掉后丢弃**（`m = out.pop("_meta")`），
+            # 于是 `error` / `chunks` / `chunk_detail` / `chunk_state_reset` /
+            # `asan` 全部不进结果文件 —— 交接文档 §五.12 声称"结果里标明
+            # chunk_state_reset / 保存各块明细"在 all_models 链路上是**假的**。
+            #
+            # 现在写进结果文件的一个独立键（不污染 LeetCode 的 9 字段 schema）。
+            # 同时记录**判定配置**与**语料/judge 指纹**，这样：
+            #   - C-009：续跑可以按版本失效，而不是只看 `rp.exists()`
+            #   - C-007：能追溯每个槽位是用哪个版本判出来的
+            if m is not None:
+                out["_meta"] = m
+            out["_judge_version"] = _judge_fingerprint()
+            out["_config"] = {"max_cases": args.max_cases,
+                              "run_timeout_s": args.run_timeout_s,
+                              "attempt": args.attempt,
+                              "corpus_cases": _corpus_cases(meta["qid"])}
             rp.write_text(json.dumps(out, ensure_ascii=False, indent=1),
                           encoding="utf-8")
             return out["ac_status"]
@@ -235,13 +335,31 @@ def main() -> None:
             print(f"    !! 基础设施故障，已判 {done} 个，可重跑续传: {str(e)[:160]}")
             return
 
-        (OUT_ROOT / model / "judge_meta.json").write_text(json.dumps({
+        # C-008：**追加**而不是覆盖。此前每次调用都整体覆盖 judge_meta.json，
+        # 于是"232.8 分钟全量重判"那次的运行元信息被后续 8 个槽位的 `--force`
+        # 覆盖丢失，无法追溯每次运行的超时/上限/语料状态。
+        # C-009：记录指纹，续跑时据此判断旧结果是否失效。
+        meta_rec = {
             "model": model, "task": "gen", "attempt": args.attempt,
             "max_cases": args.max_cases, "run_timeout_s": args.run_timeout_s,
             "judged": done, "ce_retried": retried, "langs": args.langs or "all",
             "forged": bool(args.force),
+            "qids": args.qids or "all",
+            "judge_version": _judge_fingerprint(),
+            "corpus_total": _corpus_total(),
             "finished_at": datetime.now().isoformat(timespec="seconds"),
-        }, ensure_ascii=False, indent=1), encoding="utf-8")
+        }
+        mpath = OUT_ROOT / model / "judge_meta.json"
+        hist = []
+        if mpath.exists():
+            try:
+                old = json.loads(mpath.read_text(encoding="utf-8"))
+                hist = old if isinstance(old, list) else [old]
+            except Exception:  # noqa: BLE001
+                hist = []
+        hist.append(meta_rec)
+        mpath.write_text(json.dumps(hist, ensure_ascii=False, indent=1),
+                         encoding="utf-8")
         print(f"  {model} 完成 {done} 个（CE 重试 {retried} 次），"
               f"用时 {(time.time()-t0)/60:.1f} min")
 

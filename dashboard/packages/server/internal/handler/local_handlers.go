@@ -43,44 +43,89 @@ var klassDoc = map[string]string{
 // 二者差别很大（95.6% vs 97.4%），混用会让人以为在说同一件事。
 // 另外报两个方向性指标，它们比一致率更有诊断价值：
 //
-//	miss_rate    漏检率 = false_ac / (false_ac + same_neg)
-//	             LC 判失败的槽位里，我们放过了多少（本地用例太弱）
-//	false_reject_rate 误拒率 = false_wa / (false_wa + same_neg)
+//	miss_rate    漏检率 = FP/(FP+TN)
+//	             LC 判失败的槽位里，我们放过了多少（本地用例太弱，false_ac）
+//	false_reject_rate 误拒率 = FN/(TP+FN)
 //	             我们判失败的槽位里，有多少是 LC 接受的（本地太严或判题器有缺陷）
+//
+// **口径修正（审查发现 C-001 / P1）**：此前这两个"方向性指标"用的是
+// `false_ac/(false_ac+same_neg)` 与 `false_wa/(false_wa+same_neg)`，
+// 即把 `same_neg` 当成了全部 TN。但按规范 7.3 的 2×2，**TN 是「LC 非 AC 且本地非 AC」**，
+// 而 `classify()` 把**双方状态字符串相同**（含 `Wrong Answer == Wrong Answer`、
+// `Compile Error == Compile Error`）都归入 `agrees` —— 所以 TN 远大于 `same_neg`：
+//
+//     N=7148  TP=4180  FN=59  FP=104  TN=2805
+//     agrees 6855 里有 **2675** 条是双方同类型失败（WA 1633/CE 824/RE 170/TLE 47/MLE 1）
+//
+// 后果：漏检率被放大约 **12 倍**（3.575% 被报成 44.44%），
+// 误拒率约 **22 倍**（1.392% 被报成 31.22%）。交接文档据此写出的整表失真。
+//
+// 现在按 2×2 真算：TP/FN/FP/TN 直接从原始状态构建，不靠 klass 的标签猜分母。
 type metricsBlock struct {
-	Comparable       int     `json:"comparable_slots"`
-	Agrees           int     `json:"agrees"`
-	SameNeg          int     `json:"same_neg"`
-	FalseAC          int     `json:"false_ac"`
-	FalseWA          int     `json:"false_wa"`
-	NoLC             int     `json:"no_lc"`
-	ExactAgreeRate   float64 `json:"exact_agree_rate"`
-	BinaryAgreeRate  float64 `json:"binary_agree_rate"`
-	MissRate         float64 `json:"miss_rate"`
-	FalseRejectRate  float64 `json:"false_reject_rate"`
+	Comparable      int     `json:"comparable_slots"`
+	Agrees          int     `json:"agrees"`
+	SameNeg         int     `json:"same_neg"`
+	FalseAC         int     `json:"false_ac"`
+	FalseWA         int     `json:"false_wa"`
+	NoLC            int     `json:"no_lc"`
+	TP              int     `json:"tp"`
+	FN              int     `json:"fn"`
+	FP              int     `json:"fp"`
+	TN              int     `json:"tn"`
+	ExactAgreeRate  float64 `json:"exact_agree_rate"`
+	BinaryAgreeRate float64 `json:"binary_agree_rate"`
+	MissRate        float64 `json:"miss_rate"`
+	FalseRejectRate float64 `json:"false_reject_rate"`
+	// 本地拒绝中 LC 接受的比例 —— 规范 7.3 明确要求**不得与漏检率/误拒率混名**
+	RejectedButLCAccepted float64 `json:"rejected_but_lc_accepted_rate"`
+	// 分母为 0 时不该渲染成 0.0%（规范 7.3）：用这个标记让前端显示"不适用"
+	MissRateApplicable        bool `json:"miss_rate_applicable"`
+	FalseRejectRateApplicable bool `json:"false_reject_rate_applicable"`
 }
 
 func (h *Handler) metrics(where string, wargs ...any) metricsBlock {
 	var m metricsBlock
+	// no_lc 计数必须在**过滤前**单独取：主查询带 `klass <> 'no_lc'`，
+	// 在里面 SUM 恒为 0（那正是此前的死字段）。
+	// **顺序很关键**：主查询的 `Scan(&m)` 会把整个结构体清零，
+	// 所以 no_lc 必须在它**之后**赋值 —— 我第一版放在它之前，
+	// 结果 no_lc 一直显示 0（查了半天）。
+	var nNoLC int
+	h.db.Model(&model.Slot{}).
+		Select("COALESCE(SUM(CASE WHEN klass = 'no_lc' THEN 1 ELSE 0 END), 0)").
+		Where(where, wargs...).Scan(&nNoLC)
+
+	// 2×2 直接从原始状态算，不经过 klass 标签
 	q := h.db.Model(&model.Slot{}).Select(`
 		COUNT(*) AS comparable,
+		SUM(CASE WHEN leetcode = 'Accepted' AND local = 'Accepted' THEN 1 ELSE 0 END) AS tp,
+		SUM(CASE WHEN leetcode = 'Accepted' AND local <> 'Accepted' THEN 1 ELSE 0 END) AS fn,
+		SUM(CASE WHEN leetcode <> 'Accepted' AND local = 'Accepted' THEN 1 ELSE 0 END) AS fp,
+		SUM(CASE WHEN leetcode <> 'Accepted' AND local <> 'Accepted' THEN 1 ELSE 0 END) AS tn,
 		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
 		SUM(CASE WHEN klass = 'same_neg' THEN 1 ELSE 0 END) AS same_neg,
 		SUM(CASE WHEN klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,
-		SUM(CASE WHEN klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa,
-		SUM(CASE WHEN klass = 'no_lc' THEN 1 ELSE 0 END) AS no_lc`).
+		SUM(CASE WHEN klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa`).
 		Where(where, wargs...)
 	// no_lc 没有对照，不进分母
 	q.Where("klass <> 'no_lc'").Scan(&m)
+	// **必须放在 Scan(&m) 之后**（Scan 会清零结构体）
+	m.NoLC = nNoLC
+
 	if m.Comparable > 0 {
 		m.ExactAgreeRate = float64(m.Agrees) / float64(m.Comparable)
-		m.BinaryAgreeRate = float64(m.Agrees+m.SameNeg) / float64(m.Comparable)
+		m.BinaryAgreeRate = float64(m.TP+m.TN) / float64(m.Comparable)
 	}
-	if d := m.FalseAC + m.SameNeg; d > 0 {
-		m.MissRate = float64(m.FalseAC) / float64(d)
+	if d := m.FP + m.TN; d > 0 {
+		m.MissRate = float64(m.FP) / float64(d)
+		m.MissRateApplicable = true
 	}
-	if d := m.FalseWA + m.SameNeg; d > 0 {
-		m.FalseRejectRate = float64(m.FalseWA) / float64(d)
+	if d := m.TP + m.FN; d > 0 {
+		m.FalseRejectRate = float64(m.FN) / float64(d)
+		m.FalseRejectRateApplicable = true
+	}
+	if d := m.FN + m.TN; d > 0 {
+		m.RejectedButLCAccepted = float64(m.FN) / float64(d)
 	}
 	return m
 }
@@ -184,7 +229,14 @@ func (h *Handler) GetOverview(c *gin.Context) {
 		}
 		return b
 	}
-	base().Where("has_corpus = 1 AND klass <> 'pending'").Count(&comparable)
+	// **口径统一（审查发现 C-002 / P1）**：总览 KPI 此前用
+	// `has_corpus = 1 AND klass <> 'pending'` 当分母（= 7168，**含 20 个 no_lc**），
+	// 而 `metrics` 块用 `klass <> 'no_lc'`（= 7148）。同一个 scope 下两个分母、
+	// 却都叫"一致率" —— 前端读的是前者，交接文档引用的是后者，读者无法对账。
+	//
+	// `no_lc` 是"本地有判定但 LC 无记录"的槽位，**没有对照就不可比**，
+	// 规范 7.3 明确要求把它排除。所以统一到 `klass <> 'no_lc'`。
+	base().Where("has_corpus = 1 AND klass <> 'no_lc'").Count(&comparable)
 	base().Where("has_corpus = 1 AND klass = ?", "agrees").Count(&agreeing)
 	base().Where("klass = 'pending'").Count(&pending)
 	agreeRate := 0.0
@@ -211,16 +263,17 @@ func (h *Handler) GetOverview(c *gin.Context) {
 	h.db.Model(&model.ExcludedModel{}).Order("model").Find(&excluded)
 
 	// 指标块：两个一致率定义 + 漏检率/误拒率（见 metricsBlock 的注释）。
-	// 并且**按开发集/留出集分开报** —— 所有语料改进都是用 dev 题的错误驱动的，
-	// 只有 holdout 上的数字才是无偏的。
-	sel := "klass <> 'no_lc'"
-	if where != "" {
-		sel = where + " AND klass <> 'no_lc'"
-	}
-	all := h.metrics(sel, wargs...)
-	dev := h.metrics(sel+" AND qid IN (SELECT qid FROM problems WHERE split = ?)",
+	//
+	// **这里不要预先拼 `klass <> 'no_lc'`**：`metrics()` 内部已经排除了 no_lc，
+	// 而它还需要**看到** no_lc 才能统计 `no_lc` 字段。此前把过滤条件拼进 where
+	// 传进去，导致 `no_lc` 恒为 0（死字段）。分块（dev/holdout）同理。
+	// 另外注意：原注释称"只有 holdout 上的数字才是无偏的"—— 这句**站不住**，
+	// 见 C-005：划分是按语料修改历史事后反推的，且 q922/q2610/q1304 的 checker
+	// 都是被它们自身在 holdout 里的失败驱动的。措辞已降级为"描述性比较"。
+	all := h.metrics(where, wargs...)
+	dev := h.metrics(where+" AND qid IN (SELECT qid FROM problems WHERE split = ?)",
 		append(append([]any{}, wargs...), "dev")...)
-	hold := h.metrics(sel+" AND qid IN (SELECT qid FROM problems WHERE split = ?)",
+	hold := h.metrics(where+" AND qid IN (SELECT qid FROM problems WHERE split = ?)",
 		append(append([]any{}, wargs...), "holdout")...)
 
 	c.JSON(http.StatusOK, gin.H{
@@ -266,7 +319,9 @@ func (h *Handler) GetAgreement(c *gin.Context) {
 	}
 
 	byModel := []modelStat{}
-	q := base().Select(`
+	// C-002：模型页的分母也必须排除 no_lc，否则与总览/metrics 三个口径并存。
+	// （此前是 `COUNT(*)`，含 no_lc 与 pending。）
+	q := base().Where("klass <> 'no_lc' AND klass <> 'pending'").Select(`
 		model AS model_name,
 		COUNT(*) AS total,
 		SUM(CASE WHEN local = 'Accepted' THEN 1 ELSE 0 END) AS local_ac,
@@ -295,7 +350,7 @@ func (h *Handler) GetAgreement(c *gin.Context) {
 		FalseWA int    `gorm:"column:false_wa" json:"false_wa"`
 	}
 	byLang := []langRow{}
-	lq := base().Select(`
+	lq := base().Where("klass <> 'no_lc' AND klass <> 'pending'").Select(`
 		lang, COUNT(*) AS total,
 		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
 		SUM(CASE WHEN klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,

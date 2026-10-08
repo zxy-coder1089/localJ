@@ -121,6 +121,32 @@ export interface ExcludedModel {
     reason: string
 }
 
+// C-002：后端 `metrics` / `metrics_dev` / `metrics_holdout` 三块此前**没有任何
+// 前端类型**，也就没有任何页面读它 —— 交接文档却写"仪表盘 overview 接口的
+// metrics 三块就是这些数字"。于是总览 KPI 用一套分母、文档引用另一套，
+// 读者无法对账。补上类型并把它们接到页面上。
+export interface MetricsBlock {
+    comparable_slots: number
+    agrees: number
+    same_neg: number
+    false_ac: number
+    false_wa: number
+    no_lc: number
+    tp: number
+    fn: number
+    fp: number
+    tn: number
+    exact_agree_rate: number
+    binary_agree_rate: number
+    miss_rate: number
+    false_reject_rate: number
+    /** 本地拒绝中 LC 接受的比例；规范 7.3 要求不得与漏检/误拒混名 */
+    rejected_but_lc_accepted_rate: number
+    /** 分母为 0 时前端应显示"不适用"而不是 0.0%（C-011） */
+    miss_rate_applicable: boolean
+    false_reject_rate_applicable: boolean
+}
+
 export interface StatsOverview {
     problems: number
     ft_test_problems: number
@@ -137,6 +163,9 @@ export interface StatsOverview {
     languages: string[]
     scope: string
     excluded_models: ExcludedModel[]
+    metrics?: MetricsBlock
+    metrics_dev?: MetricsBlock
+    metrics_holdout?: MetricsBlock
 }
 
 export interface ModelAgreement {

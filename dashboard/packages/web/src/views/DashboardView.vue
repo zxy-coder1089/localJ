@@ -145,6 +145,129 @@ onMounted(async () => {
         </el-col>
       </el-row>
 
+      <!-- C-002：把后端 `metrics` 块接到页面上。
+           此前前端**一个 metrics 字段都没读**，总览 KPI 用的是另一套分母
+           （含 no_lc 的 7168），而交接文档引用的是 metrics 的 7148 ——
+           两个数都叫"一致率"，读者无法对账。
+           这里显式列出 2×2 与三个方向性指标，并**标出分子/分母**。 -->
+      <el-card v-if="ov.metrics" shadow="never" style="margin-bottom:14px">
+        <template #header>
+          <span style="font-weight:600">指标明细（规范 7.3 口径）</span>
+          <span style="font-size:12px;opacity:.65;margin-left:8px">
+            分母 = 可比槽位 {{ ov.metrics.comparable_slots.toLocaleString() }}
+            （已剔除 {{ ov.metrics.no_lc }} 个 LC 无判定的槽位）
+          </span>
+        </template>
+        <el-row :gutter="12">
+          <el-col :span="6">
+            <div class="kpi">
+              <div class="kpi-n">{{ pct(ov.metrics.exact_agree_rate) }}</div>
+              <div class="kpi-l">
+                精确一致 = agrees/N = {{ ov.metrics.agrees.toLocaleString() }}/{{
+                  ov.metrics.comparable_slots.toLocaleString() }}
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div class="kpi">
+              <div class="kpi-n">{{ pct(ov.metrics.binary_agree_rate) }}</div>
+              <div class="kpi-l">
+                二元一致 = (TP+TN)/N = {{ (ov.metrics.tp + ov.metrics.tn).toLocaleString() }}/{{
+                  ov.metrics.comparable_slots.toLocaleString() }}
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div class="kpi">
+              <!-- C-011：分母为 0 时显示"不适用"，不要渲染成 0.0% -->
+              <div class="kpi-n" style="color:#f56c6c">
+                {{ ov.metrics.miss_rate_applicable ? pct(ov.metrics.miss_rate) : '不适用' }}
+              </div>
+              <div class="kpi-l">
+                漏检率 = FP/(FP+TN) = {{ ov.metrics.fp }}/{{
+                  ov.metrics.fp + ov.metrics.tn }}
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div class="kpi">
+              <div class="kpi-n" style="color:#e6a23c">
+                {{ ov.metrics.false_reject_rate_applicable
+                   ? pct(ov.metrics.false_reject_rate) : '不适用' }}
+              </div>
+              <div class="kpi-l">
+                误拒率 = FN/(TP+FN) = {{ ov.metrics.fn }}/{{
+                  ov.metrics.tp + ov.metrics.fn }}
+              </div>
+            </div>
+          </el-col>
+        </el-row>
+        <el-row :gutter="12" style="margin-top:12px">
+          <el-col :span="6">
+            <div class="kpi">
+              <div class="kpi-n" style="font-size:18px">
+                TP {{ ov.metrics.tp.toLocaleString() }} ·
+                FN {{ ov.metrics.fn.toLocaleString() }}
+              </div>
+              <div class="kpi-l">LC 接受：本地也接受 / 本地拒绝</div>
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div class="kpi">
+              <div class="kpi-n" style="font-size:18px">
+                FP {{ ov.metrics.fp.toLocaleString() }} ·
+                TN {{ ov.metrics.tn.toLocaleString() }}
+              </div>
+              <div class="kpi-l">LC 拒绝：本地接受 / 本地也拒绝</div>
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div class="kpi">
+              <div class="kpi-n" style="font-size:18px">
+                {{ pct(ov.metrics.rejected_but_lc_accepted_rate) }}
+              </div>
+              <div class="kpi-l">
+                本地拒绝中 LC 接受 = FN/(FN+TN)（**不是**误拒率）
+              </div>
+            </div>
+          </el-col>
+          <el-col :span="6">
+            <div class="kpi">
+              <div class="kpi-n" style="font-size:18px">
+                {{ ov.metrics.same_neg.toLocaleString() }}
+              </div>
+              <div class="kpi-l">
+                双方都不过（same_neg）—— **不等于** TN；TN 还含 agrees 里
+                双方同类型失败的槽位
+              </div>
+            </div>
+          </el-col>
+        </el-row>
+        <div v-if="ov.metrics_dev && ov.metrics_holdout"
+             style="margin-top:12px;padding-top:10px;border-top:1px dashed #ebeef5;
+                    font-size:12px;line-height:1.8;opacity:.85">
+          <b>开发集 / 留出集</b>（**只能做描述性比较**，不能当作无偏验证 ——
+          划分是按语料修改历史事后反推的，且 q922/q2610/q1304 的 checker
+          都是被它们自身在 holdout 里的失败驱动的）：
+          <div>
+            dev：可比 {{ ov.metrics_dev.comparable_slots.toLocaleString() }}，
+            精确 {{ pct(ov.metrics_dev.exact_agree_rate) }}，
+            {{ ov.metrics_dev.miss_rate_applicable
+               ? '漏检 ' + pct(ov.metrics_dev.miss_rate) : '漏检 不适用' }}，
+            {{ ov.metrics_dev.false_reject_rate_applicable
+               ? '误拒 ' + pct(ov.metrics_dev.false_reject_rate) : '误拒 不适用' }}
+          </div>
+          <div>
+            holdout：可比 {{ ov.metrics_holdout.comparable_slots.toLocaleString() }}，
+            精确 {{ pct(ov.metrics_holdout.exact_agree_rate) }}，
+            {{ ov.metrics_holdout.miss_rate_applicable
+               ? '漏检 ' + pct(ov.metrics_holdout.miss_rate) : '漏检 不适用' }}，
+            {{ ov.metrics_holdout.false_reject_rate_applicable
+               ? '误拒 ' + pct(ov.metrics_holdout.false_reject_rate) : '误拒 不适用' }}
+          </div>
+        </div>
+      </el-card>
+
       <el-card v-if="ov.excluded_models && ov.excluded_models.length" shadow="never"
                style="margin-bottom: 14px; border-left: 3px solid #e6a23c;">
         <template #header>
