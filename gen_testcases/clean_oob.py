@@ -31,6 +31,9 @@ from local.harness.typespec import (Bool, Float, Int, ListT, Str,  # noqa: E402
                                     parse_python_snippet)
 
 import re  # noqa: E402
+from local.gen_testcases.corpus_io import (  # noqa: E402
+    atomic_save, sync_meta, unique_backup)
+
 
 # "1 <= nums[i] <= 105" / "-109 <= nums[i] <= 109" -> per-param VALUE bound.
 # Using one global max for every param would flag values that are legal for
@@ -38,6 +41,9 @@ import re  # noqa: E402
 _PARAM_BOUND = re.compile(
     r"(?P<lo>-?\s*\d[\d,]*)\s*<=\s*(?P<name>\w+)\s*(?:\[[^\]]*\])*\s*"
     r"<=\s*(?P<hi>-?\s*\d[\d,]*)")
+
+
+
 
 
 def param_bounds(qid: int) -> dict[str, int]:
@@ -100,6 +106,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--qids", default="", help="逗号分隔；留空则扫描全部")
     ap.add_argument("--apply", action="store_true", help="真的删除（会自动备份）")
+    ap.add_argument("--allow-unparsed", action="store_true",
+                    help="即使题面有解析不出来的约束也删除（默认拒绝，防止 q2140 那种误删）")
     args = ap.parse_args()
 
     if args.qids.strip():
@@ -132,10 +140,22 @@ def main() -> None:
         p = TESTCASES_DIR / str(qid) / "cases.json"
         cases = load_json(p)
         keep = [c for i, c in enumerate(cases) if i not in set(idxs)]
-        save_json(Path(str(p) + ".bak_pre_oob"), cases, indent=1)
-        save_json(p, keep, indent=1)
+        # B4-002：**未知闸门**。删除是单向动作，而"未实现的规则"与
+        # "没有约束"在数据上分不开 —— 这正是 q2140 事故的形态
+        # （上限误写成 4 → 合法用例被当非法删掉，且没有第二道防线）。
+        # 题面里有解析不出来的约束时，拒绝删除，除非显式 --allow-unparsed。
+        from local.gen_testcases.constraints import unparsed as _unp
+        if _unp(qid) and not getattr(args, "allow_unparsed", False):
+            print(f"  q{qid}: **有 {len(_unp(qid))} 行约束未能解析，拒绝删除**"
+                  f"（按未知处理；确认要删除请加 --allow-unparsed）")
+            for line in _unp(qid)[:2]:
+                print(f"      {line[:86]}")
+            continue
+        unique_backup(p, ".bak_pre_oob")
+        atomic_save(p, keep, indent=1)
+        sync_meta(p, len(keep))   # B3-003
         total_removed += len(cases) - len(keep)
-        print(f"  q{qid}: {len(cases)} -> {len(keep)}（备份 .bak_pre_oob）")
+        print(f"  q{qid}: {len(cases)} -> {len(keep)}（备份 .bak_pre_oob[.N]）")
     print(f"\n共删除 {total_removed} 条")
 
 

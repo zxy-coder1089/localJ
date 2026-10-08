@@ -29,6 +29,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from local.common import KEY_TO_LABEL, TESTCASES_DIR  # noqa: E402
 from local.gen_testcases.auto_fuzz import violates_constraints  # noqa: E402
+from local.gen_testcases.constraints import (check as _c_check,
+                                              parse as _c_parse)
 from local.gen_testcases.scale_expand import validate  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
@@ -70,7 +72,8 @@ def verify_slots(qid: int) -> None:
 
 
 def verify_candidate(qid: int, candidate: list[dict], backend: str,
-                     workers: int = 2) -> dict:
+                     workers: int = 2, run_timeout_s: int = 5,
+                     baseline_corpus: list[dict] | None = None) -> dict:
     """在**内存里**用候选语料重判该题的全部槽位，返回双向统计。
 
     用 `cases_override` 而不是先写盘再判——**先验证、后发布**，
@@ -79,6 +82,21 @@ def verify_candidate(qid: int, candidate: list[dict], backend: str,
     必须**双向**看：只统计"不再 Accepted"是不够的，它既包括
     `false_ac` 被修好（好），也包括 `agrees` 被弄坏（坏）。
     上一轮就是这样把 39 个被弄坏的槽位报成了"改善"。
+
+    **B-004（P1）：比较的两个口径必须同代。** 此前
+      - 基线是**从 `local.db` 读的历史判定** —— 那一列既没有语料版本、也没有配置
+        字段，而且包含**条数与当前语料不同**的判定（实测 52 个
+        (qid,total_testcases) 组与当前语料不符；q2140 的 88 行全是
+        `total_testcases=6`，即刚被判错的那 6 条语料时代的结果）；
+      - 新判定**固定 20s**，而全量判题脚本默认 **5s**（`judge_all_models`）。
+    于是"修好/弄坏"的计数可能是**语料代差与超时差**造成的假象。
+
+    现在：
+      1. `run_timeout_s` **参数化**，调用方传入与全量判题相同的值（默认 5s）
+      2. 如果给了 `baseline_corpus`，基线用**同一进程、同一超时、同一后端**
+         重判出来，而不是读 DB —— 这样两边的语料与配置严格可比
+      3. 瞬时 Compile Error 重试一次（与 `judge_all_models` 一致；
+         不重试会写出假结果 —— 本仓库记录过这一条）
     """
     from concurrent.futures import ThreadPoolExecutor
 
@@ -95,17 +113,36 @@ def verify_candidate(qid: int, candidate: list[dict], backend: str,
     finally:
         c.close()
 
+    def _judge(f, corpus, retry: bool = True):
+        """判一次；瞬时 Compile Error 重试一次（与 judge_all_models 一致）。"""
+        st = judge_one(f, "gen", 1000, backend, run_timeout_s,
+                       cases_override=corpus)["ac_status"]
+        if st == "Compile Error" and retry:
+            import time as _t
+            _t.sleep(1.0)
+            st = judge_one(f, "gen", 1000, backend, run_timeout_s,
+                           cases_override=corpus)["ac_status"]
+        return st
+
     def run(s):
         model, lang, klass, old_local = s
         f = ALL_MODELS / model / "codes" / f"{qid}_{KEY_TO_LABEL[lang]}_1.txt"
         if not f.exists():
-            return None
+            # B-003：缺代码文件**不能**当成"这条槽位没问题"。此前返回 None 被
+            # `if r` 丢掉，于是整批缺文件时得到 {fixed:0, broken:0} 并照常发布。
+            return "errors"
         try:
-            st = judge_one(f, "gen", 1000, backend, 20,
-                           cases_override=candidate)["ac_status"]
+            st = _judge(f, candidate)
+            # B-004：基线要么**同进程同配置重判**，要么退回 DB 的历史值。
+            # 前者才严格可比 —— DB 那一列没有语料版本，条数可能与当前不同
+            # （实测 52 个 (qid,total_testcases) 组不符）。
+            if baseline_corpus is not None:
+                base_ac = _judge(f, baseline_corpus) == "Accepted"
+            else:
+                base_ac = old_local == "Accepted"
         except Exception:  # noqa: BLE001
-            return None
-        was_ac = old_local == "Accepted"
+            return "errors"
+        was_ac = base_ac
         now_ac = st == "Accepted"
         if was_ac and not now_ac:
             return "fixed" if klass == "false_ac" else "broken"
@@ -114,9 +151,15 @@ def verify_candidate(qid: int, candidate: list[dict], backend: str,
         return "same"
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        res = [r for r in ex.map(run, slots) if r]
-    return {k: res.count(k) for k in
-            ("fixed", "broken", "recovered", "regressed", "same")}
+        res = list(ex.map(run, slots))
+    counts = {k: res.count(k) for k in
+              ("fixed", "broken", "recovered", "regressed", "same", "errors")}
+    # errors 含"代码文件缺失"与"judge 抛异常"两类 —— 都是**验证没跑成**，
+    # 不是"零退化"。调用方据此拒绝发布。
+    counts["baseline"] = ("same_process" if baseline_corpus is not None
+                          else "local_db（无版本，仅作 fallback）")
+    counts["run_timeout_s"] = run_timeout_s
+    return counts
 
 
 def main() -> None:
@@ -129,8 +172,14 @@ def main() -> None:
                     help="入库前在内存里双向验证（推荐；需要 docker）")
     ap.add_argument("--force", action="store_true",
                     help="即使净收益为负也写入")
+    ap.add_argument("--allow-unparsed", action="store_true",
+                    help="即使题面有解析不出来的约束也发布（默认拒绝）")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--backend", default="docker")
+    ap.add_argument("--run_timeout_s", type=int, default=5,
+                    help="与 judge_all_models 保持一致，默认 5s（B-004：此前固定 20s，两边不同代）")
+    ap.add_argument("--db-baseline", action="store_true",
+                    help="基线改为读 local.db 的历史判定（无版本，条数可能与当前不同；仅供对照）")
     args = ap.parse_args()
 
     src = Path(args.file)
@@ -141,6 +190,10 @@ def main() -> None:
 
     total_added = 0
     total_fixed = total_broken = 0
+    # B2-001：这个计数器**必须初始化**。我的正则补丁找的是 `total_fixed = 0`，
+    # 而实际代码是 `total_fixed = total_broken = 0`，于是没插进去，
+    # 闸门一执行就 `UnboundLocalError`（dry-run 都会崩，退出码 1）。
+    skipped_unparsed = 0
     for qs, items in sorted(data.items(), key=lambda kv: -len(kv[1])):
         qid = int(qs)
         # 去重：不同模型可能收缩出同一个用例
@@ -156,6 +209,18 @@ def main() -> None:
             print(f"q{qid}: 无 cases.json，跳过")
             continue
         orig = json.loads(p.read_text(encoding="utf-8"))
+        # B2-008：与**现有语料**去重，而不只做批内去重。
+        # 此前只比 `uniq` 内部，于是同一输入的用例可以反复入库 ——
+        # 审查代理 B 实测现语料有 **29 条重复 args（16 题）**，其中
+        # q2588 两条同 args 的用例 `votes` 还不一样（6 vs 8 语言），
+        # 等于同一输入的用例身份不一致。
+        have = {repr(sorted(c.get("args", {}).items())) for c in orig}
+        before_n = len(uniq)
+        uniq = [c for c in uniq
+                if repr(sorted(c["args"].items())) not in have]
+        if before_n != len(uniq):
+            print(f"    与现有语料去重：{before_n} -> {len(uniq)} 条"
+                  f"（已有 {before_n - len(uniq)} 条同输入的用例）")
         # 入库前再挡一道：违反题面约束的用例会让"假设了该约束"的正确解被判错。
         bad = [(c, why) for c in uniq
                for why in [violates_constraints(qid, c)] if why]
@@ -178,29 +243,91 @@ def main() -> None:
         # 先验证、后发布：在内存里用候选语料重判该题全部槽位，**双向**统计
         if args.verify:
             cand = orig + kept
-            vr = verify_candidate(qid, cand, args.backend, args.workers)
+            # B-004：**基线必须同代**。默认用当前磁盘语料在**同一进程、同一超时、
+            # 同一后端**下重判作为基线 —— 而不是读 `local.db` 的历史值
+            # （那一列没有语料/判题器版本，条数可能与当前不同；实测 52 个
+            # (qid,total_testcases) 组不符，q2140 的 88 行全是 6 条语料时代的）。
+            # 传 --db-baseline 可退回旧行为（仅供对照，不建议）。
+            base = None
+            if not getattr(args, "db_baseline", False):
+                p_cur = TESTCASES_DIR / str(qid) / "cases.json"
+                if p_cur.exists():
+                    base = json.loads(p_cur.read_text(encoding="utf-8"))
+            vr = verify_candidate(qid, cand, args.backend, args.workers,
+                                  run_timeout_s=args.run_timeout_s,
+                                  baseline_corpus=base)
+            if base is None:
+                print(f"    注意：基线取自 local.db（**无版本，条数可能与当前不同**）")
             if "skipped" in vr:
                 print(f"    跳过双向验证：{vr['skipped']}")
+                # B-003：验证**没跑成**不能当成零退化。此前 `[r for r in ... if r]`
+                # 会把异常/缺代码/DB 缺失全部丢掉，于是 {fixed:0, broken:0} 通过门槛。
+                if not args.force:
+                    print("    **验证未执行，拒绝入库**（需 --force 强制）")
+                    continue
             else:
                 fixed = vr.get("fixed", 0)
                 broken = vr.get("broken", 0)
+                regressed = vr.get("regressed", 0)
+                errs = vr.get("errors", 0)
                 total_fixed += fixed
                 total_broken += broken
                 print(f"    双向验证：修好 {fixed}  弄坏 {broken}  "
                       f"（false_wa 转正 {vr.get('recovered',0)}  "
-                      f"退步 {vr.get('regressed',0)}）")
-                if broken > fixed and not args.force:
-                    print(f"    **净收益为负，不入库**（需 --force 强制）")
+                      f"退步 {regressed}  验证异常 {errs}）")
+                # B-003：不允许"按数量抵消"。只要弄坏或新增 false_ac 就停。
+                if (broken > 0 or regressed > 0 or errs > 0) and not args.force:
+                    print(f"    **有弄坏/退步/验证异常，不入库**"
+                          f"（broken={broken} regressed={regressed} errs={errs}；"
+                          f"需 --force 强制）")
                     continue
+        # B-001 发布闸门：题面里有解析不出来的约束 = **未知**，不得自动发布。
+        # 此前 `_c_check` / `_c_parse` 被 import 了却从未使用（dead import），
+        # 等于这道闸门**根本没接**。
+        #
+        # 位置：必须在 `if not args.apply` **之前**（审查代理 B 的 B2-001）——
+        # 否则 dry-run 从不求值，会把被拦的题也算进"将入库 N 条"。
+        unp = _c_parse(qid).get("_unparsed") or []
+        if unp and not getattr(args, "allow_unparsed", False):
+            print(f"    **该题有 {len(unp)} 行约束未能解析，按未知处理，"
+                  f"{'不发布' if args.apply else '将不会发布'}**")
+            for line in unp[:3]:
+                print(f"      {line[:90]}")
+            print(f"      （确实要发布请加 --allow-unparsed，并在日志里说明依据）")
+            skipped_unparsed += 1
+            continue
+
         if not args.apply:
             total_added += len(kept)
             continue
 
+        # B-012：备份**只增不覆盖**（否则第二次追加无法单独回滚）
         bak = p.with_suffix(".json.bak_autofuzz")
-        if not bak.exists():
-            shutil.copy2(p, bak)
+        if bak.exists():
+            i = 1
+            while (alt := p.with_suffix(f".json.bak_autofuzz.{i}")).exists():
+                i += 1
+            bak = alt
+        shutil.copy2(p, bak)
         orig.extend(kept)
-        p.write_text(json.dumps(orig, ensure_ascii=False, indent=1), encoding="utf-8")
+        # B-012：原子写（中断不会留下半截语料）
+        tmp = p.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(orig, ensure_ascii=False, indent=1),
+                       encoding="utf-8")
+        tmp.replace(p)
+        # B-012：同步 meta.json 的 n_cases（此前 46 题不符）
+        try:
+            mp = p.parent / "meta.json"
+            if mp.exists():
+                meta = json.loads(mp.read_text(encoding="utf-8"))
+                if isinstance(meta, dict):
+                    meta["n_cases"] = len(orig)
+                    mt = mp.with_suffix(".json.tmp")
+                    mt.write_text(json.dumps(meta, ensure_ascii=False, indent=1),
+                                  encoding="utf-8")
+                    mt.replace(mp)
+        except Exception:  # noqa: BLE001
+            print("      （meta.json 同步失败，不影响语料）")
         total_added += len(kept)
         print(f"    已追加 -> {len(orig)} 条（备份 {bak.name}）")
 
@@ -208,6 +335,11 @@ def main() -> None:
     if args.verify:
         print(f"\n净收益：修好 {total_fixed}，弄坏 {total_broken}")
     print(f"{mode}：共 {total_added} 条用例")
+    # B2-001：被闸门拦住的题必须在结尾汇总里出现，否则读者以为"全入库了"
+    if skipped_unparsed:
+        print(f"另有 **{skipped_unparsed} 题因含未解析约束被拒绝发布**"
+              f"（题面里有解析不出来的约束 → 按未知处理，不自动发布）。"
+              f"确认要发布请加 --allow-unparsed，并在日志里说明依据。")
 
 
 if __name__ == "__main__":

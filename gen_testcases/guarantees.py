@@ -31,6 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from local.audit.scale_gap import constraints_block, _desc_text  # noqa: E402
 from local.common import TESTCASES_DIR, load_ft_test_qids  # noqa: E402
+from local.gen_testcases.corpus_io import (  # noqa: E402
+    atomic_save, sync_meta, unique_backup)
+
 
 # ---- 题面措辞 → 检查规则 -------------------------------------------------
 # 主体允许 `nums` 或 `arrays[i]`（带下标表示逐行检查）。
@@ -205,8 +208,20 @@ def apply_fixes(qids: list[int]) -> int:
         cases = json.loads(p.read_text(encoding="utf-8"))
         drop = {v.case_index for v in vs}
         keep = [c for i, c in enumerate(cases) if i not in drop]
-        save_json(Path(str(p) + ".bak_pre_guarantees"), cases, indent=1)
-        save_json(p, keep, indent=1)
+        # B4-002：**未知闸门**。删除是单向动作，而"未实现的规则"与
+        # "没有约束"在数据上分不开 —— 这正是 q2140 事故的形态
+        # （上限误写成 4 → 合法用例被当非法删掉，且没有第二道防线）。
+        # 题面里有解析不出来的约束时，拒绝删除，除非显式 --allow-unparsed。
+        from local.gen_testcases.constraints import unparsed as _unp
+        if _unp(qid) and not getattr(args, "allow_unparsed", False):
+            print(f"  q{qid}: **有 {len(_unp(qid))} 行约束未能解析，拒绝删除**"
+                  f"（按未知处理；确认要删除请加 --allow-unparsed）")
+            for line in _unp(qid)[:2]:
+                print(f"      {line[:86]}")
+            continue
+        unique_backup(p, ".bak_pre_guarantees")
+        atomic_save(p, keep, indent=1)
+        sync_meta(p, len(keep))   # B3-003：此前只 import 不调用
         removed += len(cases) - len(keep)
         print(f"  q{qid}: {len(cases)} -> {len(keep)}"
               f"（删 {len(cases)-len(keep)}，备份 .bak_pre_guarantees）")
@@ -217,6 +232,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--qids", default="")
     ap.add_argument("--apply", action="store_true", help="删除违例用例（自动备份）")
+    ap.add_argument("--allow-unparsed", action="store_true",
+                    help="即使题面有解析不出来的约束也删除（默认拒绝，防止 q2140 那种误删）")
     ap.add_argument("--strict", action="store_true",
                     help="发现违例即非零退出")
     args = ap.parse_args()

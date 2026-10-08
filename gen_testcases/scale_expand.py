@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -519,6 +520,8 @@ def main() -> None:
     ap.add_argument("--dry_run", action="store_true",
                     help="只生成并校验，不写入语料")
     ap.add_argument("--apply", action="store_true", help="把通过的用例追加进语料")
+    ap.add_argument("--allow-unparsed", action="store_true",
+                    help="即使题面有解析不出来的约束也发布（默认拒绝）")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
@@ -541,9 +544,49 @@ def main() -> None:
                   f"{'...' if len(exp) > 40 else ''}")
 
         if args.apply and accepted:
+            # ---- B-009：这条入库路径此前**绕过约束检查、也不备份** ----
+            # 27 道题有 `.bak_pre_scale`，说明这条路径被大量使用；但它只做
+            # `drop_unrepresentable` + 参考解投票，**从不调用约束检查器**，
+            # 然后直接 `save_json(old + accepted)`：
+            #   - 生成器一旦造出违反题面的输入，非法用例直接入库
+            #   - 没有备份 → 无法回滚（规范 7.2「可回滚的暂存与原子替换」）
+            #   - 非原子写 → 中断会留下半截语料
+            from local.gen_testcases.constraints import check as _c_check
+            from local.gen_testcases.constraints import parse as _c_parse
+            illegal = [c for c in accepted if _c_check(qid, c)]
+            if illegal:
+                print(f"  **{len(illegal)} 条候选违反题面约束，全部拒绝入库**")
+                for c in illegal[:3]:
+                    print(f"    {json.dumps(c.get('args', {}), ensure_ascii=False)[:70]}"
+                          f"  <- {_c_check(qid, c)[0][:60]}")
+                accepted = [c for c in accepted if not _c_check(qid, c)]
+            if not accepted:
+                print("  没有被接受的候选，不写盘")
+                continue
+            unp = _c_parse(qid).get("_unparsed") or []
+            if unp and not args.allow_unparsed:
+                print(f"  **该题有 {len(unp)} 行约束未能解析，按未知处理，拒绝发布**")
+                for line in unp[:2]:
+                    print(f"    {line[:86]}")
+                print("    （确实要发布请加 --allow-unparsed）")
+                continue
             p = TESTCASES_DIR / str(qid) / "cases.json"
             old = load_json(p) if p.exists() else []
-            save_json(p, old + accepted, indent=1)
+            # 备份只在不存在时创建，且**带上时间戳**避免覆盖更早的回滚点
+            if p.exists():
+                bak = p.with_suffix(".json.bak_pre_scale")
+                if bak.exists():
+                    i = 1
+                    while (alt := p.with_suffix(f".json.bak_pre_scale.{i}")).exists():
+                        i += 1
+                    bak = alt
+                shutil.copy2(p, bak)
+                print(f"  备份 -> {bak.name}")
+            # 原子写
+            tmp = p.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(old + accepted, ensure_ascii=False, indent=1),
+                           encoding="utf-8")
+            tmp.replace(p)
             print(f"  已追加 {len(accepted)} 条 -> {p}（原 {len(old)} 条）")
 
 

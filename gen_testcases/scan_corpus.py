@@ -17,12 +17,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from local.common import TESTCASES_DIR, load_ft_test_qids  # noqa: E402
 from local.gen_testcases.constraints import check, unparsed  # noqa: E402
+from local.gen_testcases.corpus_io import (  # noqa: E402
+    atomic_save, sync_meta, unique_backup)
+
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true",
                     help="把非法条目移出语料（备份为 .bak_constraints）")
+    ap.add_argument("--allow-unparsed", action="store_true",
+                    help="即使题面有解析不出来的约束也删除（默认拒绝，防止 q2140 那种误删）")
     ap.add_argument("--limit", type=int, default=0, help="只处理前 N 题")
     args = ap.parse_args()
 
@@ -31,6 +36,7 @@ def main() -> None:
         qids = qids[:args.limit]
 
     total = illegal_total = 0
+    skipped_unparsed = 0
     per_q: dict[int, list] = {}
     reasons = Counter()
     unver: dict[int, list[str]] = {}
@@ -79,17 +85,60 @@ def main() -> None:
         return
 
     moved = 0
+    change_log: list[dict] = []
     for q, bad in per_q.items():
         p = TESTCASES_DIR / str(q) / "cases.json"
-        bak = p.with_suffix(".json.bak_constraints")
-        if not bak.exists():
-            shutil.copy2(p, bak)
+        # B2-005：**未知闸门**。`--apply` 会**单向删除**语料，而"未实现的规则"
+        # 与"没有约束"在数据上分不开 —— 这正是 q2140 事故的形态
+        # （上限误写成 4 → 合法用例被当非法删掉，而且没有第二道防线）。
+        # 题面里有解析不出来的约束时，删除动作一律拒绝，除非显式 --allow-unparsed。
+        if unparsed(q) and not args.allow_unparsed:
+            print(f"  q{q}: **有 {len(unparsed(q))} 行约束未能解析，拒绝删除**"
+                  f"（按未知处理；确认要删除请加 --allow-unparsed）")
+            for line in unparsed(q)[:2]:
+                print(f"      {line[:86]}")
+            skipped_unparsed += 1
+            continue
+        # B-012：备份只**增**不覆盖。此前 `if not bak.exists()` 让第二次删除
+        # 无法单独回滚（上一次状态的回滚副本还在，但它对应的是更早的语料）。
+        bak = unique_backup(p, ".bak_constraints")   # B3-003：统一到 corpus_io
         cases = json.loads(p.read_text(encoding="utf-8"))
-        keep = [c for c in cases if not check(q, c)]
-        p.write_text(json.dumps(keep, ensure_ascii=False, indent=1),
-                     encoding="utf-8")
+        keep = []
+        for c in cases:
+            v = check(q, c)
+            if v:
+                # B-012：删除原因必须**落盘**，不能只 print。
+                # 规范 7.2「删除用例前必须能逐条解释」。
+                change_log.append({
+                    "qid": q, "action": "remove",
+                    "reason": v, "case": c,
+                    "backup": bak.name,
+                    "source": "scan_corpus（约束检查器）",
+                })
+            else:
+                keep.append(c)
+        # B-012：写盘用临时文件 + 原子替换，避免中断留下半截语料
+        atomic_save(p, keep, indent=1)              # B3-003：统一到 corpus_io
+        sync_meta(p, len(keep))                     # B3-003：同步 meta.json
         moved += len(cases) - len(keep)
-    print(f"\n已移出 {moved} 条非法用例，涉及 {len(per_q)} 题（备份 *.bak_constraints）")
+
+    # 变更清单落盘（规范 7.2 的可回滚 + 可解释要求）
+    if change_log:
+        import datetime
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+        logdir = TESTCASES_DIR.parent / "results" / "corpus_changes"
+        logdir.mkdir(parents=True, exist_ok=True)
+        logp = logdir / f"scan_corpus-{stamp}.json"
+        logp.write_text(json.dumps(change_log, ensure_ascii=False, indent=1),
+                        encoding="utf-8")
+        print(f"\n变更清单已落盘: {logp}")
+    acted = len(per_q) - skipped_unparsed
+    print(f"\n已移出 {moved} 条非法用例，实际处理 {max(0, acted)} 题"
+          f"（备份 *.bak_constraints）")
+    # B3-004：此前把"被闸门拒绝"的题也算进"涉及 N 题"，读者会以为清理覆盖了它
+    if skipped_unparsed:
+        print(f"另有 **{skipped_unparsed} 题因含未解析约束被拒绝删除**"
+              f"（按未知处理，未改动它们的语料）")
     print("注意：语料变了，需重判受影响的题。")
 
 
