@@ -412,6 +412,8 @@ def main() -> None:
     ap.add_argument("--shrink", action="store_true",
                     help="把找到的用例收敛到最小后再报告（推荐）")
     ap.add_argument("--shrink_workers", type=int, default=4)
+    ap.add_argument("--verbose", action="store_true",
+                    help="打印跳过原因等细节")
     args = ap.parse_args()
 
     if args.from_audit:
@@ -447,6 +449,15 @@ def main() -> None:
 
         hits = []
         seen = set()
+        # 现有语料——归因的基准。必须**显式传给 judge_one**：
+        # 早先这里漏传了 cases_override，judge_one 读的是磁盘上的旧语料，
+        # 而脚本又拿旧语料上的失败位置去索引随机用例，报出的"分歧"基本是随机的。
+        # 这一条是本次最严重的流程错误。
+        corpus = []
+        cp = REPO / "local" / "testcases" / str(qid) / "cases.json"
+        if cp.exists():
+            corpus = json.loads(cp.read_text(encoding="utf-8"))
+        all_cases = corpus + cases
         for model, lang in models_for(qid):
             if (model, lang) in seen:
                 continue
@@ -455,18 +466,27 @@ def main() -> None:
             if not cf.exists():
                 continue
             try:
-                entry = extract_plain_entry(lang, load_snippet(qid, lang))
-                drv = render_plain_driver(lang, sig, entry, cases, cf.read_text(
-                    encoding="utf-8", errors="replace"), qid)
-                r = judge_one(cf, "gen", 1000, "docker", 20)
+                # 第一步：模型在**现有语料**上必须通过，否则失败无法归因到新用例
+                base = judge_one(cf, "gen", 1000, "docker", 20,
+                                 cases_override=corpus)
+                if base["ac_status"] != "Accepted":
+                    continue
+                # 第二步：现有语料 + 随机用例
+                r = judge_one(cf, "gen", 1000, "docker", 20,
+                              cases_override=all_cases)
             except Exception:  # noqa: BLE001
                 continue
             if r["ac_status"] == "Accepted":
                 continue
             k = r.get("total_correct")
-            # total_correct 是"通过了几个"，失败在第 total_correct 个（0-based）
-            if isinstance(k, int) and k < len(cases):
-                c = cases[k]
+            # 只有落在**随机用例区间**内的失败才能归因给新用例
+            if not isinstance(k, int) or k < len(corpus):
+                if args.verbose:
+                    print(f"    {model}/{lang}: 失败落在旧语料区间（k={k}），"
+                          f"存在跨用例影响，跳过")
+                continue
+            if k - len(corpus) < len(cases):
+                c = cases[k - len(corpus)]
                 hits.append({"model": model, "lang": lang, "idx": k,
                              "args": c["args"], "expected": c["expected"],
                              "status": r["ac_status"]})
