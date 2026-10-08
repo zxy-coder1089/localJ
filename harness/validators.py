@@ -27,11 +27,19 @@ from __future__ import annotations
 # qid -> 校验器名
 ANSWER_VALIDATORS: dict[int, str] = {
     1304: "sum_zero",
+    922: "parity_ii",
+    1317: "no_zero_pair",
+    2610: "find_matrix",
 }
 
-# 每个校验器的参数名（与题面签名一致），用于生成调用
+# 每个校验器需要的输入（与题面签名的参数名一致，仅作文档与自检用）。
+# 调用约定：**按签名顺序传入该方法的全部参数**，返回值为第一个实参。
+# 这样标量（q1304 的 n）和数组（q922 的 nums）用同一套规则表达。
 VALIDATOR_PARAMS: dict[str, list[str]] = {
     "sum_zero": ["n"],
+    "parity_ii": ["nums"],
+    "no_zero_pair": ["n"],
+    "find_matrix": ["nums"],
 }
 
 
@@ -146,6 +154,381 @@ fn _valid<T: Into<i64>>(got: &Vec<i32>, n: T) -> bool {
 }
 """,
     },
+
+    # q922 sortArrayByParityII —— 题面 "Return **any** answer array that
+    # satisfies this condition"。合法 = nums 的一个重排，且偶数下标放偶数、
+    # 奇数下标放奇数。所以既要查重排（多重集相等），也要查位置奇偶。
+    "parity_ii": {
+        "python3": """
+def _valid(got, nums):
+    if not isinstance(got, list) or len(got) != len(nums):
+        return False
+    if sorted(got) != sorted(nums):
+        return False
+    for i, x in enumerate(got):
+        if (x % 2 == 0) != (i % 2 == 0):
+            return False
+    return True
+""",
+        "javascript": """
+function _valid(got, nums) {
+    if (!Array.isArray(got) || got.length !== nums.length) return false;
+    const a = [...got].sort((x, y) => x - y);
+    const b = [...nums].sort((x, y) => x - y);
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    for (let i = 0; i < got.length; i++) {
+        if ((got[i] % 2 === 0) !== (i % 2 === 0)) return false;
+    }
+    return true;
+}
+""",
+        "cpp": """
+static bool _valid(const std::vector<int>& got, const std::vector<int>& nums) {
+    if (got.size() != nums.size()) return false;
+    std::vector<int> _a(got), _b(nums);
+    std::sort(_a.begin(), _a.end());
+    std::sort(_b.begin(), _b.end());
+    if (_a != _b) return false;
+    for (size_t _i = 0; _i < got.size(); ++_i) {
+        int _p = (got[_i] % 2 == 0) ? 0 : 1;
+        int _q = (_i % 2 == 0) ? 0 : 1;
+        if (_p != _q) return false;
+    }
+    return true;
+}
+""",
+        "c": """
+static int _valid(int *got, int gotLen, int *nums, int numsSize) {
+    if (gotLen != numsSize) return 0;
+    /* 多重集相等：按值排序后逐位比。输入不可改，先各拷一份。 */
+    int *_a = (int *)malloc(sizeof(int) * (gotLen > 0 ? gotLen : 1));
+    int *_b = (int *)malloc(sizeof(int) * (numsSize > 0 ? numsSize : 1));
+    for (int _i = 0; _i < gotLen; ++_i) _a[_i] = got[_i];
+    for (int _i = 0; _i < numsSize; ++_i) _b[_i] = nums[_i];
+    for (int _i = 1; _i < gotLen; ++_i) {
+        int _k = _a[_i], _j = _i - 1;
+        while (_j >= 0 && _a[_j] > _k) { _a[_j + 1] = _a[_j]; _j--; }
+        _a[_j + 1] = _k;
+    }
+    for (int _i = 1; _i < numsSize; ++_i) {
+        int _k = _b[_i], _j = _i - 1;
+        while (_j >= 0 && _b[_j] > _k) { _b[_j + 1] = _b[_j]; _j--; }
+        _b[_j + 1] = _k;
+    }
+    int _ok = 1;
+    for (int _i = 0; _i < gotLen; ++_i) if (_a[_i] != _b[_i]) { _ok = 0; break; }
+    free(_a); free(_b);
+    if (!_ok) return 0;
+    for (int _i = 0; _i < gotLen; ++_i) {
+        int _p = (got[_i] % 2 == 0) ? 0 : 1;
+        int _q = (_i % 2 == 0) ? 0 : 1;
+        if (_p != _q) return 0;
+    }
+    return 1;
+}
+""",
+        "java": """
+static boolean _valid(int[] got, int[] nums) {
+    if (got == null || nums == null || got.length != nums.length) return false;
+    int[] a = got.clone(), b = nums.clone();
+    java.util.Arrays.sort(a);
+    java.util.Arrays.sort(b);
+    if (!java.util.Arrays.equals(a, b)) return false;
+    for (int i = 0; i < got.length; i++) {
+        if ((got[i] % 2 == 0) != (i % 2 == 0)) return false;
+    }
+    return true;
+}
+""",
+        "csharp": """
+static class _Valid {
+    public static bool check(int[] got, int[] nums) {
+        if (got == null || nums == null || got.Length != nums.Length) return false;
+        var a = (int[])got.Clone();
+        var b = (int[])nums.Clone();
+        System.Array.Sort(a);
+        System.Array.Sort(b);
+        for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+        for (int i = 0; i < got.Length; i++) {
+            if ((got[i] % 2 == 0) != (i % 2 == 0)) return false;
+        }
+        return true;
+    }
+}
+""",
+        "golang": """
+func _valid(got []int, nums []int) bool {
+    if len(got) != len(nums) { return false }
+    a := append([]int(nil), got...)
+    b := append([]int(nil), nums...)
+    sort.Ints(a)
+    sort.Ints(b)
+    for i := range a { if a[i] != b[i] { return false } }
+    for i, x := range got {
+        if (x%2 == 0) != (i%2 == 0) { return false }
+    }
+    return true
+}
+""",
+        "rust": """
+fn _valid(got: &Vec<i32>, nums: Vec<i32>) -> bool {
+    if got.len() != nums.len() { return false; }
+    let mut a = got.clone();
+    let mut b = nums.clone();
+    a.sort();
+    b.sort();
+    if a != b { return false; }
+    for (i, &x) in got.iter().enumerate() {
+        if (x % 2 == 0) != (i % 2 == 0) { return false; }
+    }
+    true
+}
+""",
+    },
+
+    # q1317 getNoZeroIntegers —— 题面 "If there are many valid solutions,
+    # you can return **any** of them"。合法 = 两数之和为 n，且都是**正整数**
+    # 且十进制表示里不含 0。
+    "no_zero_pair": {
+        "python3": """
+def _valid(got, n):
+    if not isinstance(got, list) or len(got) != 2:
+        return False
+    a, b = got
+    if not isinstance(a, int) or not isinstance(b, int):
+        return False
+    if a < 1 or b < 1 or a + b != n:
+        return False
+    return "0" not in str(a) and "0" not in str(b)
+""",
+        "javascript": """
+function _valid(got, n) {
+    if (!Array.isArray(got) || got.length !== 2) return false;
+    const [a, b] = got;
+    if (!Number.isInteger(a) || !Number.isInteger(b)) return false;
+    if (a < 1 || b < 1 || a + b !== n) return false;
+    return !String(a).includes('0') && !String(b).includes('0');
+}
+""",
+        "cpp": """
+static bool _valid(const std::vector<int>& got, int n) {
+    if (got.size() != 2) return false;
+    long long a = got[0], b = got[1];
+    if (a < 1 || b < 1 || a + b != (long long)n) return false;
+    return std::to_string(a).find('0') == std::string::npos
+        && std::to_string(b).find('0') == std::string::npos;
+}
+""",
+        "c": """
+static int _valid(int *got, int gotLen, int n) {
+    if (gotLen != 2) return 0;
+    long long _a = got[0], _b = got[1];
+    if (_a < 1 || _b < 1 || _a + _b != (long long)n) return 0;
+    char _buf[32];
+    snprintf(_buf, sizeof(_buf), "%lld", _a);
+    if (strchr(_buf, '0') != NULL) return 0;
+    snprintf(_buf, sizeof(_buf), "%lld", _b);
+    return strchr(_buf, '0') == NULL;
+}
+""",
+        "java": """
+static boolean _valid(int[] got, int n) {
+    if (got == null || got.length != 2) return false;
+    long a = got[0], b = got[1];
+    if (a < 1 || b < 1 || a + b != (long) n) return false;
+    return !String.valueOf(a).contains("0") && !String.valueOf(b).contains("0");
+}
+""",
+        "csharp": """
+static class _Valid {
+    public static bool check(int[] got, int n) {
+        if (got == null || got.Length != 2) return false;
+        long a = got[0], b = got[1];
+        if (a < 1 || b < 1 || a + b != (long) n) return false;
+        return !a.ToString().Contains("0") && !b.ToString().Contains("0");
+    }
+}
+""",
+        "golang": """
+func _valid(got []int, n int) bool {
+    if len(got) != 2 { return false }
+    a, b := got[0], got[1]
+    if a < 1 || b < 1 || a+b != n { return false }
+    return !strings.Contains(strconv.Itoa(a), "0") &&
+        !strings.Contains(strconv.Itoa(b), "0")
+}
+""",
+        "rust": """
+fn _valid<T: Into<i64>>(got: &Vec<i32>, n: T) -> bool {
+    let n: i64 = n.into();
+    if got.len() != 2 { return false; }
+    let (a, b) = (got[0] as i64, got[1] as i64);
+    if a < 1 || b < 1 || a + b != n { return false; }
+    !a.to_string().contains('0') && !b.to_string().contains('0')
+}
+""",
+    },
+
+    # q2610 findMatrix —— 题面 "If there are multiple answers, return
+    # **any** of them"。合法 = 把 nums 分成若干行，每行内元素互异
+    # （行序、行内元素序、以及不同的分组方式都允许）。
+    "find_matrix": {
+        "python3": """
+def _valid(got, nums):
+    if not isinstance(got, list):
+        return False
+    flat = []
+    for row in got:
+        if not isinstance(row, list):
+            return False
+        if len(set(row)) != len(row):
+            return False
+        flat.extend(row)
+    return sorted(flat) == sorted(nums)
+""",
+        "javascript": """
+function _valid(got, nums) {
+    if (!Array.isArray(got)) return false;
+    const flat = [];
+    for (const row of got) {
+        if (!Array.isArray(row)) return false;
+        if (new Set(row).size !== row.length) return false;
+        flat.push(...row);
+    }
+    const a = flat.sort((x, y) => x - y);
+    const b = [...nums].sort((x, y) => x - y);
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+}
+""",
+        "cpp": """
+static bool _valid(const std::vector<std::vector<int>>& got,
+                   const std::vector<int>& nums) {
+    std::vector<int> _flat;
+    for (size_t _r = 0; _r < got.size(); ++_r) {
+        std::set<int> _s(got[_r].begin(), got[_r].end());
+        if (_s.size() != got[_r].size()) return false;
+        _flat.insert(_flat.end(), got[_r].begin(), got[_r].end());
+    }
+    std::sort(_flat.begin(), _flat.end());
+    std::vector<int> _b(nums);
+    std::sort(_b.begin(), _b.end());
+    return _flat == _b;
+}
+""",
+        "c": """
+static int _valid(int **got, int gotLen, int *gotCols, int *nums, int numsSize) {
+    int _total = 0;
+    for (int _r = 0; _r < gotLen; ++_r) {
+        /* 行内互异 */
+        for (int _i = 0; _i < gotCols[_r]; ++_i)
+            for (int _j = _i + 1; _j < gotCols[_r]; ++_j)
+                if (got[_r][_i] == got[_r][_j]) return 0;
+        _total += gotCols[_r];
+    }
+    if (_total != numsSize) return 0;
+    /* 多重集相等：各自排序后逐位比 */
+    int *_a = (int *)malloc(sizeof(int) * (_total > 0 ? _total : 1));
+    int *_b = (int *)malloc(sizeof(int) * (numsSize > 0 ? numsSize : 1));
+    int _k = 0;
+    for (int _r = 0; _r < gotLen; ++_r)
+        for (int _i = 0; _i < gotCols[_r]; ++_i) _a[_k++] = got[_r][_i];
+    for (int _i = 0; _i < numsSize; ++_i) _b[_i] = nums[_i];
+    for (int _i = 1; _i < _total; ++_i) {
+        int _v = _a[_i], _j = _i - 1;
+        while (_j >= 0 && _a[_j] > _v) { _a[_j + 1] = _a[_j]; _j--; }
+        _a[_j + 1] = _v;
+    }
+    for (int _i = 1; _i < numsSize; ++_i) {
+        int _v = _b[_i], _j = _i - 1;
+        while (_j >= 0 && _b[_j] > _v) { _b[_j + 1] = _b[_j]; _j--; }
+        _b[_j + 1] = _v;
+    }
+    int _ok = 1;
+    for (int _i = 0; _i < _total; ++_i) if (_a[_i] != _b[_i]) { _ok = 0; break; }
+    free(_a); free(_b);
+    return _ok;
+}
+""",
+        "java": """
+static boolean _valid(java.util.List<java.util.List<Integer>> got, int[] nums) {
+    if (got == null) return false;
+    java.util.List<Integer> flat = new java.util.ArrayList<Integer>();
+    for (java.util.List<Integer> row : got) {
+        if (row == null) return false;
+        java.util.Set<Integer> s = new java.util.HashSet<Integer>();
+        for (int x : row) {
+            if (!s.add(x)) return false;
+            flat.add(x);
+        }
+    }
+    if (flat.size() != nums.length) return false;
+    java.util.List<Integer> b = new java.util.ArrayList<Integer>();
+    for (int x : nums) b.add(x);
+    java.util.Collections.sort(flat);
+    java.util.Collections.sort(b);
+    return flat.equals(b);
+}
+""",
+        "csharp": """
+static class _Valid {
+    public static bool check(System.Collections.Generic.IList<System.Collections.Generic.IList<int>> got, int[] nums) {
+        if (got == null) return false;
+        var flat = new System.Collections.Generic.List<int>();
+        foreach (var row in got) {
+            if (row == null) return false;
+            var s = new System.Collections.Generic.HashSet<int>();
+            foreach (int x in row) { if (!s.Add(x)) return false; flat.Add(x); }
+        }
+        if (flat.Count != nums.Length) return false;
+        var b = new System.Collections.Generic.List<int>(nums);
+        flat.Sort();
+        b.Sort();
+        for (int i = 0; i < flat.Count; i++) if (flat[i] != b[i]) return false;
+        return true;
+    }
+}
+""",
+        "golang": """
+func _valid(got [][]int, nums []int) bool {
+    flat := []int{}
+    for _, row := range got {
+        seen := map[int]bool{}
+        for _, x := range row {
+            if seen[x] { return false }
+            seen[x] = true
+            flat = append(flat, x)
+        }
+    }
+    if len(flat) != len(nums) { return false }
+    a := append([]int(nil), flat...)
+    b := append([]int(nil), nums...)
+    sort.Ints(a)
+    sort.Ints(b)
+    for i := range a { if a[i] != b[i] { return false } }
+    return true
+}
+""",
+        "rust": """
+fn _valid(got: &Vec<Vec<i32>>, nums: Vec<i32>) -> bool {
+    let mut flat: Vec<i32> = Vec::new();
+    for row in got.iter() {
+        let mut s = std::collections::HashSet::new();
+        for &x in row.iter() {
+            if !s.insert(x) { return false; }
+            flat.push(x);
+        }
+    }
+    if flat.len() != nums.len() { return false; }
+    let mut a = flat.clone();
+    let mut b = nums.clone();
+    a.sort();
+    b.sort();
+    a == b
+}
+""",
+    },
 }
 
 
@@ -157,3 +540,17 @@ def helper(lang_key: str, qid: int) -> str:
     d = _HELPERS.get(name, {})
     src = d.get(lang_key, "")
     return (src + "\n") if src else ""
+
+
+# Go 里未使用的 import 是**编译错误**，所以校验器需要的包必须按需加，
+# 不能无条件塞进 import 块（见 render.go_import_block 的 extra 参数）。
+GO_IMPORTS: dict[str, list[str]] = {
+    "parity_ii": ["sort"],
+    "find_matrix": ["sort"],
+    "no_zero_pair": ["strings", "strconv"],
+}
+
+
+def go_imports(qid: int) -> list[str]:
+    """该校验器在 Go 下额外需要的包（无校验器时为空）。"""
+    return GO_IMPORTS.get(ANSWER_VALIDATORS.get(qid, ""), [])

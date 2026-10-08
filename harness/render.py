@@ -673,16 +673,28 @@ def render_c_case(qid: int, entry: dict, args: dict[str, Any],
     if c_ret == "void":
         exp_decl, cmp = "", ""
         call_line = f"    {call};"
-    elif validators.has_validator(qid) and c_ret == "int*":
+    elif validators.has_validator(qid) and c_ret in ("int*", "int**"):
         # 谓词校验：不比对该返回哪个数组，只判断它是否合法（见 validators.py）。
-        # 返回数组的长度由 out 参数携带（q1304 是 returnSize）。
+        # 参数直接用 **call_args**（传给用户方法的实参）——它对标量是 `n`，
+        # 对数组是 `nums, numsSize`，正好覆盖 q1304/q922/q1317/q2610 三种形态。
+        # 早先只挑"非指针标量"，于是需要输入数组的题（q922）拿不到数组。
         size_p = next((cp.name for cp in c_params
                        if cp.is_out and cp.ctype == "int*"), "returnSize")
-        val_args = [cp.name for cp in c_params
-                    if not cp.is_out and not cp.is_ptr and cp.name in args]
+        # call_args 里也含 **out 参数**（`&returnSize` 之类），校验器不该收到它们
+        # ——否则 `_valid(_got, returnSize, n, &returnSize)` 参数过多。
+        out_names = {cp.name for cp in c_params if cp.is_out}
+        val_args = [a for a in call_args if a.strip("&") not in out_names]
         exp_decl = ""
-        cmp = (f'    if (!_valid(_got, {size_p}, {", ".join(val_args)})) '
-               f'{{ printf("FAIL %d\\n", idx); return 3; }}')
+        if c_ret == "int**":
+            # 二维返回：长度在 returnSize，每行长度在 returnColumnSizes
+            col_p = next((cp.name for cp in c_params
+                          if cp.is_out and cp.ctype == "int**"), "returnColumnSizes")
+            cmp = (f'    if (!_valid(_got, {size_p}, {col_p}, '
+                   f'{", ".join(val_args)})) '
+                   f'{{ printf("FAIL %d\\n", idx); return 3; }}')
+        else:
+            cmp = (f'    if (!_valid(_got, {size_p}, {", ".join(val_args)})) '
+                   f'{{ printf("FAIL %d\\n", idx); return 3; }}')
         call_line = f"    {c_ret} _got = {call};"
     else:
         exp_decl, cmp = _c_expected_and_compare(c_ret, expected, qid)
@@ -914,16 +926,24 @@ def harvest_go_imports(code: str) -> list[str]:
     return out
 
 
-def go_import_block(user_code: str, harvested: list[str] | None = None) -> str:
+def go_import_block(user_code: str, harvested: list[str] | None = None,
+                    extra: list[str] | None = None) -> str:
     """Build the Go import block: driver packages + the user's own imports.
 
     Harvested specs (read from the declarations before they were stripped) are
     authoritative. The substring-marker heuristic is only a fallback: it also
     fires on `sort.` inside a comment or string literal, and an unused import is
     itself a Go compile error.
+
+    `extra` 是**校验器**需要的包（见 validators.GO_IMPORTS）。必须按需加：
+    Go 里未使用的 import 是编译错误，所以不能无条件塞进去。
     """
     pkgs: list[str] = list(_GO_DRIVER_PKGS)
     have = {p.split('"')[1] for p in pkgs}
+    for name in (extra or []):
+        if name not in have:
+            have.add(name)
+            pkgs.append(f'"{name}"')
     if harvested:
         for spec in harvested:
             path = spec.split('"')[1]
@@ -1473,8 +1493,9 @@ def render_plain_driver(lang_key: str, sig: PlainSig, entry: dict,
     if lang_key == "golang":
         go_specs = harvest_go_imports(user_code)  # read before they are stripped
         user_code = clean_go_user_code(user_code)
-        prelude = PRELUDE["golang"].replace("IMPORT_BLOCK",
-                                            go_import_block(user_code, go_specs))
+        prelude = PRELUDE["golang"].replace(
+            "IMPORT_BLOCK",
+            go_import_block(user_code, go_specs, validators.go_imports(qid)))
     elif lang_key == "csharp":
         usings, user_code = clean_cs_user_code(user_code)
         prelude = PRELUDE["csharp"] + "".join(u + "\n" for u in usings)
@@ -1696,7 +1717,10 @@ def _render_rust_driver(sig: PlainSig, entry: dict, cases: list[dict],
     if use_val:
         parts.append(validators.helper("rust", qid) + "\n")
     val_args = [f"_a{j}" for j in range(len(sig.params))]
-    val_call = validators.call("rust", qid, "_got", val_args) if use_val else ""
+    # 校验器拿的是 clone 出来的副本 `_v{j}`（方法调用会移走 `_a{j}`）。
+    val_call_args = [f"_v{j}" for j in range(len(sig.params))]
+    val_call = (validators.call("rust", qid, "_got", val_call_args)
+                if use_val else "")
     # Large corpora cannot be expressed as Rust literals (constant limits), so
     # they go through the encoded channel instead.
     use_enc = (dataio.should_encode(sig, cases)
@@ -1726,12 +1750,18 @@ def _render_rust_driver(sig: PlainSig, entry: dict, cases: list[dict],
             read_stmts = "".join(s + "\n" for s in stmts)
         elif use_val:
             # 谓词要按名字拿到输入，所以预声明参数。
+            #
+            # Rust 的所有权：`Solution::method(_a0)` 会把 `_a0` **移走**，
+            # 之后校验器再用它就是 E0382 use of moved value（q922/q2610 实测）。
+            # 所以方法调用前先 clone 一份给校验器用：`_v{j}`。
+            # 用 `.clone()` 而不是 `&` —— 标量（i32）与 Vec 都能用，不必知道类型。
             decls = []
             for j, p in enumerate(sig.params):
                 v = case["args"][p.name]
                 expr = (_rust_val_typed(v, rust_params[j][1]) if typed
                         else value_expr("rust", v, p.typ))
                 decls.append(f"        let _a{j} = {expr};")
+                decls.append(f"        let _v{j} = _a{j}.clone();")
             read_stmts = "".join(d + "\n" for d in decls)
             args_s = ", ".join(val_args)
             cmp = val_call
