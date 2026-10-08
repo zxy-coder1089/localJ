@@ -224,7 +224,19 @@ def map_status(compile_rc: int, compile_err: str, run_rc: int, stdout: str) -> t
     if run_rc == 137:
         return "Memory Limit Exceeded", None
     if run_rc == 0:
-        return "Accepted", None
+        # 退出码 0 **不足以**判定通过：必须看到驱动打印的完成标记 "OK"。
+        # 用户代码若在跑完之前 exit(0)/return 出 main，驱动的用例循环被打断，
+        # 进程同样以 0 退出，但一个用例都没验证过。实测 q922 提交写成
+        # `int* sortArrayByParityII(...) { exit(0); }`（不产出任何答案）
+        # 曾被判 Accepted 26/26。
+        # 判 Runtime Error 而非 Wrong Answer：与 LeetCode 一致——它的 runner
+        # 拿不到返回值，属于运行异常。取**最后一行**而非任意位置，避免用户代码
+        # 自己打印 "OK" 造成误判。
+        last = next((l.strip() for l in reversed(stdout.splitlines())
+                     if l.strip()), "")
+        if last == "OK":
+            return "Accepted", None
+        return "Runtime Error", None
     if run_rc == 3:
         failed = None
         for line in stdout.splitlines():
