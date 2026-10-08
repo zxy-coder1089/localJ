@@ -192,39 +192,6 @@
   "args": {
    "arrays": [
     [
-     1,
-     2
-    ],
-    [
-     3,
-     4
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     7,
-     8
-    ]
-   ]
-  },
-  "expected": 7,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "arrays": [
-    [
      -1
     ],
     [

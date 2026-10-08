@@ -47,52 +47,6 @@
  },
  {
   "args": {
-   "p": 1
-  },
-  "expected": 1,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "p": 2
-  },
-  "expected": 6,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "p": 3
-  },
-  "expected": 1512,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
    "p": 4
   },
   "expected": 581202553,

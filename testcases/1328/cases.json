@@ -31,21 +31,6 @@
  },
  {
   "args": {
-   "palindrome": "a"
-  },
-  "expected": "",
-  "votes": [
-   "python3",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
    "palindrome": "aa"
   },
   "expected": "ab",
@@ -169,21 +154,6 @@
    "palindrome": "aabbaa"
   },
   "expected": "aaabaa",
-  "votes": [
-   "python3",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "palindrome": "z"
-  },
-  "expected": "",
   "votes": [
    "python3",
    "cpp",

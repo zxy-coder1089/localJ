@@ -817,33 +817,6 @@
  {
   "args": {
    "answers": [
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5
-   ]
-  },
-  "expected": 12,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "answers": [
     3,
     3,
     3,

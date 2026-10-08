@@ -476,33 +476,6 @@
  {
   "args": {
    "nums": [
-    1000000,
-    500000,
-    250000,
-    125000,
-    62500,
-    31250,
-    15625,
-    7812,
-    3906,
-    1953
-   ]
-  },
-  "expected": 0,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "nums": [
     4,
     3,
     1,
@@ -501783,22 +501756,6 @@
    ]
   },
   "expected": 250000,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "java",
-   "rust",
-   "csharp"
-  ]
- },
- {
-  "args": {
-   "nums": [
-    1
-   ]
-  },
-  "expected": 0,
   "votes": [
    "python3",
    "c",

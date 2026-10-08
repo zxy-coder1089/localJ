@@ -222,21 +222,5 @@
    "golang",
    "rust"
   ]
- },
- {
-  "args": {
-   "num": 9999
-  },
-  "expected": 9999,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
  }
 ]

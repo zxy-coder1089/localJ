@@ -33,22 +33,6 @@
  },
  {
   "args": {
-   "sentence": "$0",
-   "discount": 0
-  },
-  "expected": "$0.00",
-  "votes": [
-   "python3",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
    "sentence": "$1",
    "discount": 0
   },

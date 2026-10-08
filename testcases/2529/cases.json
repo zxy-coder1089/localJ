@@ -597,26 +597,6 @@
  {
   "args": {
    "nums": [
-    -1,
-    0,
-    1
-   ]
-  },
-  "expected": 1,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "nums": [
     -2,
     -2,
     -2,

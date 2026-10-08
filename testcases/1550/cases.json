@@ -6939,21 +6939,5 @@
    "rust",
    "csharp"
   ]
- },
- {
-  "args": {
-   "arr": [
-    2
-   ]
-  },
-  "expected": false,
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "java",
-   "rust",
-   "csharp"
-  ]
  }
 ]

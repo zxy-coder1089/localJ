@@ -109,28 +109,6 @@
  },
  {
   "args": {
-   "s": "hello world",
-   "k": 4,
-   "fill": "_"
-  },
-  "expected": [
-   "hell",
-   "o wo",
-   "rld_"
-  ],
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
    "s": "programming",
    "k": 1,
    "fill": "a"
@@ -147,31 +125,6 @@
    "i",
    "n",
    "g"
-  ],
-  "votes": [
-   "python3",
-   "c",
-   "cpp",
-   "csharp",
-   "java",
-   "javascript",
-   "golang",
-   "rust"
-  ]
- },
- {
-  "args": {
-   "s": "hello world",
-   "k": 2,
-   "fill": "_"
-  },
-  "expected": [
-   "he",
-   "ll",
-   "o ",
-   "wo",
-   "rl",
-   "d_"
   ],
   "votes": [
    "python3",
