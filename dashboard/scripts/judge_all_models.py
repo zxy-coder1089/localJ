@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 import time
@@ -52,20 +53,66 @@ _JUDGE_FP_CACHE: str | None = None
 
 
 def _judge_fingerprint() -> str:
-    """判题器源码的指纹（改一行就会变）。"""
+    """判题器源码的指纹（**闭包式**，与 `validate.fingerprint()` 共用实现）。
+
+    **C-107（P2）**：原先这里是手写的 6 文件清单，而 `validate.fingerprint()`
+    用的是另一套（含语料/参考解/模板/镜像）—— 仓库里有两个互不兼容的
+    "判题器指纹"，manifest 却用同一个名字说两件事。
+    **A-101（P1）**：手写清单还不等于判题依赖闭包（漏了 `local/common.py`
+    与 `local/gen_testcases/differential.py`）。
+    现在两边都调 `local.harness.identity.judge_source_closure()`。
+    """
     global _JUDGE_FP_CACHE
     if _JUDGE_FP_CACHE is None:
         import hashlib
+        from local.harness.identity import judge_source_closure
         h = hashlib.sha256()
-        for rel in ("local/judge.py", "local/harness/render.py",
-                    "local/harness/runner.py", "local/harness/validators.py",
-                    "local/harness/typespec.py", "local/harness/dataio.py"):
-            p = REPO / rel
+        for rel, sha in judge_source_closure():
             h.update(rel.encode())
-            if p.exists():
-                h.update(p.read_bytes())
+            h.update(sha.encode())
         _JUDGE_FP_CACHE = h.hexdigest()[:16]
     return _JUDGE_FP_CACHE
+
+
+def _slot_identity(rp, qid: int, args) -> dict | None:
+    """该**槽位**的判题身份（D2 的核心）。
+
+    A-108：语料 hash 必须 **per-qid**（全局 hash 会让 1 题改动使 8768 个结果
+           全部失效，与 `--qids` 增量重判路径直接冲突）。
+    A-111：提交代码 hash 取**主库 gen_codes 的规范化文本**，不是磁盘文件字节
+           （A 实测抽样 72/72 个磁盘文件与库文本仅差 CRLF、0 个逐字节相同）。
+    A-109：配置要含 `ASAN_CONFIRM`；镜像要进身份。
+    A-110：任何一项为 `None` ⇒ 判**过期**（"无法证明" ≠ "当前"）。
+    """
+    from local.harness.identity import judge_identity
+    # 从结果文件名解析 (qid, lang) 与模型名（`results/<model>/results/<qid>/…`）
+    try:
+        model = rp.parents[2].name
+    except Exception:  # noqa: BLE001
+        model = ""
+    lang = ""
+    m = None
+    try:
+        m = re.match(r"(\d+)_([A-Za-z0-9+#]+)_(\d+)\.json$", rp.name)
+        if m:
+            lang = m.group(2)
+    except Exception:  # noqa: BLE001
+        pass
+    sub = None
+    if m:
+        try:
+            from local.harness.identity import submission_sha_from_db
+            sub = submission_sha_from_db(
+                REPO / "MCIBench-test" / "dashboard" / "packages" /
+                "server" / "data" / "mcibench.db",
+                int(m.group(1)), model, lang, int(m.group(3)))
+        except Exception:  # noqa: BLE001
+            sub = None
+    return judge_identity(
+        qid=qid, model=model, lang=lang, submission=sub,
+        config={"max_cases": args.max_cases,
+                "run_timeout_s": args.run_timeout_s},
+        require_image=False)
 
 
 def _corpus_cases(qid: int) -> int | None:
@@ -111,8 +158,21 @@ def _result_is_current(rp, qid: int, args) -> bool:
         return False
     if cfg.get("run_timeout_s") != args.run_timeout_s:
         return False
-    cur = _corpus_cases(qid)
-    if cur is not None and cfg.get("corpus_cases") not in (None, cur):
+    # **D2 / A-110（P1）**：比对**槽位身份**。
+    # 原先只比 cfg["corpus_cases"]（**一个整数**）—— 内容改了但条数不变仍判"当前"；
+    # 且 None 被当成放行（"无法证明"被当成"当前"）。
+    saved = d.get("_identity")
+    if saved is None:
+        return False          # 旧格式：无法证明身份 ⇒ 过期
+    try:
+        from local.harness.identity import identity_mismatch
+        cur_ident = _slot_identity(rp, qid, args)
+        bad = identity_mismatch(saved, cur_ident)
+    except Exception:  # noqa: BLE001
+        # 身份算不出来（例如镜像不可用）⇒ 不冒风险，判过期
+        return False
+    if bad:
+        d["_identity_mismatch"] = bad
         return False
     return True
 from local.harness.runner import InfrastructureError, docker_available  # noqa: E402
@@ -316,6 +376,35 @@ def main() -> None:
                               "run_timeout_s": args.run_timeout_s,
                               "attempt": args.attempt,
                               "corpus_cases": _corpus_cases(meta["qid"])}
+            # **D2**：写入**判题身份** —— 结果可复用的唯一依据。
+            # 含：判题器闭包、per-qid 语料内容 hash、模板对（python3+目标语言）、
+            # 镜像 digest、生效配置（含 ASAN_CONFIRM）、提交代码的**规范化库文本** hash。
+            # `_result_is_current` 逐项比对；任何一项 `None` ⇒ 判过期（A-110）。
+            try:
+                from local.harness.identity import (identity_sha,
+                                                    judge_identity,
+                                                    submission_sha_from_db)
+                sub = None
+                try:
+                    sub = submission_sha_from_db(
+                        REPO / "MCIBench-test" / "dashboard" / "packages" /
+                        "server" / "data" / "mcibench.db",
+                        meta["qid"], meta.get("model", ""), meta.get("lang", ""),
+                        getattr(args, "attempt", 1) or 1)
+                except Exception:  # noqa: BLE001
+                    sub = None
+                ident = judge_identity(
+                    qid=meta["qid"], model=meta.get("model", ""),
+                    lang=meta.get("lang", ""), submission=sub,
+                    config={"max_cases": args.max_cases,
+                            "run_timeout_s": args.run_timeout_s},
+                    require_image=False)
+                out["_identity"] = ident
+                out["_identity_sha"] = identity_sha(ident)
+            except Exception as e:  # noqa: BLE001
+                # 写不出身份 ⇒ 这个结果**将来无法复用**（会被判过期）。
+                # 但不能因此丢掉判定结果本身，所以只记录。
+                out["_identity_error"] = f"{type(e).__name__}: {e}"
             rp.write_text(json.dumps(out, ensure_ascii=False, indent=1),
                           encoding="utf-8")
             return out["ac_status"]

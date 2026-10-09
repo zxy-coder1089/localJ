@@ -40,46 +40,40 @@ from local.harness.typespec import DesignSig, PlainSig, parse_python_snippet  # 
 
 DEFAULT_OUT = REPO_ROOT / "local" / "results" / "golden_check.json"
 
-# 参与指纹的判题器源码。改任何一个，缓存都不该复用。
-_JUDGE_FILES = [
-    "local/judge.py",
-    "local/harness/render.py",
-    "local/harness/runner.py",
-    "local/harness/validators.py",
-    "local/harness/typespec.py",
-    "local/harness/dataio.py",
-]
+# 参与指纹的判题器源码 —— **闭包式**（A-101）。
+#
+# 原先这里是**手写的 6 个文件**清单，而它不等于判题依赖闭包：
+# `local/common.py`（KEY_TO_LABEL / load_snippet / TESTCASES_DIR）与
+# `local/gen_testcases/differential.py`（DRIVER_SIZE_BUDGET / chunk_indices）
+# 都参与判定却**不在**清单里。审查代理 A 内存打补丁实测：把这两个加进去后
+# 指纹 `ade36308a27e5fee` → `be9bbdd8163d28dc`（**变了**）。
+# 现在改为从 `local/judge.py` 出发递归解析 import —— 新增被判题引用的模块
+# 会**自动**进身份，不需要有人记得改清单。
+#
+# 实测闭包（10 个文件）：common.py / judge.py / harness{render,runner,validators,
+# typespec,dataio}.py / gen_testcases{design_cases,differential,parse_io}.py
 
 # C-003 的"覆盖面缺口"：即使语料与判题器源码一致，下面这些变了也会让
-# **判定结果**变，所以必须进指纹。审查代理 C 指出它们此前全都**不在**指纹里：
+# **判定结果**变，所以必须进指纹：
 #   - 被判定的**参考解本身**（交接文档 §五.2 明说改过 q2129/q2288 的 #include）
 #   - 语言 snippet（驱动模板/签名来自它）
 #   - FT_test.txt（决定 qid 集合）
-#   - 设计题用例（design_cases.py）
 #   - Docker 镜像（编译器版本）
+#
+# **A-102（P1）**：模板这一条此前是**假的** —— 模式写的是 `snippets/*`，
+# 而模板在 `snippets/<qid>/<Label>.json`，**深一层**，`p.is_file()` 恒为假。
+# 实测：`glob('…/snippets/*')` → **2944 个条目、0 个文件**；
+# 改成 `snippets/*/*.json` 后指纹 `ade36308a27e5fee` → `ad3873f178abfd71`（变了）
+# ⇒ 模板字节**从未**进入 800/800 指纹。
 _FINGERPRINT_EXTRA_GLOBS = [
     "MCIBench-test/solutions/reference/*/*",
-    "MCIBench-test/metadata/templates/snippets/*",
+    # 必须到**文件**层；`snippets/*` 只到题号目录
+    "MCIBench-test/metadata/templates/snippets/*/*.json",
 ]
 _FINGERPRINT_EXTRA_FILES = [
     "SFT/data/datasets/FT_test.txt",
     "local/gen_testcases/design_cases.py",
 ]
-
-
-def _image_digest() -> str:
-    """Docker 镜像 id（拿不到就返回空串，不阻塞指纹计算）。
-
-    编译器版本变了、判定结果就可能变，所以镜像必须进指纹。
-    """
-    try:
-        import subprocess
-        r = subprocess.run(["docker", "image", "inspect", "local-judge:1",
-                            "--format", "{{.Id}}"],
-                           capture_output=True, text=True, timeout=20)
-        return (r.stdout or "").strip()
-    except Exception:  # noqa: BLE001
-        return ""
 
 
 def fingerprint(qids: list[int] | None = None,
@@ -101,11 +95,11 @@ def fingerprint(qids: list[int] | None = None,
         h.update(f"{q}:".encode())
         if p.exists():
             h.update(p.read_bytes())
-    for rel in _JUDGE_FILES:
-        p = REPO_ROOT / rel
+    # 判题器：**闭包式**（A-101），不再是手写清单
+    from local.harness.identity import judge_source_closure
+    for rel, sha in judge_source_closure():
         h.update(rel.encode())
-        if p.exists():
-            h.update(p.read_bytes())
+        h.update(sha.encode())
     if include_env:
         import glob
         for rel in _FINGERPRINT_EXTRA_FILES:
@@ -123,7 +117,12 @@ def fingerprint(qids: list[int] | None = None,
                     h.update(p.read_bytes())
                 except OSError:
                     pass
-        h.update(_image_digest().encode())
+        # **A-119（P2）**：原 `_image_digest()` 在 docker 不可用时**静默返回空串**
+        # ⇒ 指纹变成另一个值（实测 `ade36308a27e5fee` → `aa19eed1184c594d`），
+        # `final_verify` 会把它误报成"版本不匹配"。
+        # 现在写 `unavailable:<原因>` —— **两种含义不共用一个字符串**。
+        from local.harness.identity import image_digest_or_tag
+        h.update(image_digest_or_tag().encode())
     return h.hexdigest()[:16]
 
 
