@@ -121,16 +121,33 @@ def judge_source_closure() -> tuple[tuple[str, str], ...]:
 
 @lru_cache(maxsize=1)
 def image_digest() -> str:
-    """镜像 digest —— 进程内缓存一次；拿不到就**显式失败**（A-119）。"""
-    r = subprocess.run(
-        ["docker", "image", "inspect", "local-judge:1", "--format", "{{.Id}}"],
-        capture_output=True, text=True, timeout=30)
-    out = (r.stdout or "").strip()
-    if r.returncode != 0 or not out:
-        raise ImageUnavailable(
-            f"拿不到 local-judge:1 的镜像 digest（docker 不可用？）:"
-            f" rc={r.returncode} stderr={(r.stderr or '')[:120]}")
-    return out
+    """镜像 digest —— 进程内缓存一次；**持续**拿不到才显式失败（A-119）。
+
+    ## 为什么要重试
+
+    实测：`docker image inspect` 会**瞬时**失败（daemon 短暂无响应），
+    报 `No such image: local-judge:1`，而镜像其实**在**（`docker images` 能看到）。
+      - 一失败就放弃 → `validate` 会在机器只是"忙一下"时整体失败 ✗
+      - 静默降级成一个别的值 → 指纹**抖动** ✗（实测同一工作树在同一机器上
+        20 分钟内出现两个不同的"当前指纹"：`93d99a8a3afd48c4` 与
+        `5fbb3683a17e2e58`，差别就是镜像那一项）
+    所以：**重试 3 次、间隔递增；仍然拿不到才失败**。
+    """
+    import time as _t
+    last = ""
+    for i in range(3):
+        r = subprocess.run(
+            ["docker", "image", "inspect", "local-judge:1",
+             "--format", "{{.Id}}"],
+            capture_output=True, text=True, timeout=60)
+        out = (r.stdout or "").strip()
+        if r.returncode == 0 and out:
+            return out
+        last = f"rc={r.returncode} stderr={(r.stderr or '').strip()[:120]}"
+        if i < 2:
+            _t.sleep(2.0 * (i + 1))
+    raise ImageUnavailable(
+        f"重试 3 次仍拿不到 local-judge:1 的镜像 digest: {last}")
 
 
 def image_digest_or_tag() -> str:

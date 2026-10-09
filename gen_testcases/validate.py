@@ -117,12 +117,30 @@ def fingerprint(qids: list[int] | None = None,
                     h.update(p.read_bytes())
                 except OSError:
                     pass
-        # **A-119（P2）**：原 `_image_digest()` 在 docker 不可用时**静默返回空串**
-        # ⇒ 指纹变成另一个值（实测 `ade36308a27e5fee` → `aa19eed1184c594d`），
-        # `final_verify` 会把它误报成"版本不匹配"。
-        # 现在写 `unavailable:<原因>` —— **两种含义不共用一个字符串**。
-        from local.harness.identity import image_digest_or_tag
-        h.update(image_digest_or_tag().encode())
+        # **A-119（P2）的加强版**。原 `_image_digest()` 在 docker 不可用时
+        # 静默返回空串 ⇒ 指纹变成另一个值（实测 `ade36308a27e5fee` →
+        # `aa19eed1184c594d`），`final_verify` 会把它误报成"版本不匹配"。
+        #
+        # 我第一版按 A-119 的字面要求改成写 `unavailable:<原因>` —— 但**实测这不够**：
+        # `docker image inspect` 有超时，抖动会让它**偶发失败**，于是同一个工作树在
+        # **同一台机器上**给出两个不同的"当前指纹"（实测 20 分钟内看到
+        # `93d99a8a3afd48c4` 与 `5fbb3683a17e2e58` 两个值，而期间我只改了
+        # **不在指纹里**的文件）。指纹抖动会让所有缓存判断失效 —— 比失败更糟。
+        #
+        # 正确做法：**必须拿到镜像，否则直接失败**。理由：`validate` 本来就要跑
+        # Docker（执行 800 个参考解），拿不到镜像时它根本跑不了；
+        # 此时"算出一个能用的指纹"是自欺。
+        from local.harness.identity import ImageUnavailable, image_digest
+        try:
+            h.update(image_digest().encode())
+        except ImageUnavailable as e:
+            raise SystemExit(
+                f"\n** 拿不到 local-judge:1 的镜像 digest，无法计算指纹 **\n"
+                f"    {e}\n"
+                f"    指纹的作用是证明「这次判定和上次是同一件事」；"
+                f"少了镜像这一点就不成立。\n"
+                f"    用另一个值顶替会让指纹**抖动**，比直接失败更糟。\n"
+                f"    请先确认 `docker image inspect local-judge:1` 可用。") from e
     return h.hexdigest()[:16]
 
 
