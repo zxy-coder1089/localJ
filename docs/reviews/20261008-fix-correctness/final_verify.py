@@ -132,9 +132,11 @@ check("q2575 digits 字符集恢复（B3-001）",
       bool(K.check(2575, {"args": {"word": "12a", "m": 1}})) and not K.unparsed(2575),
       f"charset={K.parse(2575).get('_charset')!r}")
 check("q1472 设计题被检查（B2-004）",
-      bool(K.check(1472, json.loads((TESTCASES_DIR / "1472" / "cases.json")
-                                     .read_text(encoding="utf-8"))[9])),
-      f"charset={K.parse(1472).get('_charset')!r}")
+      bool(K.check(1472, {"ops": ["BrowserHistory", "visit"],
+                          "args": [["home"], ["p1"]],
+                          "expected": [None, None]})),
+      f"charset={K.parse(1472).get('_charset')!r}"
+      f"（用合成用例：语料里那条 URL 含数字的已在收尾时移出）")
 check("q2616 不再被误拦（B2-005）",
       len(K.unparsed(2616)) == 0 and bool(K.check(2616, {"args": {"nums": [0], "p": -1}})))
 check("q1298 行内唯一性（B-002）",
