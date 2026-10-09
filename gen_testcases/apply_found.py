@@ -107,11 +107,44 @@ def verify_candidate(qid: int, candidate: list[dict], backend: str,
         return {"skipped": "无 local.db"}
     c = sqlite3.connect(f"file:{LOCAL_DB}?mode=ro", uri=True)
     try:
+        # **A-107（P1）**：只收 local_origin='all_models' 的槽位。
+        # A 实测：22 个候选题的 174 个缺代码槽位**全部**来自 udit_cache
+        # （qwen3-1.7b-g-sft）—— 那些按构造就无法验证，不该混进 plan。
         slots = list(c.execute(
             "SELECT model,lang,klass,local FROM slots WHERE qid=? "
-            "AND lc_origin='submissions'", (qid,)))
+            "AND lc_origin='submissions' AND local_origin='all_models'", (qid,)))
     finally:
         c.close()
+
+    # ------------------------------------------------------------------
+    # D3 修法（B-105 / B-112）：**预先固定验证集合，并要求实际完成数匹配**
+    #
+    # 原实现的两个问题：
+    #   ① 查到 0 个槽位时返回全 0 且没有 plan 字段 → 调用方判据全假 → 放行，
+    #      "没有退化"与"根本没验证"**不可区分**（B 实测：题号 10 与 999999
+    #      返回完全相同的全零结构；DB 里 278 个题没有任何 submissions 槽位）
+    #   ② 缺代码文件与 judge 抛异常都记成 "errors"，无法区分
+    #
+    # **B-112 的关键修正（我原设计会锁死发布）**：如果"代码缺失算覆盖不足→拒绝"，
+    # 当前 22/22 个待发布题全部无法发布 —— 它们共 1752 个槽位、**174 个缺代码**，
+    # 全属 `qwen3-1.7b-g-sft`（`all_models` 下没有该模型目录）。
+    # 其中 7 个缺代码的是 `false_ac` 槽位（那正是新语料要修的对象）。
+    # 所以：
+    #   - plan = 代码文件**存在**的槽位（这些是真能验证的）
+    #   - missing 按 klass 分类报告
+    #   - **只有 `false_ac` 缺失才拒绝**（其余降级为"覆盖缩小"并记录）
+    #   - `planned == 0` 一律拒绝
+    # ------------------------------------------------------------------
+    from local.common import KEY_TO_LABEL as _K2L
+
+    plan, missing = [], []
+    for model, lang, klass, old_local in slots:
+        f = ALL_MODELS / model / "codes" / f"{qid}_{_K2L[lang]}_1.txt"
+        if f.exists():
+            plan.append((model, lang, klass, old_local))
+        else:
+            missing.append({"model": model, "lang": lang, "klass": klass})
+    missing_false_ac = [m for m in missing if m["klass"] == "false_ac"]
 
     def _judge(f, corpus, retry: bool = True):
         """判一次；瞬时 Compile Error 重试一次（与 judge_all_models 一致）。"""
@@ -127,10 +160,6 @@ def verify_candidate(qid: int, candidate: list[dict], backend: str,
     def run(s):
         model, lang, klass, old_local = s
         f = ALL_MODELS / model / "codes" / f"{qid}_{KEY_TO_LABEL[lang]}_1.txt"
-        if not f.exists():
-            # B-003：缺代码文件**不能**当成"这条槽位没问题"。此前返回 None 被
-            # `if r` 丢掉，于是整批缺文件时得到 {fixed:0, broken:0} 并照常发布。
-            return "errors"
         try:
             st = _judge(f, candidate)
             # B-004：基线要么**同进程同配置重判**，要么退回 DB 的历史值。
@@ -141,7 +170,8 @@ def verify_candidate(qid: int, candidate: list[dict], backend: str,
             else:
                 base_ac = old_local == "Accepted"
         except Exception:  # noqa: BLE001
-            return "errors"
+            # judge 抛异常 = **异常**，与"缺代码"分开计数
+            return "judge_error"
         was_ac = base_ac
         now_ac = st == "Accepted"
         if was_ac and not now_ac:
@@ -151,14 +181,20 @@ def verify_candidate(qid: int, candidate: list[dict], backend: str,
         return "same"
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        res = list(ex.map(run, slots))
+        res = list(ex.map(run, plan))
     counts = {k: res.count(k) for k in
-              ("fixed", "broken", "recovered", "regressed", "same", "errors")}
-    # errors 含"代码文件缺失"与"judge 抛异常"两类 —— 都是**验证没跑成**，
-    # 不是"零退化"。调用方据此拒绝发布。
+              ("fixed", "broken", "recovered", "regressed", "same")}
+    counts["judge_error"] = res.count("judge_error")
+    counts["planned"] = len(plan)
+    counts["executed"] = len(res) - counts["judge_error"]
+    counts["missing"] = len(missing)
+    counts["missing_false_ac"] = len(missing_false_ac)
+    counts["missing_detail"] = missing[:20]
     counts["baseline"] = ("same_process" if baseline_corpus is not None
                           else "local_db（无版本，仅作 fallback）")
     counts["run_timeout_s"] = run_timeout_s
+    # 兼容旧调用方读的 "errors"
+    counts["errors"] = counts["judge_error"]
     return counts
 
 
@@ -169,7 +205,9 @@ def main() -> None:
     ap.add_argument("--file", default=str(FOUND))
     ap.add_argument("--apply", action="store_true", help="不传则只干跑")
     ap.add_argument("--verify", action="store_true",
-                    help="入库前在内存里双向验证（推荐；需要 docker）")
+                    help="入库前在内存里双向验证（**--apply 现在强制要求它**；需要 docker）")
+    ap.add_argument("--no-verify", action="store_true",
+                    help="显式跳过防退化复判（默认不允许；会打印警告并可能被拒绝）")
     ap.add_argument("--force", action="store_true",
                     help="即使净收益为负也写入")
     ap.add_argument("--allow-unparsed", action="store_true",
@@ -194,6 +232,9 @@ def main() -> None:
     # 而实际代码是 `total_fixed = total_broken = 0`，于是没插进去，
     # 闸门一执行就 `UnboundLocalError`（dry-run 都会崩，退出码 1）。
     skipped_unparsed = 0
+    refused_coverage = 0
+    verify_skipped_note = False
+    refused_verify = 0
     for qs, items in sorted(data.items(), key=lambda kv: -len(kv[1])):
         qid = int(qs)
         # 去重：不同模型可能收缩出同一个用例
@@ -241,6 +282,32 @@ def main() -> None:
             print(f"      {json.dumps(c, ensure_ascii=False)[:110]}")
 
         # 先验证、后发布：在内存里用候选语料重判该题全部槽位，**双向**统计
+        #
+        # D3-a（B-104，P1）：`--verify` 原来是**可选**的，省略它时直接写盘，
+        # 防退化复判完全不执行。B 用"炸弹桩"实测：不带 --verify 时
+        # `verify_candidate` 一次都没被调用，语料照写。
+        # 现在：`--apply` **必须**带 `--verify`；确实要跳过必须显式 `--no-verify`
+        # 并打印警告（否则"跳过验证"会变成事实上的默认）。
+        if args.apply and not args.verify:
+            # **A-113（P1）**：我第一版把 `--no-verify` 写成"打印警告后照常写盘" ——
+            # A 指出这正是本批次要消灭的缺陷类型："保护看起来存在、实际无效"
+            # （manifest 验收③写的是"正式发布**强制**复判"，没有例外条款）。
+            # 现在：跳过复判必须**同时**显式 `--no-verify` **和** `--force`，
+            # 并把"本次发布未复判"落进 meta.json（可查），而不是一句警告。
+            if not getattr(args, "no_verify", False):
+                print("    **--apply 强制要求 --verify**（防退化必须真的跑过）。"
+                      "确实要跳过需要**同时**加 --no-verify 与 --force")
+                refused_verify += 1
+                continue
+            if not args.force:
+                print("    **--no-verify 必须与 --force 同时使用**"
+                      "（单独使用不写盘）")
+                refused_verify += 1
+                continue
+            print("    **警告：本次发布**未做防退化复判**（--no-verify --force）"
+                  "—— 会写进 meta.json 以便事后发现**")
+            verify_skipped_note = True
+
         if args.verify:
             cand = orig + kept
             # B-004：**基线必须同代**。默认用当前磁盘语料在**同一进程、同一超时、
@@ -269,25 +336,57 @@ def main() -> None:
                 fixed = vr.get("fixed", 0)
                 broken = vr.get("broken", 0)
                 regressed = vr.get("regressed", 0)
-                errs = vr.get("errors", 0)
+                errs = vr.get("judge_error", vr.get("errors", 0))
+                planned = vr.get("planned", 0)
+                executed = vr.get("executed", 0)
+                missing_fa = vr.get("missing_false_ac", 0)
                 total_fixed += fixed
                 total_broken += broken
-                print(f"    双向验证：修好 {fixed}  弄坏 {broken}  "
-                      f"（false_wa 转正 {vr.get('recovered',0)}  "
-                      f"退步 {regressed}  验证异常 {errs}）")
-                # B-003：不允许"按数量抵消"。只要弄坏或新增 false_ac 就停。
-                if (broken > 0 or regressed > 0 or errs > 0) and not args.force:
-                    print(f"    **有弄坏/退步/验证异常，不入库**"
-                          f"（broken={broken} regressed={regressed} errs={errs}；"
-                          f"需 --force 强制）")
+                print(f"    双向验证：计划 {planned}  实际完成 {executed}  "
+                      f"缺代码 {vr.get('missing', 0)}（其中 false_ac {missing_fa}）"
+                      f"  异常 {errs}")
+                print(f"              修好 {fixed}  弄坏 {broken}  "
+                      f"（false_wa 转正 {vr.get('recovered',0)}  退步 {regressed}）")
+                # ------------------------------------------------------------
+                # D3-b（B-105 / B-112，P1）：**零覆盖/缺失/异常都不能通过**，
+                # 但也不能用"缺失即拒绝"整体覆盖（那会锁死 22/22 个待发布题 ——
+                # 它们共 174 个缺代码槽位，全属 all_models 下没有目录的
+                # qwen3-1.7b-g-sft）。
+                #   - planned == 0        → 无验证对象 → **一律拒绝**
+                #   - judge_error > 0     → 有槽位没验证成 → **拒绝**
+                #   - missing_false_ac>0  → 正是要修的对象没验证 → **拒绝**
+                #   - 其它 missing        → 覆盖缩小，**记录**但不拒绝
+                #   - broken/regressed    → **拒绝**（不允许按数量抵消）
+                # ------------------------------------------------------------
+                block: list[str] = []
+                if planned == 0:
+                    block.append("无验证对象（该题在 slots 里没有可解析代码的槽位）")
+                if errs > 0:
+                    block.append(f"有 {errs} 个槽位判题异常（没验证成）")
+                if missing_fa > 0:
+                    block.append(f"有 {missing_fa} 个 false_ac 槽位缺代码"
+                                 f"（正是要修的对象，必须验证）")
+                if broken > 0:
+                    block.append(f"弄坏 {broken} 个槽位")
+                if regressed > 0:
+                    block.append(f"新增 false_ac {regressed} 个")
+                if block and not args.force:
+                    print(f"    **不入库**：{'；'.join(block)}（需 --force 强制）")
+                    refused_coverage += 1
                     continue
+                if vr.get("missing", 0) and not missing_fa:
+                    print(f"    （覆盖缩小：{vr.get('missing')} 个非 false_ac 槽位"
+                          f"缺代码，已记录但不阻塞）")
+
         # B-001 发布闸门：题面里有解析不出来的约束 = **未知**，不得自动发布。
-        # 此前 `_c_check` / `_c_parse` 被 import 了却从未使用（dead import），
-        # 等于这道闸门**根本没接**。
         #
-        # 位置：必须在 `if not args.apply` **之前**（审查代理 B 的 B2-001）——
-        # 否则 dry-run 从不求值，会把被拦的题也算进"将入库 N 条"。
-        unp = _c_parse(qid).get("_unparsed") or []
+        # **D4（B-106，P2）**：这里原来读的是 `_c_parse(qid).get("_unparsed")`
+        # —— **原始**列表，**没有**过滤 `VERIFIED[qid]["_verified_lines"]`。
+        # 于是 q2616（唯一一行 `0 <= p <= (nums.length)/2` 已被人工核验、
+        # `check` 也确实执行）被**永久误拦**。改用过滤后的 `unparsed(qid)`。
+        # 同一处错误还在 `scale_expand.py`，本轮一并修。
+        from local.gen_testcases.constraints import unparsed as _c_unparsed
+        unp = _c_unparsed(qid)
         if unp and not getattr(args, "allow_unparsed", False):
             print(f"    **该题有 {len(unp)} 行约束未能解析，按未知处理，"
                   f"{'不发布' if args.apply else '将不会发布'}**")
@@ -340,6 +439,13 @@ def main() -> None:
         print(f"另有 **{skipped_unparsed} 题因含未解析约束被拒绝发布**"
               f"（题面里有解析不出来的约束 → 按未知处理，不自动发布）。"
               f"确认要发布请加 --allow-unparsed，并在日志里说明依据。")
+    # D3：另外两类拒绝也要报出来，否则"0 条入库"看起来像"没有候选"
+    if refused_verify:
+        print(f"另有 **{refused_verify} 题因未带 --verify 被拒绝发布**"
+              f"（防退化复判是强制的；确实要跳过请显式加 --no-verify）。")
+    if refused_coverage:
+        print(f"另有 **{refused_coverage} 题因验证覆盖不足被拒绝发布**"
+              f"（无验证对象 / 判题异常 / false_ac 缺代码 / 弄坏 / 退步）。")
 
 
 if __name__ == "__main__":

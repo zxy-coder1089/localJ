@@ -563,7 +563,12 @@ def main() -> None:
             if not accepted:
                 print("  没有被接受的候选，不写盘")
                 continue
-            unp = _c_parse(qid).get("_unparsed") or []
+            # D4（B-106，P2）：这里原来读 `_c_parse(qid).get("_unparsed")`
+            # —— **原始**列表，没有过滤 `VERIFIED[qid]["_verified_lines"]`，
+            # 于是 q2616 也被这条路径误拦（B 实测 `scale_expand --apply --qids 2616`
+            # 被拦、加 --allow-unparsed 才写）。改用过滤后的 `unparsed(qid)`。
+            from local.gen_testcases.constraints import unparsed as _c_unparsed
+            unp = _c_unparsed(qid)
             if unp and not args.allow_unparsed:
                 print(f"  **该题有 {len(unp)} 行约束未能解析，按未知处理，拒绝发布**")
                 for line in unp[:2]:
