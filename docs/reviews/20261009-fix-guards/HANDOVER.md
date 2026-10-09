@@ -21,9 +21,9 @@
 
 | 项 | 值 | 来源 |
 |---|---|---|
-| 仓库 HEAD | `54831a7` | git |
-| 工作区 | **有未提交改动** | git |
-| 镜像 | `sha256:806c29c20527` | docker |
+| 仓库 HEAD | `1133d65` | git |
+| 工作区 | 干净 | git |
+| 镜像 | `` | docker |
 
 ### 数据区（**必须**与当前数据一致，否则 --check 失败）
 
@@ -31,7 +31,7 @@
 | 项 | 值 | 来源 |
 |---|---|---|
 | 语料 | **2622 条** / 100 题 | 遍历 `testcases/*/cases.json` |
-| 判题器指纹 | `5fbb3683a17e2e58` | `validate.fingerprint()` |
+| 判题器指纹 | `不可用（指纹的作用是证明「这次判定和上次是同一件事」；少了镜像这一点就不成立。）` | `validate.fingerprint()` |
 | `golden_check.json` | 800 条，`status_full=Accepted` **800** | 逐行解析 |
 | 记录里的指纹 | ['5fbb3683a17e2e58'] | 同上 |
 | 结果文件数 | 8779 | `results/all_models/**/*.json` |
