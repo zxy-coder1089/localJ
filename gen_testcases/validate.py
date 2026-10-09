@@ -439,7 +439,12 @@ def golden_one(qid: int, lang: str, cases: list[dict], backend: str) -> dict:
     """
     out = {"qid": qid, "lang": lang, "status": "NO_VOTE", "error": "",
            "n_cases": len(cases), "n_voted": 0,
-           "status_full": "", "error_full": "", "failed_case_full": None}
+           "status_full": "", "error_full": "", "failed_case_full": None,
+           # **超时标定**：此前这里**不记录 runtime**，于是"这台机器跑**正确解**
+           # 需要多久"从未留下任何数据 —— 标定缺少最直接的基线。
+           # 记下来之后才能判断"5 s 对正确解是否宽松"，以及哪些题的参考解
+           # 本身就接近预算（那种题的**任何**解都可能在本地假 TLE）。
+           "runtime": "", "memory": ""}
     voted_cases = [c for c in cases if lang in c.get("votes", ["python3"])]
     out["n_voted"] = len(voted_cases)
 
@@ -448,6 +453,11 @@ def golden_one(qid: int, lang: str, cases: list[dict], backend: str) -> dict:
             res = _run_reference(qid, lang, cases, backend)
             out["status_full"] = res.status
             out["failed_case_full"] = res.failed_case
+            # 字段名是 runtime_ms / memory_mb（ExecResult），不是 runtime/memory
+            out["runtime"] = (f"{res.runtime_ms:.0f} ms"
+                               if getattr(res, "runtime_ms", 0) else "")
+            out["memory"] = (f"{res.memory_mb:.1f} MB"
+                              if getattr(res, "memory_mb", 0) else "")
             if res.status != "Accepted":
                 out["error_full"] = res.log[:400]
         except Exception as e:  # noqa: BLE001
