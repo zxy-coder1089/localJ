@@ -289,7 +289,12 @@ def main() -> None:
         if BEGIN_DATA not in t or END_DATA not in t:
             sys.exit("状态表缺少数据区标记")
         cur = t.split(BEGIN_DATA, 1)[1].split(END_DATA, 1)[0].strip()
-        if cur != body.strip():
+        # 与**新渲染 body 的数据区**比，不是整段 body
+        # （我第一版拿整段去比，于是永远不等 —— --check 恒假）
+        if BEGIN_DATA not in body or END_DATA not in body:
+            sys.exit("新渲染缺少数据区标记")
+        want = body.split(BEGIN_DATA, 1)[1].split(END_DATA, 1)[0].strip()
+        if cur != want:
             print("**状态表已过期**（数据变了但 STATUS.md 没重新生成）")
             print("请跑：python -m local.tools.gen_status_table --write")
             sys.exit(1)
