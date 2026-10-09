@@ -137,6 +137,33 @@ def corpus_size() -> int:
 # 破坏性重建（需显式指定）
 # --------------------------------------------------------------------------
 
+def would_drop_legal(old: list, new: list, qid: int, check_fn=None) -> list:
+    """返回当前语料里有、候选里没有的**合法**用例。
+
+    **B-101**：这段逻辑原来内联在 rebuild 里，而且判断是反的
+    （if not _c_check(qid, c): continue 跳过了**合法**用例）。
+    抽成模块级函数有两个好处：
+      1. 可以被**行为测试直接调用**，包括**注入一个反向的 check_fn**
+         来证明测试能发现方向错误（规范 8：验收不能是恒真断言）；
+      2. 方向只写一处，不会被别的路径复制错。
+
+    check_fn 默认取 constraints.check（返回违规列表，空 = 合法）。
+    """
+    if check_fn is None:
+        from local.gen_testcases.constraints import check as check_fn  # noqa: N806
+    def _key(c):
+        return json.dumps(c.get("args"), sort_keys=True, ensure_ascii=False)
+    new_args = {_key(c) for c in new}
+    out = []
+    for c in old:
+        # 非法用例本来就允许被丢弃 → 跳过；合法的**一律不许丢**
+        if check_fn(qid, c):
+            continue
+        if _key(c) not in new_args:
+            out.append(c)
+    return out
+
+
 def rebuild(differential_file: Path, yes: bool, args=None) -> dict[int, list[dict]]:
     if args is None:
         args = type(A, (), {allow_stale_source: False,
@@ -214,21 +241,24 @@ def rebuild(differential_file: Path, yes: bool, args=None) -> dict[int, list[dic
             sys.exit(3)
 
     # (b) 不丢当前已有的合法用例（除非 --allow-drop）
+    #
+    # **B-101（P1）：这一段的判断原本是反的。** `_c_check` 返回的是**违规列表**
+    # （空列表 = 合法），而原代码写的是
+    #       if not _c_check(qid, c): continue
+    # —— 于是它**跳过合法用例**，只收集非法用例，把"不许丢弃合法用例"
+    # 反向成了"不许丢弃非法用例"。审查代理 B 端到端实测：
+    #   ① 合法 `{"nums":[10,20],"p":1}` 被非法 `p=9` 替换 → **不拒绝、直接写盘**
+    #   ② 旧非法 `p=9` 被新合法 `p=1` 替换 → exit 3，还打印
+    #      "会删掉 1 条当前语料里**合法**的用例 / {…"p":9}"（把非法叫合法）
+    # 主代理独立复现（`%TEMP%\lj_d1_repro.py`）：反向写法 would_drop=0、正确写法=1。
     would_drop: list[tuple[int, dict]] = []
     for qid in sorted(corpus):
         p = TESTCASES_DIR / str(qid) / "cases.json"
         if not p.exists():
             continue
-        old = load_json(p) or []
-        new = corpus[qid]
-        new_args = {json.dumps(c.get("args"), sort_keys=True,
-                               ensure_ascii=False) for c in new}
-        for c in old:
-            if not _c_check(qid, c):
-                continue
-            key = json.dumps(c.get("args"), sort_keys=True, ensure_ascii=False)
-            if key not in new_args:
-                would_drop.append((qid, c))
+        for c in would_drop_legal(load_json(p) or [], corpus[qid], qid,
+                                  check_fn=_c_check):
+            would_drop.append((qid, c))
     if would_drop:
         print(f"\n** 这次重建会删掉 {len(would_drop)} 条当前语料里**合法**的用例 **")
         for qid, c in would_drop[:8]:
@@ -240,40 +270,116 @@ def rebuild(differential_file: Path, yes: bool, args=None) -> dict[int, list[dic
         if not getattr(args, "allow_drop", False):
             sys.exit(3)
 
-    # ---- 改动清单**落盘**（B4-001 ④：此前只打印前 20 行）----
-    changes = []
+    # ---------------------------------------------------------------
+    # (c) 写盘前的整体校验 —— **对将要写入的每一份语料**
+    #
+    # B-103（P1）：原代码在写盘前**完全不校验**要写的内容（不跑 check()、
+    # 不跑 unparsed()、也不看 expected），所以非法内容与错误 expected 都会静默入库。
+    # B 的实测：变体 A 把非法 `p=9` 写进语料且同步 meta；变体 G 把同 args 的
+    # expected 从 1 改成 999 也照写。
+    #
+    # B-113（P2）：如果"unparsed 非空就整批拒绝"，当前 **47/100** 题会被拦
+    # → 保护会变成"每次都要绕过的旗标"（规范正是反对这种）。所以这里
+    # **按题记录并跳过写盘**，而不是整批失败；要整批严格请加 --strict-unparsed。
+    #
+    # B-102（P1）：原代码 `:259` 引用了**从未赋值**的 `skipped_unparsed`，
+    # 任何**条数变化**的重建都会在写盘前 NameError 崩掉（条数不变则绕过 →
+    # 于是"条数变了就崩、条数不变就无校验地写"两个缺陷互补）。这里不再引用它。
+    from local.gen_testcases.constraints import unparsed as _c_unparsed
+
+    fatal: list[str] = []
+    skipped_unverified: list[int] = []
+    for qid in sorted(corpus):
+        cases = corpus[qid]
+        if not cases:
+            fatal.append(f"q{qid}: 语料为空")
+            continue
+        bad = [(i, _c_check(qid, c)) for i, c in enumerate(cases)]
+        bad = [(i, why) for i, why in bad if why]
+        if bad:
+            fatal.append(f"q{qid}: {len(bad)} 条候选违反题面约束，"
+                         f"例如 idx{bad[0][0]} -> {bad[0][1][0]}")
+        # expected 非空（B-103：原文完全不看 expected）
+        miss_exp = [i for i, c in enumerate(cases) if c.get("expected") is None]
+        if miss_exp:
+            fatal.append(f"q{qid}: {len(miss_exp)} 条候选缺 expected")
+        if _c_unparsed(qid):
+            skipped_unverified.append(qid)
+            if getattr(args, "strict_unparsed", False):
+                fatal.append(f"q{qid}: 有 {len(_c_unparsed(qid))} 行未核验约束")
+    if fatal:
+        print(f"\n** 写盘前校验失败：{len(fatal)} 项 **")
+        for f in fatal[:15]:
+            print(f"    {f}")
+        if len(fatal) > 15:
+            print(f"    … 另 {len(fatal)-15} 项")
+        print("** 未写入任何文件 **")
+        sys.exit(3)
+    if skipped_unverified:
+        print(f"\n  注意：{len(skipped_unverified)} 题含未核验约束 "
+              f"({skipped_unverified[:8]}{'…' if len(skipped_unverified) > 8 else ''})"
+              f" —— 按未知处理，**仍会写盘**；整批严格请加 --strict-unparsed")
+
+    # ---------------------------------------------------------------
+    # 两阶段写盘（B 的设计审查回答 1）：
+    #   阶段一：把**意图**写成 plan.json（每题 old/new、备份目标名）——
+    #           这样"清单说改了"与"实际改了"可以分开核对
+    #   阶段二：逐题写，并**回写每题状态**到 outcome
+    # 原先的问题是：逐题 atomic_save + 循环内 save_json(meta) 没有跨题原子性，
+    # 任何一题 I/O 失败都会留下"部分题已换、部分没换、清单已写"的状态。
+    # ---------------------------------------------------------------
+    import datetime as _dt
+    logdir = REPO_ROOT / "local" / "results" / "corpus_changes"
+    logdir.mkdir(parents=True, exist_ok=True)
+    stamp = f"{_dt.datetime.now():%Y%m%d-%H%M%S}"
+
+    plan = []
     for qid in sorted(corpus):
         p = TESTCASES_DIR / str(qid) / "cases.json"
         old = load_json(p) or [] if p.exists() else []
-        if len(old) != len(corpus[qid]):
-            changes.append({"qid": qid, "old": len(old), "new": len(corpus[qid])})
-    if changes:
-        import datetime as _dt
-        logdir = REPO_ROOT / "local" / "results" / "corpus_changes"
-        logdir.mkdir(parents=True, exist_ok=True)
-        logp = logdir / f"validate_rebuild-{_dt.datetime.now():%Y%m%d-%H%M%S}.json"
-        logp.write_text(json.dumps(changes, ensure_ascii=False, indent=1),
-                        encoding="utf-8")
-        print(f"  改动清单已落盘（{len(changes)} 题）: {logp}")
+        plan.append({"qid": qid, "old": len(old), "new": len(corpus[qid]),
+                     "backup": f"cases.json.bak_pre_rebuild" if p.exists() else None,
+                     "changed": len(old) != len(corpus[qid])})
+    planp = logdir / f"validate_rebuild-{stamp}-plan.json"
+    planp.write_text(json.dumps(
+        {"intent": plan, "would_drop": len(would_drop),
+         "unverified_problems": skipped_unverified},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"  意图清单已落盘（{len(plan)} 题）: {planp.name}")
 
-        print(f"  另有 {skipped_unparsed} 题含未解析约束（按未知处理；"
-              f"本命令只**减不增**，所以仍可写盘，但结果需人工复核）")
-
-    for qid, cases in sorted(corpus.items()):
+    outcome = []
+    for qid in sorted(corpus):
         d = TESTCASES_DIR / str(qid)
         p = d / "cases.json"
-        if p.exists():
-            unique_backup(p, ".bak_pre_rebuild")   # 只增不覆盖
-        # 原子写 + 同步 meta（此前两者都没有）
-        atomic_save(p, cases, indent=1)
-        meta_p = d / "meta.json"
-        save_json(meta_p, {
-            "source": "LeetCodeDataset" if qid not in DESIGN_QIDS and
-                       (Path(f"local/testcases/_seed/lcd_{qid}.json").exists())
-                       else "official-examples",
-            "n_cases": len(cases),
-        }, indent=1)
-        print(f"qid {qid}: {len(cases)} final cases -> {d}")
+        try:
+            if p.exists():
+                unique_backup(p, ".bak_pre_rebuild")   # 只增不覆盖
+            atomic_save(p, corpus[qid], indent=1)
+            # B-111（P2）：原代码用**相对路径** `Path("local/testcases/_seed/…")`，
+            # 依赖运行时 cwd —— 从别处跑时所有题的 source 都会写成 official-examples。
+            seed = (REPO_ROOT / "local" / "testcases" / "_seed" /
+                    f"lcd_{qid}.json")
+            meta_p = d / "meta.json"
+            save_json(meta_p, {
+                "source": "LeetCodeDataset"
+                          if (qid not in DESIGN_QIDS and seed.exists())
+                          else "official-examples",
+                "n_cases": len(corpus[qid]),
+            }, indent=1)
+            outcome.append({"qid": qid, "ok": True})
+            print(f"qid {qid}: {len(corpus[qid])} final cases -> {d}")
+        except Exception as e:  # noqa: BLE001
+            outcome.append({"qid": qid, "ok": False,
+                            "error": f"{type(e).__name__}: {e}"})
+            print(f"qid {qid}: **写入失败** {type(e).__name__}: {e}")
+    outp = logdir / f"validate_rebuild-{stamp}-outcome.json"
+    outp.write_text(json.dumps(outcome, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
+    failed_write = [o["qid"] for o in outcome if not o["ok"]]
+    if failed_write:
+        print(f"\n** 有 {len(failed_write)} 题写入失败：{failed_write[:8]} **")
+        print(f"    结果清单: {outp.name}（意图清单: {planp.name}）")
+        sys.exit(4)
     return corpus
 
 
