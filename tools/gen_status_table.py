@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sqlite3
 import subprocess
 import sys
@@ -39,7 +40,9 @@ sys.path.insert(0, str(REPO))
 from local.common import TESTCASES_DIR, load_ft_test_qids  # noqa: E402
 
 DB = REPO / "local" / "dashboard" / "packages" / "server" / "data" / "local.db"
-STATUS = REPO / "local" / "docs" / "reviews" / "20261009-fix-guards" / "STATUS.md"
+# D6：状态表**直接写进交接文档**的标记区（不再是单独的 STATUS.md），
+# 这样"交接里的数字"与"生成它的脚本"只有一个来源。
+STATUS = REPO / "local" / "docs" / "reviews" / "20261009-fix-guards" / "HANDOVER.md"
 BEGIN = "<!-- BEGIN GENERATED -->"
 END = "<!-- END GENERATED -->"
 
@@ -109,11 +112,20 @@ def metrics() -> dict:
 
 
 def fingerprint() -> str:
+    """**报告**用：拿不到就标注原因，**不**硬失败。
+
+    与 `validate.fingerprint()` 的策略不同是刻意的：
+      - `validate` 要**绑定**版本 ⇒ 拿不到镜像必须失败（否则指纹抖动）
+      - 状态表只是**描述现状** ⇒ 应如实写"镜像不可用"并继续，
+        让读者看到"现在无法证明版本绑定"，而不是整个报告打不开
+    """
     try:
         from local.gen_testcases.validate import fingerprint as fp
         return fp()
-    except Exception:  # noqa: BLE001
-        return "（拿不到）"
+    except SystemExit as e:
+        return f"不可用（{str(e).strip().splitlines()[-3].strip()[:46]}）"
+    except Exception as e:  # noqa: BLE001
+        return f"不可用（{type(e).__name__}）"
 
 
 def golden_stats() -> dict:
@@ -149,6 +161,32 @@ def render() -> str:
     A(f"| 判题器指纹 | `{fp}` | `validate.fingerprint()` |")
     A(f"| `golden_check.json` | {g['lines']} 条，`status_full=Accepted` **{g['accepted']}** | 逐行解析 |")
     A(f"| 记录里的指纹 | {g['fingerprints'] or '（无）'} | 同上 |")
+    # C-106 要求的其余行：结果文件数 / _judge_version 集合 / 快照与变更清单计数
+    res = REPO / "local" / "results" / "all_models"
+    files = sorted(res.rglob("*.json")) if res.exists() else []
+    vers: dict[str, int] = {}
+    idents = 0
+    for f in files:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if not isinstance(d, dict):
+            # judge_meta.json 是**列表**（C-008 改成追加），不是槽位结果
+            continue
+        v = d.get("_judge_version") or "<无>"
+        vers[v] = vers.get(v, 0) + 1
+        if d.get("_identity") is not None:
+            idents += 1
+    A(f"| 结果文件数 | {len(files)} | `results/all_models/**/*.json` |")
+    A(f"| 其中带 `_identity` | {idents} | 同上 |")
+    A(f"| `_judge_version` 分布 | {vers} | 同上 |")
+    snaps = REPO / "local" / "results" / "slot_snapshots"
+    chgs = REPO / "local" / "results" / "corpus_changes"
+    A(f"| 槽位快照 | {len(list(snaps.glob('*.csv'))) if snaps.exists() else 0} 份 "
+      f"| `results/slot_snapshots/` |")
+    A(f"| 语料变更清单 | {len(list(chgs.glob('*.json'))) if chgs.exists() else 0} 份 "
+      f"| `results/corpus_changes/` |")
     if m:
         N = m["N"]
         A(f"| 可比槽位 N | **{N}** | `{WHERE}` |")
@@ -168,11 +206,67 @@ def render() -> str:
     return "\n".join(L)
 
 
+def lint_handwritten() -> list[str]:
+    """扫描交接文档里**生成区之外**的手写数字（C-106 的根因）。
+
+    放行两类（否则会误报，实测第一版就把"验证记录里的测量值"和
+    "历史说明"全报了）：
+      ① 行内含**可复现命令**（反引号里是 `python -m …` / SQL / 路径）
+         —— 那是"验证记录"，数字本身是证据，不是状态声明
+      ② `<!-- lint-allow -->` … `<!-- lint-end -->` 之间的内容
+         —— 用于历史说明与引用他人的发现数字
+    """
+    if not STATUS.exists():
+        return []
+    txt = STATUS.read_text(encoding="utf-8")
+    # 只检查**生成区之外**的内容
+    if BEGIN in txt and END in txt:
+        outside = txt.split(BEGIN)[0] + txt.split(END, 1)[1]
+    else:
+        outside = txt
+    # 去掉显式允许区
+    outside = re.sub(r"<!--\s*lint-allow\s*-->.*?<!--\s*lint-end\s*-->",
+                     "", outside, flags=re.S)
+    bad = []
+    pats = [
+        (r"\d{3,}\s*条", "条数"),
+        (r"\d+\.\d+\s*%", "百分比"),
+        (r"TLE\s*\d+", "TLE 计数"),
+        (r"WA\s*\d+", "WA 计数"),
+        (r"N\s*=\s*\d{3,}", "分母 N"),
+    ]
+    for i, line in enumerate(outside.splitlines(), 1):
+        s = line.strip()
+        # ① 表头 / 分隔线
+        if s.startswith("|---") or s.startswith("| 项 "):
+            continue
+        # ② 带可复现命令的行（反引号里有命令/路径/SQL）
+        if re.search(r"`[^`]*(python|local/|SELECT|select|docker|git)[^`]*`", line):
+            continue
+        for pat, what in pats:
+            if re.search(pat, line):
+                bad.append(f"L{i} 手写{what}: {s[:80]}")
+                break
+    return bad
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--lint", action="store_true",
+                    help="扫描交接文档里生成区之外的**手写数字**")
     a = ap.parse_args()
+
+    if a.lint:
+        bad = lint_handwritten()
+        if bad:
+            print(f"**交接文档里有 {len(bad)} 处手写数字（应改为引用生成区）：**")
+            for b in bad[:20]:
+                print(f"  {b}")
+            sys.exit(1)
+        print("交接文档的生成区之外没有手写数字 ✓")
+        return
     body = render()
 
     if a.check:
