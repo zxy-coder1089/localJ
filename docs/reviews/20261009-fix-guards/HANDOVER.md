@@ -17,11 +17,19 @@
 ## §A 当前状态（自动生成，勿手改）
 
 <!-- BEGIN GENERATED -->
+### 快照区（仅供参考，**不**参与 --check —— HEAD 每提交一次就变）
+
 | 项 | 值 | 来源 |
 |---|---|---|
-| 仓库 HEAD | `be3b1b0` | git |
-| 工作区 | 干净 | git |
+| 仓库 HEAD | `eb186fa` | git |
+| 工作区 | **有未提交改动** | git |
 | 镜像 | `sha256:806c29c20527` | docker |
+
+### 数据区（**必须**与当前数据一致，否则 --check 失败）
+
+<!-- BEGIN DATA -->
+| 项 | 值 | 来源 |
+|---|---|---|
 | 语料 | **2622 条** / 100 题 | 遍历 `testcases/*/cases.json` |
 | 判题器指纹 | `5fbb3683a17e2e58` | `validate.fingerprint()` |
 | `golden_check.json` | 800 条，`status_full=Accepted` **800** | 逐行解析 |
@@ -41,6 +49,7 @@
 | `no_lc` | 20 | SQL |
 | `false_ac` 按 LC 判定 | {'Compile Error': 4, 'Runtime Error': 12, 'Time Limit Exceeded': 40, 'Wrong Answer': 48} | SQL |
 | `false_wa` 按本地判定 | {'Runtime Error': 41, 'Time Limit Exceeded': 1, 'Wrong Answer': 5} | SQL |
+<!-- END DATA -->
 <!-- END GENERATED -->
 
 ## §B 本批次实际执行过的验证

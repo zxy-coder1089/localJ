@@ -44,6 +44,8 @@ DB = REPO / "local" / "dashboard" / "packages" / "server" / "data" / "local.db"
 # 这样"交接里的数字"与"生成它的脚本"只有一个来源。
 STATUS = REPO / "local" / "docs" / "reviews" / "20261009-fix-guards" / "HANDOVER.md"
 BEGIN = "<!-- BEGIN GENERATED -->"
+BEGIN_DATA = "<!-- BEGIN DATA -->"   # 只有这一段参与 --check
+END_DATA = "<!-- END DATA -->"
 END = "<!-- END GENERATED -->"
 
 # ft_test 当前口径
@@ -152,11 +154,19 @@ def render() -> str:
     fp = fingerprint()
     L: list[str] = []
     A = L.append
+    A("### 快照区（仅供参考，**不**参与 --check —— HEAD 每提交一次就变）")
+    A("")
     A("| 项 | 值 | 来源 |")
     A("|---|---|---|")
     A(f"| 仓库 HEAD | `{_git('rev-parse', '--short', 'HEAD') or '?'}` | git |")
     A(f"| 工作区 | {'干净' if not _git('status', '--porcelain') else '**有未提交改动**'} | git |")
     A(f"| 镜像 | `{_image()}` | docker |")
+    A("")
+    A("### 数据区（**必须**与当前数据一致，否则 --check 失败）")
+    A("")
+    A(BEGIN_DATA)
+    A("| 项 | 值 | 来源 |")
+    A("|---|---|---|")
     A(f"| 语料 | **{cs['cases']} 条** / {cs['problems']} 题 | 遍历 `testcases/*/cases.json` |")
     A(f"| 判题器指纹 | `{fp}` | `validate.fingerprint()` |")
     A(f"| `golden_check.json` | {g['lines']} 条，`status_full=Accepted` **{g['accepted']}** | 逐行解析 |")
@@ -203,6 +213,7 @@ def render() -> str:
         A(f"| `no_lc` | {m['no_lc']} | SQL |")
         A(f"| `false_ac` 按 LC 判定 | {m['false_ac_by_lc']} | SQL |")
         A(f"| `false_wa` 按本地判定 | {m['false_wa_by_local']} | SQL |")
+    A(END_DATA)
     return "\n".join(L)
 
 
@@ -275,7 +286,9 @@ def main() -> None:
         t = STATUS.read_text(encoding="utf-8")
         if BEGIN not in t or END not in t:
             sys.exit(f"{STATUS} 缺少生成标记")
-        cur = t.split(BEGIN, 1)[1].split(END, 1)[0].strip()
+        if BEGIN_DATA not in t or END_DATA not in t:
+            sys.exit("状态表缺少数据区标记")
+        cur = t.split(BEGIN_DATA, 1)[1].split(END_DATA, 1)[0].strip()
         if cur != body.strip():
             print("**状态表已过期**（数据变了但 STATUS.md 没重新生成）")
             print("请跑：python -m local.tools.gen_status_table --write")
