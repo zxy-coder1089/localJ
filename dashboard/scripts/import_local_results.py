@@ -175,9 +175,46 @@ def classify(leetcode: str, local: str, has_corpus: bool) -> str:
     return "same_neg"
 
 
+def slot_fields_full(leetcode: str, lv: str, has: bool, l_origin: str) -> dict:
+    """**槽位字段的唯一计算处** —— 全量与增量都必须调它（C-102 / A-112）。
+
+    此前增量路径只 `UPDATE slots SET local=?, klass=?`，于是：
+      - 原本 `local_origin='early'`（`stale=1`）的槽位，补上新口径结果后
+        **仍标 early/stale=1**；全量会给它 `all_models`/`stale=0`
+      - `has_corpus` 用库里旧值 → 语料后补的题永远 `no_corpus`
+        （C 实测：题目页显示"该题不在本地评测集内"，总览 agrees 18269→17498）
+      - `problems.corpus_cases` 从不刷新
+    """
+    return {
+        "local": lv,
+        # 只有 all_models 是当前口径；early / audit_cache 都是旧配置
+        "local_origin": l_origin,
+        "stale": int(bool(l_origin) and l_origin != "all_models"),
+        "has_corpus": int(has),
+        "klass": classify(leetcode, lv, has),
+    }
 _QWEN_RE = re.compile(r"qwen3-(?:(\d)-(\d+)|(\d+))b")
 
 
+def load_local_rows_tagged() -> list[dict]:
+    """**两条路径共用的**本地结果装载器 —— 必须在这里打 `local_origin`。
+
+    顺序要紧：`load_local_all_models()` 是当前口径的新结果，
+    `load_local_early()` 是早期的单模型结果（旧语料、旧超时、旧编译器）。
+    两者对 **qwen3-8b** 会撞同一批键，而索引是"后写覆盖先写"，
+    所以必须把**新的放后面**，否则旧结果会把新结果盖掉
+    （这个 bug 曾让 qwen3-8b 显示成 49.1%、188 个 false_wa）。
+
+    **C-102**：增量路径此前**没有**给 `local_origin` 打标签就建索引，
+    于是它写回去的来源恒为空串，与全量不一致（实测 N=0 vs 7148）。
+    """
+    early = load_local_early()
+    for r in early:
+        r["local_origin"] = "early"
+    fresh = load_local_all_models()
+    for r in fresh:
+        r["local_origin"] = "all_models"
+    return early + fresh
 def model_from_run(run: str) -> str:
     """把对拍缓存的 run 名映射成**主库 submissions 里的规范模型名**。
 
@@ -384,36 +421,57 @@ def refresh_local_only() -> None:
     if not OUT_DB.exists():
         sys.exit(f"{OUT_DB} 不存在，先跑一次全量导入")
     # 同样要注意顺序：新的在后，见 main() 里的说明。
-    local_rows = load_local_early() + load_local_all_models()
+    # **C-102**：必须与全量路径**同一个**装载器 —— 此前这里没打 local_origin 标签，
+    # 于是增量写回去的来源恒为空串（实测 N=0 vs 7148）。
+    local_rows = load_local_rows_tagged()
     cache = load_audit_cache()
 
     def key(model, task, qid, lang, src, tgt, cand):
         return (task, model, qid, lang, src or "", tgt or "", cand)
 
-    idx: dict[tuple, str] = {}
+    # **C-102**：存 `(ac_status, local_origin)` —— 增量路径也要知道来源，
+    # 否则它只能写 local/klass，来源字段会与全量不一致。
+    idx: dict[tuple, tuple[str, str]] = {}
     for r in local_rows:
         idx[key(r["model"], r["task"], r["qid"], r["lang"],
-                r["src_lang"], r["tgt_lang"], r["cand"])] = r["ac_status"]
+                r["src_lang"], r["tgt_lang"], r["cand"])] = (
+            r["ac_status"], r.get("local_origin") or "")
     for r in cache:
         k = key(r["model"], r["task"], r["qid"], r["lang"],
                 r["src_lang"], r["tgt_lang"], r["cand"])
         if k not in idx and r.get("local"):
-            idx[k] = r["local"]
+            # 对拍缓存是旧口径
+            idx[k] = (r["local"], "audit_cache")
 
     conn = sqlite3.connect(OUT_DB, timeout=30)
     try:
         rows = list(conn.execute(
-            "SELECT id,model,task,qid,lang,src_lang,tgt_lang,cand,leetcode,has_corpus "
-            "FROM slots"))
+            "SELECT id,model,task,qid,lang,src_lang,tgt_lang,cand,leetcode,"
+            "has_corpus,lc_origin FROM slots"))
         upd = []
-        for sid, model, task, qid, lang, src, tgt, cand, lc, has in rows:
-            lv = idx.get(key(model, task, qid, lang, src, tgt, cand), "")
+        for (sid, model, task, qid, lang, src, tgt, cand, lc, _old_has,
+             lc_origin) in rows:
+            hit = idx.get(key(model, task, qid, lang, src, tgt, cand))
+            if not hit:
+                continue
+            # idx 的值恒为 (ac_status, local_origin) —— 见上面的构造
+            lv, l_origin = hit
             if not lv:
                 continue
-            upd.append((lv, classify(lc, lv, bool(has)), sid))
-        # 顺序不能反：classify 拿的是分好的 3 元组
-        upd = [(lv, kl, sid) for (lv, kl, sid) in upd]
-        conn.executemany("UPDATE slots SET local=?, klass=? WHERE id=?", upd)
+            # **C-102**：用**同一个**构造函数，并**重算 has_corpus**
+            # （此前用库里旧值 → 语料后补的题永远 no_corpus）
+            has = corpus_size(qid) > 0
+            f = slot_fields_full(lc, lv, has, l_origin)
+            upd.append((f["local"], f["klass"], f["has_corpus"],
+                        lc_origin, f["local_origin"], f["stale"], sid))
+        conn.executemany(
+            "UPDATE slots SET local=?, klass=?, has_corpus=?, lc_origin=?, "
+            "local_origin=?, stale=? WHERE id=?", upd)
+        # problems.corpus_cases 也要刷新（C-102：此前从不刷新）
+        conn.executemany(
+            "UPDATE problems SET corpus_cases=? WHERE qid=?",
+            [(corpus_size(q), q) for q in
+             [r[0] for r in conn.execute("SELECT qid FROM problems")]])
         # 本地结果表：整表重建（它本来就只是明细，重建代价很小）
         conn.execute("DELETE FROM local_results")
         conn.executemany(
@@ -473,13 +531,8 @@ def main() -> None:
     # 同时给每条打上 **local_origin**：本地判定的来源必须与 LeetCode 来源分开记录。
     # 此前两者解耦（origin 记的是 LC 来源），前端无法识别本地判定其实来自旧缓存——
     # qwen3-1.7b-g-sft 的 778 条就是这样被当成"当前口径"的。
-    early_rows = load_local_early()
-    for r in early_rows:
-        r["local_origin"] = "early"
-    fresh_rows = load_local_all_models()
-    for r in fresh_rows:
-        r["local_origin"] = "all_models"
-    local_rows = early_rows + fresh_rows
+    # **C-102**：与增量路径共用同一个装载器（标签只打一处）
+    local_rows = load_local_rows_tagged()
     print(f"  {len(local_rows)} 条")
 
     print("读取对拍缓存…")
@@ -567,8 +620,8 @@ def main() -> None:
             # 本地判定的来源：优先取索引里的（那才真正提供了 lv），
             # 否则用槽位自带的。空字符串表示本地没判过。
             l_origin = (lr or {}).get("local_origin") or ""
-            # 只有 all_models 是当前口径；early / audit_cache 都是旧配置
-            stale = int(bool(l_origin) and l_origin != "all_models")
+            # **C-102**：字段由**唯一**的构造函数算，与增量路径共用
+            f = slot_fields_full(s.get("leetcode", ""), lv, has, l_origin)
             conn.execute(
                 "INSERT INTO slots (run,model,task,source_type,qid,lang,src_lang,"
                 "tgt_lang,cand,leetcode,local,klass,has_corpus,origin,lc_origin,"
@@ -576,10 +629,9 @@ def main() -> None:
                 "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (f"{s['model']}_local", s["model"], s["task"], s["source_type"],
                  s["qid"], s["lang"], s["src_lang"], s["tgt_lang"], s["cand"],
-                 s.get("leetcode", ""), lv,
-                 classify(s.get("leetcode", ""), lv, has), int(has),
+                 s.get("leetcode", ""), f["local"], f["klass"], f["has_corpus"],
                  s.get("origin", "audit_cache"), s.get("origin", "audit_cache"),
-                 l_origin, stale))
+                 f["local_origin"], f["stale"]))
             by_model[s["model"]].append((s.get("leetcode", ""), lv, s["task"],
                                          s["source_type"]))
 
