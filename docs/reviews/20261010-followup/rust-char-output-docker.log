@@ -1,0 +1,6 @@
+test_character_inputs (local.tests.test_output_cpp_docker.RustOutputTest.test_character_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 15.380s
+
+OK

@@ -25,6 +25,9 @@ func Setup(db *gorm.DB, cfg *config.Config) *gin.Engine {
 
 	v1 := r.Group("/api/v1")
 	{
+		v1.GET("/version", func(c *gin.Context) {
+			c.JSON(http.StatusOK, gin.H{"build_id": cfg.BuildID})
+		})
 		// 总览
 		v1.GET("/stats/overview", h.GetOverview)
 		// 一致性分析（本仪表盘的核心）

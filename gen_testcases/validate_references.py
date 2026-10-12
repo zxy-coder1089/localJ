@@ -23,6 +23,8 @@ from local.common import (LANGS, SEED_DIR, load_json, load_reference,
 from local.gen_testcases.design_cases import DESIGN_QIDS, design_seed_cases
 from local.harness.render import (extract_plain_entry, render_design_driver,
                                   render_plain_driver)
+from local.harness.output_drivers import render_output_driver
+from local.harness.output_protocol import OutputVerifier
 from local.harness.runner import run_submission
 from local.harness.typespec import DesignSig, PlainSig, parse_python_snippet
 
@@ -45,7 +47,7 @@ def sweep_one(qid: int, lang: str, n_cases: int, backend: str) -> dict:
             cases = seed_cases(qid, n_cases)
             if not cases:
                 return {"qid": qid, "lang": lang, "status": "NO_CASES", "error": ""}
-            drv = render_design_driver(lang, qid, load_reference(qid, lang), cases)
+            drv = render_output_driver(lang, sig, {}, cases, load_reference(qid, lang))
         else:
             sig = parse_python_snippet(load_snippet(qid, "python3"))
             assert isinstance(sig, PlainSig)
@@ -53,9 +55,9 @@ def sweep_one(qid: int, lang: str, n_cases: int, backend: str) -> dict:
             if not cases:
                 return {"qid": qid, "lang": lang, "status": "NO_CASES", "error": ""}
             entry = extract_plain_entry(lang, load_snippet(qid, lang))
-            drv = render_plain_driver(lang, sig, entry, cases,
-                                      load_reference(qid, lang), qid)
-        res = run_submission(lang, drv, limit=len(cases), backend=backend)
+            drv = render_output_driver(lang, sig, entry, cases, load_reference(qid, lang))
+        res = run_submission(lang, drv, limit=len(cases), backend=backend,
+                             output_verifier=OutputVerifier(qid, cases, signature=sig))
         return {"qid": qid, "lang": lang, "status": res.status,
                 "error": res.log[:600]}
     except Exception as e:  # noqa: BLE001

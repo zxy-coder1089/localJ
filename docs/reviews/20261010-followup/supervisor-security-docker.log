@@ -1,0 +1,8 @@
+test_child_cannot_write_supervisor_transport_or_source (local.tests.test_supervisor_docker.SupervisorTest.test_child_cannot_write_supervisor_transport_or_source) ... ok
+test_forged_stderr_does_not_change_measured_time_or_memory (local.tests.test_supervisor_docker.SupervisorTest.test_forged_stderr_does_not_change_measured_time_or_memory) ... ok
+test_timeout_is_supervisor_decision (local.tests.test_supervisor_docker.SupervisorTest.test_timeout_is_supervisor_decision) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.414s
+
+OK

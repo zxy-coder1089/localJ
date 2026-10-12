@@ -1,0 +1,143 @@
+[
+  {
+    "slot": {
+      "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\2597\\2597_python3_1.json",
+      "status": "Time Limit Exceeded",
+      "runtime_ms": 5010.086580001371,
+      "model": "qwen3-8b-g-sft",
+      "qid": 2597,
+      "lang": "python3",
+      "attempt": 1,
+      "leetcode": "Accepted"
+    },
+    "budget_s": 5,
+    "code_sha256": "ae496f829b65b573e5424fb219b14d9119a9e5b22f9aa3efd25adfb76b801f6f",
+    "corpus_sha256": "687e88552154c6723ff3ba39268594a6e0314a0c263e23bfd9b64c61d8f54689",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "result": {
+      "submit_id": 0,
+      "state": "SUCCESS",
+      "ac_status": "Time Limit Exceeded",
+      "total_testcases": 29,
+      "total_correct": 26,
+      "runtime": "5001 ms",
+      "runtime_percentile": 0.0,
+      "memory": "12.2 MB",
+      "memory_percentile": 0.0,
+      "_meta": {
+        "qid": 2597,
+        "lang": "python3",
+        "task": "gen",
+        "code": "local\\results\\all_models\\qwen3-8b-g-sft\\codes\\2597_Python3_1.txt",
+        "error": "",
+        "asan_required": false,
+        "asan_status": "not_applicable",
+        "output_protocol": 1,
+        "dropped_unrepresentable": 0,
+        "execution_supervisor": 2,
+        "timing": {
+          "runtime_ms": 5001.085978999981,
+          "memory_mb": 12.16015625,
+          "wall_ms": 5632.24570004968,
+          "source": "isolated_supervisor",
+          "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+        }
+      }
+    },
+    "diagnostic_only": true
+  },
+  {
+    "slot": {
+      "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\2597\\2597_python3_1.json",
+      "status": "Time Limit Exceeded",
+      "runtime_ms": 5010.086580001371,
+      "model": "qwen3-8b-g-sft",
+      "qid": 2597,
+      "lang": "python3",
+      "attempt": 1,
+      "leetcode": "Accepted"
+    },
+    "budget_s": 10,
+    "code_sha256": "ae496f829b65b573e5424fb219b14d9119a9e5b22f9aa3efd25adfb76b801f6f",
+    "corpus_sha256": "687e88552154c6723ff3ba39268594a6e0314a0c263e23bfd9b64c61d8f54689",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "result": {
+      "submit_id": 0,
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 29,
+      "total_correct": 29,
+      "runtime": "5280 ms",
+      "runtime_percentile": 0.0,
+      "memory": "12.3 MB",
+      "memory_percentile": 0.0,
+      "_meta": {
+        "qid": 2597,
+        "lang": "python3",
+        "task": "gen",
+        "code": "local\\results\\all_models\\qwen3-8b-g-sft\\codes\\2597_Python3_1.txt",
+        "error": "",
+        "asan_required": false,
+        "asan_status": "not_applicable",
+        "output_protocol": 1,
+        "dropped_unrepresentable": 0,
+        "execution_supervisor": 2,
+        "timing": {
+          "runtime_ms": 5280.099858999989,
+          "memory_mb": 12.28125,
+          "wall_ms": 5798.7968000234105,
+          "source": "isolated_supervisor",
+          "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+        }
+      }
+    },
+    "diagnostic_only": true
+  },
+  {
+    "slot": {
+      "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\2597\\2597_python3_1.json",
+      "status": "Time Limit Exceeded",
+      "runtime_ms": 5010.086580001371,
+      "model": "qwen3-8b-g-sft",
+      "qid": 2597,
+      "lang": "python3",
+      "attempt": 1,
+      "leetcode": "Accepted"
+    },
+    "budget_s": 20,
+    "code_sha256": "ae496f829b65b573e5424fb219b14d9119a9e5b22f9aa3efd25adfb76b801f6f",
+    "corpus_sha256": "687e88552154c6723ff3ba39268594a6e0314a0c263e23bfd9b64c61d8f54689",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "result": {
+      "submit_id": 0,
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 29,
+      "total_correct": 29,
+      "runtime": "5456 ms",
+      "runtime_percentile": 0.0,
+      "memory": "12.1 MB",
+      "memory_percentile": 0.0,
+      "_meta": {
+        "qid": 2597,
+        "lang": "python3",
+        "task": "gen",
+        "code": "local\\results\\all_models\\qwen3-8b-g-sft\\codes\\2597_Python3_1.txt",
+        "error": "",
+        "asan_required": false,
+        "asan_status": "not_applicable",
+        "output_protocol": 1,
+        "dropped_unrepresentable": 0,
+        "execution_supervisor": 2,
+        "timing": {
+          "runtime_ms": 5456.143830999991,
+          "memory_mb": 12.13671875,
+          "wall_ms": 6022.380599984899,
+          "source": "isolated_supervisor",
+          "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+        }
+      }
+    },
+    "diagnostic_only": true
+  }
+]

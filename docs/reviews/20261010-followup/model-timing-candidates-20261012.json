@@ -1,0 +1,317 @@
+[
+  {
+    "path": "local\\results\\all_models\\claude-3-5-haiku-20241022\\results\\2179\\2179_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.813080999564
+  },
+  {
+    "path": "local\\results\\all_models\\claude-3-5-haiku-20241022\\results\\2179\\2179_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5031.219402999341
+  },
+  {
+    "path": "local\\results\\all_models\\deepseek-v3.2\\results\\1298\\1298_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.665930000352
+  },
+  {
+    "path": "local\\results\\all_models\\deepseek-v3.2\\results\\1298\\1298_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5004.380692000268
+  },
+  {
+    "path": "local\\results\\all_models\\deepseek-v3.2\\results\\2610\\2610_c_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5008.787554000264
+  },
+  {
+    "path": "local\\results\\all_models\\glm-4\\results\\1922\\1922_cpp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.801104999795
+  },
+  {
+    "path": "local\\results\\all_models\\glm-4\\results\\1922\\1922_c_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5004.6785700005785
+  },
+  {
+    "path": "local\\results\\all_models\\glm-4\\results\\1922\\1922_rust_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5000.738881999496
+  },
+  {
+    "path": "local\\results\\all_models\\glm-4\\results\\2197\\2197_csharp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5002.7270089995
+  },
+  {
+    "path": "local\\results\\all_models\\glm-4\\results\\2434\\2434_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5008.482659999572
+  },
+  {
+    "path": "local\\results\\all_models\\glm-4\\results\\2588\\2588_cpp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.834686000118
+  },
+  {
+    "path": "local\\results\\all_models\\glm-4\\results\\2597\\2597_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5010.486952000065
+  },
+  {
+    "path": "local\\results\\all_models\\gpt-4o\\results\\1298\\1298_cpp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5002.815413999997
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-1.7b\\results\\1717\\1717_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5011.361476001184
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-1.7b\\results\\2073\\2073_csharp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.7622379968525
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-1.7b\\results\\2073\\2073_golang_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5013.269145998493
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-1.7b\\results\\2197\\2197_golang_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5007.271583999682
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-1.7b\\results\\922\\922_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5008.366338999622
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-14b\\results\\1298\\1298_rust_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.584359000044
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-14b\\results\\1969\\1969_c_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5010.26580100006
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-14b\\results\\1969\\1969_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.942436000216
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-14b\\results\\2094\\2094_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.361056000358
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-14b\\results\\2179\\2179_csharp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5005.057829999714
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-14b\\results\\2179\\2179_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5004.241583001203
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-14b\\results\\2610\\2610_csharp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5034.566132000691
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-32b\\results\\1298\\1298_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5018.512927999836
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-32b\\results\\2009\\2009_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5020.322053998825
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-32b\\results\\2179\\2179_csharp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5009.8091830004705
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-32b\\results\\2179\\2179_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5011.759732000428
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-32b\\results\\2537\\2537_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.0275880005065
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\1298\\1298_cpp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5007.724910001343
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\1298\\1298_golang_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.684293000333
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\1298\\1298_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5012.040253999658
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\1793\\1793_c_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5005.738840000049
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\1793\\1793_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5007.24810200154
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\1793\\1793_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5022.004725999068
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\2009\\2009_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.373563001034
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\2197\\2197_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5011.940033000428
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\2197\\2197_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.736391000231
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\2197\\2197_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5010.953430999507
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\2197\\2197_rust_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.665032999081
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\2576\\2576_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5010.862041999644
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\2597\\2597_rust_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5005.449338999824
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-4b\\results\\2616\\2616_c_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.8287910028885
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b\\results\\1298\\1298_golang_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.320619000078
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b\\results\\2145\\2145_c_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5001.5508880005655
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b\\results\\2179\\2179_cpp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.336177000776
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b\\results\\2179\\2179_golang_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5003.0151689989
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b\\results\\2179\\2179_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5014.627749000283
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b\\results\\2576\\2576_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5004.258043001755
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b\\results\\2595\\2595_rust_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5007.739442999082
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b\\results\\2610\\2610_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5018.60478799972
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\1014\\1014_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5007.872421996581
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\1103\\1103_java_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5006.511717001558
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\120\\120_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5017.996152997512
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\1298\\1298_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5007.628974999534
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\1493\\1493_c_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5004.234234998876
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\1493\\1493_golang_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5001.800477999495
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\1793\\1793_golang_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5011.01220900091
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\1922\\1922_csharp_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5010.689896997064
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\2348\\2348_javascript_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5010.113331001776
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\2348\\2348_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5022.293405996606
+  },
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\2597\\2597_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5010.086580001371
+  }
+]

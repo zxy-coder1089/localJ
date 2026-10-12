@@ -1,0 +1,128 @@
+{
+  "checked_at": "2026-10-12T06:52:30.981107",
+  "fingerprint": "bf66b8b8500d86db3248bb2153ec5a8d53ab12a52f975ffd1c0dad0668934d61",
+  "artifact_sha256": "7e8ffa5916f148366331e06849dba39acb7e8b8b401ae6e69da433ee639342e7",
+  "reference_budget_s": 30,
+  "model_budget_s": 5,
+  "scope": "reference execution only; model timeout agreement still requires current paired results",
+  "by_language": {
+    "python3": {
+      "n": 100,
+      "median_ms": 38.142232499978945,
+      "p95_ms": 1068.1662709999955,
+      "max_ms": 2019.5905940000785,
+      "above_model_budget_5000ms": 0
+    },
+    "c": {
+      "n": 100,
+      "median_ms": 2.677847500081043,
+      "p95_ms": 17.396220000023277,
+      "max_ms": 63.768514999992476,
+      "above_model_budget_5000ms": 0
+    },
+    "cpp": {
+      "n": 100,
+      "median_ms": 3.0250135000073897,
+      "p95_ms": 10.190151999950103,
+      "max_ms": 66.26484799994614,
+      "above_model_budget_5000ms": 0
+    },
+    "csharp": {
+      "n": 100,
+      "median_ms": 89.65849999997033,
+      "p95_ms": 177.3385669999925,
+      "max_ms": 268.24622599997383,
+      "above_model_budget_5000ms": 0
+    },
+    "java": {
+      "n": 100,
+      "median_ms": 91.32256150007834,
+      "p95_ms": 301.07523800006675,
+      "max_ms": 481.4460580000741,
+      "above_model_budget_5000ms": 0
+    },
+    "javascript": {
+      "n": 100,
+      "median_ms": 120.91916000008496,
+      "p95_ms": 209.1620649999868,
+      "max_ms": 457.2691420000865,
+      "above_model_budget_5000ms": 0
+    },
+    "golang": {
+      "n": 100,
+      "median_ms": 3.4958659999801966,
+      "p95_ms": 50.12025399992126,
+      "max_ms": 166.83910799997648,
+      "above_model_budget_5000ms": 0
+    },
+    "rust": {
+      "n": 100,
+      "median_ms": 2.7075390000277366,
+      "p95_ms": 54.295314999990296,
+      "max_ms": 95.44075700000576,
+      "above_model_budget_5000ms": 0
+    }
+  },
+  "slowest": [
+    {
+      "qid": 2179,
+      "lang": "python3",
+      "runtime_ms": 2019.5905940000785
+    },
+    {
+      "qid": 2187,
+      "lang": "python3",
+      "runtime_ms": 1567.5400970000055
+    },
+    {
+      "qid": 2009,
+      "lang": "python3",
+      "runtime_ms": 1257.0188840001038
+    },
+    {
+      "qid": 2270,
+      "lang": "python3",
+      "runtime_ms": 1202.5902849998147
+    },
+    {
+      "qid": 1673,
+      "lang": "python3",
+      "runtime_ms": 1126.4239060000136
+    },
+    {
+      "qid": 2145,
+      "lang": "python3",
+      "runtime_ms": 1068.1662709999955
+    },
+    {
+      "qid": 2588,
+      "lang": "python3",
+      "runtime_ms": 957.966714000122
+    },
+    {
+      "qid": 1884,
+      "lang": "python3",
+      "runtime_ms": 848.877878000053
+    },
+    {
+      "qid": 2348,
+      "lang": "python3",
+      "runtime_ms": 826.850259999901
+    },
+    {
+      "qid": 2537,
+      "lang": "python3",
+      "runtime_ms": 804.5436090001203
+    },
+    {
+      "qid": 2616,
+      "lang": "python3",
+      "runtime_ms": 719.363033000036
+    },
+    {
+      "qid": 1673,
+      "lang": "java",
+      "runtime_ms": 481.4460580000741
+    }
+  ]
+}

@@ -13,6 +13,8 @@ import (
 	"github.com/m1inato/mcibench-board/internal/store"
 )
 
+var buildID = "development"
+
 func main() {
 	cfgPath := flag.String("config", "", "配置文件路径（默认: ./config/config.yaml）")
 	flag.Parse()
@@ -22,6 +24,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("[致命] 加载配置失败: %v", err)
 	}
+	cfg.BuildID = buildID
 	log.Printf("[信息] 配置加载成功（端口: %d，模式: %s）", cfg.Server.Port, cfg.Server.Mode)
 	if err := validateWebDist(cfg.Web.DistPath); err != nil {
 		log.Fatalf("[致命] 前端静态目录配置无效: %v", err)

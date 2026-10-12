@@ -1,3 +1,5 @@
+> 历史记录：本文保留当时的状态和结论，当前状态统一见 [当前状态](D:/MCIBench-main/local/docs/当前状态.md)。修复实施仍在进行，不能用本文的历史通过数验收新版本。
+
 # 最终版本状态表（**自动生成，不要手改**）
 
 > 本表由 `python -m local.tools.gen_status_table --write` 生成。

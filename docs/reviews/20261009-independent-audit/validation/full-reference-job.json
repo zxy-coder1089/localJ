@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\33740\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-u",
+    "-m",
+    "local.gen_testcases.validate",
+    "--max_workers",
+    "2"
+  ],
+  "started_at": "2026-10-10T10:31:42.199518",
+  "status": "failed",
+  "pid": 28152,
+  "exit_code": 1,
+  "finished_at": "2026-10-10T10:39:14.388793",
+  "termination_reason": "Deliberately stopped own verified process for publication-lock and admission fixes; partial evidence preserved, not a completed baseline."
+}

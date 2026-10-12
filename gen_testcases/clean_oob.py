@@ -32,7 +32,7 @@ from local.harness.typespec import (Bool, Float, Int, ListT, Str,  # noqa: E402
 
 import re  # noqa: E402
 from local.gen_testcases.corpus_io import (  # noqa: E402
-    atomic_save, sync_meta, unique_backup)
+    atomic_save, sync_meta, unique_backup, publish_checked_cases)
 
 
 # "1 <= nums[i] <= 105" / "-109 <= nums[i] <= 109" -> per-param VALUE bound.
@@ -138,7 +138,8 @@ def main() -> None:
 
     for qid, idxs, n in plan:
         p = TESTCASES_DIR / str(qid) / "cases.json"
-        cases = load_json(p)
+        old_bytes = p.read_bytes()
+        cases = json.loads(old_bytes)
         keep = [c for i, c in enumerate(cases) if i not in set(idxs)]
         # B4-002：**未知闸门**。删除是单向动作，而"未实现的规则"与
         # "没有约束"在数据上分不开 —— 这正是 q2140 事故的形态
@@ -151,9 +152,8 @@ def main() -> None:
             for line in _unp(qid)[:2]:
                 print(f"      {line[:86]}")
             continue
-        unique_backup(p, ".bak_pre_oob")
-        atomic_save(p, keep, indent=1)
-        sync_meta(p, len(keep))   # B3-003
+        publish_checked_cases(p, keep, old_bytes, "clean_oob",
+                              allow_unparsed=args.allow_unparsed)
         total_removed += len(cases) - len(keep)
         print(f"  q{qid}: {len(cases)} -> {len(keep)}（备份 .bak_pre_oob[.N]）")
     print(f"\n共删除 {total_removed} 条")

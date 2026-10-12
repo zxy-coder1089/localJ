@@ -42,14 +42,15 @@ from local.common import TESTCASES_DIR, load_ft_test_qids  # noqa: E402
 DB = REPO / "local" / "dashboard" / "packages" / "server" / "data" / "local.db"
 # D6：状态表**直接写进交接文档**的标记区（不再是单独的 STATUS.md），
 # 这样"交接里的数字"与"生成它的脚本"只有一个来源。
-STATUS = REPO / "local" / "docs" / "reviews" / "20261009-fix-guards" / "HANDOVER.md"
+STATUS = REPO / "local" / "docs" / "当前状态.md"
 BEGIN = "<!-- BEGIN GENERATED -->"
 BEGIN_DATA = "<!-- BEGIN DATA -->"   # 只有这一段参与 --check
 END_DATA = "<!-- END DATA -->"
 END = "<!-- END GENERATED -->"
 
 # ft_test 当前口径
-WHERE = "lc_origin='submissions' AND local_origin='all_models' AND klass<>'no_lc'"
+SCOPE = "lc_origin='submissions' AND local_origin='all_models' AND identity_status='current' AND qid IN (SELECT qid FROM problems WHERE in_ft_test=1)"
+WHERE = SCOPE + " AND klass IN ('agrees','same_neg','false_ac','false_wa')"
 
 
 def _git(*a: str) -> str:
@@ -87,6 +88,9 @@ def metrics() -> dict:
         return {}
     c = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
     try:
+        if "identity_status" not in {r[1] for r in c.execute("PRAGMA table_info(slots)")}:
+            return {"migration_required": True}
+        coverage = dict(c.execute("SELECT identity_status, COUNT(*) FROM slots WHERE lc_origin='submissions' AND qid IN (SELECT qid FROM problems WHERE in_ft_test=1) GROUP BY identity_status"))
         row = c.execute(f"""SELECT
             COUNT(*),
             SUM(leetcode='Accepted' AND local='Accepted'),
@@ -98,15 +102,14 @@ def metrics() -> dict:
         klass = dict(c.execute(
             f"SELECT klass, COUNT(*) FROM slots WHERE {WHERE} GROUP BY klass"))
         nolc = c.execute(
-            "SELECT COUNT(*) FROM slots WHERE lc_origin='submissions' "
-            "AND local_origin='all_models' AND klass='no_lc'").fetchone()[0]
+            f"SELECT COUNT(*) FROM slots WHERE {SCOPE} AND klass='no_lc'").fetchone()[0]
         fa = dict(c.execute(
             f"SELECT leetcode, COUNT(*) FROM slots WHERE {WHERE} "
             f"AND klass='false_ac' GROUP BY leetcode"))
         fw = dict(c.execute(
             f"SELECT local, COUNT(*) FROM slots WHERE {WHERE} "
             f"AND klass='false_wa' GROUP BY local"))
-        return {"N": N, "TP": TP, "FN": FN, "FP": FP, "TN": TN,
+        return {"coverage": coverage, "N": N, "TP": TP, "FN": FN, "FP": FP, "TN": TN,
                 "klass": klass, "no_lc": nolc, "false_ac_by_lc": fa,
                 "false_wa_by_local": fw}
     finally:
@@ -161,6 +164,7 @@ def render() -> str:
     A(f"| 仓库 HEAD | `{_git('rev-parse', '--short', 'HEAD') or '?'}` | git |")
     A(f"| 工作区 | {'干净' if not _git('status', '--porcelain') else '**有未提交改动**'} | git |")
     A(f"| 镜像 | `{_image()}` | docker |")
+    A(f"| 当前参考解指纹 | `{fp}` | `validate.fingerprint()` |")
     A("")
     A("### 数据区（**必须**与当前数据一致，否则 --check 失败）")
     A("")
@@ -168,12 +172,11 @@ def render() -> str:
     A("| 项 | 值 | 来源 |")
     A("|---|---|---|")
     A(f"| 语料 | **{cs['cases']} 条** / {cs['problems']} 题 | 遍历 `testcases/*/cases.json` |")
-    A(f"| 判题器指纹 | `{fp}` | `validate.fingerprint()` |")
     A(f"| `golden_check.json` | {g['lines']} 条，`status_full=Accepted` **{g['accepted']}** | 逐行解析 |")
     A(f"| 记录里的指纹 | {g['fingerprints'] or '（无）'} | 同上 |")
     # C-106 要求的其余行：结果文件数 / _judge_version 集合 / 快照与变更清单计数
     res = REPO / "local" / "results" / "all_models"
-    files = sorted(res.rglob("*.json")) if res.exists() else []
+    files = sorted(res.glob("*/results/*/*.json")) if res.exists() else []
     vers: dict[str, int] = {}
     idents = 0
     for f in files:
@@ -188,7 +191,7 @@ def render() -> str:
         vers[v] = vers.get(v, 0) + 1
         if d.get("_identity") is not None:
             idents += 1
-    A(f"| 结果文件数 | {len(files)} | `results/all_models/**/*.json` |")
+    A(f"| 结果文件数 | {len(files)} | `results/all_models/*/results/*/*.json` |")
     A(f"| 其中带 `_identity` | {idents} | 同上 |")
     A(f"| `_judge_version` 分布 | {vers} | 同上 |")
     snaps = REPO / "local" / "results" / "slot_snapshots"
@@ -197,18 +200,19 @@ def render() -> str:
       f"| `results/slot_snapshots/` |")
     A(f"| 语料变更清单 | {len(list(chgs.glob('*.json'))) if chgs.exists() else 0} 份 "
       f"| `results/corpus_changes/` |")
-    if m:
+    if m.get("migration_required"):
+        A("| 当前统计 | 尚未导入身份字段，不可据旧指标验收 | importer |")
+    elif m:
+        A(f"| 计划槽位身份覆盖 | {m['coverage']} | SQL；包含缺失与无法验证 |")
         N = m["N"]
         A(f"| 可比槽位 N | **{N}** | `{WHERE}` |")
         A(f"| 2×2 | TP={m['TP']} FN={m['FN']} FP={m['FP']} TN={m['TN']} | SQL |")
-        A(f"| 精确一致率 | **{m['TP'] and (m['klass'].get('agrees', 0) / N * 100):.2f}%** "
-          f"= {m['klass'].get('agrees', 0)}/{N} | SQL |")
-        A(f"| 二元一致率 | **{(m['TP'] + m['TN']) / N * 100:.2f}%** "
-          f"= ({m['TP']}+{m['TN']})/{N} | SQL |")
-        A(f"| 漏检率 | **{m['FP'] / (m['FP'] + m['TN']) * 100:.3f}%** "
-          f"= {m['FP']}/({m['FP']}+{m['TN']}) | SQL |")
-        A(f"| 误拒率 | **{m['FN'] / (m['TP'] + m['FN']) * 100:.3f}%** "
-          f"= {m['FN']}/({m['TP']}+{m['FN']}) | SQL |")
+        def rate(n, d, precision=2):
+            return f"{n/d*100:.{precision}f}% ({n}/{d})" if d else "不适用（分母为零）"
+        A(f"| 精确一致率 | {rate(m['klass'].get('agrees',0), N)} | SQL |")
+        A(f"| 二元一致率 | {rate(m['TP']+m['TN'], N)} | SQL |")
+        A(f"| 漏检率 | {rate(m['FP'], m['FP']+m['TN'], 3)} | SQL |")
+        A(f"| 误拒率 | {rate(m['FN'], m['TP']+m['FN'], 3)} | SQL |")
         A(f"| klass 分布 | {m['klass']} | SQL |")
         A(f"| `no_lc` | {m['no_lc']} | SQL |")
         A(f"| `false_ac` 按 LC 判定 | {m['false_ac_by_lc']} | SQL |")
@@ -305,10 +309,9 @@ def main() -> None:
         STATUS.parent.mkdir(parents=True, exist_ok=True)
         old = STATUS.read_text(encoding="utf-8") if STATUS.exists() else ""
         head = old.split(BEGIN, 1)[0] if BEGIN in old else (
-            "# 最终版本状态表（**自动生成，不要手改**）\n\n"
-            "> 本表由 `python -m local.tools.gen_status_table --write` 生成。\n"
-            "> 手写数字**必然漂移**（用户第 6 条：文档写 2665，实际 2622）——\n"
-            "> 所以 `HANDOVER.md` 不写数字，只引用本表；验收脚本用 `--check` 断言它没过期。\n\n")
+            "# 当前评测状态（自动生成）\n\n"
+            "> 使用 `python -m local.tools.gen_status_table --write` 更新，`--check` 核对数据。\n"
+            "> 文件条数和历史 Accepted 不代表当前身份验收通过；最终验收使用 `python -m local.tools.verify_release`。\n\n")
         tail = ("\n\n" + old.split(END, 1)[1].lstrip("\n")) if END in old else "\n"
         STATUS.write_text(f"{head}{BEGIN}\n{body}\n{END}{tail}", encoding="utf-8")
         print(f"已写入 {STATUS}")

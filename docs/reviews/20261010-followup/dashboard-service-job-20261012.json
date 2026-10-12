@@ -1,0 +1,8 @@
+{
+  "pid": 25364,
+  "binary": "D:\\MCIBench-main\\local\\dashboard\\packages\\server\\local-dashboard-server.exe",
+  "config": "D:\\MCIBench-main\\local\\dashboard\\packages\\server\\config\\config.yaml",
+  "build_id": "e9be3db59391b933a1cacfaeac729404e0a6c1fbe476aff0051120b9f94c522d",
+  "started": "2026-10-12T12:58:25.111247",
+  "log": "D:\\MCIBench-main\\local\\docs\\reviews\\20261010-followup\\dashboard-service-20261012.log"
+}

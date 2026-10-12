@@ -1,0 +1,8 @@
+test_early_exit_and_wrong_return_rejected (local.tests.test_output_cpp_docker.COutputTest.test_early_exit_and_wrong_return_rejected) ... ok
+test_reference_return_shapes_and_all_design_classes (local.tests.test_output_cpp_docker.COutputTest.test_reference_return_shapes_and_all_design_classes) ... ok
+test_string_array_and_boolean_returns (local.tests.test_output_cpp_docker.COutputTest.test_string_array_and_boolean_returns) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.668s
+
+OK

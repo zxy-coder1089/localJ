@@ -1,0 +1,8 @@
+test_all_language_references (local.tests.test_judge_output_docker.JudgeOutputTest.test_all_language_references) ... ok
+test_chunked_reference_and_asan (local.tests.test_judge_output_docker.JudgeOutputTest.test_chunked_reference_and_asan) ... ok
+test_exit42_submissions_all_languages (local.tests.test_judge_output_docker.JudgeOutputTest.test_exit42_submissions_all_languages) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 54.482s
+
+OK

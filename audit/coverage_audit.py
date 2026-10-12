@@ -47,9 +47,7 @@ _wide_cache: dict[int, list[dict]] = {}
 
 def _wide(qid: int, backend: str) -> list[dict]:
     with _wide_lock:
-        if qid not in _wide_cache:
-            _wide_cache[qid] = get_wide_cases(qid, backend=backend)
-        return _wide_cache[qid]
+        return get_wide_cases(qid, backend=backend)
 
 
 def sample_round_robin(pairs: list[pairing.Pair], limit: int) -> list[pairing.Pair]:
@@ -79,6 +77,10 @@ def sample_round_robin(pairs: list[pairing.Pair], limit: int) -> list[pairing.Pa
 
 
 def classify(leetcode: str, narrow: str, wide: str | None) -> str:
+    if narrow.startswith('error:') or narrow in ('INCOMPLETE', 'Pending'):
+        return 'inconclusive'
+    if wide is not None and (wide.startswith('error:') or wide in ('INCOMPLETE', 'Pending')):
+        return 'inconclusive'
     if leetcode == ACCEPTED and narrow != ACCEPTED:
         return "too_strict"
     if narrow == ACCEPTED and leetcode != ACCEPTED:
@@ -118,9 +120,9 @@ def audit_slot(p: pairing.Pair, task: str, backend: str, max_workers_note: int,
 
     wide = None
     if narrow == ACCEPTED and leet != ACCEPTED:
-        cases = _wide(p.slot.qid, backend)
-        rec["wide_ncases"] = len(cases)
         try:
+            cases = _wide(p.slot.qid, backend)
+            rec["wide_ncases"] = len(cases)
             wr = judge_one(p.code_path, task, 0, backend, run_timeout_s,
                            cases_override=cases)
             wide = wr["ac_status"]

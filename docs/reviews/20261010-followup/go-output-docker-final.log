@@ -1,0 +1,9 @@
+test_early_exit_and_wrong_return_rejected (local.tests.test_output_cpp_docker.GoOutputTest.test_early_exit_and_wrong_return_rejected) ... ok
+test_import_aliases (local.tests.test_output_cpp_docker.GoOutputTest.test_import_aliases) ... ok
+test_nil_slice_serializes_as_empty_array (local.tests.test_output_cpp_docker.GoOutputTest.test_nil_slice_serializes_as_empty_array) ... ok
+test_reference_return_shapes_and_all_design_classes (local.tests.test_output_cpp_docker.GoOutputTest.test_reference_return_shapes_and_all_design_classes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 137.615s
+
+OK

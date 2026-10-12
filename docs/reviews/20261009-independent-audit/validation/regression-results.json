@@ -1,0 +1,30 @@
+[
+  {
+    "suite": "test_identity",
+    "exit_code": 0
+  },
+  {
+    "suite": "test_rebuild_guards",
+    "exit_code": 0
+  },
+  {
+    "suite": "test_apply_guards",
+    "exit_code": 0
+  },
+  {
+    "suite": "test_chunked_judging",
+    "exit_code": 0
+  },
+  {
+    "suite": "test_no_early_accept",
+    "exit_code": 0
+  },
+  {
+    "suite": "test_completion_signal",
+    "exit_code": 0
+  },
+  {
+    "suite": "test_validators",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,206 @@
+docker: True 29.6.1
+
+[1/11] gpt-4o: 代码 800 个，本次待判 1 个（已完成 799；计入口径：judge 指纹 + 语料条数 + 超时/上限）
+    1/1  已用 0.1 min  预计还需 0.0 min
+  gpt-4o 完成 1 个（CE 重试 0 次），用时 0.2 min
+
+[2/11] claude-3-5-haiku-20241022: 代码 800 个，本次待判 800 个（已完成 0；计入口径：judge 指纹 + 语料条数 + 超时/上限）
+    25/800  已用 0.9 min  预计还需 27.1 min
+    50/800  已用 1.8 min  预计还需 26.6 min
+    75/800  已用 2.6 min  预计还需 25.1 min
+    100/800  已用 3.5 min  预计还需 24.6 min
+    125/800  已用 4.3 min  预计还需 23.3 min
+    150/800  已用 5.2 min  预计还需 22.3 min
+    175/800  已用 5.9 min  预计还需 21.0 min
+    200/800  已用 6.7 min  预计还需 20.2 min
+    225/800  已用 7.6 min  预计还需 19.3 min
+    250/800  已用 8.5 min  预计还需 18.6 min
+    275/800  已用 9.3 min  预计还需 17.8 min
+    300/800  已用 10.1 min  预计还需 16.9 min
+    325/800  已用 10.9 min  预计还需 15.9 min
+    350/800  已用 11.7 min  预计还需 15.0 min
+    375/800  已用 12.5 min  预计还需 14.1 min
+    400/800  已用 13.4 min  预计还需 13.4 min
+    425/800  已用 14.2 min  预计还需 12.6 min
+    450/800  已用 15.1 min  预计还需 11.7 min
+    475/800  已用 16.2 min  预计还需 11.1 min
+    500/800  已用 17.2 min  预计还需 10.3 min
+    525/800  已用 18.1 min  预计还需 9.5 min
+    550/800  已用 18.9 min  预计还需 8.6 min
+    575/800  已用 19.9 min  预计还需 7.8 min
+    600/800  已用 20.6 min  预计还需 6.9 min
+    625/800  已用 21.5 min  预计还需 6.0 min
+    650/800  已用 22.4 min  预计还需 5.2 min
+    675/800  已用 23.1 min  预计还需 4.3 min
+    700/800  已用 24.0 min  预计还需 3.4 min
+    725/800  已用 24.7 min  预计还需 2.6 min
+    750/800  已用 25.6 min  预计还需 1.7 min
+    775/800  已用 26.5 min  预计还需 0.9 min
+    800/800  已用 27.3 min  预计还需 0.0 min
+  claude-3-5-haiku-20241022 完成 800 个（CE 重试 207 次），用时 27.3 min
+
+[3/11] glm-4: 代码 800 个，本次待判 800 个（已完成 0；计入口径：judge 指纹 + 语料条数 + 超时/上限）
+    25/800  已用 0.8 min  预计还需 23.6 min
+    50/800  已用 1.5 min  预计还需 22.1 min
+    75/800  已用 2.3 min  预计还需 21.8 min
+    100/800  已用 3.3 min  预计还需 23.3 min
+    125/800  已用 3.9 min  预计还需 21.2 min
+    150/800  已用 4.6 min  预计还需 19.8 min
+    175/800  已用 5.2 min  预计还需 18.6 min
+    200/800  已用 6.0 min  预计还需 17.9 min
+    225/800  已用 6.8 min  预计还需 17.3 min
+    250/800  已用 7.6 min  预计还需 16.8 min
+    275/800  已用 8.5 min  预计还需 16.2 min
+    300/800  已用 9.4 min  预计还需 15.6 min
+    325/800  已用 10.1 min  预计还需 14.7 min
+    350/800  已用 10.8 min  预计还需 13.9 min
+    375/800  已用 11.5 min  预计还需 13.0 min
+    400/800  已用 12.3 min  预计还需 12.3 min
+    425/800  已用 13.1 min  预计还需 11.5 min
+    450/800  已用 13.8 min  预计还需 10.7 min
+    475/800  已用 14.7 min  预计还需 10.1 min
+    500/800  已用 15.9 min  预计还需 9.5 min
+    525/800  已用 16.6 min  预计还需 8.7 min
+    550/800  已用 17.3 min  预计还需 7.9 min
+    575/800  已用 18.1 min  预计还需 7.1 min
+    600/800  已用 18.8 min  预计还需 6.3 min
+    625/800  已用 19.6 min  预计还需 5.5 min
+    650/800  已用 20.3 min  预计还需 4.7 min
+    675/800  已用 21.0 min  预计还需 3.9 min
+    700/800  已用 21.8 min  预计还需 3.1 min
+    725/800  已用 22.5 min  预计还需 2.3 min
+    750/800  已用 23.3 min  预计还需 1.6 min
+    775/800  已用 24.2 min  预计还需 0.8 min
+    800/800  已用 25.1 min  预计还需 0.0 min
+  glm-4 完成 800 个（CE 重试 54 次），用时 25.1 min
+
+[4/11] deepseek-v3.2: 代码 800 个，本次待判 800 个（已完成 0；计入口径：judge 指纹 + 语料条数 + 超时/上限）
+    25/800  已用 0.8 min  预计还需 25.0 min
+    50/800  已用 1.5 min  预计还需 22.3 min
+    75/800  已用 2.2 min  预计还需 21.7 min
+    100/800  已用 3.0 min  预计还需 20.8 min
+    125/800  已用 3.6 min  预计还需 19.7 min
+    150/800  已用 4.4 min  预计还需 19.2 min
+    175/800  已用 5.1 min  预计还需 18.2 min
+    200/800  已用 5.9 min  预计还需 17.7 min
+    225/800  已用 6.6 min  预计还需 16.9 min
+    250/800  已用 7.4 min  预计还需 16.3 min
+    275/800  已用 8.2 min  预计还需 15.7 min
+    300/800  已用 9.0 min  预计还需 15.0 min
+    325/800  已用 9.7 min  预计还需 14.1 min
+    350/800  已用 10.4 min  预计还需 13.3 min
+    375/800  已用 11.0 min  预计还需 12.5 min
+    400/800  已用 11.8 min  预计还需 11.8 min
+    425/800  已用 12.7 min  预计还需 11.2 min
+    450/800  已用 13.6 min  预计还需 10.5 min
+    475/800  已用 15.4 min  预计还需 10.5 min
+    500/800  已用 16.8 min  预计还需 10.1 min
+    525/800  已用 18.0 min  预计还需 9.4 min
+    550/800  已用 19.1 min  预计还需 8.7 min
+    575/800  已用 20.3 min  预计还需 7.9 min
+    600/800  已用 21.3 min  预计还需 7.1 min
+    625/800  已用 22.5 min  预计还需 6.3 min
+    650/800  已用 23.5 min  预计还需 5.4 min
+    675/800  已用 24.6 min  预计还需 4.6 min
+    700/800  已用 25.9 min  预计还需 3.7 min
+    725/800  已用 26.9 min  预计还需 2.8 min
+    750/800  已用 28.2 min  预计还需 1.9 min
+    775/800  已用 29.5 min  预计还需 1.0 min
+    800/800  已用 30.6 min  预计还需 0.0 min
+  deepseek-v3.2 完成 800 个（CE 重试 71 次），用时 30.6 min
+
+[5/11] qwen3-coder-480b-a35b-instruct: 代码 800 个，本次待判 800 个（已完成 0；计入口径：judge 指纹 + 语料条数 + 超时/上限）
+    25/800  已用 1.0 min  预计还需 32.5 min
+    50/800  已用 2.0 min  预计还需 30.6 min
+    75/800  已用 3.1 min  预计还需 30.2 min
+    100/800  已用 4.2 min  预计还需 29.1 min
+    125/800  已用 5.2 min  预计还需 28.1 min
+    150/800  已用 6.3 min  预计还需 27.2 min
+    175/800  已用 7.3 min  预计还需 26.0 min
+    200/800  已用 8.3 min  预计还需 24.8 min
+    225/800  已用 9.3 min  预计还需 23.7 min
+    250/800  已用 10.5 min  预计还需 23.1 min
+    275/800  已用 11.6 min  预计还需 22.2 min
+    300/800  已用 12.6 min  预计还需 21.1 min
+    325/800  已用 13.7 min  预计还需 20.0 min
+    350/800  已用 14.7 min  预计还需 18.9 min
+    375/800  已用 15.7 min  预计还需 17.8 min
+    400/800  已用 17.0 min  预计还需 17.0 min
+    425/800  已用 18.0 min  预计还需 15.9 min
+    450/800  已用 18.9 min  预计还需 14.7 min
+    475/800  已用 20.1 min  预计还需 13.8 min
+    500/800  已用 21.4 min  预计还需 12.8 min
+    525/800  已用 22.4 min  预计还需 11.7 min
+    550/800  已用 23.2 min  预计还需 10.6 min
+    575/800  已用 24.3 min  预计还需 9.5 min
+    600/800  已用 25.2 min  预计还需 8.4 min
+    625/800  已用 26.3 min  预计还需 7.4 min
+    650/800  已用 27.3 min  预计还需 6.3 min
+    675/800  已用 28.1 min  预计还需 5.2 min
+    700/800  已用 29.1 min  预计还需 4.2 min
+    725/800  已用 30.1 min  预计还需 3.1 min
+    750/800  已用 31.1 min  预计还需 2.1 min
+    775/800  已用 32.1 min  预计还需 1.0 min
+    800/800  已用 33.1 min  预计还需 0.0 min
+  qwen3-coder-480b-a35b-instruct 完成 800 个（CE 重试 1 次），用时 33.1 min
+
+[6/11] qwen3-32b: 代码 800 个，本次待判 800 个（已完成 0；计入口径：judge 指纹 + 语料条数 + 超时/上限）
+    25/800  已用 0.9 min  预计还需 28.6 min
+    50/800  已用 1.9 min  预计还需 28.9 min
+    75/800  已用 2.9 min  预计还需 27.7 min
+    100/800  已用 3.8 min  预计还需 26.4 min
+    125/800  已用 4.6 min  预计还需 24.6 min
+    150/800  已用 5.4 min  预计还需 23.6 min
+    175/800  已用 6.3 min  预计还需 22.4 min
+    200/800  已用 7.2 min  预计还需 21.5 min
+    225/800  已用 8.0 min  预计还需 20.4 min
+    250/800  已用 9.0 min  预计还需 19.7 min
+    275/800  已用 9.9 min  预计还需 18.8 min
+    300/800  已用 10.8 min  预计还需 17.9 min
+    325/800  已用 11.6 min  预计还需 16.9 min
+    350/800  已用 12.5 min  预计还需 16.0 min
+    375/800  已用 13.4 min  预计还需 15.1 min
+    400/800  已用 14.4 min  预计还需 14.4 min
+    425/800  已用 15.2 min  预计还需 13.4 min
+    450/800  已用 16.1 min  预计还需 12.5 min
+    475/800  已用 17.3 min  预计还需 11.9 min
+    500/800  已用 18.5 min  预计还需 11.1 min
+    525/800  已用 19.5 min  预计还需 10.2 min
+    550/800  已用 20.3 min  预计还需 9.2 min
+    575/800  已用 21.3 min  预计还需 8.3 min
+    600/800  已用 22.2 min  预计还需 7.4 min
+    625/800  已用 23.1 min  预计还需 6.5 min
+    650/800  已用 24.0 min  预计还需 5.5 min
+    675/800  已用 24.8 min  预计还需 4.6 min
+    700/800  已用 25.7 min  预计还需 3.7 min
+    725/800  已用 26.6 min  预计还需 2.8 min
+    750/800  已用 27.6 min  预计还需 1.8 min
+    775/800  已用 28.6 min  预计还需 0.9 min
+    800/800  已用 29.7 min  预计还需 0.0 min
+  qwen3-32b 完成 800 个（CE 重试 41 次），用时 29.7 min
+
+[7/11] qwen3-14b: 代码 800 个，本次待判 800 个（已完成 0；计入口径：judge 指纹 + 语料条数 + 超时/上限）
+    25/800  已用 0.9 min  预计还需 27.8 min
+    50/800  已用 1.8 min  预计还需 26.5 min
+    75/800  已用 2.6 min  预计还需 24.7 min
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\MCIBench-main\local\dashboard\scripts\judge_all_models.py", line 403, in <module>
+    main()
+  File "D:\MCIBench-main\local\dashboard\scripts\judge_all_models.py", line 359, in main
+    fu.result()
+  File "C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MCIBench-main\local\dashboard\scripts\judge_all_models.py", line 351, in work
+    out, retries = judge_slot(f, rp, args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MCIBench-main\local\dashboard\scripts\judge_all_models.py", line 227, in judge_slot
+    raise IdentityUnavailable(f"Judging incomplete: {out.get('state')}: {out.get('_meta')}")
+local.harness.identity.IdentityUnavailable: Judging incomplete: INCOMPLETE: {'qid': 1103, 'lang': 'c', 'task': 'gen', 'code': 'D:\\MCIBench-main\\local\\results\\all_models\\qwen3-14b\\codes\\1103_C_1.txt', 'error': '', 'asan_required': True, 'asan_status': 'incomplete', 'output_protocol': 1, 'dropped_unrepresentable': 0, 'execution_supervisor': 2, 'timing': {'runtime_ms': 4.562596999676316, 'memory_mb': 10.21484375, 'wall_ms': 676.869999995688, 'source': 'isolated_supervisor', 'scope': 'submission and output-driver execution; excludes compilation, host checking and ASan'}, 'asan_attempts': [{'status': 'Wrong Answer', 'supervisor_protocol': 2}], 'asan_error': 'ASan check did not complete: Wrong Answer: host output comparison failed\n'}

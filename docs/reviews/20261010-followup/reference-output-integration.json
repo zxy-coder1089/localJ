@@ -1,0 +1,26 @@
+{
+  "python3": {
+    "status": "Accepted",
+    "protocol": 1,
+    "correct": 1,
+    "differential": [
+      [
+        0
+      ],
+      "",
+      []
+    ]
+  },
+  "cpp": {
+    "status": "Accepted",
+    "protocol": 1,
+    "correct": 1,
+    "differential": [
+      [
+        0
+      ],
+      "",
+      []
+    ]
+  }
+}

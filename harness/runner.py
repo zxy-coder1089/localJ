@@ -127,7 +127,15 @@ class ExecResult:
     stderr: str = ""
     runtime_ms: float = 0.0
     memory_mb: float = 0.0
+    runtime_available: bool = False
+    memory_available: bool = False
+    wall_ms: Optional[float] = None
     failed_case: Optional[int] = None
+    total_correct: Optional[int] = None
+    output_protocol: Optional[int] = None
+    timing_source: str = "unavailable"
+    supervisor_protocol: Optional[int] = None
+    output_stream_checked: bool = False
     log: str = field(default_factory=str)
 
     @property
@@ -162,11 +170,17 @@ def _bin_name() -> str:
 
 
 def _run_cmd(cmd: list[str], cwd: Path, timeout_s: int) -> tuple[int, str, str]:
+    from local.harness.process_capture import capture, ProcessCleanupError
     try:
-        p = subprocess.run(cmd, cwd=str(cwd), capture_output=True, timeout=timeout_s)
-        return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
-    except subprocess.TimeoutExpired:
-        return 124, "", f"timeout after {timeout_s}s"
+        result = capture(cmd, cwd, timeout_s)
+    except ProcessCleanupError as error:
+        raise InfrastructureError(str(error)) from error
+    error = result.stderr.decode('utf-8', 'replace')
+    if result.output_limited:
+        error += '\nHost output capture limit exceeded'
+    elif result.timed_out:
+        error += f'\nHost timeout after {timeout_s}s'
+    return result.returncode, result.stdout.decode('utf-8', 'replace'), error
 
 
 def compile_source(lang_key: str, workdir: Path, src: Path,
@@ -241,6 +255,9 @@ def map_status(compile_rc: int, compile_err: str, run_rc: int, stdout: str,
     """
     if compile_rc != 0:
         return "Compile Error", None
+    from local.harness.process_capture import OUTPUT_LIMIT_RC
+    if run_rc == OUTPUT_LIMIT_RC:
+        return "Output Limit Exceeded", None
     if run_rc == 124:
         return "Time Limit Exceeded", None
     if run_rc == 137:
@@ -279,7 +296,7 @@ def run_submission(lang_key: str, driver_text: str, limit: int,
                    compile_timeout_s: int = 120, run_timeout_s: int = 20,
                    workdir: Optional[Path] = None,
                    backend: str = "host",
-                   asan: bool = False) -> ExecResult:
+                    asan: bool = False, output_verifier=None) -> ExecResult:
     """Render-and-run is done by the caller; this compiles+runs a driver text.
 
     backend: "host" uses local toolchains (dev); "docker" runs sandboxed in the
@@ -308,8 +325,14 @@ def run_submission(lang_key: str, driver_text: str, limit: int,
             (workdir / "runner.csproj").write_text(_CSPROJ, encoding="utf-8")
 
         if backend == "docker":
-            return _run_docker(lang_key, workdir, limit, compile_timeout_s,
-                               run_timeout_s, asan=asan)
+            if output_verifier is not None:
+                from local.harness.supervised_runner import run_supervised
+                result = run_supervised(lang_key, workdir, limit, compile_timeout_s,
+                                        run_timeout_s, asan=asan, output_verifier=output_verifier)
+            else:
+                result = _run_docker(lang_key, workdir, limit, compile_timeout_s,
+                                     run_timeout_s, asan=asan)
+            return _check_outputs(result, output_verifier, asan)
 
         t0 = time.time()
         compile_rc, compile_err = compile_source(lang_key, workdir, src, compile_timeout_s)
@@ -324,12 +347,38 @@ def run_submission(lang_key: str, driver_text: str, limit: int,
         run_rc, stdout, run_err = run_binary(lang_key, workdir, limit, run_timeout_s)
         runtime_ms = (time.time() - t0) * 1000
         status, failed = map_status(0, "", run_rc, stdout, n_cases=limit)
-        return ExecResult(status=status, exit_code=run_rc, stdout=stdout, stderr=run_err,
-                          runtime_ms=runtime_ms, failed_case=failed,
-                          log=f"run stderr:\n{run_err[:2000]}")
+        result = ExecResult(status=status, exit_code=run_rc, stdout=stdout, stderr=run_err,
+                            runtime_ms=runtime_ms, runtime_available=True, failed_case=failed,
+                            log=f"run stderr:\n{run_err[:2000]}", timing_source="host_timer")
+        return _check_outputs(result, output_verifier, asan)
     finally:
         if tmp_ctx is not None:
             tmp_ctx.cleanup()
+
+
+def _check_outputs(result, verifier, asan=False):
+    """Only the trusted host verifier may accept an output-protocol submission."""
+    if verifier is None:
+        return result
+    from local.harness.output_protocol import PROTOCOL
+    result.output_protocol = PROTOCOL
+    if result.status == 'Compile Error':
+        result.total_correct = 0
+        return result
+    if not result.output_stream_checked:
+        for line in result.stdout.splitlines():
+            verifier.feed(line)
+    failure = (result.status if result.status in ('Time Limit Exceeded', 'Memory Limit Exceeded',
+                                                  'Output Limit Exceeded') else None)
+    if asan and _SANITIZER_SIGN in result.stderr:
+        failure = 'Runtime Error'
+    verdict = verifier.finish(result.exit_code, execution_failure=failure)
+    result.status = verdict.status
+    result.failed_case = verdict.failed_case
+    result.total_correct = verdict.total_correct
+    if verdict.detail:
+        result.log = verdict.detail + '\n' + result.log
+    return result
 
 
 def _run_docker(lang_key: str, workdir: Path, limit: int,
@@ -355,8 +404,10 @@ def _run_docker(lang_key: str, workdir: Path, limit: int,
         f"exec timeout {run_timeout_s} /usr/bin/time -v "
         f"/judge_exec.sh run {lang_key} {limit} {san}"
     )
+    started = time.perf_counter()
     rc, out, err = _run_cmd(base + ["bash", "-c", script], workdir,
                             compile_timeout_s + run_timeout_s + 30)
+    wall_ms = (time.perf_counter() - started) * 1000
     if _looks_like_infra_failure(out + "\n" + err):
         raise InfrastructureError(
             f"docker daemon unreachable: {(err or out).strip()[:300]}")
@@ -373,7 +424,7 @@ def _run_docker(lang_key: str, workdir: Path, limit: int,
             raise InfrastructureError(
                 f"compiler killed for memory, not a submission error "
                 f"(host memory pressure? workdir={wd_bytes}B): {log[:300]}")
-        return ExecResult(status="Compile Error", exit_code=rc, stderr=log,
+        return ExecResult(status="Compile Error", exit_code=rc, stderr=log, wall_ms=wall_ms,
                           log=f"compile failed:\n{log[:2000]}")
     if asan and _SANITIZER_SIGN in err:
         # ASan found real undefined behaviour (out-of-bounds etc). LeetCode
@@ -386,7 +437,9 @@ def _run_docker(lang_key: str, workdir: Path, limit: int,
     status, failed = map_status(0, "", rc, out, n_cases=limit)
     runtime_ms, memory_mb = _parse_time_v(err)
     return ExecResult(status=status, exit_code=rc, stdout=out, stderr=err,
-                      runtime_ms=runtime_ms, memory_mb=memory_mb,
+                      runtime_ms=runtime_ms, memory_mb=memory_mb, wall_ms=wall_ms,
+                      runtime_available=bool(_TIME_RE.search(err)),
+                      memory_available=bool(_MEM_RE.search(err)),
                       failed_case=failed, log=f"run stderr:\n{err[:2000]}")
 
 

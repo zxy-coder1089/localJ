@@ -54,8 +54,8 @@ var klassDoc = map[string]string{
 // 而 `classify()` 把**双方状态字符串相同**（含 `Wrong Answer == Wrong Answer`、
 // `Compile Error == Compile Error`）都归入 `agrees` —— 所以 TN 远大于 `same_neg`：
 //
-//     N=7148  TP=4180  FN=59  FP=104  TN=2805
-//     agrees 6855 里有 **2675** 条是双方同类型失败（WA 1633/CE 824/RE 170/TLE 47/MLE 1）
+//	N=7148  TP=4180  FN=59  FP=104  TN=2805
+//	agrees 6855 里有 **2675** 条是双方同类型失败（WA 1633/CE 824/RE 170/TLE 47/MLE 1）
 //
 // 后果：漏检率被放大约 **12 倍**（3.575% 被报成 44.44%），
 // 误拒率约 **22 倍**（1.392% 被报成 31.22%）。交接文档据此写出的整表失真。
@@ -108,7 +108,7 @@ func (h *Handler) metrics(where string, wargs ...any) metricsBlock {
 		SUM(CASE WHEN klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa`).
 		Where(where, wargs...)
 	// no_lc 没有对照，不进分母
-	q.Where("klass <> 'no_lc'").Scan(&m)
+	q.Where(comparableWhere).Scan(&m)
 	// **必须放在 Scan(&m) 之后**（Scan 会清零结构体）
 	m.NoLC = nNoLC
 
@@ -145,8 +145,10 @@ func pageParams(c *gin.Context) (page, size int) {
 // scopeWhere 返回限定统计口径的 SQL 条件。
 //
 // 库里有两个**独立**的来源维度，此前被混成一个 `origin`：
-//   lc_origin    —— 该槽位的 **LeetCode** 判定来自哪
-//   local_origin —— 该槽位的 **本地** 判定来自哪
+//
+//	lc_origin    —— 该槽位的 **LeetCode** 判定来自哪
+//	local_origin —— 该槽位的 **本地** 判定来自哪
+//
 // 原来只有 `origin` 记 LeetCode 来源，本地判定却可能是从旧缓存补的，
 // 前端据此判断"当前版本"就会把过期数据当成现役。
 //
@@ -155,20 +157,42 @@ func pageParams(c *gin.Context) (page, size int) {
 // `results/all_models/` 下**根本没有结果**，本地判定只存在于旧缓存。
 //
 // 所以"当前口径"必须**同时**要求：
-//   lc_origin='submissions' AND local_origin='all_models'
+//
+//	lc_origin='submissions' AND local_origin='all_models'
+const comparableWhere = "slots.klass IN ('agrees','same_neg','false_ac','false_wa')"
+
 func scopeWhere(scope string) (string, []any) {
 	switch scope {
 	case "audit":
-		return "lc_origin = ?", []any{"audit_cache"}
+		return "slots.lc_origin = ?", []any{"audit_cache"}
 	case "stale":
-		// 本地判定来自旧口径，需要重判
-		return "stale = 1", nil
+		return "COALESCE(slots.identity_status, '') <> 'current'", nil
 	case "all":
-		return "", nil
-	default: // ft_test —— 当前口径：两侧都必须是现役来源
-		return "lc_origin = ? AND local_origin = ?",
+		return "1=1", nil
+	default:
+		return "slots.lc_origin = ? AND slots.local_origin = ? AND slots.identity_status = 'current' AND slots.qid IN (SELECT qid FROM problems WHERE in_ft_test=1)",
 			[]any{"submissions", "all_models"}
 	}
+}
+
+// Coverage has its own denominator, including missing and unverified results.
+type identityCoverage struct {
+	Planned      int `json:"planned"`
+	Current      int `json:"current"`
+	Stale        int `json:"stale"`
+	Unverifiable int `json:"unverifiable"`
+	Missing      int `json:"missing"`
+}
+
+func (h *Handler) coverage() identityCoverage {
+	var out identityCoverage
+	h.db.Model(&model.Slot{}).Select(`COUNT(*) AS planned,
+        COALESCE(SUM(CASE WHEN identity_status='current' THEN 1 ELSE 0 END),0) AS current,
+        COALESCE(SUM(CASE WHEN identity_status='stale' THEN 1 ELSE 0 END),0) AS stale,
+        COALESCE(SUM(CASE WHEN identity_status='unverifiable' OR (COALESCE(identity_status,'')='' AND local<>'') THEN 1 ELSE 0 END),0) AS unverifiable,
+        COALESCE(SUM(CASE WHEN identity_status='missing' OR (COALESCE(identity_status,'')='' AND COALESCE(local,'')='') THEN 1 ELSE 0 END),0) AS missing`).
+		Where("lc_origin='submissions' AND qid IN (SELECT qid FROM problems WHERE in_ft_test=1)").Scan(&out)
+	return out
 }
 
 // ---------------------------------------------------------------------------
@@ -236,7 +260,7 @@ func (h *Handler) GetOverview(c *gin.Context) {
 	//
 	// `no_lc` 是"本地有判定但 LC 无记录"的槽位，**没有对照就不可比**，
 	// 规范 7.3 明确要求把它排除。所以统一到 `klass <> 'no_lc'`。
-	base().Where("has_corpus = 1 AND klass <> 'no_lc'").Count(&comparable)
+	base().Where(comparableWhere).Count(&comparable)
 	base().Where("has_corpus = 1 AND klass = ?", "agrees").Count(&agreeing)
 	base().Where("klass = 'pending'").Count(&pending)
 	agreeRate := 0.0
@@ -277,6 +301,7 @@ func (h *Handler) GetOverview(c *gin.Context) {
 		append(append([]any{}, wargs...), "holdout")...)
 
 	c.JSON(http.StatusOK, gin.H{
+		"coverage":         h.coverage(),
 		"problems":         problems,
 		"ft_test_problems": ftProblems,
 		"slots":            slots,
@@ -321,7 +346,7 @@ func (h *Handler) GetAgreement(c *gin.Context) {
 	byModel := []modelStat{}
 	// C-002：模型页的分母也必须排除 no_lc，否则与总览/metrics 三个口径并存。
 	// （此前是 `COUNT(*)`，含 no_lc 与 pending。）
-	q := base().Where("klass <> 'no_lc' AND klass <> 'pending'").Select(`
+	q := base().Where(comparableWhere).Select(`
 		model AS model_name,
 		COUNT(*) AS total,
 		SUM(CASE WHEN local = 'Accepted' THEN 1 ELSE 0 END) AS local_ac,
@@ -350,7 +375,7 @@ func (h *Handler) GetAgreement(c *gin.Context) {
 		FalseWA int    `gorm:"column:false_wa" json:"false_wa"`
 	}
 	byLang := []langRow{}
-	lq := base().Where("klass <> 'no_lc' AND klass <> 'pending'").Select(`
+	lq := base().Where(comparableWhere).Select(`
 		lang, COUNT(*) AS total,
 		SUM(CASE WHEN klass = 'agrees' THEN 1 ELSE 0 END) AS agrees,
 		SUM(CASE WHEN klass = 'false_ac' THEN 1 ELSE 0 END) AS false_ac,
@@ -384,10 +409,10 @@ func (h *Handler) GetAgreement(c *gin.Context) {
 			SUM(CASE WHEN slots.klass = 'false_wa' THEN 1 ELSE 0 END) AS false_wa,
 			COALESCE(MAX(corpus_fixes.note), '') AS fixed`).
 		Joins("LEFT JOIN problems ON problems.qid = slots.qid").
-		Joins("LEFT JOIN corpus_fixes ON corpus_fixes.qid = slots.qid").
-		Where("slots.has_corpus = 1")
+		Joins("LEFT JOIN (SELECT qid, GROUP_CONCAT(note, '; ') AS note FROM corpus_fixes GROUP BY qid) AS corpus_fixes ON corpus_fixes.qid = slots.qid").
+		Where(comparableWhere)
 	if where != "" {
-		pq = pq.Where("slots."+where, wargs...)
+		pq = pq.Where(where, wargs...)
 	}
 	if task != "" {
 		pq = pq.Where("slots.task = ?", task)
@@ -408,7 +433,7 @@ func (h *Handler) GetModelStats(c *gin.Context) {
 	name := c.Param("model")
 
 	type langRow struct {
-		Lang       string  `json:"language"`
+		Lang       string  `gorm:"column:language" json:"language"`
 		Total      int     `json:"total"`
 		Agrees     int     `json:"agrees"`
 		FalseAC    int     `json:"false_ac"`
@@ -422,7 +447,7 @@ func (h *Handler) GetModelStats(c *gin.Context) {
 	// 于是详情页把 audit_cache 的旧结果一起算进来——qwen3-1.7b 在总览是 94.8%，
 	// 到详情页会变成 46% 左右（混入了旧口径的失败）。
 	sw, sargs := scopeWhere(c.Query("scope"))
-	where := "model = ? AND lang <> ''"
+	where := "model = ? AND lang <> '' AND " + comparableWhere
 	wargs := []any{name}
 	if sw != "" {
 		where += " AND " + sw
@@ -557,12 +582,19 @@ func (h *Handler) GetProblem(c *gin.Context) {
 		Klass    string `json:"klass"`
 	}
 	slots := []slotRow{}
+	sw, sargs := scopeWhere(c.Query("scope"))
+	where := "slots.qid = ? AND " + sw
+	args := append([]any{qid}, sargs...)
+	var total int64
+	h.db.Model(&model.Slot{}).Where(where, args...).Count(&total)
+	page, size := pageParams(c)
 	h.db.Model(&model.Slot{}).
 		Select("model,lang,task,cand,leetcode,local,klass").
-		Where("qid = ?", qid).Order("model,lang,cand").Limit(500).Scan(&slots)
-
+		Where(where, args...).Order("model,lang,task,cand").
+		Offset((page - 1) * size).Limit(size).Scan(&slots)
 	c.JSON(http.StatusOK, gin.H{
-		"problem": p, "fixes": fixes, "slots": slots,
+		"problem": p, "fixes": fixes, "slots": slots, "total": total,
+		"page": page, "page_size": size, "metrics": h.metrics(where, args...),
 	})
 }
 

@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-11T13:46:17.655788",
+  "references": 800,
+  "fingerprint": "1060b07756fa879be096871d23a14a380415c5465afab4f5e546eb3e19771ea1",
+  "errors": [],
+  "artifact_sha256": "2bbf998bc0d937057b6dbf6020fd18e7aaea3a7f589cc39100b3b9b73f7cac29",
+  "model_plan_unchanged": true,
+  "model_slots": 8768,
+  "reference_job_exit": 0
+}

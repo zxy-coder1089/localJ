@@ -1,0 +1,39 @@
+
+** 这次重建会删掉 1 条当前语料里**合法**的用例 **
+    q2616: {"nums": [10, 20], "p": 1}
+    这些用例可能是后续补进去的（例如 q1298 的合法触发用例、scale_expand 的成果）。确实要删请加 --allow-drop。
+  [✓] T1 合法被非法替换 → 拒绝  —— exit=3
+  [✓] T1 文件字节不变  —— 无变化
+  意图清单已落盘（1 题）: validate_rebuild-20261009-225011-plan.json
+qid 2616: 1 final cases -> C:\Users\33740\AppData\Local\Temp\ljd1_8gibfh07\testcases\2616
+  [✓] T2 旧非法→新合法 → 通过  —— exit=0
+  [✓] T2 且真的写进去了  —— [{'args': {'nums': [10, 20], 'p': 1}, 'expected': 10, 'votes': ['python3']}]
+
+** 1 道题的语料会被改写 **
+    q2616     1 ->   2  (+1)
+
+** 这次重建会删掉 1 条当前语料里**合法**的用例 **
+    q2616: {"nums": [10, 20], "p": 0}
+    这些用例可能是后续补进去的（例如 q1298 的合法触发用例、scale_expand 的成果）。确实要删请加 --allow-drop。
+  [✓] T3 候选含非法 → 拒绝  —— exit=3
+  [✓] T3 一个文件都不写
+
+** 写盘前校验失败：1 项 **
+    q2616: 1 条候选缺 expected
+** 未写入任何文件 **
+  [✓] T4 缺 expected → 拒绝  —— exit=3
+
+** 1 道题的语料会被改写 **
+    q2616     1 ->   2  (+1)
+  意图清单已落盘（1 题）: validate_rebuild-20261009-225011-plan.json
+qid 2616: 2 final cases -> C:\Users\33740\AppData\Local\Temp\ljd1_4atw8fbl\testcases\2616
+  [✓] T5 条数变化且全合法 → 通过（无 NameError）  —— exit=0
+  [✓] T5 且写入了 2 条  —— 2 条
+qid 2616: skipped (no cases)
+  意图清单已落盘（0 题）: validate_rebuild-20261009-225011-plan.json
+  [✓] T6 空候选 → 旧语料未被清空  —— 现在是 [{'args': {'nums': [10, 20], 'p': 1}, 'expected': 10, 'votes': ['python3']}]
+  [✓] T6 且文件字节不变
+  [✓] T7 正确方向检出 1 条  —— 1 条
+  [✓] T7 注入反向判断后检不出（测试可被证伪）  —— 0 条（若为 1 说明 T1 测不到方向）
+
+=== 13 通过 / 0 失败 ===

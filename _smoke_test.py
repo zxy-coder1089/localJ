@@ -15,6 +15,8 @@ from local.common import (SEED_DIR, load_json, load_reference, load_snippet,
                           load_ft_test_qids)
 from local.harness.render import (extract_plain_entry, render_design_driver,
                                   render_plain_driver)
+from local.harness.output_drivers import render_output_driver
+from local.harness.output_protocol import OutputVerifier
 from local.harness.runner import run_submission
 from local.harness.typespec import DesignSig, PlainSig, parse_python_snippet
 
@@ -50,8 +52,9 @@ def run_plain(qid: int, lang: str, n_cases: int, backend: str) -> str:
     if not cases:
         return "NO_CASES"
     entry = extract_plain_entry(lang, load_snippet(qid, lang))
-    drv = render_plain_driver(lang, sig, entry, cases, load_reference(qid, lang), qid)
-    res = run_submission(lang, drv, limit=len(cases), backend=backend)
+    drv = render_output_driver(lang, sig, entry, cases, load_reference(qid, lang))
+    res = run_submission(lang, drv, limit=len(cases), backend=backend,
+                         output_verifier=OutputVerifier(qid, cases, signature=sig))
     return f"{res.status:18s} exit={res.exit_code} failed={res.failed_case} " \
            f"rt={res.runtime_ms:.0f}ms" + (
         f"\n        {res.log[:400]}" if res.status != "Accepted" else "")
@@ -62,8 +65,9 @@ def run_design(qid: int, lang: str, backend: str) -> str:
     sig = parse_python_snippet(load_snippet(qid, "python3"))
     assert isinstance(sig, DesignSig), f"qid {qid} is not a design problem"
     cases = design_seed_cases(qid)
-    drv = render_design_driver(lang, qid, load_reference(qid, lang), cases)
-    res = run_submission(lang, drv, limit=len(cases), backend=backend)
+    drv = render_output_driver(lang, sig, {}, cases, load_reference(qid, lang))
+    res = run_submission(lang, drv, limit=len(cases), backend=backend,
+                         output_verifier=OutputVerifier(qid, cases, signature=sig))
     return f"{res.status:18s} exit={res.exit_code} failed={res.failed_case} " \
            f"rt={res.runtime_ms:.0f}ms" + (
         f"\n        {res.log[:400]}" if res.status != "Accepted" else "")

@@ -32,6 +32,8 @@ from local.audit.report import CACHE, classify  # noqa: E402
 from local.common import load_reference, load_snippet  # noqa: E402
 from local.gen_testcases.differential import python_outputs  # noqa: E402
 from local.harness.render import extract_plain_entry, render_plain_driver  # noqa: E402
+from local.harness.output_drivers import render_output_driver
+from local.harness.output_protocol import OutputVerifier
 from local.harness.runner import run_submission  # noqa: E402
 from local.harness.typespec import parse_python_snippet  # noqa: E402
 
@@ -115,9 +117,9 @@ def main() -> None:
         code = p.code_path.read_text(encoding="utf-8", errors="replace")
         try:
             entry = extract_plain_entry(lang, load_snippet(qid, lang))
-            drv = render_plain_driver(lang, sig, entry, cases, code, qid)
+            drv = render_output_driver(lang, sig, entry, cases, code)
             res = run_submission(lang, drv, limit=len(cases), backend="docker",
-                                 run_timeout_s=20)
+                                 run_timeout_s=20, output_verifier=OutputVerifier(qid, cases, signature=sig))
         except Exception as e:  # noqa: BLE001
             print(f"  {lang}: 渲染/运行失败 {type(e).__name__}")
             continue

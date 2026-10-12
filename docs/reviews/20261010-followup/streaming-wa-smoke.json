@@ -1,0 +1,30 @@
+{
+  "submit_id": 0,
+  "state": "SUCCESS",
+  "ac_status": "Wrong Answer",
+  "total_testcases": 2,
+  "total_correct": 0,
+  "runtime": "21 ms",
+  "runtime_percentile": 0.0,
+  "memory": "11.4 MB",
+  "memory_percentile": 0.0,
+  "_meta": {
+    "qid": 2140,
+    "lang": "python3",
+    "task": "gen",
+    "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\tmplgwsbh60\\2140_Python3_1.txt",
+    "error": "host output comparison failed\n",
+    "asan_required": false,
+    "asan_status": "not_applicable",
+    "output_protocol": 1,
+    "dropped_unrepresentable": 0,
+    "execution_supervisor": 2,
+    "timing": {
+      "runtime_ms": 21.44862300008299,
+      "memory_mb": 11.3515625,
+      "wall_ms": 813.308800017694,
+      "source": "isolated_supervisor",
+      "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+    }
+  }
+}

@@ -1,59 +1,21 @@
 # -*- coding: utf-8 -*-
-r"""判题身份（judge identity）—— **全仓唯一**的实现。
+"""Versioned identities shared by production judging, reuse and import.
 
-## 为什么要独立一个模块
-
-审查代理 A / C 各自独立指出：仓库里原来有**两个互不兼容的"判题器指纹"**：
-
-| 函数 | 覆盖 | 值 |
-|---|---|---|
-| `validate.fingerprint()` | 100 题语料 + 6 个源码 + 参考解 + 模板 glob + FT_test + design_cases + 镜像 | `ade36308a27e5fee` |
-| `judge_all_models._judge_fingerprint()` | **只有 6 个源码文件** | `ceae30d9ca6b82dc` |
-
-manifest 用同一个名字说两件事（C-107）。而两者**都**不等于判题依赖闭包（A-101）：
-
-- `local/common.py`（`KEY_TO_LABEL` / `load_snippet` / `TESTCASES_DIR`）
-  参与判定却不在**任何**指纹里 —— A 内存打补丁实测：加入后
-  `ade36308a27e5fee` → `be9bbdd8163d28dc`（**变了**）
-- `local/gen_testcases/differential.py`（`DRIVER_SIZE_BUDGET` / `chunk_indices`）
-  决定是否分块，同样不在任何指纹里
-
-还有三个实测出的硬缺陷：
-
-- **A-102**：`validate.py` 的模板 glob 写的是 `snippets/*`，而模板在
-  `snippets/<qid>/<Label>.json` —— **深一层**，实测**匹配 2944 个条目、0 个文件**
-  ⇒ 模板字节**从未**进入 800/800 指纹。改成 `snippets/*/*` 后指纹
-  `ade36308a27e5fee` → `ad3873f178abfd71`（**变了**）
-- **A-119**：`_image_digest()` 在 docker 不可用时**静默返回 `""`** ⇒ 指纹变成
-  另一个值（实测 `ade36308a27e5fee` → `aa19eed1184c594d`），
-  `final_verify` 会把它误报成"版本不匹配"；而且每次调用都重跑
-  `docker image inspect`（A 遇到一次 >8 分钟停顿）
-- **A-110**：`_config.corpus_cases = None` 被当成"当前"
-  —— "无法证明语料身份" ≠ "当前"
-
-## 本模块的规则
-
-1. **闭包式**：判题器身份 = `local.judge` 的导入闭包里所有 `local/**/*.py` 的哈希，
-   而不是手写清单。
-2. **per-qid**：语料身份按题（A-108）—— 全局 hash 会让 1 题改动使
-   8768 个结果全部失效，与 `--qids` 增量重判路径直接冲突。
-3. **模板对**：绑定 **(该题 python3 模板, 目标语言模板)** 两件（A-102 第②点）
-   —— 只绑"该语言的模板"会漏掉签名变化。
-4. **提交代码取库文本**：以主库 `gen_codes.code` 的**规范化文本**
-   （`\r\n`/`\r` → `\n`，UTF-8）取 sha256（A-111）。A 实测抽样 **72/72** 个磁盘
-   `codes/*.txt` 与库文本**仅差 CRLF、0 个逐字节相同** ⇒ 按文件字节哈希是
-   平台/写路径相关的，会制造假过期或假复用。磁盘文件哈希只作辅助字段。
-5. **镜像不可用必须显式失败**（A-119），不静默降级；进程内缓存一次。
-6. **`None`/缺失一律判过期**（A-110）。
+Missing evidence never compares equal, including missing nested values.
+All per-problem templates are bound because representability uses all languages.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
+import platform
 import subprocess
 from functools import lru_cache
 from pathlib import Path
+
+IDENTITY_SCHEMA = 2
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -68,59 +30,47 @@ def _sha_file(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-@lru_cache(maxsize=1)
-def judge_source_closure() -> tuple[tuple[str, str], ...]:
-    """判题器源码闭包 —— `(相对路径, sha256)` 的有序元组。
-
-    做法：从 `local/judge.py` 出发，解析它的 `import`/`from ... import`，
-    递归收集**仓库内**的 `local.*` 模块。这比手写清单可靠：
-    新增一个被判题引用的模块会自动进身份。
-    """
+@lru_cache(maxsize=256)
+def _imports(source: str, package: str) -> tuple[str, ...]:
     import ast
+    modules = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            modules.update(a.name for a in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            base = node.module or ""
+            if node.level:
+                parts = package.split(".")
+                base = ".".join(parts[:len(parts)-node.level+1] + ([base] if base else []))
+            modules.add(base)
+            modules.update(base + "." + a.name for a in node.names if a.name != "*")
+    return tuple(sorted(m for m in modules if m == "local" or m.startswith("local.")))
 
-    seen: dict[str, str] = {}
-    todo = [_JUDGE_ENTRY]
+
+def judge_source_closure() -> tuple[tuple[str, str], ...]:
+    """Read source afresh; cache only AST parsing so edits remain observable."""
+    seen, todo = {}, [_JUDGE_ENTRY]
     while todo:
         rel = todo.pop()
         if rel in seen:
             continue
-        p = REPO_ROOT / rel
-        if not p.exists():
-            continue
-        src = p.read_text(encoding="utf-8")
-        seen[rel] = hashlib.sha256(src.encode("utf-8")).hexdigest()
-        try:
-            tree = ast.parse(src)
-        except SyntaxError:
-            continue
-        for node in ast.walk(tree):
-            mod = None
-            if isinstance(node, ast.Import):
-                for a in node.names:
-                    if a.name.startswith("local."):
-                        mod = a.name
-            elif isinstance(node, ast.ImportFrom):
-                if node.module and node.module.startswith("local."):
-                    mod = node.module
-                    # from local.x import y —— y 可能是子模块
-                    for a in node.names:
-                        cand = f"{node.module}.{a.name}"
-                        if (REPO_ROOT / "local" /
-                                cand.split("local.", 1)[1].replace(".", "/")
-                                ).with_suffix(".py").exists():
-                            todo.append(cand.split("local.", 1)[1]
-                                        .replace(".", "/") + ".py"
-                                        if False else
-                                        "local/" + cand.split("local.", 1)[1]
-                                        .replace(".", "/") + ".py")
-            if mod:
-                todo.append("local/" + mod.split("local.", 1)[1]
-                            .replace(".", "/") + ".py")
+        source = (REPO_ROOT / rel).read_text(encoding="utf-8")
+        seen[rel] = hashlib.sha256(source.encode("utf-8")).hexdigest()
+        package = rel.rsplit("/", 1)[0].replace("/", ".")
+        for mod in _imports(source, package):
+            parts = mod.split(".")
+            for i in range(1, len(parts) + 1):
+                init = "/".join(parts[:i]) + "/__init__.py"
+                if (REPO_ROOT / init).is_file():
+                    todo.append(init)
+            path = mod.replace(".", "/") + ".py"
+            if (REPO_ROOT / path).is_file():
+                todo.append(path)
     return tuple(sorted(seen.items()))
 
 
-@lru_cache(maxsize=1)
-def image_digest() -> str:
+@lru_cache(maxsize=8)
+def _resolve_image(image: str) -> str:
     """镜像 digest —— 进程内缓存一次；**持续**拿不到才显式失败（A-119）。
 
     ## 为什么要重试
@@ -137,17 +87,44 @@ def image_digest() -> str:
     last = ""
     for i in range(3):
         r = subprocess.run(
-            ["docker", "image", "inspect", "local-judge:1",
+            ["docker", "image", "inspect", image,
              "--format", "{{.Id}}"],
             capture_output=True, text=True, timeout=60)
         out = (r.stdout or "").strip()
-        if r.returncode == 0 and out:
+        if r.returncode == 0 and re.fullmatch(r"sha256:[0-9a-f]{64}", out):
             return out
+        # Docker Desktop can list a tag while inspect(tag) fails. Resolve via
+        # inventory, then independently inspect the immutable ID and verify its
+        # RepoTags; never substitute an unavailable marker or an arbitrary ID.
+        listed = subprocess.run(
+            ["docker", "image", "ls", "--no-trunc", "--filter", f"reference={image}",
+             "--format", "{{.ID}}"], capture_output=True, text=True, timeout=20)
+        ids = set(listed.stdout.split()) if listed.returncode == 0 else set()
+        if len(ids) == 1:
+            candidate = ids.pop()
+            if re.fullmatch(r"sha256:[0-9a-f]{64}", candidate):
+                inspected = subprocess.run(["docker", "image", "inspect", candidate],
+                                           capture_output=True, text=True, timeout=20)
+                try:
+                    record = json.loads(inspected.stdout)[0]
+                    if (inspected.returncode == 0 and record["Id"] == candidate
+                            and image in (record.get("RepoTags") or [])):
+                        return candidate
+                except (ValueError, IndexError, KeyError, TypeError):
+                    pass
         last = f"rc={r.returncode} stderr={(r.stderr or '').strip()[:120]}"
         if i < 2:
             _t.sleep(2.0 * (i + 1))
     raise ImageUnavailable(
         f"重试 3 次仍拿不到 local-judge:1 的镜像 digest: {last}")
+
+
+def image_digest() -> str:
+    from local.harness.runner import DOCKER_IMAGE
+    try:
+        return _resolve_image(DOCKER_IMAGE)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise ImageUnavailable(str(e)) from e
 
 
 def image_digest_or_tag() -> str:
@@ -172,7 +149,7 @@ def corpus_content_sha(qid: int, testcases_dir: Path | None = None) -> str | Non
     p = d / str(qid) / "cases.json"
     if not p.exists():
         return None
-    return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def template_sha(qid: int, lang: str) -> dict[str, str | None]:
@@ -180,16 +157,41 @@ def template_sha(qid: int, lang: str) -> dict[str, str | None]:
 
     只绑"该语言的模板"会漏掉**签名**变化 —— 而签名来自 python3 模板。
     """
-    from local.common import load_snippet
+    from local.common import load_snippet, LANGS
+    lang = language_key(lang)
     out: dict[str, str | None] = {}
     for tag, l in (("signature", "python3"), ("target", lang)):
         try:
             txt = load_snippet(qid, l)
         except Exception:  # noqa: BLE001
             txt = None
-        out[tag] = (hashlib.sha256(txt.encode("utf-8")).hexdigest()[:16]
+        out[tag] = (hashlib.sha256(txt.encode("utf-8")).hexdigest()
                     if isinstance(txt, str) and txt else None)
+    # Representability checks call build_entries() for every language.
+    out["all"] = {}
+    for key in LANGS:
+        try:
+            text = load_snippet(qid, key)
+            out["all"][key] = code_sha(text) if isinstance(text, str) and text else None
+        except (OSError, ValueError, KeyError):
+            out["all"][key] = None
     return out
+
+
+def language_key(lang: str) -> str:
+    from local.common import KEY_TO_LABEL, LABEL_TO_KEY
+    key = LABEL_TO_KEY.get(lang, lang)
+    if key not in KEY_TO_LABEL:
+        raise IdentityUnavailable(f"Unknown language: {lang!r}")
+    return key
+
+
+class IdentityUnavailable(ValueError):
+    pass
+
+
+def code_sha(text: str) -> str:
+    return hashlib.sha256(normalize_code(text).encode("utf-8")).hexdigest()
 
 
 def normalize_code(text: str) -> str:
@@ -204,10 +206,12 @@ def submission_sha_from_db(db: Path, qid: int, model: str, lang: str,
     返回 `{sha, gen_codes_id, attempt_num, found}`；查不到时 `found=False`
     —— 调用方应把它当**无法证明**处理，而不是"没变"。
     """
+    from local.common import KEY_TO_LABEL
+    lang = KEY_TO_LABEL[language_key(lang)]
     if not db.exists():
         return {"sha": None, "gen_codes_id": None, "attempt_num": attempt,
                 "found": False}
-    con = sqlite3.connect(f"file:{db.as_posix()}?mode=ro&immutable=1", uri=True)
+    con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
     try:
         row = con.execute(
             "SELECT id, code FROM gen_codes WHERE qid=? AND model_name=? "
@@ -218,7 +222,7 @@ def submission_sha_from_db(db: Path, qid: int, model: str, lang: str,
                 "found": False}
     finally:
         con.close()
-    if not row:
+    if not row or not isinstance(row[1], str) or not row[1].strip():
         return {"sha": None, "gen_codes_id": None, "attempt_num": attempt,
                 "found": False}
     gid, code = row
@@ -227,22 +231,56 @@ def submission_sha_from_db(db: Path, qid: int, model: str, lang: str,
             "found": True}
 
 
+def corpus_admission(qid: int, testcases_dir: Path | None = None) -> str:
+    from local.common import TESTCASES_DIR
+    directory = (testcases_dir or TESTCASES_DIR) / str(qid)
+    if (directory / ".publishing").exists() or (directory.parent / ".publishing").exists():
+        return "publishing"
+    path = directory / "meta.json"
+    try:
+        meta = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        history = meta.get("publications") or []
+        actual = corpus_content_sha(qid, testcases_dir)
+        if actual is None:
+            return "unverifiable"
+        if history:
+            latest = history[-1]
+            if latest.get("new_sha256") != actual:
+                return "unverifiable"
+            return latest["status"]
+        # Historical admission is limited to an explicit frozen byte manifest.
+        # A new or edited corpus must not become "legacy" by omitting metadata.
+        manifest = json.loads((directory.parent / "_legacy_admission.json").read_text(encoding="utf-8"))
+        return "legacy" if manifest.get("corpus_sha256", {}).get(str(qid)) == actual else "unverifiable"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+        return "unverifiable"
+
+
 def judge_identity(*, qid: int, model: str = "", lang: str = "",
                    submission: dict | None = None,
                    config: dict | None = None,
                    testcases_dir: Path | None = None,
-                   require_image: bool = True) -> dict:
+                   require_image: bool = True, attempt: int = 1,
+                   task: str = "gen") -> dict:
     """**判题身份** —— 结果可复用的唯一依据。
 
     任一项为 `None`/缺失 ⇒ 调用方必须判**过期**（A-110）。
     """
     from local.judge import ASAN_CONFIRM  # noqa: PLC0415
 
+    from local.harness import runner
+    from local.harness.output_protocol import PROTOCOL
+    from local.harness.process_capture import STDOUT_LIMIT, STDERR_LIMIT
+    from local.harness.supervised_runner import SUPERVISOR_PROTOCOL
+    lang = language_key(lang)
     ident: dict = {
+        "schema": IDENTITY_SCHEMA,
+        "slot": {"qid": qid, "model": model, "lang": lang, "attempt": attempt, "task": task},
         # ① 判题器（闭包式，A-101）
         "judge_closure": dict(judge_source_closure()),
         # ② 语料内容（per-qid，A-108）
         "corpus_sha256": corpus_content_sha(qid, testcases_dir),
+        "corpus_admission": corpus_admission(qid, testcases_dir),
         # ③ 模板对（A-102）
         "template": template_sha(qid, lang) if lang else None,
         # ④ 镜像（A-119：不可用时要么抛错，要么写 "unavailable:..."）
@@ -250,7 +288,13 @@ def judge_identity(*, qid: int, model: str = "", lang: str = "",
         # ⑤ 生效配置（A-109：含 ASAN_CONFIRM）
         "config": {
             "asan_confirm": bool(ASAN_CONFIRM),
+            "backend": "docker", "memory_mb": runner.DOCKER_MEM_MB,
+            "host_python": platform.python_version(),
+            "cpus": 1, "pids_limit": 128,
             **(config or {}),
+            "output_protocol": PROTOCOL,
+            "stdout_limit_bytes": STDOUT_LIMIT, "stderr_limit_bytes": STDERR_LIMIT,
+            "supervisor_protocol": SUPERVISOR_PROTOCOL, "execution_uid": 65534,
         },
         # ⑥ 提交代码（A-111：规范化库文本）
         "submission": submission,
@@ -262,43 +306,138 @@ def identity_sha(ident: dict) -> str:
     """身份摘要 —— 用于快速比较（人类可读的短串）。"""
     return hashlib.sha256(
         json.dumps(ident, sort_keys=True, ensure_ascii=False,
-                   default=str).encode("utf-8")).hexdigest()[:16]
+                   default=str).encode("utf-8")).hexdigest()
+
+
+def identity_errors(ident: dict | None) -> list[str]:
+    """Validate evidence independently of equality, including nested fields."""
+    if not isinstance(ident, dict):
+        return ["identity:missing"]
+    bad = []
+    def require(ok, field):
+        if not ok:
+            bad.append(field)
+    def sha(value):
+        return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+    def obj(key):
+        val = ident.get(key)
+        return val if isinstance(val, dict) else {}
+    require(ident.get("schema") == IDENTITY_SCHEMA, "schema")
+    slot = obj("slot")
+    require(type(slot.get("qid")) is int and slot["qid"] > 0, "slot.qid")
+    require(isinstance(slot.get("model"), str) and bool(slot["model"].strip()), "slot.model")
+    from local.common import LANGS
+    require(slot.get("lang") in LANGS, "slot.lang")
+    require(type(slot.get("attempt")) is int and slot["attempt"] > 0, "slot.attempt")
+    require(slot.get("task") == "gen", "slot.task")
+    require(sha(ident.get("corpus_sha256")), "corpus_sha256")
+    require(ident.get("corpus_admission") in ("legacy", "verified"), "corpus_admission")
+    closure = obj("judge_closure")
+    require(_JUDGE_ENTRY in closure and all(sha(v) for v in closure.values()), "judge_closure")
+    template = obj("template")
+    require(sha(template.get("signature")), "template.signature")
+    require(sha(template.get("target")), "template.target")
+    templates = template.get("all")
+    require(isinstance(templates, dict) and set(templates) == set(LANGS)
+            and all(sha(v) for v in templates.values()), "template.all")
+    image = ident.get("image")
+    require(isinstance(image, str) and re.fullmatch(r"sha256:[0-9a-f]{64}", image), "image")
+    sub = obj("submission")
+    require(sub.get("found") is True and sha(sub.get("sha")), "submission.sha")
+    require(type(sub.get("gen_codes_id")) is int and sub["gen_codes_id"] > 0, "submission.gen_codes_id")
+    require(sub.get("attempt_num") == slot.get("attempt") and slot.get("attempt") is not None,
+            "submission.attempt_num")
+    config = obj("config")
+    require(type(config.get("asan_confirm")) is bool, "config.asan_confirm")
+    require(config.get("backend") == "docker", "config.backend")
+    from local.harness.output_protocol import PROTOCOL
+    require(config.get("output_protocol") == PROTOCOL, "config.output_protocol")
+    from local.harness.supervised_runner import SUPERVISOR_PROTOCOL
+    require(config.get("supervisor_protocol") == SUPERVISOR_PROTOCOL, "config.supervisor_protocol")
+    require(config.get("execution_uid") == 65534, "config.execution_uid")
+    for field in ("max_cases", "run_timeout_s", "memory_mb", "cpus", "pids_limit"):
+        v = config.get(field)
+        require(type(v) in (int, float) and 0 < v < float("inf"), "config." + field)
+    return bad
 
 
 def identity_mismatch(saved: dict | None, current: dict) -> list[str]:
-    """逐项比对，返回**不符的字段名**。空列表 = 可复用。A-110：`None` 一律判不符。"""
-    bad: list[str] = []
-    if not saved:
-        return ["<无 identity>"]
-    for k, cur in current.items():
-        if k not in saved:
-            bad.append(f"{k}:缺")
-            continue
-        sv = saved[k]
-        if sv is None or cur is None:
-            bad.append(f"{k}:None")
-            continue
-        if k == "config":
-            for kk, cv in cur.items():
-                if saved[k].get(kk) != cv:
-                    bad.append(f"config.{kk}")
-            continue
-        if k == "template":
-            for kk, cv in (cur or {}).items():
-                if (saved.get(k) or {}).get(kk) != cv:
-                    bad.append(f"template.{kk}")
-            continue
-        if k == "submission":
-            for kk, cv in (cur or {}).items():
-                if (saved.get(k) or {}).get(kk) != cv:
-                    bad.append(f"submission.{kk}")
-            continue
-        if k == "judge_closure":
-            if dict(saved[k]) != dict(cur):
-                changed = [p for p in set(saved[k]) | set(cur)
-                           if saved[k].get(p) != cur.get(p)]
-                bad.append(f"judge_closure:{','.join(sorted(changed)[:3])}")
-            continue
-        if sv != cur:
-            bad.append(k)
-    return bad
+    bad = identity_errors(saved) + identity_errors(current)
+    if isinstance(saved, dict) and isinstance(current, dict):
+        def compare(a, b, prefix=""):
+            for key in a.keys() | b.keys():
+                path = prefix + key
+                if key not in a or key not in b:
+                    bad.append(path)
+                elif isinstance(a[key], dict) and isinstance(b[key], dict):
+                    compare(a[key], b[key], path + ".")
+                elif a[key] != b[key]:
+                    bad.append(path)
+        compare(saved, current)
+    return sorted(set(bad))
+
+
+def verification_identity(db: Path, *, qid: int, model: str, lang: str, attempt: int,
+                          config: dict, task: str = "gen", code_path: Path | None = None) -> dict:
+    """Identity for isolated repair checks, never admissible as published evidence.
+
+    An existing unverified corpus must be inspectable to repair it. All other
+    execution requirements remain mandatory, and active publication is blocked.
+    """
+    submission = submission_sha_from_db(db, qid, model, lang, attempt)
+    ident = judge_identity(qid=qid, model=model, lang=lang, attempt=attempt, task=task,
+                           submission=submission, config=config)
+    errors = [e for e in identity_errors(ident) if e != "corpus_admission"]
+    if ident.get("corpus_admission") == "publishing":
+        errors.append("corpus_admission:publishing")
+    if code_path is not None and code_sha(code_path.read_text(encoding="utf-8")) != submission["sha"]:
+        errors.append("executed_code:database_mismatch")
+    if errors:
+        raise IdentityUnavailable(", ".join(errors))
+    # Deliberately fails production identity_errors even for a verified corpus.
+    ident["corpus_admission"] = "verification_only:" + ident["corpus_admission"]
+    return ident
+
+
+def slot_identity(db: Path, *, qid: int, model: str, lang: str, attempt: int,
+                  config: dict, task: str = "gen", code_path: Path | None = None) -> dict:
+    submission = submission_sha_from_db(db, qid, model, lang, attempt)
+    ident = judge_identity(qid=qid, model=model, lang=lang, attempt=attempt, task=task,
+                           submission=submission, config=config)
+    errors = identity_errors(ident)
+    if code_path is not None and code_sha(code_path.read_text(encoding="utf-8")) != submission["sha"]:
+        errors.append("executed_code:database_mismatch")
+    if errors:
+        raise IdentityUnavailable(", ".join(errors))
+    return ident
+
+
+def result_errors(result: dict, expected_identity: dict | None = None) -> list[str]:
+    """Only completed, well-formed verdicts may enter a current baseline."""
+    errors = []
+    if result.get("state") != "SUCCESS":
+        errors.append("execution:incomplete")
+    verdict = result.get("ac_status")
+    if verdict not in {"Accepted", "Wrong Answer", "Compile Error", "Runtime Error",
+                       "Time Limit Exceeded", "Memory Limit Exceeded", "Output Limit Exceeded"}:
+        errors.append("execution:unknown_verdict")
+    n, correct = result.get("total_testcases"), result.get("total_correct")
+    if type(n) is not int or type(correct) is not int or not 0 <= correct <= n:
+        errors.append("execution:invalid_counts")
+    elif verdict == "Accepted" and (n == 0 or correct != n):
+        errors.append("execution:incomplete_accepted")
+    meta = result.get("_meta") or {}
+    ident = expected_identity or result.get("_identity") or {}
+    protocol = ident.get("config", {}).get("output_protocol")
+    if protocol is not None and meta.get("output_protocol") != protocol:
+        errors.append("execution:output_protocol_missing")
+    supervisor = ident.get("config", {}).get("supervisor_protocol")
+    if supervisor is not None and meta.get("execution_supervisor") != supervisor:
+        errors.append("execution:supervisor_missing")
+    required = (meta.get("asan_required") or
+                (ident.get("config", {}).get("asan_confirm") and
+                 ident.get("slot", {}).get("lang") in ("c", "cpp")))
+    if verdict == "Accepted" and (meta.get("asan_error") or
+                                    (required and meta.get("asan_status") != "passed")):
+        errors.append("execution:asan_incomplete")
+    return errors

@@ -9,6 +9,7 @@ import (
 
 // Config 应用全局配置结构体
 type Config struct {
+	BuildID  string         `mapstructure:"-"`
 	Server   ServerConfig   `mapstructure:"server"`
 	Database DatabaseConfig `mapstructure:"database"`
 	Web      WebConfig      `mapstructure:"web"`

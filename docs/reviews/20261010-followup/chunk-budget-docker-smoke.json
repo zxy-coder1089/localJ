@@ -1,0 +1,114 @@
+[
+  {
+    "name": "reference",
+    "result": {
+      "submit_id": 0,
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 2,
+      "total_correct": 2,
+      "runtime": "120 ms",
+      "runtime_percentile": 0.0,
+      "memory": "11.6 MB",
+      "memory_percentile": 0.0,
+      "_meta": {
+        "qid": 2140,
+        "lang": "python3",
+        "task": "gen",
+        "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\tmps8nh96fu\\2140_Python3_1.txt",
+        "error": "run stderr:\nCommand exited with non-zero status 42\n\tCommand being timed: \"python3 driver.py 1\"\n\tUser time (seconds): 0.01\n\tSystem time (seconds): 0.01\n\tPercent of CPU this job got: 55%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.04\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 11872\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0",
+        "asan_required": false,
+        "asan_status": "not_applicable",
+        "dropped_unrepresentable": 0,
+        "timing": {
+          "runtime_ms": 120.0,
+          "memory_mb": 11.59375,
+          "wall_ms": 871.7839999881107,
+          "source": "gnu_time_stderr",
+          "scope": "sum of chunk execution including driver/checker; excludes compilation and ASan",
+          "budget_s": 0.6
+        },
+        "chunks": 2,
+        "chunk_detail": [
+          {
+            "chunk": 0,
+            "cases": 1,
+            "timeout_s": 0.6,
+            "status": "Accepted",
+            "runtime_ms": 80.0,
+            "memory_mb": 11.48046875,
+            "wall_ms": 460.21489999839105,
+            "failed_case": null
+          },
+          {
+            "chunk": 1,
+            "cases": 1,
+            "timeout_s": 0.52,
+            "status": "Accepted",
+            "runtime_ms": 40.0,
+            "memory_mb": 11.59375,
+            "wall_ms": 411.5690999897197,
+            "failed_case": null
+          }
+        ],
+        "chunk_state_reset": true
+      }
+    }
+  },
+  {
+    "name": "cumulative_timeout",
+    "result": {
+      "submit_id": 0,
+      "state": "SUCCESS",
+      "ac_status": "Time Limit Exceeded",
+      "total_testcases": 2,
+      "total_correct": 1,
+      "runtime": "",
+      "runtime_percentile": 0.0,
+      "memory": "",
+      "memory_percentile": 0.0,
+      "_meta": {
+        "qid": 2140,
+        "lang": "python3",
+        "task": "gen",
+        "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\tmps8nh96fu\\2140_Python3_1.txt",
+        "error": "run stderr:\n",
+        "asan_required": false,
+        "asan_status": "not_applicable",
+        "dropped_unrepresentable": 0,
+        "timing": {
+          "runtime_ms": null,
+          "memory_mb": null,
+          "wall_ms": 1321.391000004951,
+          "source": "unavailable",
+          "scope": "sum of chunk execution including driver/checker; excludes compilation and ASan",
+          "budget_s": 0.6
+        },
+        "chunks": 2,
+        "chunk_detail": [
+          {
+            "chunk": 0,
+            "cases": 1,
+            "timeout_s": 0.6,
+            "status": "Accepted",
+            "runtime_ms": 400.0,
+            "memory_mb": 11.43359375,
+            "wall_ms": 766.0899000038626,
+            "failed_case": null
+          },
+          {
+            "chunk": 1,
+            "cases": 1,
+            "timeout_s": 0.19999999999999996,
+            "status": "Time Limit Exceeded",
+            "runtime_ms": null,
+            "memory_mb": null,
+            "wall_ms": 555.3011000010883,
+            "failed_case": null
+          }
+        ],
+        "chunk_state_reset": true
+      }
+    }
+  }
+]

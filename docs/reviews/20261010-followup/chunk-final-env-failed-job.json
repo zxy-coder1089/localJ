@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\Users\\33740\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-u",
+    "-m",
+    "local.tests.test_chunked_judging"
+  ],
+  "pid": 26696,
+  "started_at": "2026-10-10T11:03:56.558451",
+  "status": "failed",
+  "exit_code": 1,
+  "finished_at": "2026-10-10T11:03:57.014227"
+}

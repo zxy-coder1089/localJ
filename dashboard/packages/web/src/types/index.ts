@@ -148,6 +148,7 @@ export interface MetricsBlock {
 }
 
 export interface StatsOverview {
+    coverage?: { planned: number; current: number; stale: number; unverifiable: number; missing: number }
     problems: number
     ft_test_problems: number
     slots: number
@@ -243,6 +244,10 @@ export interface Paginated<T> {
 }
 
 export interface ProblemDetail {
+    total: number
+    page: number
+    page_size: number
+    metrics: MetricsBlock
     problem: Problem
     fixes: CorpusFix[]
     slots: Pick<Slot, 'model' | 'lang' | 'task' | 'cand' | 'leetcode' | 'local' | 'klass'>[]

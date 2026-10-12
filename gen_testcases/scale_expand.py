@@ -577,22 +577,12 @@ def main() -> None:
                 continue
             p = TESTCASES_DIR / str(qid) / "cases.json"
             old = load_json(p) if p.exists() else []
-            # 备份只在不存在时创建，且**带上时间戳**避免覆盖更早的回滚点
-            if p.exists():
-                bak = p.with_suffix(".json.bak_pre_scale")
-                if bak.exists():
-                    i = 1
-                    while (alt := p.with_suffix(f".json.bak_pre_scale.{i}")).exists():
-                        i += 1
-                    bak = alt
-                shutil.copy2(p, bak)
-                print(f"  备份 -> {bak.name}")
-            # 原子写
-            tmp = p.with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(old + accepted, ensure_ascii=False, indent=1),
-                           encoding="utf-8")
-            tmp.replace(p)
-            print(f"  已追加 {len(accepted)} 条 -> {p}（原 {len(old)} 条）")
+            from local.gen_testcases.corpus_io import publish_checked_cases
+            old_bytes = p.read_bytes() if p.exists() else None
+            old = json.loads(old_bytes) if old_bytes is not None else []
+            publish_checked_cases(p, old + accepted, old_bytes, "scale_expand",
+                                  allow_unparsed=args.allow_unparsed)
+            print(f"  已验证并追加 {len(accepted)} 条 -> {p}（原 {len(old)} 条）")
 
 
 if __name__ == "__main__":

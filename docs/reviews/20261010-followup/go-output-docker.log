@@ -1,0 +1,22 @@
+test_early_exit_and_wrong_return_rejected (local.tests.test_output_cpp_docker.GoOutputTest.test_early_exit_and_wrong_return_rejected) ... ok
+test_import_aliases (local.tests.test_output_cpp_docker.GoOutputTest.test_import_aliases) ... FAIL
+test_reference_return_shapes_and_all_design_classes (local.tests.test_output_cpp_docker.GoOutputTest.test_reference_return_shapes_and_all_design_classes) ... ok
+
+======================================================================
+FAIL: test_import_aliases (local.tests.test_output_cpp_docker.GoOutputTest.test_import_aliases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\MCIBench-main\local\tests\test_output_cpp_docker.py", line 83, in test_import_aliases
+    self.assertEqual(self.execute(2140, code, cases).status, 'Accepted')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MCIBench-main\local\tests\test_output_cpp_docker.py", line 29, in execute
+    self.assertNotEqual(result.status, 'Compile Error', result.log)
+AssertionError: 'Compile Error' == 'Compile Error' : compile failed:
+# command-line-arguments
+./driver.go:14:10: undefined: mostPoints
+__LJ_COMPILE_FAIL__
+
+----------------------------------------------------------------------
+Ran 3 tests in 130.582s
+
+FAILED (failures=1)

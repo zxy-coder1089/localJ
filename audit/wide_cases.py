@@ -1,22 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Build the WIDE case set per problem: every available seed case, not just 30.
+"""Build exploratory WIDE proposals with versioned, independent verification.
 
-The production corpus truncates to `max_cases=30` (common.DEFAULT_MAX_CASES),
-which discards 68% of the available seed cases. The audit needs the discarded
-ones to answer "would more cases have caught this submission?".
-
-Expected outputs are derived the same way the production pipeline derives them
--- from the Python reference solution -- and then corroborated by a few more
-languages. A case survives only if every language that manages to run agrees.
-Languages whose reference cannot compile at all (e.g. q47 C++ is a code
-fragment) are detected and ignored rather than poisoning every case.
-
-Results are cached per problem under local/results/wide_cases/<qid>.json,
-because the wide set depends only on the problem, not on the submission.
+Python proposes outputs; both C++ and Java must confirm every retained candidate.
+Disagreement and unavailable references remain inconclusive, never discarded votes.
+Cached cases bind source, seeds, templates, references, configuration and image.
+These exploratory checks do not replace the official eight-language publication gate.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -26,13 +19,41 @@ from local.gen_testcases.design_cases import DESIGN_QIDS, design_seed_cases
 from local.gen_testcases.differential import python_outputs
 from local.harness.render import (extract_plain_entry, render_design_driver,
                                   render_plain_driver)
+from local.harness.output_drivers import render_output_driver
+from local.harness.output_protocol import OutputVerifier
 from local.harness.runner import run_submission
 from local.harness.typespec import (DesignSig, PlainSig, drop_unrepresentable,
                                     parse_python_snippet)
 
 WIDE_CACHE = Path(__file__).resolve().parents[1] / "results" / "wide_cases"
 DEFAULT_CAP = 200          # effectively "all"; guards against pathological seeds
-BROKEN_REF_RATIO = 0.5     # a language failing this share of cases is "broken"
+VERIFY_LANGS = ("cpp", "java")
+
+
+class WideInconclusive(RuntimeError):
+    pass
+
+
+def cache_identity(qid, backend):
+    from local.common import LOCAL_DIR, LANGS
+    from local.harness.identity import image_digest
+    if backend != "docker":
+        raise WideInconclusive("WIDE evidence requires the pinned Docker environment")
+    payload = {"schema": 2, "qid": qid, "backend": backend, "cap": DEFAULT_CAP,
+               "verify_langs": VERIFY_LANGS, "image": image_digest(),
+               "sources": {}, "seeds": {}, "references": {}, "snippets": {}}
+    for folder in ("audit", "gen_testcases", "harness"):
+        for path in sorted((LOCAL_DIR / folder).glob("*.py")):
+            payload["sources"][str(path.relative_to(LOCAL_DIR))] = hashlib.sha256(path.read_bytes()).hexdigest()
+    payload["sources"]["common.py"] = hashlib.sha256((LOCAL_DIR / "common.py").read_bytes()).hexdigest()
+    for prefix in ("lcd", "llm", "examples"):
+        path = SEED_DIR / f"{prefix}_{qid}.json"
+        payload["seeds"][prefix] = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+    for lang in LANGS:
+        payload["references"][lang] = hashlib.sha256(load_reference(qid, lang).encode()).hexdigest()
+        payload["snippets"][lang] = hashlib.sha256(load_snippet(qid, lang).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
 
 
 def all_candidates(qid: int, cap: int = DEFAULT_CAP) -> tuple[list[dict], int]:
@@ -60,42 +81,42 @@ def all_candidates(qid: int, cap: int = DEFAULT_CAP) -> tuple[list[dict], int]:
 
 
 def _run_lang(qid: int, lang: str, cases: list[dict], expected: list,
-              backend: str) -> list[bool]:
+              backend: str) -> list[str]:
     """Which cases this language's reference passes (expected = Python output)."""
     sig = parse_python_snippet(load_snippet(qid, "python3"))
     user = load_reference(qid, lang)
     sub = [dict(c, expected=expected[i]) for i, c in enumerate(cases)]
     try:
         if qid in DESIGN_QIDS:
-            drv = render_design_driver(lang, qid, user, sub)
+            drv = render_output_driver(lang, sig, {}, sub, user)
         else:
             assert isinstance(sig, PlainSig)
             entry = extract_plain_entry(lang, load_snippet(qid, lang))
-            drv = render_plain_driver(lang, sig, entry, sub, user, qid)
+            drv = render_output_driver(lang, sig, entry, sub, user)
     except Exception:  # noqa: BLE001
-        return [False] * len(cases)
+        return ["Render Error"] * len(cases)
     res = run_submission(lang, drv, limit=len(sub), backend=backend,
-                         run_timeout_s=30)
+                         run_timeout_s=30, output_verifier=OutputVerifier(qid, sub, signature=sig))
     if res.status == "Accepted":
-        return [True] * len(cases)
+        return ["Accepted"] * len(cases)
     if res.status == "Compile Error":
-        return [False] * len(cases)
+        return ["Compile Error"] * len(cases)
     # attribute per case: a plain verdict only tells us where it stopped
-    out: list[bool] = []
+    out: list[str] = []
     for i in range(len(cases)):
         one = [dict(cases[i], expected=expected[i])]
         try:
             if qid in DESIGN_QIDS:
-                drv1 = render_design_driver(lang, qid, user, one)
+                drv1 = render_output_driver(lang, sig, {}, one, user)
             else:
                 sig2 = parse_python_snippet(load_snippet(qid, "python3"))
                 entry2 = extract_plain_entry(lang, load_snippet(qid, lang))
-                drv1 = render_plain_driver(lang, sig2, entry2, one, user, qid)
+                drv1 = render_output_driver(lang, sig2, entry2, one, user)
             r1 = run_submission(lang, drv1, limit=1, backend=backend,
-                                run_timeout_s=30)
-            out.append(r1.status == "Accepted")
+                                run_timeout_s=30, output_verifier=OutputVerifier(qid, one, signature=sig))
+            out.append(r1.status)
         except Exception:  # noqa: BLE001
-            out.append(False)
+            out.append("Execution Error")
     return out
 
 
@@ -117,24 +138,23 @@ def build_wide_cases(qid: int, backend: str = "docker",
     expected = [c["expected"] for c in cases]
 
     voters = ["python3"]
+    diagnostics = {}
+    passed = [True] * len(cases)
     for lang in verify_langs:
         if not cases:
             break
-        ok = _run_lang(qid, lang, cases, expected, backend)
-        if not any(ok):
-            if verbose:
-                print(f"    q{qid} {lang}: reference never passes -> ignored")
-            continue
-        if sum(ok) / len(ok) < (1 - BROKEN_REF_RATIO):
-            if verbose:
-                print(f"    q{qid} {lang}: passes only {sum(ok)}/{len(ok)} "
-                      f"-> treated as broken, ignored")
-            continue
-        voters.append(lang)
-        cases = [c for c, k in zip(cases, ok) if k]
-        expected = [c["expected"] for c in cases]
-        if verbose:
-            print(f"    q{qid} {lang}: kept {len(cases)} cases")
+        try:
+            statuses = _run_lang(qid, lang, cases, expected, backend)
+        except Exception as exc:
+            statuses = ["Infrastructure Error: " + type(exc).__name__] * len(cases)
+        diagnostics[lang] = statuses
+        if len(statuses) != len(cases):
+            raise WideInconclusive("reference coverage mismatch")
+        # A disagreeing or unavailable reference is never silently removed.
+        passed = [old and status == "Accepted" for old, status in zip(passed, statuses)]
+        if all(status == "Accepted" for status in statuses):
+            voters.append(lang)
+    confirmed = len(set(verify_langs) - {"python3"}) >= 2 and bool(cases) and all(passed) and dropped_py == 0
 
     return {
         "qid": qid,
@@ -142,6 +162,8 @@ def build_wide_cases(qid: int, backend: str = "docker",
         "n_candidates": len(cand) + len(dropped_oom),
         "dropped": {"unrepresentable": len(dropped_oom), "python_failed": dropped_py},
         "voters": voters,
+        "status": "confirmed_exploratory" if confirmed else "inconclusive",
+        "diagnostics": diagnostics,
     }
 
 
@@ -150,10 +172,17 @@ def get_wide_cases(qid: int, backend: str = "docker", rebuild: bool = False,
     """Cached wide case set for a problem."""
     WIDE_CACHE.mkdir(parents=True, exist_ok=True)
     p = WIDE_CACHE / f"{qid}.json"
-    if p.exists() and not rebuild:
-        return load_json(p)["cases"]
-    rec = build_wide_cases(qid, backend=backend, verbose=verbose)
-    save_json(p, rec, indent=1)
+    identity = cache_identity(qid, backend)
+    rec = load_json(p) if p.exists() and not rebuild else None
+    if not isinstance(rec, dict) or rec.get("identity") != identity:
+        rec = build_wide_cases(qid, backend=backend, verify_langs=VERIFY_LANGS, verbose=verbose)
+        if cache_identity(qid, backend) != identity:
+            raise WideInconclusive("WIDE inputs changed during verification")
+        rec["identity"] = identity
+        save_json(p, rec, indent=1)
+    if rec.get("status") != "confirmed_exploratory":
+        raise WideInconclusive(f"q{qid}: independent references did not confirm the WIDE proposal")
+
     if verbose:
         print(f"  q{qid}: wide={len(rec['cases'])} candidates={rec['n_candidates']} "
               f"voters={rec['voters']} dropped={rec['dropped']}")

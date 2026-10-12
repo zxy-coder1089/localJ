@@ -101,9 +101,9 @@ def audit_one(p: pairing.Pair, task: str, backend: str, timeout: int,
     need_wide = (wide_on_gap and rec["klass"] == "false_ac"
                  and not rec.get("wide"))
     if need_wide:
-        cases = get_wide_cases(p.slot.qid, backend=backend)
-        rec["wide_ncases"] = len(cases)
         try:
+            cases = get_wide_cases(p.slot.qid, backend=backend)
+            rec["wide_ncases"] = len(cases)
             w = judge_one(p.code_path, task, 0, backend, timeout,
                           cases_override=cases)
             rec["wide"] = w["ac_status"]
@@ -113,6 +113,8 @@ def audit_one(p: pairing.Pair, task: str, backend: str, timeout: int,
             rec["wide"] = f"error:{type(e).__name__}"
         rec["gap_kind"] = ("gap_closed_by_wide"
                            if rec["wide"] != ACCEPTED else "confirmed_gap")
+        if rec['wide'].startswith('error:') or rec['wide'] in ('INCOMPLETE', 'Pending'):
+            rec['gap_kind'] = 'inconclusive'
         cache_append(rec)
     return rec
 

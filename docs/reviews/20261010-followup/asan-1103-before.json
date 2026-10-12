@@ -1,0 +1,37 @@
+{
+  "submit_id": 0,
+  "state": "INCOMPLETE",
+  "ac_status": "Accepted",
+  "total_testcases": 30,
+  "total_correct": 30,
+  "runtime": "4 ms",
+  "runtime_percentile": 0.0,
+  "memory": "10.1 MB",
+  "memory_percentile": 0.0,
+  "_meta": {
+    "qid": 1103,
+    "lang": "c",
+    "task": "gen",
+    "code": "local\\results\\all_models\\qwen3-14b\\codes\\1103_C_1.txt",
+    "error": "",
+    "asan_required": true,
+    "asan_status": "incomplete",
+    "output_protocol": 1,
+    "dropped_unrepresentable": 0,
+    "execution_supervisor": 2,
+    "timing": {
+      "runtime_ms": 3.971233999999768,
+      "memory_mb": 10.07421875,
+      "wall_ms": 998.8667000143323,
+      "source": "isolated_supervisor",
+      "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+    },
+    "asan_attempts": [
+      {
+        "status": "Wrong Answer",
+        "supervisor_protocol": 2
+      }
+    ],
+    "asan_error": "ASan check did not complete: Wrong Answer: host output comparison failed\n"
+  }
+}

@@ -1,0 +1,55 @@
+docker: True 29.6.1
+
+[1/11] gpt-4o: 代码 800 个，本次待判 800 个（已完成 0；计入口径：judge 指纹 + 语料条数 + 超时/上限）
+    25/800  已用 1.0 min  预计还需 30.7 min
+    50/800  已用 1.8 min  预计还需 27.4 min
+    75/800  已用 2.8 min  预计还需 27.1 min
+    100/800  已用 3.7 min  预计还需 25.6 min
+    125/800  已用 4.5 min  预计还需 24.3 min
+    150/800  已用 5.4 min  预计还需 23.3 min
+    175/800  已用 6.3 min  预计还需 22.4 min
+    200/800  已用 7.3 min  预计还需 21.8 min
+    225/800  已用 8.1 min  预计还需 20.7 min
+    250/800  已用 9.2 min  预计还需 20.3 min
+    275/800  已用 10.2 min  预计还需 19.4 min
+    300/800  已用 11.1 min  预计还需 18.5 min
+    325/800  已用 11.9 min  预计还需 17.4 min
+    350/800  已用 12.8 min  预计还需 16.4 min
+    375/800  已用 13.6 min  预计还需 15.4 min
+    400/800  已用 14.6 min  预计还需 14.6 min
+    425/800  已用 15.6 min  预计还需 13.7 min
+    450/800  已用 16.6 min  预计还需 12.9 min
+    475/800  已用 17.8 min  预计还需 12.2 min
+    500/800  已用 18.9 min  预计还需 11.3 min
+    525/800  已用 19.8 min  预计还需 10.3 min
+    550/800  已用 20.6 min  预计还需 9.4 min
+    575/800  已用 21.7 min  预计还需 8.5 min
+    600/800  已用 22.6 min  预计还需 7.5 min
+    625/800  已用 23.8 min  预计还需 6.7 min
+    650/800  已用 24.8 min  预计还需 5.7 min
+    675/800  已用 25.8 min  预计还需 4.8 min
+    700/800  已用 27.0 min  预计还需 3.9 min
+    725/800  已用 27.8 min  预计还需 2.9 min
+    750/800  已用 28.8 min  预计还需 1.9 min
+    775/800  已用 29.9 min  预计还需 1.0 min
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\MCIBench-main\local\dashboard\scripts\judge_all_models.py", line 403, in <module>
+    main()
+  File "D:\MCIBench-main\local\dashboard\scripts\judge_all_models.py", line 359, in main
+    fu.result()
+  File "C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MCIBench-main\local\dashboard\scripts\judge_all_models.py", line 351, in work
+    out, retries = judge_slot(f, rp, args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MCIBench-main\local\dashboard\scripts\judge_all_models.py", line 227, in judge_slot
+    raise IdentityUnavailable(f"Judging incomplete: {out.get('state')}: {out.get('_meta')}")
+local.harness.identity.IdentityUnavailable: Judging incomplete: INCOMPLETE: {'qid': 2597, 'lang': 'cpp', 'task': 'gen', 'code': 'D:\\MCIBench-main\\local\\results\\all_models\\gpt-4o\\codes\\2597_C++_1.txt', 'error': '', 'asan_required': True, 'asan_status': 'timeout', 'output_protocol': 1, 'dropped_unrepresentable': 0, 'execution_supervisor': 2, 'timing': {'runtime_ms': 692.6572040001702, 'memory_mb': 10.19140625, 'wall_ms': 2339.7867000021506, 'source': 'isolated_supervisor', 'scope': 'submission and output-driver execution; excludes compilation, host checking and ASan'}, 'asan_attempts': [{'status': 'Time Limit Exceeded', 'supervisor_protocol': 2}], 'asan_error': 'ASan check did not complete: Time Limit Exceeded: '}

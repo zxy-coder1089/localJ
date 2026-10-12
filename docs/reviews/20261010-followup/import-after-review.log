@@ -1,0 +1,15 @@
+FT_test 题数 = 100
+开发/留出划分：dev 46 题，holdout 54 题
+读取题库元数据（只读主库）…
+  2944 题
+读取主库 LeetCode 判定（骨架，覆盖全部模型）…
+  10328 槽位，13 个模型
+读取本地判题结果…
+  9616 条
+读取对拍缓存…
+  17571 槽位
+  已排除 3 个模型的 2382 个槽位：deepseek-v3.2, qwen3-4b-g-sft, qwen3-32b
+
+写入 D:\MCIBench-main\local\dashboard\packages\server\data\local.db  (7.45 MB)
+  problems=2944  models=10  slots=21136  local_results=9616  corpus_fixes=21
+  分类分布: {'agrees': 18269, 'no_corpus': 1891, 'same_neg': 514, 'false_ac': 323, 'false_wa': 119, 'no_lc': 20}

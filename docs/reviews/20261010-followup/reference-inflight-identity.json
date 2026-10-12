@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-10-11T00:30:23.532006",
+  "rows": 254,
+  "current_fingerprint": "397d7fb951ec3425acf93677af55c02b5cbe4ca13e9a9a5fe30944fd19438d5a",
+  "recorded_fingerprints": [
+    "397d7fb951ec3425acf93677af55c02b5cbe4ca13e9a9a5fe30944fd19438d5a"
+  ],
+  "all_identities_match": true,
+  "invalid_timings": [],
+  "duplicate_pairs": 0,
+  "supervisors": [
+    2
+  ]
+}

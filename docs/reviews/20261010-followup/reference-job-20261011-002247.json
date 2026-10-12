@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\33740\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-u",
+    "-m",
+    "local.gen_testcases.validate",
+    "check",
+    "--max_workers",
+    "2"
+  ],
+  "wrapper_pid": 9380,
+  "started": "2026-10-11T00:22:47.897809",
+  "status": "failed",
+  "log": "D:\\MCIBench-main\\local\\docs\\reviews\\20261010-followup\\reference-job-20261011-002247.log",
+  "pid": 37700,
+  "exit_code": 1,
+  "finished": "2026-10-11T00:47:05.490188"
+}

@@ -52,7 +52,7 @@ def atomic_save(path: Path, data, indent: int = 1) -> None:
     """原子写：临时文件 + `os.replace`，中断不会留下半截语料。"""
     tmp = Path(str(path) + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=indent),
-                   encoding="utf-8")
+                   encoding="utf-8", newline="\n")
     tmp.replace(path)
 
 
@@ -74,3 +74,139 @@ def sync_meta(cases_path: Path, n_cases: int) -> bool:
         return True
     except Exception:  # noqa: BLE001
         return False
+
+
+def publish_cases(path: Path, cases: list, meta: dict, expected_old: bytes | None) -> None:
+    """Single-question and batch publication share the same exclusive root lock."""
+    publish_batch(path.parent.parent, [(path, cases, meta, expected_old)])
+
+
+def prepare_checked_metadata(path: Path, cases: list, expected_old: bytes | None,
+                             reason: str, *, allow_unparsed: bool = False,
+                             reference_evidence: dict | None = None) -> dict:
+    """Run the same admission checks for expansion, cleanup and rebuild writers."""
+    import hashlib
+    from datetime import datetime
+    from local.gen_testcases.constraints import check, unparsed
+    from local.gen_testcases.validate import validate_expected
+    from local.gen_testcases.apply_found import verify_candidate
+
+    qid = int(path.parent.name)
+    unknown = unparsed(qid)
+    if unknown and not allow_unparsed:
+        raise ValueError(f"q{qid}: unparsed constraints block publication")
+    if not cases:
+        raise ValueError(f"q{qid}: empty corpus cannot be published")
+    for i, case in enumerate(cases):
+        violations = check(qid, case)
+        if violations:
+            raise ValueError(f"q{qid} case {i}: {violations}")
+    before = path.read_bytes() if path.exists() else None
+    if before != expected_old:
+        raise ValueError(f"Corpus changed since planning: {path}")
+    evidence = reference_evidence or validate_expected(qid, cases, "docker")
+    baseline = json.loads(expected_old) if expected_old is not None else []
+    verification = verify_candidate(qid, cases, "docker", baseline_corpus=baseline)
+    if (verification.get("skipped") or verification.get("planned", 0) <= 0
+            or verification.get("executed") != verification.get("planned")
+            or any(verification.get(key, 0) for key in ("missing", "judge_error", "broken", "regressed"))):
+        raise ValueError(f"q{qid}: model admission failed: {verification}")
+    mp = path.with_name("meta.json")
+    meta = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+    if not isinstance(meta, dict):
+        raise ValueError(f"Invalid metadata: {mp}")
+    meta["n_cases"] = len(cases)
+    meta["expected_validation"] = evidence
+    meta.setdefault("publications", []).append({
+        "recorded_at": datetime.now().isoformat(timespec="seconds"),
+        "status": "unverified" if unknown else "verified",
+        "reasons": ["unparsed constraints explicitly allowed"] if unknown else [],
+        "operation": reason,
+        "old_sha256": hashlib.sha256(expected_old).hexdigest() if expected_old is not None else None,
+        "new_sha256": hashlib.sha256(json.dumps(cases, ensure_ascii=False, indent=1).encode("utf-8")).hexdigest(),
+        "verification": verification,
+    })
+    return meta
+
+
+def publish_checked_cases(path: Path, cases: list, expected_old: bytes | None,
+                          reason: str, *, allow_unparsed: bool = False) -> None:
+    meta = prepare_checked_metadata(path, cases, expected_old, reason,
+                                    allow_unparsed=allow_unparsed)
+    publish_cases(path, cases, meta, expected_old)
+
+
+def publish_batch(root: Path, updates: list[tuple[Path, list, dict, bytes | None]]) -> None:
+    """Publish under one exclusive writer/admission lock, retaining crash evidence.
+
+    A rollback never overwrites bytes other than this transaction's output.
+    Unsupported writers that ignore the lock cause a recovery-required failure.
+    """
+    import uuid
+    root = root.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    lock = root / ".publishing"
+    transaction = uuid.uuid4().hex
+    recovery = root / ".publication_history" / transaction
+    # Acquire before reading preimages. A second publisher must fail without writes.
+    with lock.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps({"transaction": transaction, "recovery": str(recovery),
+                                 "state": "publishing"}, ensure_ascii=False))
+    before = {}
+    after = {}
+    attempted = []
+    release_lock = False
+    try:
+        normalized = []
+        for path, cases, meta, expected in updates:
+            path = path.resolve()
+            if path.parent.parent != root or path.name != "cases.json":
+                raise ValueError(f"Not a corpus path under {root}: {path}")
+            if path in before:
+                raise ValueError(f"Duplicate publication target: {path}")
+            if (path.parent / ".publishing").exists():
+                raise ValueError(f"Unfinished question publication: {path.parent}")
+            old = path.read_bytes() if path.exists() else None
+            if old != expected:
+                raise ValueError(f"Corpus changed since validation: {path}")
+            mp = path.with_name("meta.json")
+            before[path] = old
+            before[mp] = mp.read_bytes() if mp.exists() else None
+            normalized.extend(((path, cases), (mp, meta)))
+        recovery.mkdir(parents=True)
+        manifest = []
+        for target, original in before.items():
+            relative = target.relative_to(root)
+            manifest.append({"path": relative.as_posix(), "existed": original is not None})
+            if original is not None:
+                dest = recovery / relative
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(original)
+                unique_backup(target, ".bak_publication")
+        atomic_save(recovery / "manifest.json", manifest)
+        for target, data in normalized:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            after[target] = json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8")
+            attempted.append(target)
+            atomic_save(target, data)
+        release_lock = True
+    except Exception:
+        # Keep the lock if rollback itself fails or detects a foreign write.
+        for target in reversed(attempted):
+            current = target.read_bytes() if target.exists() else None
+            original = before[target]
+            if current == original:
+                continue
+            if current != after[target]:
+                raise RuntimeError(f"Foreign write detected; manual recovery required: {target}")
+            if original is None:
+                target.unlink(missing_ok=True)
+            else:
+                temp = Path(str(target) + ".rollback")
+                temp.write_bytes(original)
+                temp.replace(target)
+        release_lock = True
+        raise
+    finally:
+        if release_lock:
+            lock.unlink()

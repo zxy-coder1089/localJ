@@ -1,0 +1,12 @@
+test_child_cannot_write_supervisor_transport_or_source (local.tests.test_supervisor_docker.SupervisorTest.test_child_cannot_write_supervisor_transport_or_source) ... ok
+test_forged_stderr_does_not_change_measured_time_or_memory (local.tests.test_supervisor_docker.SupervisorTest.test_forged_stderr_does_not_change_measured_time_or_memory) ... ok
+test_timeout_is_supervisor_decision (local.tests.test_supervisor_docker.SupervisorTest.test_timeout_is_supervisor_decision) ... ok
+test_wrong_output_stops_before_next_case_sleep (local.tests.test_supervisor_docker.SupervisorTest.test_wrong_output_stops_before_next_case_sleep) ... ok
+test_all_language_references (local.tests.test_judge_output_docker.JudgeOutputTest.test_all_language_references) ... ok
+test_chunked_reference_and_asan (local.tests.test_judge_output_docker.JudgeOutputTest.test_chunked_reference_and_asan) ... ok
+test_exit42_submissions_all_languages (local.tests.test_judge_output_docker.JudgeOutputTest.test_exit42_submissions_all_languages) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 56.876s
+
+OK

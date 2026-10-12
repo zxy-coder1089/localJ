@@ -38,10 +38,10 @@ onMounted(async () => {
 
     <el-card shadow="never" style="margin-bottom: 14px;">
       <div style="font-size:13px;line-height:1.9">
-        <b>本次工作对本地语料的修复清单。</b>
+        <b>历史语料修复记录，不代表当前版本已完成验收。</b>
         「本地过 / LC 不过」说明本地用例太弱（覆盖不足），需要<strong>补</strong>用例；
         「本地不过 / LC 过」说明本地判得太严或判题器有缺陷，需要<strong>改</strong>语料或比较语义。
-        括号里是修复后该题 <code>false_ac</code> 槽位被正确判错的实测比例。
+        记录中的数字来自当时的实验；当前有效覆盖和一致性指标请以总览中的当前版本结果为准。
       </div>
     </el-card>
 
@@ -59,7 +59,7 @@ onMounted(async () => {
           </template>
         </el-table-column>
         <el-table-column prop="corpus_cases" label="现有语料" width="90" align="right" />
-        <el-table-column prop="note" label="修复内容与实测效果" />
+        <el-table-column prop="note" label="历史修复内容与当时记录" />
       </el-table>
     </el-card>
   </div>

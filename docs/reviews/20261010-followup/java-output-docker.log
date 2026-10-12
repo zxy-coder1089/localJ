@@ -1,0 +1,8 @@
+test_early_exit_and_wrong_return_rejected (local.tests.test_output_cpp_docker.JavaOutputTest.test_early_exit_and_wrong_return_rejected) ... ok
+test_large_encoded_inputs (local.tests.test_output_cpp_docker.JavaOutputTest.test_large_encoded_inputs) ... ok
+test_reference_return_shapes_and_all_design_classes (local.tests.test_output_cpp_docker.JavaOutputTest.test_reference_return_shapes_and_all_design_classes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 20.692s
+
+OK

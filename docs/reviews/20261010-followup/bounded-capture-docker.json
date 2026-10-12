@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "flood",
+    "code": -1000,
+    "stdout_bytes": 4096,
+    "output_limited": true,
+    "timed_out": false,
+    "container": "mcibench-1d137c8208f049aa9861bf374702c79a",
+    "removed": true
+  },
+  {
+    "kind": "timeout",
+    "code": 124,
+    "stdout_bytes": 8,
+    "output_limited": false,
+    "timed_out": true,
+    "container": "mcibench-be2d6cd7976a434b911f66c78e7c8c35",
+    "removed": true
+  }
+]

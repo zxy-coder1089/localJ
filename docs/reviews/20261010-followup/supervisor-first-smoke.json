@@ -1,0 +1,17 @@
+{
+  "status": "Accepted",
+  "exit_code": 0,
+  "stdout": "MCIBENCH_OUTPUT_V1 {\"case\": 0, \"op\": 0, \"value\": 10}\n",
+  "stderr": "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n",
+  "runtime_ms": 280.2949840000011,
+  "memory_mb": 11.2734375,
+  "runtime_available": true,
+  "memory_available": true,
+  "wall_ms": 810.2426999830641,
+  "failed_case": null,
+  "total_correct": 1,
+  "output_protocol": 1,
+  "timing_source": "isolated_supervisor",
+  "supervisor_protocol": 1,
+  "log": "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n"
+}

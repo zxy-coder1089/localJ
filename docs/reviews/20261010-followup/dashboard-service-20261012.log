@@ -1,0 +1,49 @@
+2026/10/12 12:58:25 [信息] 配置加载成功（端口: 8090，模式: debug）
+2026/10/12 12:58:25 [信息] SQLite 数据库初始化成功
+2026/10/12 12:58:25 [信息] 数据库初始化成功
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/version           --> github.com/m1inato/mcibench-board/internal/router.Setup.func1 (4 handlers)
+[GIN-debug] GET    /api/v1/stats/overview    --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetOverview-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/agreement   --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetAgreement-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/model/:model --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetModelStats-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/completion  --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetCompletionStats-fm (4 handlers)
+[GIN-debug] GET    /api/v1/slots             --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListSlots-fm (4 handlers)
+[GIN-debug] GET    /api/v1/problems          --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListProblems-fm (4 handlers)
+[GIN-debug] GET    /api/v1/problems/:qid     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetProblem-fm (4 handlers)
+[GIN-debug] GET    /api/v1/local_results     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListLocalResults-fm (4 handlers)
+[GIN-debug] GET    /api/v1/fixes             --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListFixes-fm (4 handlers)
+[GIN-debug] GET    /api/v1/config/models     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetModels-fm (4 handlers)
+2026/10/12 12:58:25 [信息] 服务启动于 :8090
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8090
+[GIN] 2026/10/12 - 12:58:45 | 200 |            0s |       127.0.0.1 | GET      "/api/v1/version"
+[GIN] 2026/10/12 - 13:02:09 | 304 |     14.5888ms |       127.0.0.1 | GET      "/"
+[GIN] 2026/10/12 - 13:02:09 | 304 |     15.3911ms |       127.0.0.1 | GET      "/assets/index-FBBS6GfD.css"
+[GIN] 2026/10/12 - 13:02:09 | 304 |    458.1275ms |       127.0.0.1 | GET      "/assets/index-h-t7MMQJ.js"
+[GIN] 2026/10/12 - 13:02:10 | 304 |      13.862ms |       127.0.0.1 | GET      "/assets/DashboardView-9m5otPWY.css"
+[GIN] 2026/10/12 - 13:02:10 | 304 |     15.6558ms |       127.0.0.1 | GET      "/assets/index-DinqE6R0.js"
+[GIN] 2026/10/12 - 13:02:10 | 304 |     51.4579ms |       127.0.0.1 | GET      "/assets/index-Cn1S8XE6.js"
+[GIN] 2026/10/12 - 13:02:10 | 304 |    422.2625ms |       127.0.0.1 | GET      "/assets/DashboardView-D1Pp2_Ai.js"
+[GIN] 2026/10/12 - 13:02:11 | 200 |      4.6036ms |       127.0.0.1 | GET      "/api/v1/fixes"
+[GIN] 2026/10/12 - 13:02:11 | 200 |    171.3995ms |       127.0.0.1 | GET      "/api/v1/stats/agreement"
+[GIN] 2026/10/12 - 13:02:11 | 200 |    291.8567ms |       127.0.0.1 | GET      "/api/v1/stats/overview"
+[GIN] 2026/10/12 - 13:06:53 | 404 |            0s |       127.0.0.1 | GET      "/api/v1/local/overview"
+[GIN] 2026/10/12 - 13:07:47 | 304 |       466.8µs |       127.0.0.1 | GET      "/"
+[GIN] 2026/10/12 - 13:07:47 | 200 |      9.8031ms |       127.0.0.1 | GET      "/api/v1/fixes"
+[GIN] 2026/10/12 - 13:07:47 | 200 |    218.9115ms |       127.0.0.1 | GET      "/api/v1/stats/agreement"
+[GIN] 2026/10/12 - 13:07:48 | 200 |    648.2448ms |       127.0.0.1 | GET      "/api/v1/stats/overview"
+[GIN] 2026/10/12 - 13:09:59 | 200 |    179.9781ms |       127.0.0.1 | GET      "/api/v1/stats/overview"
+[GIN] 2026/10/12 - 13:10:53 | 200 |    277.1566ms |       127.0.0.1 | GET      "/assets/DetailView-jxZjR0xl.css"
+[GIN] 2026/10/12 - 13:10:53 | 200 |    277.1566ms |       127.0.0.1 | GET      "/assets/DetailView-BYB9OOI8.js"
+[GIN] 2026/10/12 - 13:10:54 | 200 |     54.3399ms |       127.0.0.1 | GET      "/api/v1/problems/624?page=1&page_size=100"
+[GIN] 2026/10/12 - 13:12:42 | 200 |      13.216ms |       127.0.0.1 | GET      "/assets/ModelStatsView-B2UZ84yl.css"
+[GIN] 2026/10/12 - 13:12:42 | 200 |     27.7736ms |       127.0.0.1 | GET      "/assets/ModelStatsView-C9fdhStG.js"
+[GIN] 2026/10/12 - 13:12:43 | 200 |       572.4µs |       127.0.0.1 | GET      "/api/v1/config/models"
+[GIN] 2026/10/12 - 13:12:43 | 200 |    261.8612ms |       127.0.0.1 | GET      "/api/v1/stats/model/claude-3-5-haiku-20241022"
+[GIN] 2026/10/12 - 13:13:26 | 200 |    229.7486ms |       127.0.0.1 | GET      "/api/v1/stats/model/claude-3-5-haiku-20241022"

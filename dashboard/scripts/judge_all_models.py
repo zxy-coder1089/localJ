@@ -53,66 +53,20 @@ _JUDGE_FP_CACHE: str | None = None
 
 
 def _judge_fingerprint() -> str:
-    """判题器源码的指纹（**闭包式**，与 `validate.fingerprint()` 共用实现）。
-
-    **C-107（P2）**：原先这里是手写的 6 文件清单，而 `validate.fingerprint()`
-    用的是另一套（含语料/参考解/模板/镜像）—— 仓库里有两个互不兼容的
-    "判题器指纹"，manifest 却用同一个名字说两件事。
-    **A-101（P1）**：手写清单还不等于判题依赖闭包（漏了 `local/common.py`
-    与 `local/gen_testcases/differential.py`）。
-    现在两边都调 `local.harness.identity.judge_source_closure()`。
-    """
-    global _JUDGE_FP_CACHE
-    if _JUDGE_FP_CACHE is None:
-        import hashlib
-        from local.harness.identity import judge_source_closure
-        h = hashlib.sha256()
-        for rel, sha in judge_source_closure():
-            h.update(rel.encode())
-            h.update(sha.encode())
-        _JUDGE_FP_CACHE = h.hexdigest()[:16]
-    return _JUDGE_FP_CACHE
+    import hashlib
+    from local.harness.identity import judge_source_closure
+    return hashlib.sha256(json.dumps(judge_source_closure()).encode()).hexdigest()
 
 
-def _slot_identity(rp, qid: int, args) -> dict | None:
-    """该**槽位**的判题身份（D2 的核心）。
-
-    A-108：语料 hash 必须 **per-qid**（全局 hash 会让 1 题改动使 8768 个结果
-           全部失效，与 `--qids` 增量重判路径直接冲突）。
-    A-111：提交代码 hash 取**主库 gen_codes 的规范化文本**，不是磁盘文件字节
-           （A 实测抽样 72/72 个磁盘文件与库文本仅差 CRLF、0 个逐字节相同）。
-    A-109：配置要含 `ASAN_CONFIRM`；镜像要进身份。
-    A-110：任何一项为 `None` ⇒ 判**过期**（"无法证明" ≠ "当前"）。
-    """
-    from local.harness.identity import judge_identity
-    # 从结果文件名解析 (qid, lang) 与模型名（`results/<model>/results/<qid>/…`）
-    try:
-        model = rp.parents[2].name
-    except Exception:  # noqa: BLE001
-        model = ""
-    lang = ""
-    m = None
-    try:
-        m = re.match(r"(\d+)_([A-Za-z0-9+#]+)_(\d+)\.json$", rp.name)
-        if m:
-            lang = m.group(2)
-    except Exception:  # noqa: BLE001
-        pass
-    sub = None
-    if m:
-        try:
-            from local.harness.identity import submission_sha_from_db
-            sub = submission_sha_from_db(
-                REPO / "MCIBench-test" / "dashboard" / "packages" /
-                "server" / "data" / "mcibench.db",
-                int(m.group(1)), model, lang, int(m.group(3)))
-        except Exception:  # noqa: BLE001
-            sub = None
-    return judge_identity(
-        qid=qid, model=model, lang=lang, submission=sub,
-        config={"max_cases": args.max_cases,
-                "run_timeout_s": args.run_timeout_s},
-        require_image=False)
+def _slot_identity(rp, qid: int, args, code_path=None) -> dict:
+    from local.harness.identity import slot_identity, IdentityUnavailable
+    match = re.fullmatch(r"(\d+)_([A-Za-z0-9+#]+)_(\d+)\.json", rp.name)
+    if not match or int(match[1]) != qid:
+        raise IdentityUnavailable(f"Invalid result path: {rp}")
+    return slot_identity(
+        ORIG_DB, qid=qid, model=rp.parents[2].name, lang=match[2],
+        attempt=int(match[3]), task="gen", code_path=code_path,
+        config={"max_cases": args.max_cases, "run_timeout_s": args.run_timeout_s})
 
 
 def _corpus_cases(qid: int) -> int | None:
@@ -151,7 +105,8 @@ def _result_is_current(rp, qid: int, args) -> bool:
         d = json.loads(rp.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return False
-    if d.get("_judge_version") != _judge_fingerprint():
+    from local.harness.identity import result_errors
+    if result_errors(d):
         return False
     cfg = d.get("_config") or {}
     if cfg.get("max_cases") != args.max_cases:
@@ -202,8 +157,8 @@ MODEL_ORDER = [
 
 
 def open_db() -> sqlite3.Connection:
-    """只读打开主库。用 immutable=1 以免在原目录留下 -wal/-shm 边车文件。"""
-    return sqlite3.connect(f"file:{ORIG_DB}?immutable=1", uri=True)
+    """Read committed WAL data from the live source database."""
+    return sqlite3.connect(ORIG_DB.resolve().as_uri() + "?mode=ro", uri=True)
 
 
 def list_models(attempt: int) -> list[tuple[str, int]]:
@@ -224,30 +179,71 @@ def list_models(attempt: int) -> list[tuple[str, int]]:
     return ordered
 
 
-def extract(model: str, attempt: int) -> int:
-    """把该模型的代码从主库写到 codes/ 目录，返回写的文件数。"""
+def extract(model: str, attempt: int) -> list[Path]:
+    """把该模型的代码从主库写到 codes/ 目录，返回本次选中并写入的文件，避免扫描其他 attempt 的残留。"""
     ft = load_ft_test_qids()
     qs = ",".join(str(q) for q in ft)
     labels = ",".join(f"'{l}'" for l in LANG_LABELS)
     code_dir = OUT_ROOT / model / "codes"
     code_dir.mkdir(parents=True, exist_ok=True)
     conn = open_db()
-    n = 0
+    selected = {}
     try:
         # 必须按 model_name 过滤：漏掉它会把**所有模型**的代码都写进同一个目录。
         cur = conn.execute(
             f"SELECT qid, language, code FROM gen_codes "
             f"WHERE qid IN ({qs}) AND language IN ({labels}) "
-            f"AND attempt_num = ? AND model_name = ?",
+            f"AND attempt_num = ? AND model_name = ? ORDER BY id",
             (attempt, model))
         for qid, label, code in cur:
             if not code:
                 continue
-            (code_dir / f"{qid}_{label}_{attempt}.txt").write_text(code, encoding="utf-8")
-            n += 1
+            selected[(qid, label)] = code
     finally:
         conn.close()
-    return n
+    files = []
+    for (qid, label), code in sorted(selected.items()):
+        path = code_dir / f"{qid}_{label}_{attempt}.txt"
+        from local.harness.identity import normalize_code
+        path.write_text(normalize_code(code), encoding="utf-8", newline="\n")
+        files.append(path)
+    return files
+
+
+def judge_slot(code_path: Path, rp: Path, args) -> tuple[dict, int]:
+    """Production writer: bind inputs before execution and recheck before publish."""
+    from local.harness.identity import identity_mismatch, identity_sha, IdentityUnavailable, result_errors
+    meta = parse_code_filename(code_path.name)
+    if not meta:
+        raise IdentityUnavailable(f"Invalid code filename: {code_path}")
+    expected_path = result_path(rp.parents[1], meta, meta["task"])
+    if expected_path != rp:
+        raise IdentityUnavailable("Code and result slots differ")
+    before = _slot_identity(rp, meta["qid"], args, code_path)
+    retries = 0
+    for i in range(2):
+        out = judge_one(code_path, meta["task"], args.max_cases, "docker", args.run_timeout_s)
+        if result_errors(out, before):
+            raise IdentityUnavailable(f"Judging incomplete: {out.get('state')}: {out.get('_meta')}")
+        if out["ac_status"] != "Compile Error" or i == 1:
+            break
+        retries += 1
+        time.sleep(1.0)
+    after = _slot_identity(rp, meta["qid"], args, code_path)
+    bad = identity_mismatch(before, after)
+    if bad:
+        raise IdentityUnavailable("Inputs changed while judging: " + ", ".join(bad))
+    out["_identity"] = before
+    out["_identity_sha"] = identity_sha(before)
+    out["_judge_version"] = _judge_fingerprint()
+    out["_config"] = {"max_cases": args.max_cases, "run_timeout_s": args.run_timeout_s,
+                      "attempt": meta["cand"], "corpus_cases": _corpus_cases(meta["qid"])}
+    out["_recorded_at"] = datetime.now().isoformat(timespec="seconds")
+    rp.parent.mkdir(parents=True, exist_ok=True)
+    temp = rp.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    temp.replace(rp)
+    return out, retries
 
 
 def main() -> None:
@@ -293,6 +289,11 @@ def main() -> None:
             sys.exit(f"这些模型在主库里没有 FT_test 代码: {bad}")
         models = want
 
+    # Pin execution to the same immutable image ID recorded in identities.
+    from local.harness import runner
+    from local.harness.identity import image_digest
+    runner.DOCKER_IMAGE = image_digest()
+
     ok, info = docker_available()
     print(f"docker: {ok} {info}")
     if not ok:
@@ -305,10 +306,10 @@ def main() -> None:
 
     grand = time.time()
     for mi, model in enumerate(models, 1):
-        n_code = extract(model, args.attempt)
+        files = extract(model, args.attempt)
+        n_code = len(files)
         code_dir = OUT_ROOT / model / "codes"
         out_dir = OUT_ROOT / model / "results"
-        files = sorted(code_dir.glob("*.txt"))
         if args.qids:
             want_q = {int(x) for x in args.qids.split(",") if x.strip().isdigit()}
             files = [f for f in files
@@ -345,68 +346,10 @@ def main() -> None:
         retried = 0
 
         def work(t):
-            """判一个槽位。Compile Error 会被重试一次——
-            实测批量运行里有瞬时 CE（主机内存压力下编译器被 OOM 杀死），
-            抽查 6 个重判后全部变成 Accepted。不重试就会写出假结果。"""
             nonlocal retried
             f, meta, rp = t
-            out = None
-            for attempt in (1, 2):
-                out = judge_one(f, meta["task"], args.max_cases, "docker",
-                                args.run_timeout_s)
-                if out["ac_status"] != "Compile Error" or attempt == 2:
-                    break
-                retried += 1
-                time.sleep(1.0)
-            m = out.pop("_meta", None)
-            rp.parent.mkdir(parents=True, exist_ok=True)
-            # C-008：`_meta` 此前被 **pop 掉后丢弃**（`m = out.pop("_meta")`），
-            # 于是 `error` / `chunks` / `chunk_detail` / `chunk_state_reset` /
-            # `asan` 全部不进结果文件 —— 交接文档 §五.12 声称"结果里标明
-            # chunk_state_reset / 保存各块明细"在 all_models 链路上是**假的**。
-            #
-            # 现在写进结果文件的一个独立键（不污染 LeetCode 的 9 字段 schema）。
-            # 同时记录**判定配置**与**语料/judge 指纹**，这样：
-            #   - C-009：续跑可以按版本失效，而不是只看 `rp.exists()`
-            #   - C-007：能追溯每个槽位是用哪个版本判出来的
-            if m is not None:
-                out["_meta"] = m
-            out["_judge_version"] = _judge_fingerprint()
-            out["_config"] = {"max_cases": args.max_cases,
-                              "run_timeout_s": args.run_timeout_s,
-                              "attempt": args.attempt,
-                              "corpus_cases": _corpus_cases(meta["qid"])}
-            # **D2**：写入**判题身份** —— 结果可复用的唯一依据。
-            # 含：判题器闭包、per-qid 语料内容 hash、模板对（python3+目标语言）、
-            # 镜像 digest、生效配置（含 ASAN_CONFIRM）、提交代码的**规范化库文本** hash。
-            # `_result_is_current` 逐项比对；任何一项 `None` ⇒ 判过期（A-110）。
-            try:
-                from local.harness.identity import (identity_sha,
-                                                    judge_identity,
-                                                    submission_sha_from_db)
-                sub = None
-                try:
-                    sub = submission_sha_from_db(
-                        REPO / "MCIBench-test" / "dashboard" / "packages" /
-                        "server" / "data" / "mcibench.db",
-                        meta["qid"], meta.get("model", ""), meta.get("lang", ""),
-                        getattr(args, "attempt", 1) or 1)
-                except Exception:  # noqa: BLE001
-                    sub = None
-                ident = judge_identity(
-                    qid=meta["qid"], model=meta.get("model", ""),
-                    lang=meta.get("lang", ""), submission=sub,
-                    config={"max_cases": args.max_cases,
-                            "run_timeout_s": args.run_timeout_s},
-                    require_image=False)
-                out["_identity"] = ident
-                out["_identity_sha"] = identity_sha(ident)
-            except Exception as e:  # noqa: BLE001
-                # 写不出身份 ⇒ 这个结果**将来无法复用**（会被判过期）。
-                # 但不能因此丢掉判定结果本身，所以只记录。
-                out["_identity_error"] = f"{type(e).__name__}: {e}"
-            rp.write_text(json.dumps(out, ensure_ascii=False, indent=1),
-                          encoding="utf-8")
+            out, retries = judge_slot(f, rp, args)
+            retried += retries
             return out["ac_status"]
 
         try:
@@ -422,7 +365,7 @@ def main() -> None:
                               f"预计还需 {eta/60:.1f} min", flush=True)
         except InfrastructureError as e:
             print(f"    !! 基础设施故障，已判 {done} 个，可重跑续传: {str(e)[:160]}")
-            return
+            raise SystemExit(2) from e
 
         # C-008：**追加**而不是覆盖。此前每次调用都整体覆盖 judge_meta.json，
         # 于是"232.8 分钟全量重判"那次的运行元信息被后续 8 个槽位的 `--force`
@@ -432,7 +375,7 @@ def main() -> None:
             "model": model, "task": "gen", "attempt": args.attempt,
             "max_cases": args.max_cases, "run_timeout_s": args.run_timeout_s,
             "judged": done, "ce_retried": retried, "langs": args.langs or "all",
-            "forged": bool(args.force),
+            "forced": bool(args.force),
             "qids": args.qids or "all",
             "judge_version": _judge_fingerprint(),
             "corpus_total": _corpus_total(),

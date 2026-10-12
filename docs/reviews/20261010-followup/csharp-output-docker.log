@@ -1,0 +1,7 @@
+test_early_exit_and_wrong_return_rejected (local.tests.test_output_cpp_docker.CsharpOutputTest.test_early_exit_and_wrong_return_rejected) ... ok
+test_reference_return_shapes_and_all_design_classes (local.tests.test_output_cpp_docker.CsharpOutputTest.test_reference_return_shapes_and_all_design_classes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 52.629s
+
+OK

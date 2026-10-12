@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from local.common import TESTCASES_DIR, load_ft_test_qids  # noqa: E402
 from local.gen_testcases.constraints import check, unparsed  # noqa: E402
 from local.gen_testcases.corpus_io import (  # noqa: E402
-    atomic_save, sync_meta, unique_backup)
+    atomic_save, sync_meta, unique_backup, publish_checked_cases)
 
 
 
@@ -45,7 +45,8 @@ def main() -> None:
         p = TESTCASES_DIR / str(q) / "cases.json"
         if not p.exists():
             continue
-        cases = json.loads(p.read_text(encoding="utf-8"))
+        old_bytes = p.read_bytes()
+        cases = json.loads(old_bytes)
         total += len(cases)
         bad = []
         for c in cases:
@@ -102,7 +103,8 @@ def main() -> None:
         # B-012：备份只**增**不覆盖。此前 `if not bak.exists()` 让第二次删除
         # 无法单独回滚（上一次状态的回滚副本还在，但它对应的是更早的语料）。
         bak = unique_backup(p, ".bak_constraints")   # B3-003：统一到 corpus_io
-        cases = json.loads(p.read_text(encoding="utf-8"))
+        old_bytes = p.read_bytes()
+        cases = json.loads(old_bytes)
         keep = []
         for c in cases:
             v = check(q, c)
@@ -118,8 +120,8 @@ def main() -> None:
             else:
                 keep.append(c)
         # B-012：写盘用临时文件 + 原子替换，避免中断留下半截语料
-        atomic_save(p, keep, indent=1)              # B3-003：统一到 corpus_io
-        sync_meta(p, len(keep))                     # B3-003：同步 meta.json
+        publish_checked_cases(p, keep, old_bytes, "scan_corpus",
+                              allow_unparsed=args.allow_unparsed)
         moved += len(cases) - len(keep)
 
     # 变更清单落盘（规范 7.2 的可回滚 + 可解释要求）

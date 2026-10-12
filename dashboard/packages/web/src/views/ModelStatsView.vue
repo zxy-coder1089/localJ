@@ -58,7 +58,7 @@ onMounted(async () => {
         </el-col>
         <el-col :span="8">
           <el-card shadow="never"><div class="kpi">
-            <div class="kpi-n" style="color:#67c23a">{{ pct(stat.agree_rate) }}</div>
+            <div class="kpi-n" style="color:#67c23a">{{ stat.total > 0 ? pct(stat.agree_rate) : '不适用' }}</div>
             <div class="kpi-l">判定一致率</div>
           </div></el-card>
         </el-col>
@@ -81,7 +81,7 @@ onMounted(async () => {
           <el-table-column label="一致率" width="120" align="right">
             <template #default="{ row }">
               <el-tag :type="row.agree_rate >= 0.97 ? 'success' : row.agree_rate >= 0.9 ? 'warning' : 'danger'"
-                      size="small" effect="plain">{{ pct(row.agree_rate) }}</el-tag>
+                      size="small" effect="plain">{{ row.total > 0 ? pct(row.agree_rate) : '不适用' }}</el-tag>
             </template>
           </el-table-column>
           <el-table-column prop="local_ac" label="本地 AC" width="110" align="right" />

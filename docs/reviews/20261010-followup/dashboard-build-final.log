@@ -1,0 +1,46 @@
+
+> mcibench-frontend@0.0.0 build
+> run-p type-check "build-only {@}" --
+
+
+> mcibench-frontend@0.0.0 build-only
+> vite build
+
+
+> mcibench-frontend@0.0.0 type-check
+> vue-tsc --build
+
+vite v7.3.5 building client environment for production...
+transforming...
+✓ 2113 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.73 kB │ gzip:   0.45 kB
+dist/assets/DashboardView-9m5otPWY.css       0.19 kB │ gzip:   0.15 kB
+dist/assets/ModelStatsView-B2UZ84yl.css      0.19 kB │ gzip:   0.15 kB
+dist/assets/DetailView-DwoKBvNp.css          0.19 kB │ gzip:   0.15 kB
+dist/assets/index-FBBS6GfD.css             357.18 kB │ gzip:  49.08 kB
+dist/assets/index-DinqE6R0.js                0.33 kB │ gzip:   0.23 kB
+dist/assets/FixesView-BPadbpf2.js            2.20 kB │ gzip:   1.39 kB
+dist/assets/ModelStatsView-DwEOhNQM.js       3.29 kB │ gzip:   1.46 kB
+dist/assets/ProblemsView-B7QAtjb2.js         4.59 kB │ gzip:   2.05 kB
+dist/assets/SlotsView-CWxGu8Wm.js            5.25 kB │ gzip:   2.16 kB
+dist/assets/AgreementView-Bny3AUt2.js        5.47 kB │ gzip:   2.04 kB
+dist/assets/DetailView-BzaU_tyF.js           6.20 kB │ gzip:   2.48 kB
+dist/assets/index-Cn1S8XE6.js               43.88 kB │ gzip:  17.16 kB
+dist/assets/index-SsN9VrsY.js            1,002.76 kB │ gzip: 331.57 kB
+dist/assets/DashboardView-6B5hTblV.js    1,132.87 kB │ gzip: 375.70 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 7.93s
+?   	github.com/m1inato/mcibench-board/cmd/server	[no test files]
+?   	github.com/m1inato/mcibench-board/internal/config	[no test files]
+ok  	github.com/m1inato/mcibench-board/internal/handler	(cached)
+?   	github.com/m1inato/mcibench-board/internal/middleware	[no test files]
+?   	github.com/m1inato/mcibench-board/internal/model	[no test files]
+?   	github.com/m1inato/mcibench-board/internal/router	[no test files]
+?   	github.com/m1inato/mcibench-board/internal/store	[no test files]
+Dashboard build: d9541a455c6f42ea9a253b0c8d5cecf79c1b3d6a31c78adaba6d9a3cbf908846

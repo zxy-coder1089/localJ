@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-12T06:51:34.921025",
+  "references": 800,
+  "fingerprint": "bf66b8b8500d86db3248bb2153ec5a8d53ab12a52f975ffd1c0dad0668934d61",
+  "errors": [],
+  "artifact_sha256": "7e8ffa5916f148366331e06849dba39acb7e8b8b401ae6e69da433ee639342e7",
+  "model_plan_unchanged": true,
+  "model_slots": 8768,
+  "reference_exit": 0
+}

@@ -1,0 +1,117 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "records": [
+    {
+      "lang": "c",
+      "verdict": "Accepted",
+      "cache_current": true,
+      "import_status": "current",
+      "reason": "",
+      "timing": {
+        "runtime_ms": 10.0,
+        "memory_mb": 1.2734375,
+        "wall_ms": 618.9420000009704,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      }
+    },
+    {
+      "lang": "csharp",
+      "verdict": "Accepted",
+      "cache_current": true,
+      "import_status": "current",
+      "reason": "",
+      "timing": {
+        "runtime_ms": 40.0,
+        "memory_mb": 28.44921875,
+        "wall_ms": 4722.231300002022,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      }
+    },
+    {
+      "lang": "cpp",
+      "verdict": "Accepted",
+      "cache_current": true,
+      "import_status": "current",
+      "reason": "",
+      "timing": {
+        "runtime_ms": 0.0,
+        "memory_mb": 3.53515625,
+        "wall_ms": 1156.5823999990243,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      }
+    },
+    {
+      "lang": "golang",
+      "verdict": "Accepted",
+      "cache_current": true,
+      "import_status": "current",
+      "reason": "",
+      "timing": {
+        "runtime_ms": 50.0,
+        "memory_mb": 1.4921875,
+        "wall_ms": 7661.417600000277,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      }
+    },
+    {
+      "lang": "java",
+      "verdict": "Accepted",
+      "cache_current": true,
+      "import_status": "current",
+      "reason": "",
+      "timing": {
+        "runtime_ms": 60.0,
+        "memory_mb": 38.0703125,
+        "wall_ms": 1358.397399999376,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      }
+    },
+    {
+      "lang": "javascript",
+      "verdict": "Accepted",
+      "cache_current": true,
+      "import_status": "current",
+      "reason": "",
+      "timing": {
+        "runtime_ms": 130.0,
+        "memory_mb": 46.98828125,
+        "wall_ms": 467.64360000088345,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      }
+    },
+    {
+      "lang": "python3",
+      "verdict": "Accepted",
+      "cache_current": true,
+      "import_status": "current",
+      "reason": "",
+      "timing": {
+        "runtime_ms": 40.0,
+        "memory_mb": 11.94921875,
+        "wall_ms": 389.8401999977068,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      }
+    },
+    {
+      "lang": "rust",
+      "verdict": "Accepted",
+      "cache_current": true,
+      "import_status": "current",
+      "reason": "",
+      "timing": {
+        "runtime_ms": 0.0,
+        "memory_mb": 2.01171875,
+        "wall_ms": 3068.5660999952233,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      }
+    }
+  ]
+}

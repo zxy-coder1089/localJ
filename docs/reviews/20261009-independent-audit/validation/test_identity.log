@@ -1,0 +1,17 @@
+  [✓] T1 身份一致 → 可复用
+  [✓] T2 语料内容 hash 变 → 过期
+  [✓] T3 提交代码 hash 变 → 过期（A-111）
+  [✓] T4 模板 hash 变 → 过期（A-102）
+  [✓] T5 闭包内 common.py 变 → 过期（A-101）
+  [✓] T6 配置 run_timeout_s 变 → 过期
+  [✓] T7 ASAN_CONFIRM 变 → 过期（A-109）
+  [✓] T8 镜像 digest 变 → 过期（A-109）
+  [✓] T9 无 _identity（旧格式）→ 过期（A-110）
+  [✓] T10 identity 里 corpus_sha256=None → 过期（A-110）  —— ['corpus_sha256']
+  [✓] T11 constraints.py **不在**判题闭包（改它不该重判）  —— 闭包 13 个文件
+  [✓] T12 闭包含 local/common.py（A-101）
+  [✓] T12 闭包含 differential.py（A-101）
+  [✓] T13 模板 glob 到文件层（A-102）  —— 旧 snippets/* → 0 个文件；新 snippets/*/*.json → 56020 个
+  [✓] T14 注入'永远不报不符'后 T2 失效（测试可被证伪）  —— 注入后仍判一致 → 说明 T2 能测到该字段
+
+=== 15 通过 / 0 失败 ===

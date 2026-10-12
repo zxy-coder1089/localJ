@@ -37,6 +37,8 @@ import sqlite3
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from functools import lru_cache
+from types import SimpleNamespace
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
@@ -59,18 +61,14 @@ MODEL_RE = re.compile(r"(Qwen3[-\w.]*?)(?:_server|_zxy|$)")
 # 否则看数的人不知道少了哪几块。
 EXCLUDED_MODELS: dict[str, str] = {
     "deepseek-v3.2":
-        "数据问题：本地判 71 个编译失败、LeetCode 判 275 个（3.87 倍），"
-        "且异常只出现在需要编译的语言（C/C++/Java/C#/Go/Rust 各差 16-47 个），"
-        "JS/Python 完全正常。同一份代码两边的编译结论本该一致，"
-        "说明 LeetCode 收到的并非库里这份代码。"
-        "它的 241 个 false_ac 里 195 个（81%）是这类水分，一致率不可采信。",
+        "历史排除策略：LC 与本地编译状态曾存在异常差异，可能涉及代码清洗或提交版本。"
+        "缺少 LC 提交原文或哈希，原因尚未证实；排除不代表当前模型表现已被验证。",
     "qwen3-4b-g-sft":
-        "数据缺失：gen_codes 里找不到它在 FT_test 100 题 attempt=1 的代码，"
-        "782 个槽位全部无法本地判定（一直是 pending），只有 LeetCode 侧的数据。",
+        "历史排除策略：源码库缺少该模型对应的生成代码，只有 LeetCode 侧记录，"
+        "尚无法完成同一份代码的本地对拍。",
     "qwen3-32b":
-        "疑似同类问题（较轻）：本地判 49 个编译失败、LeetCode 判 75 个（1.53 倍），"
-        "74 个 false_ac 里 32 个（43%）由 CE 驱动。量级远小于 deepseek，"
-        "但比值明显偏离 1.0，暂不计入统计。",
+        "历史排除策略：曾观察到编译状态差异，疑似存在评测管线差异，"
+        "原因未证实。暂时沿用排除范围，需补齐同源代码证据后重新评估。",
 }
 
 SCHEMA = """
@@ -82,7 +80,7 @@ CREATE TABLE problems (
     corpus_cases INTEGER,
     in_ft_test INTEGER,
     -- dev = 语料被改动过（改进就是用它的错误驱动的）
-    -- holdout = 语料从未改动 —— **只有它上面的指标才是无偏的**
+    -- holdout = 事后按修改历史分组，仅作描述性比较
     split TEXT
 );
 
@@ -104,7 +102,8 @@ CREATE TABLE slots (
     origin TEXT,                     -- 兼容旧查询，等于 lc_origin
     lc_origin TEXT,                  -- 该槽位的 **LeetCode** 判定来自哪
     local_origin TEXT,               -- 该槽位的 **本地** 判定来自哪
-    stale INTEGER                    -- 本地判定是否来自旧口径（需重判）
+    stale INTEGER,
+    identity_status TEXT, identity_reason TEXT
 );
 
 DROP TABLE IF EXISTS local_results;
@@ -113,7 +112,8 @@ CREATE TABLE local_results (
     run_name TEXT, model TEXT, task TEXT, source_type TEXT,
     qid INTEGER, lang TEXT, src_lang TEXT, tgt_lang TEXT, cand INTEGER,
     state TEXT, ac_status TEXT, total_testcases INTEGER, total_correct INTEGER,
-    runtime TEXT, memory TEXT
+    runtime TEXT, memory TEXT,
+    identity_status TEXT, identity_reason TEXT, identity_json TEXT
 );
 
 DROP TABLE IF EXISTS corpus_fixes;
@@ -175,24 +175,47 @@ def classify(leetcode: str, local: str, has_corpus: bool) -> str:
     return "same_neg"
 
 
-def slot_fields_full(leetcode: str, lv: str, has: bool, l_origin: str) -> dict:
-    """**槽位字段的唯一计算处** —— 全量与增量都必须调它（C-102 / A-112）。
+def slot_fields_full(leetcode: str, lv: str, has: bool, l_origin: str,
+                     result: dict | None = None) -> dict:
+    result = result or {}
+    status = result.get("identity_status") or ("unverifiable" if lv else "missing")
+    return {"local": lv, "local_origin": l_origin,
+            "stale": int(status != "current"), "has_corpus": int(has),
+            "klass": classify(leetcode, lv, has), "identity_status": status,
+            "identity_reason": result.get("identity_reason") or
+                               ("identity not available" if lv else "no result")}
 
-    此前增量路径只 `UPDATE slots SET local=?, klass=?`，于是：
-      - 原本 `local_origin='early'`（`stale=1`）的槽位，补上新口径结果后
-        **仍标 early/stale=1**；全量会给它 `all_models`/`stale=0`
-      - `has_corpus` 用库里旧值 → 语料后补的题永远 `no_corpus`
-        （C 实测：题目页显示"该题不在本地评测集内"，总览 agrees 18269→17498）
-      - `problems.corpus_cases` 从不刷新
-    """
-    return {
-        "local": lv,
-        # 只有 all_models 是当前口径；early / audit_cache 都是旧配置
-        "local_origin": l_origin,
-        "stale": int(bool(l_origin) and l_origin != "all_models"),
-        "has_corpus": int(has),
-        "klass": classify(leetcode, lv, has),
-    }
+
+CURRENT_CONFIG = {"max_cases": 1000, "run_timeout_s": 5}
+
+
+def inspect_result(payload: dict, *, model: str, qid: int, lang: str, cand: int,
+                   environment_error: str = "") -> tuple[str, str]:
+    """Match the canonical current profile; never infer freshness from a directory."""
+    from local.harness.identity import (IDENTITY_SCHEMA, identity_errors,
+        identity_mismatch, slot_identity, IdentityUnavailable, ImageUnavailable, result_errors)
+    saved = payload.get("_identity")
+    if isinstance(saved, dict) and saved.get("schema") != IDENTITY_SCHEMA:
+        return "stale", "identity schema changed"
+    errors = identity_errors(saved)
+    if errors:
+        return "unverifiable", ", ".join(errors)
+    invalid_result = result_errors(payload)
+    if invalid_result:
+        return "unverifiable", ", ".join(invalid_result)
+    if environment_error:
+        return "unverifiable", environment_error
+    try:
+        current = slot_identity(ORIG_DB, qid=qid, model=model, lang=lang,
+                                attempt=cand, config=CURRENT_CONFIG)
+    except ImageUnavailable:
+        raise
+    except (IdentityUnavailable, OSError, sqlite3.Error) as e:
+        return "unverifiable", str(e)
+    mismatch = identity_mismatch(saved, current)
+    return ("stale", ", ".join(mismatch)) if mismatch else ("current", "")
+
+
 _QWEN_RE = re.compile(r"qwen3-(?:(\d)-(\d+)|(\d+))b")
 
 
@@ -210,7 +233,8 @@ def load_local_rows_tagged() -> list[dict]:
     """
     early = load_local_early()
     for r in early:
-        r["local_origin"] = "early"
+        r.update(local_origin="early", identity_status="unverifiable",
+                 identity_reason="legacy result without identity", identity_json="")
     fresh = load_local_all_models()
     for r in fresh:
         r["local_origin"] = "all_models"
@@ -241,8 +265,8 @@ def parse_model(run: str) -> str:
 
 
 def open_orig() -> sqlite3.Connection:
-    """只读打开主库；immutable=1 保证不在原目录留下 -wal/-shm。"""
-    return sqlite3.connect(f"file:{ORIG_DB}?immutable=1", uri=True)
+    """只读打开主库，同时读取已提交的 WAL 数据。"""
+    return sqlite3.connect(ORIG_DB.resolve().as_uri() + "?mode=ro", uri=True)
 
 
 SPLIT: dict[int, str] = {}
@@ -251,8 +275,7 @@ SPLIT: dict[int, str] = {}
 def load_split() -> dict[int, str]:
     """读开发集/留出集划分（见 local/gen_testcases/make_split.py）。
 
-    所有语料改进都是用 dev 题的错误驱动的，只有在 **holdout** 上报的指标
-    才是无偏的 —— 否则只是用同一批数据自证。
+    该划分是事后描述性分组，不构成独立、无偏的留出验证。
     """
     p = REPO / "local" / "testcases" / "_split.json"
     if not p.exists():
@@ -266,8 +289,10 @@ def load_split() -> dict[int, str]:
     return out
 
 
+@lru_cache(maxsize=None)
 def corpus_size(qid: int) -> int:
-    p = REPO / "local" / "testcases" / str(qid) / "cases.json"
+    from local.common import TESTCASES_DIR
+    p = TESTCASES_DIR / str(qid) / "cases.json"
     if not p.exists():
         return 0
     try:
@@ -328,6 +353,7 @@ def load_problem_meta() -> dict[int, dict]:
 def load_local_all_models() -> list[dict]:
     """本脚本配套的本地判题结果：all_models/<model>/results/<qid>/*.json"""
     out: list[dict] = []
+    environment_error = ""
     if not ALL_MODELS.exists():
         return out
     for model_dir in sorted(ALL_MODELS.iterdir()):
@@ -343,7 +369,19 @@ def load_local_all_models() -> list[dict]:
                 j = json.loads(f.read_text(encoding="utf-8"))
             except Exception:  # noqa: BLE001
                 continue
+            if not isinstance(j, dict):
+                continue
+            from local.harness.identity import ImageUnavailable
+            try:
+                status, reason = inspect_result(j, model=model_dir.name,
+                    qid=int(m.group("qid")), lang=m.group("lang"), cand=int(m.group("cand")),
+                    environment_error=environment_error)
+            except ImageUnavailable as e:
+                environment_error = "image unavailable: " + str(e)
+                status, reason = "unverifiable", environment_error
             out.append({
+                "identity_status": status, "identity_reason": reason,
+                "identity_json": json.dumps(j.get("_identity"), ensure_ascii=False),
                 "run_name": run_name, "model": model_dir.name, "task": "gen",
                 "source_type": TASK_TO_SOURCE["gen"],
                 "qid": int(m.group("qid")), "lang": m.group("lang"),
@@ -413,85 +451,10 @@ def load_audit_cache() -> list[dict]:
 
 
 def refresh_local_only() -> None:
-    """增量刷新：只把新出的本地判定写回 slots，不重建库。
-
-    全量重建要 DROP TABLE，那会锁住库、正在运行的仪表盘会读到一半的表。
-    判题是几小时的长任务，需要一个能**边跑边刷**的入口。
-    """
+    """Refresh the same snapshot as a full import, within one SQLite transaction."""
     if not OUT_DB.exists():
-        sys.exit(f"{OUT_DB} 不存在，先跑一次全量导入")
-    # 同样要注意顺序：新的在后，见 main() 里的说明。
-    # **C-102**：必须与全量路径**同一个**装载器 —— 此前这里没打 local_origin 标签，
-    # 于是增量写回去的来源恒为空串（实测 N=0 vs 7148）。
-    local_rows = load_local_rows_tagged()
-    cache = load_audit_cache()
-
-    def key(model, task, qid, lang, src, tgt, cand):
-        return (task, model, qid, lang, src or "", tgt or "", cand)
-
-    # **C-102**：存 `(ac_status, local_origin)` —— 增量路径也要知道来源，
-    # 否则它只能写 local/klass，来源字段会与全量不一致。
-    idx: dict[tuple, tuple[str, str]] = {}
-    for r in local_rows:
-        idx[key(r["model"], r["task"], r["qid"], r["lang"],
-                r["src_lang"], r["tgt_lang"], r["cand"])] = (
-            r["ac_status"], r.get("local_origin") or "")
-    for r in cache:
-        k = key(r["model"], r["task"], r["qid"], r["lang"],
-                r["src_lang"], r["tgt_lang"], r["cand"])
-        if k not in idx and r.get("local"):
-            # 对拍缓存是旧口径
-            idx[k] = (r["local"], "audit_cache")
-
-    conn = sqlite3.connect(OUT_DB, timeout=30)
-    try:
-        rows = list(conn.execute(
-            "SELECT id,model,task,qid,lang,src_lang,tgt_lang,cand,leetcode,"
-            "has_corpus,lc_origin FROM slots"))
-        upd = []
-        for (sid, model, task, qid, lang, src, tgt, cand, lc, _old_has,
-             lc_origin) in rows:
-            hit = idx.get(key(model, task, qid, lang, src, tgt, cand))
-            if not hit:
-                continue
-            # idx 的值恒为 (ac_status, local_origin) —— 见上面的构造
-            lv, l_origin = hit
-            if not lv:
-                continue
-            # **C-102**：用**同一个**构造函数，并**重算 has_corpus**
-            # （此前用库里旧值 → 语料后补的题永远 no_corpus）
-            has = corpus_size(qid) > 0
-            f = slot_fields_full(lc, lv, has, l_origin)
-            upd.append((f["local"], f["klass"], f["has_corpus"],
-                        lc_origin, f["local_origin"], f["stale"], sid))
-        conn.executemany(
-            "UPDATE slots SET local=?, klass=?, has_corpus=?, lc_origin=?, "
-            "local_origin=?, stale=? WHERE id=?", upd)
-        # problems.corpus_cases 也要刷新（C-102：此前从不刷新）
-        conn.executemany(
-            "UPDATE problems SET corpus_cases=? WHERE qid=?",
-            [(corpus_size(q), q) for q in
-             [r[0] for r in conn.execute("SELECT qid FROM problems")]])
-        # 本地结果表：整表重建（它本来就只是明细，重建代价很小）
-        conn.execute("DELETE FROM local_results")
-        conn.executemany(
-            "INSERT INTO local_results (run_name,model,task,source_type,qid,lang,"
-            "src_lang,tgt_lang,cand,state,ac_status,total_testcases,total_correct,"
-            "runtime,memory) VALUES (:run_name,:model,:task,:source_type,:qid,:lang,"
-            ":src_lang,:tgt_lang,:cand,:state,:ac_status,:total_testcases,"
-            ":total_correct,:runtime,:memory)", local_rows)
-        # run 汇总里的 local_ac / judged 也跟着更新
-        for model, in conn.execute("SELECT DISTINCT model FROM slots"):
-            conn.execute(
-                "UPDATE runs SET local_ac=(SELECT COUNT(*) FROM slots WHERE model=? "
-                "AND local='Accepted'), judged=(SELECT COUNT(*) FROM slots WHERE "
-                "model=? AND local<>'') WHERE model=?", (model, model, model))
-        conn.commit()
-        n = dict(conn.execute("SELECT klass,COUNT(*) FROM slots GROUP BY klass"))
-        print(f"增量刷新完成：更新 {len(upd)} 个槽位")
-        print(f"  分类分布: {n}")
-    finally:
-        conn.close()
+        raise SystemExit(f"{OUT_DB} does not exist; run full import first")
+    import_database(SimpleNamespace(show=False))
 
 
 def main() -> None:
@@ -505,6 +468,11 @@ def main() -> None:
         refresh_local_only()
         return
 
+    import_database(args)
+
+
+def import_database(args) -> None:
+    corpus_size.cache_clear()
     ft = load_ft_test_qids()
     print(f"FT_test 题数 = {len(ft)}")
 
@@ -594,11 +562,9 @@ def main() -> None:
         return
 
     OUT_DB.parent.mkdir(parents=True, exist_ok=True)
-    if OUT_DB.exists():
-        OUT_DB.unlink()
-    conn = sqlite3.connect(OUT_DB)
+    conn = sqlite3.connect(OUT_DB, timeout=30)
     try:
-        conn.executescript(SCHEMA)
+        conn.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
 
         all_qids = set(meta) | {s["qid"] for s in slots.values()} | {r["qid"] for r in local_rows}
         for q in sorted(all_qids):
@@ -621,17 +587,17 @@ def main() -> None:
             # 否则用槽位自带的。空字符串表示本地没判过。
             l_origin = (lr or {}).get("local_origin") or ""
             # **C-102**：字段由**唯一**的构造函数算，与增量路径共用
-            f = slot_fields_full(s.get("leetcode", ""), lv, has, l_origin)
+            f = slot_fields_full(s.get("leetcode", ""), lv, has, l_origin, lr)
             conn.execute(
                 "INSERT INTO slots (run,model,task,source_type,qid,lang,src_lang,"
                 "tgt_lang,cand,leetcode,local,klass,has_corpus,origin,lc_origin,"
-                "local_origin,stale) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "local_origin,stale,identity_status,identity_reason) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (f"{s['model']}_local", s["model"], s["task"], s["source_type"],
                  s["qid"], s["lang"], s["src_lang"], s["tgt_lang"], s["cand"],
                  s.get("leetcode", ""), f["local"], f["klass"], f["has_corpus"],
                  s.get("origin", "audit_cache"), s.get("origin", "audit_cache"),
-                 f["local_origin"], f["stale"]))
+                 f["local_origin"], f["stale"], f["identity_status"], f["identity_reason"]))
             by_model[s["model"]].append((s.get("leetcode", ""), lv, s["task"],
                                          s["source_type"]))
 
@@ -647,9 +613,10 @@ def main() -> None:
         conn.executemany(
             "INSERT INTO local_results (run_name,model,task,source_type,qid,lang,"
             "src_lang,tgt_lang,cand,state,ac_status,total_testcases,total_correct,"
-            "runtime,memory) VALUES (:run_name,:model,:task,:source_type,:qid,:lang,"
+            "runtime,memory,identity_status,identity_reason,identity_json) "
+            "VALUES (:run_name,:model,:task,:source_type,:qid,:lang,"
             ":src_lang,:tgt_lang,:cand,:state,:ac_status,:total_testcases,"
-            ":total_correct,:runtime,:memory)", local_rows)
+            ":total_correct,:runtime,:memory,:identity_status,:identity_reason,:identity_json)", local_rows)
         conn.executemany("INSERT INTO corpus_fixes VALUES (?,?,?)", CORPUS_FIXES)
         conn.executemany("INSERT INTO excluded_models VALUES (?,?)",
                          list(EXCLUDED_MODELS.items()))

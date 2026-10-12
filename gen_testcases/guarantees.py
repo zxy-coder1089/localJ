@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from local.audit.scale_gap import constraints_block, _desc_text  # noqa: E402
 from local.common import TESTCASES_DIR, load_ft_test_qids  # noqa: E402
 from local.gen_testcases.corpus_io import (  # noqa: E402
-    atomic_save, sync_meta, unique_backup)
+    atomic_save, sync_meta, unique_backup, publish_checked_cases)
 
 
 # ---- 题面措辞 → 检查规则 -------------------------------------------------
@@ -195,7 +195,7 @@ def scan_problem(qid: int) -> tuple[list[Violation], list[str]]:
     return out, [r[0] for r in rules]
 
 
-def apply_fixes(qids: list[int]) -> int:
+def apply_fixes(qids: list[int], *, allow_unparsed: bool = False) -> int:
     """删除违反输入保证的用例（写入前备份）。返回删除条数。"""
     import json
     from local.common import save_json
@@ -205,7 +205,8 @@ def apply_fixes(qids: list[int]) -> int:
         if not vs:
             continue
         p = TESTCASES_DIR / str(qid) / "cases.json"
-        cases = json.loads(p.read_text(encoding="utf-8"))
+        old_bytes = p.read_bytes()
+        cases = json.loads(old_bytes)
         drop = {v.case_index for v in vs}
         keep = [c for i, c in enumerate(cases) if i not in drop]
         # B4-002：**未知闸门**。删除是单向动作，而"未实现的规则"与
@@ -213,15 +214,14 @@ def apply_fixes(qids: list[int]) -> int:
         # （上限误写成 4 → 合法用例被当非法删掉，且没有第二道防线）。
         # 题面里有解析不出来的约束时，拒绝删除，除非显式 --allow-unparsed。
         from local.gen_testcases.constraints import unparsed as _unp
-        if _unp(qid) and not getattr(args, "allow_unparsed", False):
+        if _unp(qid) and not allow_unparsed:
             print(f"  q{qid}: **有 {len(_unp(qid))} 行约束未能解析，拒绝删除**"
                   f"（按未知处理；确认要删除请加 --allow-unparsed）")
             for line in _unp(qid)[:2]:
                 print(f"      {line[:86]}")
             continue
-        unique_backup(p, ".bak_pre_guarantees")
-        atomic_save(p, keep, indent=1)
-        sync_meta(p, len(keep))   # B3-003：此前只 import 不调用
+        publish_checked_cases(p, keep, old_bytes, "guarantees",
+                              allow_unparsed=allow_unparsed)
         removed += len(cases) - len(keep)
         print(f"  q{qid}: {len(cases)} -> {len(keep)}"
               f"（删 {len(cases)-len(keep)}，备份 .bak_pre_guarantees）")
@@ -266,7 +266,7 @@ def main() -> None:
           f"共 {total} 条违例用例")
     if args.apply and total:
         print("\n执行删除：")
-        n = apply_fixes(qids)
+        n = apply_fixes(qids, allow_unparsed=args.allow_unparsed)
         print(f"共删除 {n} 条")
         return
     if args.strict and total:

@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""D2 的**行为测试**（不是字符串搜索）。
 
-**诚实声明**：用桩/合成结果文件，**未跑 Docker**；镜像用 `require_image=False`
-（写 `unavailable:...`），因为测试环境不保证 docker 可用。
+**诚实声明**：用桩/合成结果文件，**未跑 Docker**；镜像通过桩提供合法 digest，不访问 Docker。
 被测对象是身份**比对逻辑**，不是判题结论。
 
 覆盖（对应 A/C 的每条修正）：
@@ -28,6 +27,7 @@ import sys
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 REPO = Path(r"D:\MCIBench-main")
 sys.path.insert(0, str(REPO))
@@ -47,7 +47,7 @@ def base_ident(**over):
     """一个"当前"身份；用真值算，但语料指向临时目录以可控。"""
     ident = ID.judge_identity(
         qid=QID, model="gpt-4o", lang="Python3",
-        submission={"sha": "sub1", "gen_codes_id": 1, "attempt_num": 1,
+        submission={"sha": ID.code_sha("source"), "gen_codes_id": 1, "attempt_num": 1,
                     "found": True},
         config={"max_cases": 1000, "run_timeout_s": 5},
         require_image=False)
@@ -56,7 +56,8 @@ def base_ident(**over):
 
 
 def main() -> None:
-    cur = base_ident()
+    with patch.object(ID, "image_digest", return_value="sha256:" + "a" * 64):
+        cur = base_ident()
 
     # T1 基线
     check("T1 身份一致 → 可复用", ID.identity_mismatch(cur, cur) == [])

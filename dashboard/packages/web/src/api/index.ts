@@ -61,8 +61,8 @@ export function getProblems(params?: {
     return api.get<Paginated<Problem>>('/problems', { params })
 }
 
-export function getProblem(qid: string | number) {
-    return api.get<ProblemDetail>(`/problems/${qid}`)
+export function getProblem(qid: string | number, params?: { page: number; page_size: number }) {
+    return api.get<ProblemDetail>(`/problems/${qid}`, { params })
 }
 
 export function getLocalResults(params?: {

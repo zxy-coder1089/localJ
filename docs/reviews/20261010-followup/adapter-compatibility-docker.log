@@ -1,0 +1,10 @@
+test_all_language_references (local.tests.test_judge_output_docker.JudgeOutputTest.test_all_language_references) ... ok
+test_chunked_reference_and_asan (local.tests.test_judge_output_docker.JudgeOutputTest.test_chunked_reference_and_asan) ... ok
+test_exit42_submissions_all_languages (local.tests.test_judge_output_docker.JudgeOutputTest.test_exit42_submissions_all_languages) ... ok
+test_full_corpus_compatibility_regressions (local.tests.test_judge_output_docker.JudgeOutputTest.test_full_corpus_compatibility_regressions) ... ok
+test_javascript_exact_bigint_and_deque_operations (local.tests.test_judge_output_docker.JudgeOutputTest.test_javascript_exact_bigint_and_deque_operations) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 86.784s
+
+OK

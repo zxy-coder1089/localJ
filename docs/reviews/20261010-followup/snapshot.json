@@ -1,0 +1,28 @@
+{
+  "observed_at": "2026-10-10T10:37:12.223704",
+  "partial_rows": 195,
+  "partial_status_full": {
+    "Accepted": 195
+  },
+  "partial_fingerprints": [
+    "f32bb759a7d39d627f65313346b0082c77630c5f35e7e19666fab2e4f13b3515"
+  ],
+  "slots_identity": [
+    [
+      "unverifiable",
+      21136
+    ]
+  ],
+  "ft_submission_identity": [
+    [
+      "unverifiable",
+      7946
+    ]
+  ],
+  "local_results_identity": [
+    [
+      "unverifiable",
+      9616
+    ]
+  ]
+}

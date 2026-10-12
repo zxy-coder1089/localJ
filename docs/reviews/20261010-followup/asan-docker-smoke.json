@@ -1,0 +1,37 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 1,
+    "total_correct": 1,
+    "runtime": "0 ms",
+    "runtime_percentile": 0.0,
+    "memory": "1.4 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 2140,
+      "lang": "c",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\tmpzfc3hu39\\2140_C_1.txt",
+      "error": "run stderr:\nCommand exited with non-zero status 42\n\tCommand being timed: \"./driver_bin 1\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 25%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 1476\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 1\n\tMino",
+      "asan_required": true,
+      "asan_status": "passed",
+      "dropped_unrepresentable": 0,
+      "timing": {
+        "runtime_ms": 0.0,
+        "memory_mb": 1.44140625,
+        "wall_ms": 1271.3183000014396,
+        "source": "gnu_time_stderr",
+        "scope": "normal execution including driver/checker; excludes compilation and ASan"
+      },
+      "asan_attempts": [
+        {
+          "status": "Accepted"
+        }
+      ]
+    }
+  },
+  "validation_errors": []
+}

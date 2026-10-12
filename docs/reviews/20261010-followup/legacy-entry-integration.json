@@ -1,0 +1,15 @@
+{
+  "outputs": [
+    10
+  ],
+  "design": [
+    [
+      null,
+      0
+    ]
+  ],
+  "wide": [
+    true
+  ],
+  "smoke": "Accepted           exit=0 failed=None rt=28ms"
+}

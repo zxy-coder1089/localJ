@@ -1,0 +1,12 @@
+[
+  {
+    "path": "local\\results\\all_models\\qwen3-8b-g-sft\\results\\2597\\2597_python3_1.json",
+    "status": "Time Limit Exceeded",
+    "runtime_ms": 5010.086580001371,
+    "model": "qwen3-8b-g-sft",
+    "qid": 2597,
+    "lang": "python3",
+    "attempt": 1,
+    "leetcode": "Accepted"
+  }
+]

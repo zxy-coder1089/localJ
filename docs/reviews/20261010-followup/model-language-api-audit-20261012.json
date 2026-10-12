@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-10-12T13:23:36.240828",
+  "models": [
+    {
+      "model": "claude-3-5-haiku-20241022",
+      "languages": 8,
+      "comparable_slots": 794
+    },
+    {
+      "model": "glm-4",
+      "languages": 8,
+      "comparable_slots": 796
+    },
+    {
+      "model": "gpt-4o",
+      "languages": 8,
+      "comparable_slots": 800
+    },
+    {
+      "model": "qwen3-1.7b",
+      "languages": 8,
+      "comparable_slots": 796
+    },
+    {
+      "model": "qwen3-1.7b-g-sft",
+      "languages": 0,
+      "comparable_slots": 0
+    },
+    {
+      "model": "qwen3-14b",
+      "languages": 8,
+      "comparable_slots": 800
+    },
+    {
+      "model": "qwen3-4b",
+      "languages": 8,
+      "comparable_slots": 797
+    },
+    {
+      "model": "qwen3-8b",
+      "languages": 8,
+      "comparable_slots": 796
+    },
+    {
+      "model": "qwen3-8b-g-sft",
+      "languages": 8,
+      "comparable_slots": 770
+    },
+    {
+      "model": "qwen3-coder-480b-a35b-instruct",
+      "languages": 8,
+      "comparable_slots": 799
+    }
+  ],
+  "build_id": "af7f4e920faa5ed9a7b5a74312760253e6a9bacb19c1a249db209efa58fe3f39",
+  "errors": [],
+  "passed": true
+}

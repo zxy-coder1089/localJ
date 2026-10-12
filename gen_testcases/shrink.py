@@ -32,6 +32,8 @@ from local.common import load_snippet  # noqa: E402
 from local.gen_testcases.differential import python_outputs  # noqa: E402
 from local.harness.render import (extract_plain_entry,  # noqa: E402
                                   render_plain_driver)
+from local.harness.output_drivers import render_output_driver
+from local.harness.output_protocol import OutputVerifier
 from local.harness.runner import run_submission  # noqa: E402
 from local.harness.typespec import parse_python_snippet  # noqa: E402
 
@@ -118,11 +120,11 @@ def _fails_with(qid: int, corpus: list[dict], cand: dict, code_path: Path,
     try:
         sig = parse_python_snippet(load_snippet(qid, "python3"))
         entry = extract_plain_entry(lang, load_snippet(qid, lang))
-        drv = render_plain_driver(lang, sig, entry, corpus + [cand],
+        drv = render_output_driver(lang, sig, entry, corpus + [cand],
                                   code_path.read_text(encoding="utf-8",
-                                                      errors="replace"), qid)
+                                                      errors="replace"))
         r = run_submission(lang, drv, limit=len(corpus) + 1, backend="docker",
-                           run_timeout_s=20)
+                           run_timeout_s=20, output_verifier=OutputVerifier(qid, corpus + [cand], signature=sig))
         return r.status != "Accepted"
     except Exception:  # noqa: BLE001
         return False

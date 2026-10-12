@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-10-10T10:49:54.193007",
+  "offline_exit_code": 0,
+  "source_sha256": {
+    "gen_testcases/corpus_io.py": "0bd8e5ffac349e52211bfcfbead925903ccbfc114ab6b8f7fed7cdabf86b8207",
+    "harness/identity.py": "4d5d02bbace88f754dcdeb704c383d060c690aea2f0d5101e5e91c845bb3ca21",
+    "judge.py": "d7839c222596333eed6b469a664e8b58670e4f30aef5479d36d0df3e7bf793d2",
+    "tools/verify_release.py": "b62967578f91004268fabf4316a046c332c8e941fb5afe422941c496fe3f7878"
+  },
+  "reference_job": "stopped deliberately; rerun after final source freeze",
+  "model_baseline": "not complete"
+}

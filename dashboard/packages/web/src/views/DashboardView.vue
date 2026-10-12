@@ -87,6 +87,11 @@ onMounted(async () => {
     <el-alert v-if="err" type="error" :title="`加载失败：${err}`" :closable="false" show-icon />
 
     <template v-if="ov">
+      <el-alert v-if="ov.coverage" type="info" :closable="false" style="margin-bottom:14px">
+        <template #title>当前版本有效结果 {{ ov.coverage.current }} / {{ ov.coverage.planned }} 个计划槽位</template>
+        过期 {{ ov.coverage.stale }}，无法验证 {{ ov.coverage.unverifiable }}，缺失 {{ ov.coverage.missing }}。
+        下方一致率仅使用身份有效、双方有判定的结果；有效覆盖不足时不能代表完整评测表现。
+      </el-alert>
       <el-row :gutter="10" style="margin-bottom: 14px;">
         <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
@@ -98,7 +103,7 @@ onMounted(async () => {
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n">{{ ov.models.length }}</div>
             <div class="kpi-l">
-              模型<span v-if="ov.excluded_models?.length"
+              有效结果覆盖模型<span v-if="ov.excluded_models?.length"
                        style="color:#e6a23c">（另排除 {{ ov.excluded_models.length }}）</span>
             </div>
           </div></el-card>
@@ -111,7 +116,7 @@ onMounted(async () => {
         </el-col>
         <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
-            <div class="kpi-n" style="color:#67c23a">{{ pct(ov.agree_rate) }}</div>
+            <div class="kpi-n" style="color:#67c23a">{{ ov.comparable_slots > 0 ? pct(ov.agree_rate) : '不适用' }}</div>
             <div class="kpi-l">判定一致率</div>
           </div></el-card>
         </el-col>
@@ -140,7 +145,7 @@ onMounted(async () => {
         <el-col :span="3">
           <el-card shadow="never"><div class="kpi">
             <div class="kpi-n" style="color:#409eff">{{ ov.corpus_fixes }}</div>
-            <div class="kpi-l">已修语料题数</div>
+            <div class="kpi-l">历史修复记录数</div>
           </div></el-card>
         </el-col>
       </el-row>
@@ -161,7 +166,7 @@ onMounted(async () => {
         <el-row :gutter="12">
           <el-col :span="6">
             <div class="kpi">
-              <div class="kpi-n">{{ pct(ov.metrics.exact_agree_rate) }}</div>
+              <div class="kpi-n">{{ ov.metrics.comparable_slots > 0 ? pct(ov.metrics.exact_agree_rate) : '不适用' }}</div>
               <div class="kpi-l">
                 精确一致 = agrees/N = {{ ov.metrics.agrees.toLocaleString() }}/{{
                   ov.metrics.comparable_slots.toLocaleString() }}
@@ -170,7 +175,7 @@ onMounted(async () => {
           </el-col>
           <el-col :span="6">
             <div class="kpi">
-              <div class="kpi-n">{{ pct(ov.metrics.binary_agree_rate) }}</div>
+              <div class="kpi-n">{{ ov.metrics.comparable_slots > 0 ? pct(ov.metrics.binary_agree_rate) : '不适用' }}</div>
               <div class="kpi-l">
                 二元一致 = (TP+TN)/N = {{ (ov.metrics.tp + ov.metrics.tn).toLocaleString() }}/{{
                   ov.metrics.comparable_slots.toLocaleString() }}
@@ -224,7 +229,7 @@ onMounted(async () => {
           <el-col :span="6">
             <div class="kpi">
               <div class="kpi-n" style="font-size:18px">
-                {{ pct(ov.metrics.rejected_but_lc_accepted_rate) }}
+                {{ ov.metrics.fn + ov.metrics.tn > 0 ? pct(ov.metrics.rejected_but_lc_accepted_rate) : '不适用' }}
               </div>
               <div class="kpi-l">
                 本地拒绝中 LC 接受 = FN/(FN+TN)（**不是**误拒率）
@@ -251,7 +256,7 @@ onMounted(async () => {
           都是被它们自身在 holdout 里的失败驱动的）：
           <div>
             dev：可比 {{ ov.metrics_dev.comparable_slots.toLocaleString() }}，
-            精确 {{ pct(ov.metrics_dev.exact_agree_rate) }}，
+            精确 {{ ov.metrics_dev.comparable_slots > 0 ? pct(ov.metrics_dev.exact_agree_rate) : '不适用' }}，
             {{ ov.metrics_dev.miss_rate_applicable
                ? '漏检 ' + pct(ov.metrics_dev.miss_rate) : '漏检 不适用' }}，
             {{ ov.metrics_dev.false_reject_rate_applicable
@@ -259,7 +264,7 @@ onMounted(async () => {
           </div>
           <div>
             holdout：可比 {{ ov.metrics_holdout.comparable_slots.toLocaleString() }}，
-            精确 {{ pct(ov.metrics_holdout.exact_agree_rate) }}，
+            精确 {{ ov.metrics_holdout.comparable_slots > 0 ? pct(ov.metrics_holdout.exact_agree_rate) : '不适用' }}，
             {{ ov.metrics_holdout.miss_rate_applicable
                ? '漏检 ' + pct(ov.metrics_holdout.miss_rate) : '漏检 不适用' }}，
             {{ ov.metrics_holdout.false_reject_rate_applicable
@@ -324,7 +329,7 @@ onMounted(async () => {
 
       <el-card shadow="never">
         <template #header>
-          <span style="font-weight:600">本次语料修复（{{ fixes.length }} 题）</span>
+          <span style="font-weight:600">历史语料修复记录（{{ fixes.length }} 条）</span>
           <router-link to="/fixes" style="float:right;font-size:12px">查看全部 →</router-link>
         </template>
         <el-table :data="fixes.slice(0, 8)" size="small" border>
@@ -336,7 +341,7 @@ onMounted(async () => {
           <el-table-column prop="title" label="标题" width="240" />
           <el-table-column prop="kind" label="类别" width="150" />
           <el-table-column prop="corpus_cases" label="语料" width="70" align="right" />
-          <el-table-column prop="note" label="修复内容与实测效果" />
+          <el-table-column prop="note" label="历史修复内容与当时记录" />
         </el-table>
       </el-card>
     </template>

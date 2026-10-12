@@ -74,127 +74,83 @@ def verify_slots(qid: int) -> None:
 def verify_candidate(qid: int, candidate: list[dict], backend: str,
                      workers: int = 2, run_timeout_s: int = 5,
                      baseline_corpus: list[dict] | None = None) -> dict:
-    """在**内存里**用候选语料重判该题的全部槽位，返回双向统计。
-
-    用 `cases_override` 而不是先写盘再判——**先验证、后发布**，
-    所以不需要"发现变差再回滚"这一步。
-
-    必须**双向**看：只统计"不再 Accepted"是不够的，它既包括
-    `false_ac` 被修好（好），也包括 `agrees` 被弄坏（坏）。
-    上一轮就是这样把 39 个被弄坏的槽位报成了"改善"。
-
-    **B-004（P1）：比较的两个口径必须同代。** 此前
-      - 基线是**从 `local.db` 读的历史判定** —— 那一列既没有语料版本、也没有配置
-        字段，而且包含**条数与当前语料不同**的判定（实测 52 个
-        (qid,total_testcases) 组与当前语料不符；q2140 的 88 行全是
-        `total_testcases=6`，即刚被判错的那 6 条语料时代的结果）；
-      - 新判定**固定 20s**，而全量判题脚本默认 **5s**（`judge_all_models`）。
-    于是"修好/弄坏"的计数可能是**语料代差与超时差**造成的假象。
-
-    现在：
-      1. `run_timeout_s` **参数化**，调用方传入与全量判题相同的值（默认 5s）
-      2. 如果给了 `baseline_corpus`，基线用**同一进程、同一超时、同一后端**
-         重判出来，而不是读 DB —— 这样两边的语料与配置严格可比
-      3. 瞬时 Compile Error 重试一次（与 `judge_all_models` 一致；
-         不重试会写出假结果 —— 本仓库记录过这一条）
-    """
-    from concurrent.futures import ThreadPoolExecutor
-
-    from local.common import KEY_TO_LABEL
+    """Compare a fixed submission set, using fresh baseline and LC truth."""
     from local.judge import judge_one
-
+    from local.harness.identity import verification_identity, result_errors
+    import copy
+    import hashlib
+    candidate = copy.deepcopy(candidate)
+    baseline_corpus = copy.deepcopy(baseline_corpus)
+    def corpus_hash(cases):
+        return hashlib.sha256(json.dumps(cases, sort_keys=True, ensure_ascii=True,
+                                         allow_nan=False).encode()).hexdigest()
+    from local.dashboard.scripts.judge_all_models import ORIG_DB
     if not LOCAL_DB.exists():
-        return {"skipped": "无 local.db"}
-    c = sqlite3.connect(f"file:{LOCAL_DB}?mode=ro", uri=True)
+        return {"skipped": "no local.db"}
+    if baseline_corpus is None:
+        return {"skipped": "a fresh baseline corpus is required"}
+    if backend != "docker":
+        return {"skipped": "publication requires Docker"}
+    con = sqlite3.connect(LOCAL_DB.resolve().as_uri() + "?mode=ro", uri=True)
     try:
-        # **A-107（P1）**：只收 local_origin='all_models' 的槽位。
-        # A 实测：22 个候选题的 174 个缺代码槽位**全部**来自 udit_cache
-        # （qwen3-1.7b-g-sft）—— 那些按构造就无法验证，不该混进 plan。
-        slots = list(c.execute(
-            "SELECT model,lang,klass,local FROM slots WHERE qid=? "
+        slots = list(con.execute(
+            "SELECT model,lang,cand,task,leetcode FROM slots WHERE qid=? "
             "AND lc_origin='submissions' AND local_origin='all_models'", (qid,)))
     finally:
-        c.close()
-
-    # ------------------------------------------------------------------
-    # D3 修法（B-105 / B-112）：**预先固定验证集合，并要求实际完成数匹配**
-    #
-    # 原实现的两个问题：
-    #   ① 查到 0 个槽位时返回全 0 且没有 plan 字段 → 调用方判据全假 → 放行，
-    #      "没有退化"与"根本没验证"**不可区分**（B 实测：题号 10 与 999999
-    #      返回完全相同的全零结构；DB 里 278 个题没有任何 submissions 槽位）
-    #   ② 缺代码文件与 judge 抛异常都记成 "errors"，无法区分
-    #
-    # **B-112 的关键修正（我原设计会锁死发布）**：如果"代码缺失算覆盖不足→拒绝"，
-    # 当前 22/22 个待发布题全部无法发布 —— 它们共 1752 个槽位、**174 个缺代码**，
-    # 全属 `qwen3-1.7b-g-sft`（`all_models` 下没有该模型目录）。
-    # 其中 7 个缺代码的是 `false_ac` 槽位（那正是新语料要修的对象）。
-    # 所以：
-    #   - plan = 代码文件**存在**的槽位（这些是真能验证的）
-    #   - missing 按 klass 分类报告
-    #   - **只有 `false_ac` 缺失才拒绝**（其余降级为"覆盖缩小"并记录）
-    #   - `planned == 0` 一律拒绝
-    # ------------------------------------------------------------------
-    from local.common import KEY_TO_LABEL as _K2L
-
+        con.close()
+    valid_lc = {"Accepted", "Wrong Answer", "Compile Error", "Runtime Error",
+                "Time Limit Exceeded", "Memory Limit Exceeded", "Output Limit Exceeded"}
+    eligible = [s for s in slots if s[4] in valid_lc]
     plan, missing = [], []
-    for model, lang, klass, old_local in slots:
-        f = ALL_MODELS / model / "codes" / f"{qid}_{_K2L[lang]}_1.txt"
-        if f.exists():
-            plan.append((model, lang, klass, old_local))
+    for model, lang, cand, task, lc in eligible:
+        path = ALL_MODELS / model / "codes" / f"{qid}_{KEY_TO_LABEL[lang]}_{cand}.txt"
+        item = {"model": model, "lang": lang, "cand": cand, "task": task, "leetcode": lc}
+        if path.is_file():
+            plan.append((path, item))
         else:
-            missing.append({"model": model, "lang": lang, "klass": klass})
-    missing_false_ac = [m for m in missing if m["klass"] == "false_ac"]
+            missing.append(item)
 
-    def _judge(f, corpus, retry: bool = True):
-        """判一次；瞬时 Compile Error 重试一次（与 judge_all_models 一致）。"""
-        st = judge_one(f, "gen", 1000, backend, run_timeout_s,
-                       cases_override=corpus)["ac_status"]
-        if st == "Compile Error" and retry:
-            import time as _t
-            _t.sleep(1.0)
-            st = judge_one(f, "gen", 1000, backend, run_timeout_s,
-                           cases_override=corpus)["ac_status"]
-        return st
-
-    def run(s):
-        model, lang, klass, old_local = s
-        f = ALL_MODELS / model / "codes" / f"{qid}_{KEY_TO_LABEL[lang]}_1.txt"
+    def run(entry):
+        path, item = entry
+        context = dict(qid=qid, model=item["model"], lang=item["lang"],
+                       attempt=item["cand"], task=item["task"], code_path=path,
+                       config={"max_cases": 1000, "run_timeout_s": run_timeout_s})
         try:
-            st = _judge(f, candidate)
-            # B-004：基线要么**同进程同配置重判**，要么退回 DB 的历史值。
-            # 前者才严格可比 —— DB 那一列没有语料版本，条数可能与当前不同
-            # （实测 52 个 (qid,total_testcases) 组不符）。
-            if baseline_corpus is not None:
-                base_ac = _judge(f, baseline_corpus) == "Accepted"
-            else:
-                base_ac = old_local == "Accepted"
-        except Exception:  # noqa: BLE001
-            # judge 抛异常 = **异常**，与"缺代码"分开计数
-            return "judge_error"
-        was_ac = base_ac
-        now_ac = st == "Accepted"
+            before = verification_identity(ORIG_DB, **context)
+            corpus_hashes = (corpus_hash(baseline_corpus), corpus_hash(candidate))
+            def judge(cases):
+                out = judge_one(path, item["task"], 1000, backend, run_timeout_s,
+                                cases_override=cases)
+                if result_errors(out, before):
+                    raise ValueError(", ".join(result_errors(out, before)))
+                if out["total_testcases"] != len(cases):
+                    raise ValueError("not all requested cases were executed")
+                return out["ac_status"]
+            base = judge(baseline_corpus)
+            current = judge(candidate)
+            if (before != verification_identity(ORIG_DB, **context)
+                    or corpus_hashes != (corpus_hash(baseline_corpus), corpus_hash(candidate))):
+                raise ValueError("judging inputs changed during verification")
+        except Exception as e:
+            return {**item, "outcome": "judge_error", "error": str(e)}
+        was_ac, now_ac, lc_ac = base == "Accepted", current == "Accepted", item["leetcode"] == "Accepted"
+        outcome = "same"
         if was_ac and not now_ac:
-            return "fixed" if klass == "false_ac" else "broken"
-        if (not was_ac) and now_ac:
-            return "recovered" if klass == "false_wa" else "regressed"
-        return "same"
+            outcome = "broken" if lc_ac else "fixed"
+        elif not was_ac and now_ac:
+            outcome = "recovered" if lc_ac else "regressed"
+        return {**item, "outcome": outcome, "baseline": base, "candidate": current,
+                "identity": before, "baseline_sha256": corpus_hashes[0],
+                "candidate_sha256": corpus_hashes[1]}
 
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        res = list(ex.map(run, plan))
-    counts = {k: res.count(k) for k in
-              ("fixed", "broken", "recovered", "regressed", "same")}
-    counts["judge_error"] = res.count("judge_error")
-    counts["planned"] = len(plan)
-    counts["executed"] = len(res) - counts["judge_error"]
-    counts["missing"] = len(missing)
-    counts["missing_false_ac"] = len(missing_false_ac)
-    counts["missing_detail"] = missing[:20]
-    counts["baseline"] = ("same_process" if baseline_corpus is not None
-                          else "local_db（无版本，仅作 fallback）")
-    counts["run_timeout_s"] = run_timeout_s
-    # 兼容旧调用方读的 "errors"
-    counts["errors"] = counts["judge_error"]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(run, plan))
+    counts = {key: sum(r["outcome"] == key for r in results)
+              for key in ("fixed", "broken", "recovered", "regressed", "same", "judge_error")}
+    counts.update(planned=len(eligible), executed=len(results)-counts["judge_error"],
+                  missing=len(missing), missing_detail=missing, results=results,
+                  excluded_no_lc=len(slots)-len(eligible), baseline="fresh_same_profile",
+                  run_timeout_s=run_timeout_s)
     return counts
 
 
@@ -233,10 +189,12 @@ def main() -> None:
     # 闸门一执行就 `UnboundLocalError`（dry-run 都会崩，退出码 1）。
     skipped_unparsed = 0
     refused_coverage = 0
-    verify_skipped_note = False
     refused_verify = 0
     for qs, items in sorted(data.items(), key=lambda kv: -len(kv[1])):
         qid = int(qs)
+        verify_skipped_note = False
+        vr = None
+        forced_reasons = []
         # 去重：不同模型可能收缩出同一个用例
         uniq, seen = [], set()
         for it in items:
@@ -249,7 +207,8 @@ def main() -> None:
         if not p.exists():
             print(f"q{qid}: 无 cases.json，跳过")
             continue
-        orig = json.loads(p.read_text(encoding="utf-8"))
+        old_bytes = p.read_bytes()
+        orig = json.loads(old_bytes)
         # B2-008：与**现有语料**去重，而不只做批内去重。
         # 此前只比 `uniq` 内部，于是同一输入的用例可以反复入库 ——
         # 审查代理 B 实测现语料有 **29 条重复 args（16 题）**，其中
@@ -307,6 +266,7 @@ def main() -> None:
             print("    **警告：本次发布**未做防退化复判**（--no-verify --force）"
                   "—— 会写进 meta.json 以便事后发现**")
             verify_skipped_note = True
+            forced_reasons.append("verification explicitly skipped")
 
         if args.verify:
             cand = orig + kept
@@ -331,7 +291,9 @@ def main() -> None:
                 # 会把异常/缺代码/DB 缺失全部丢掉，于是 {fixed:0, broken:0} 通过门槛。
                 if not args.force:
                     print("    **验证未执行，拒绝入库**（需 --force 强制）")
+                    refused_verify += 1
                     continue
+                forced_reasons.append(vr["skipped"])
             else:
                 fixed = vr.get("fixed", 0)
                 broken = vr.get("broken", 0)
@@ -339,44 +301,33 @@ def main() -> None:
                 errs = vr.get("judge_error", vr.get("errors", 0))
                 planned = vr.get("planned", 0)
                 executed = vr.get("executed", 0)
-                missing_fa = vr.get("missing_false_ac", 0)
                 total_fixed += fixed
                 total_broken += broken
                 print(f"    双向验证：计划 {planned}  实际完成 {executed}  "
-                      f"缺代码 {vr.get('missing', 0)}（其中 false_ac {missing_fa}）"
+                      f"缺代码 {vr.get('missing', 0)}"
                       f"  异常 {errs}")
                 print(f"              修好 {fixed}  弄坏 {broken}  "
                       f"（false_wa 转正 {vr.get('recovered',0)}  退步 {regressed}）")
-                # ------------------------------------------------------------
-                # D3-b（B-105 / B-112，P1）：**零覆盖/缺失/异常都不能通过**，
-                # 但也不能用"缺失即拒绝"整体覆盖（那会锁死 22/22 个待发布题 ——
-                # 它们共 174 个缺代码槽位，全属 all_models 下没有目录的
-                # qwen3-1.7b-g-sft）。
-                #   - planned == 0        → 无验证对象 → **一律拒绝**
-                #   - judge_error > 0     → 有槽位没验证成 → **拒绝**
-                #   - missing_false_ac>0  → 正是要修的对象没验证 → **拒绝**
-                #   - 其它 missing        → 覆盖缩小，**记录**但不拒绝
-                #   - broken/regressed    → **拒绝**（不允许按数量抵消）
-                # ------------------------------------------------------------
+                # Every planned, comparable submission must finish under the same profile.
                 block: list[str] = []
+                if executed != planned:
+                    block.append(f"验证覆盖不足：{executed}/{planned}")
+                if vr.get("missing", 0):
+                    block.append(f"{vr['missing']} 个必需槽位缺代码")
                 if planned == 0:
                     block.append("无验证对象（该题在 slots 里没有可解析代码的槽位）")
                 if errs > 0:
                     block.append(f"有 {errs} 个槽位判题异常（没验证成）")
-                if missing_fa > 0:
-                    block.append(f"有 {missing_fa} 个 false_ac 槽位缺代码"
-                                 f"（正是要修的对象，必须验证）")
                 if broken > 0:
                     block.append(f"弄坏 {broken} 个槽位")
                 if regressed > 0:
                     block.append(f"新增 false_ac {regressed} 个")
+                if block and args.force:
+                    forced_reasons.extend(block)
                 if block and not args.force:
                     print(f"    **不入库**：{'；'.join(block)}（需 --force 强制）")
                     refused_coverage += 1
                     continue
-                if vr.get("missing", 0) and not missing_fa:
-                    print(f"    （覆盖缩小：{vr.get('missing')} 个非 false_ac 槽位"
-                          f"缺代码，已记录但不阻塞）")
 
         # B-001 发布闸门：题面里有解析不出来的约束 = **未知**，不得自动发布。
         #
@@ -396,39 +347,36 @@ def main() -> None:
             skipped_unparsed += 1
             continue
 
+        if unp:
+            forced_reasons.append("unparsed constraints explicitly allowed")
+
         if not args.apply:
             total_added += len(kept)
             continue
 
-        # B-012：备份**只增不覆盖**（否则第二次追加无法单独回滚）
-        bak = p.with_suffix(".json.bak_autofuzz")
-        if bak.exists():
-            i = 1
-            while (alt := p.with_suffix(f".json.bak_autofuzz.{i}")).exists():
-                i += 1
-            bak = alt
-        shutil.copy2(p, bak)
         orig.extend(kept)
-        # B-012：原子写（中断不会留下半截语料）
-        tmp = p.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(orig, ensure_ascii=False, indent=1),
-                       encoding="utf-8")
-        tmp.replace(p)
-        # B-012：同步 meta.json 的 n_cases（此前 46 题不符）
-        try:
-            mp = p.parent / "meta.json"
-            if mp.exists():
-                meta = json.loads(mp.read_text(encoding="utf-8"))
-                if isinstance(meta, dict):
-                    meta["n_cases"] = len(orig)
-                    mt = mp.with_suffix(".json.tmp")
-                    mt.write_text(json.dumps(meta, ensure_ascii=False, indent=1),
-                                  encoding="utf-8")
-                    mt.replace(mp)
-        except Exception:  # noqa: BLE001
-            print("      （meta.json 同步失败，不影响语料）")
+        # Persist the bypass and its evidence; terminal warnings are not an audit trail.
+        from datetime import datetime
+        import hashlib
+        mp = p.parent / "meta.json"
+        meta = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+        if not isinstance(meta, dict):
+            raise ValueError(f"Invalid metadata: {mp}")
+        meta["n_cases"] = len(orig)
+        publication = {
+            "recorded_at": datetime.now().isoformat(timespec="seconds"),
+            "status": "unverified" if forced_reasons or verify_skipped_note else "verified",
+            "reasons": forced_reasons, "verification": vr,
+            "source_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+            "old_sha256": hashlib.sha256(old_bytes).hexdigest(),
+            "new_sha256": hashlib.sha256(json.dumps(orig, ensure_ascii=False, indent=1).encode("utf-8")).hexdigest(),
+            "run_timeout_s": args.run_timeout_s,
+        }
+        meta.setdefault("publications", []).append(publication)
+        from local.gen_testcases.corpus_io import publish_cases
+        publish_cases(p, orig, meta, old_bytes)
         total_added += len(kept)
-        print(f"    已追加 -> {len(orig)} 条（备份 {bak.name}）")
+        print(f"    已追加 -> {len(orig)} 条（已保留发布备份）")
 
     mode = "已入库" if args.apply else "干跑（加 --apply 才写入）"
     if args.verify:
@@ -445,7 +393,10 @@ def main() -> None:
               f"（防退化复判是强制的；确实要跳过请显式加 --no-verify）。")
     if refused_coverage:
         print(f"另有 **{refused_coverage} 题因验证覆盖不足被拒绝发布**"
-              f"（无验证对象 / 判题异常 / false_ac 缺代码 / 弄坏 / 退步）。")
+              f"（无验证对象 / 判题异常 / 必需代码缺失 / 弄坏 / 退步）。")
+
+    if args.apply and (refused_verify or refused_coverage or skipped_unparsed):
+        raise SystemExit(3)
 
 
 if __name__ == "__main__":

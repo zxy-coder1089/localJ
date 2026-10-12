@@ -1,0 +1,15 @@
+{
+  "concurrent_commit_while_root_locked": true,
+  "concurrent_value_before_rollback": [
+    99
+  ],
+  "value_after_rollback": [
+    0
+  ],
+  "admission_with_wrong_content_digest": "verified",
+  "exit42_without_case_evidence": [
+    "Accepted",
+    null
+  ],
+  "asan_failure_result_validation_errors": []
+}

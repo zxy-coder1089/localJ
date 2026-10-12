@@ -1,0 +1,12 @@
+docker: True 29.6.1   RC_DONE=42
+
+[exit_42_all_langs]
+    8/8 语言以 rc=42 退出且 Accepted OK
+
+[forged_blocked]
+    伪造完成被挡住 OK：['python3', 'javascript']
+
+[early_exit_re]
+    提前 exit(0) -> Runtime Error OK（rc=0）
+
+=== 3 通过 / 0 失败 ===

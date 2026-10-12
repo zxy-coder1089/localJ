@@ -600,11 +600,9 @@ def _c_scalar_literal(v: Any, ctype: str) -> str:
     raise ValueError(f"unsupported C scalar type {ctype!r}")
 
 
-def render_c_case(qid: int, entry: dict, args: dict[str, Any],
-                  expected: Any) -> str:
-    """Render one C case block (decls + call + compare + limit check)."""
+def render_c_arguments(entry: dict, args: dict[str, Any], qid: int = 0):
+    """Input and out-parameter declarations shared by both C protocols."""
     c_params = entry["c_params"]
-    c_ret = entry["c_ret"]
     decls: list[str] = []
     call_args: list[str] = []
     for cp in c_params:
@@ -666,6 +664,15 @@ def render_c_case(qid: int, entry: dict, args: dict[str, Any],
                     f"qid {qid}: cannot derive size param {cp.name} (no {prefix!r} in args)"
                 decls.append(f"    int {cp.name} = {len(src)};")
                 call_args.append(cp.name)
+    return decls, call_args
+
+
+def render_c_case(qid: int, entry: dict, args: dict[str, Any],
+                  expected: Any) -> str:
+    """Render one C case block (decls + call + compare + limit check)."""
+    c_params = entry["c_params"]
+    c_ret = entry["c_ret"]
+    decls, call_args = render_c_arguments(entry, args, qid)
     # The void check must come first: _c_expected_and_compare raises on "void",
     # so calling it unconditionally made every void-returning C solution a
     # Compile Error before the branch below could be reached.
@@ -934,9 +941,10 @@ def harvest_go_imports(code: str) -> list[str]:
     specs: list[str] = []
     for m in re.finditer(r"^[ \t]*import[ \t]*\(([^)]*)\)", code, re.M | re.S):
         for line in m.group(1).splitlines():
-            spec = _norm_go_import_spec(line)
-            if spec:
-                specs.append(spec)
+            for statement in line.split(';'):
+                spec = _norm_go_import_spec(statement)
+                if spec:
+                    specs.append(spec)
     for m in re.finditer(r"^[ \t]*import[ \t]+(.+)$", code, re.M):
         spec = _norm_go_import_spec(m.group(1))
         if spec:
@@ -1093,6 +1101,9 @@ def clean_go_user_code(code: str) -> str:
                 i += 1
                 continue
             if stripped.startswith("import ("):
+                if re.search(r'\)\s*;?\s*(?://.*)?$', stripped):
+                    i += 1
+                    continue
                 i += 1
                 while i < len(lines) and not lines[i].strip().startswith(")"):
                     i += 1

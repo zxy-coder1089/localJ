@@ -1,0 +1,41 @@
+只读自检：100 题 / 2622 条用例   指纹 bf66b8b8500d86db3248bb2153ec5a8d53ab12a52f975ffd1c0dad0668934d61
+  已完成 796，待跑 4
+ 1969 csharp      Accepted
+ 1969 java        Accepted
+ 2073 cpp         Accepted
+ 2073 csharp      Accepted
+  **产物已原子替换**：golden_check.json（796 条复用 + 4 条新跑）
+
+自检（仅投票用例）: 769/800 accepted
+  VOTED-NO_VOTE      47 c           no case carries this language's vote
+  VOTED-NO_VOTE      47 cpp         no case carries this language's vote
+  VOTED-NO_VOTE      1061 c           no case carries this language's vote
+  VOTED-NO_VOTE      1278 cpp         no case carries this language's vote
+  VOTED-NO_VOTE      1295 cpp         no case carries this language's vote
+  VOTED-NO_VOTE      1295 csharp      no case carries this language's vote
+  VOTED-NO_VOTE      1295 java        no case carries this language's vote
+  VOTED-NO_VOTE      1295 rust        no case carries this language's vote
+  VOTED-NO_VOTE      1328 c           no case carries this language's vote
+  VOTED-NO_VOTE      1432 cpp         no case carries this language's vote
+  VOTED-NO_VOTE      1432 csharp      no case carries this language's vote
+  VOTED-NO_VOTE      1432 golang      no case carries this language's vote
+  VOTED-NO_VOTE      1432 java        no case carries this language's vote
+  VOTED-NO_VOTE      1432 rust        no case carries this language's vote
+  VOTED-NO_VOTE      1884 cpp         no case carries this language's vote
+  VOTED-NO_VOTE      2129 c           no case carries this language's vote
+  VOTED-NO_VOTE      2197 cpp         no case carries this language's vote
+  VOTED-NO_VOTE      2197 csharp      no case carries this language's vote
+  VOTED-NO_VOTE      2197 java        no case carries this language's vote
+  VOTED-NO_VOTE      2197 rust        no case carries this language's vote
+  VOTED-NO_VOTE      2269 csharp      no case carries this language's vote
+  VOTED-NO_VOTE      2269 golang      no case carries this language's vote
+  VOTED-NO_VOTE      2269 java        no case carries this language's vote
+  VOTED-NO_VOTE      2269 rust        no case carries this language's vote
+  VOTED-NO_VOTE      2288 c           no case carries this language's vote
+  VOTED-NO_VOTE      2555 java        no case carries this language's vote
+  VOTED-NO_VOTE      2566 cpp         no case carries this language's vote
+  VOTED-NO_VOTE      2566 csharp      no case carries this language's vote
+  VOTED-NO_VOTE      2566 golang      no case carries this language's vote
+  VOTED-NO_VOTE      2566 java        no case carries this language's vote
+  VOTED-NO_VOTE      2566 rust        no case carries this language's vote
+自检（**全语料**）: 800/800 accepted

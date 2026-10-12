@@ -1,0 +1,12 @@
+docker: True 29.6.1
+
+[exit_midway]
+    中途 exit(0) -> Runtime Error OK
+
+[return_early]
+    提前 return -> Wrong Answer OK
+
+[reference_ok]
+    参考解 -> Accepted 26/26 OK
+
+=== 3 通过 / 0 失败 ===

@@ -18,3 +18,31 @@ docker/local-judge-*.tar.gz
 # 都被重新包含进来——实测就是这样误暂存了一大片。
 results/*
 !results/golden_check.json
+
+# ---------------------------------------------------------------------------
+# 大体量备份与快照：**故意不入库**，但**文件仍在磁盘上**（没有删除）。
+#
+# 为什么不入库：合计约 38 MB，且其中两份是**可重建**的；把它们写进 Git 历史
+# 会永久占用空间，而它们对"当前验收"没有增量信息 —— 验收的权威产物是
+# `results/golden_check.json` 与 `docs/reviews/**` 下的小体积证据（JSON/JSONL/日志），
+# 那些**已经入库**。
+#
+# 逐条说明（路径都在 `docs/reviews/20261010-followup/` 下）：
+#
+#   historical-model-results-before-20261011.zip (6.9 MB)
+#   model-results-before-asan-mismatch-20261011-234840.zip (18.2 MB)
+#       **不可重建**（旧判题器已不再运行，无法重新产出旧口径的模型结果）。
+#       保留在磁盘上供回溯。若要入库请显式 `git add -f`。
+#
+#   pre-service-local.db (6.6 MB) / local-before-full-import-20261012.db (7.4 MB)
+#       导入前的数据库快照。**可重建**：用当前源库 + `import_local_results`
+#       重跑一次，或在导入前先 `cp local.db`。
+#
+#   model-plan-20261011.json (2.0 MB)
+#       **可从源库推导**：就是 `gen_codes` 里 attempt=1 且代码非空的规划集，
+#       `tools/verify_release.py` 每次运行都会重算同一集合。
+#
+docs/reviews/**/*.zip
+docs/reviews/**/*.db
+docs/reviews/**/model-plan-*.json
+

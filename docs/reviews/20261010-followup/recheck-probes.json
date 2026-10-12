@@ -1,0 +1,69 @@
+{
+  "legacy_exit42": [
+    "Accepted",
+    null
+  ],
+  "output_types": [
+    {
+      "qid": 2140,
+      "output": "true",
+      "verdict": {
+        "status": "Accepted",
+        "total_correct": 1,
+        "failed_case": null,
+        "detail": ""
+      }
+    },
+    {
+      "qid": 1304,
+      "output": "[-0.5,0.5]",
+      "verdict": {
+        "status": "Accepted",
+        "total_correct": 1,
+        "failed_case": null,
+        "detail": ""
+      }
+    },
+    {
+      "qid": 1317,
+      "output": "[true,true]",
+      "verdict": {
+        "status": "Accepted",
+        "total_correct": 1,
+        "failed_case": null,
+        "detail": ""
+      }
+    }
+  ],
+  "unverified_recovery": {
+    "fixed": 0,
+    "broken": 0,
+    "recovered": 0,
+    "regressed": 0,
+    "same": 0,
+    "judge_error": 1,
+    "planned": 1,
+    "executed": 0,
+    "missing": 0,
+    "missing_detail": [],
+    "results": [
+      {
+        "model": "model",
+        "lang": "python3",
+        "cand": 1,
+        "task": "gen",
+        "leetcode": "Accepted",
+        "outcome": "judge_error",
+        "error": "corpus_admission"
+      }
+    ],
+    "excluded_no_lc": 0,
+    "baseline": "fresh_same_profile",
+    "run_timeout_s": 5,
+    "judge_calls": 0
+  },
+  "timing_first_match": [
+    0.0,
+    0.0009765625
+  ]
+}

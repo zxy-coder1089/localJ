@@ -36,6 +36,7 @@ from local.gen_testcases.design_cases import DESIGN_QIDS  # noqa: E402
 from local.harness.render import (extract_plain_entry,  # noqa: E402
                                   render_design_driver, render_plain_driver)
 from local.harness.runner import run_submission  # noqa: E402
+from local.harness.evidence import valid_measurement, load_evidence
 from local.harness.typespec import DesignSig, PlainSig, parse_python_snippet  # noqa: E402
 
 DEFAULT_OUT = REPO_ROOT / "local" / "results" / "golden_check.json"
@@ -76,72 +77,30 @@ _FINGERPRINT_EXTRA_FILES = [
 ]
 
 
-def fingerprint(qids: list[int] | None = None,
-                include_env: bool = True) -> str:
-    """语料 + 判题器源码 + **参考解/模板/题集/镜像**的指纹。
+REFERENCE_PROTOCOL = 3
+REFERENCE_TIMEOUT_S = 30
 
-    缓存只在指纹一致时可复用。否则"语料改了但仍判定为已做过"，
-    增强过的语料永远不会被重新验证。
 
-    C-003：原先只覆盖 `cases.json` + 6 个 judge 源码。那只够证明"语料和判题器
-    没变"，**不足以证明"这次判定和上次是同一件事"** —— 参考解、snippet、
-    题集、镜像任何一个变了，同一份语料也会给出不同结果。
-    `include_env=False` 可退回旧口径（用于和旧记录比对），但**新记录一律用全量**。
-    """
-    h = hashlib.sha256()
-    qids = qids if qids is not None else load_ft_test_qids()
-    for q in sorted(qids):
-        p = TESTCASES_DIR / str(q) / "cases.json"
-        h.update(f"{q}:".encode())
-        if p.exists():
-            h.update(p.read_bytes())
-    # 判题器：**闭包式**（A-101），不再是手写清单
-    from local.harness.identity import judge_source_closure
-    for rel, sha in judge_source_closure():
-        h.update(rel.encode())
-        h.update(sha.encode())
-    if include_env:
-        import glob
-        for rel in _FINGERPRINT_EXTRA_FILES:
-            p = REPO_ROOT / rel
-            h.update(rel.encode())
-            if p.exists():
-                h.update(p.read_bytes())
-        for pat in _FINGERPRINT_EXTRA_GLOBS:
-            for name in sorted(glob.glob(str(REPO_ROOT / pat))):
-                p = Path(name)
-                if not p.is_file():
-                    continue
-                h.update(p.relative_to(REPO_ROOT).as_posix().encode())
-                try:
-                    h.update(p.read_bytes())
-                except OSError:
-                    pass
-        # **A-119（P2）的加强版**。原 `_image_digest()` 在 docker 不可用时
-        # 静默返回空串 ⇒ 指纹变成另一个值（实测 `ade36308a27e5fee` →
-        # `aa19eed1184c594d`），`final_verify` 会把它误报成"版本不匹配"。
-        #
-        # 我第一版按 A-119 的字面要求改成写 `unavailable:<原因>` —— 但**实测这不够**：
-        # `docker image inspect` 有超时，抖动会让它**偶发失败**，于是同一个工作树在
-        # **同一台机器上**给出两个不同的"当前指纹"（实测 20 分钟内看到
-        # `93d99a8a3afd48c4` 与 `5fbb3683a17e2e58` 两个值，而期间我只改了
-        # **不在指纹里**的文件）。指纹抖动会让所有缓存判断失效 —— 比失败更糟。
-        #
-        # 正确做法：**必须拿到镜像，否则直接失败**。理由：`validate` 本来就要跑
-        # Docker（执行 800 个参考解），拿不到镜像时它根本跑不了；
-        # 此时"算出一个能用的指纹"是自欺。
-        from local.harness.identity import ImageUnavailable, image_digest
-        try:
-            h.update(image_digest().encode())
-        except ImageUnavailable as e:
-            raise SystemExit(
-                f"\n** 拿不到 local-judge:1 的镜像 digest，无法计算指纹 **\n"
-                f"    {e}\n"
-                f"    指纹的作用是证明「这次判定和上次是同一件事」；"
-                f"少了镜像这一点就不成立。\n"
-                f"    用另一个值顶替会让指纹**抖动**，比直接失败更糟。\n"
-                f"    请先确认 `docker image inspect local-judge:1` 可用。") from e
-    return h.hexdigest()[:16]
+def fingerprint(qids: list[int] | None = None, include_env: bool = True) -> str:
+    """Bind the selected reference matrix, execution protocol and actual inputs."""
+    from local.harness.identity import (judge_source_closure, code_sha,
+        template_sha, corpus_content_sha, image_digest)
+    from local.harness import runner
+    qids = sorted(qids if qids is not None else load_ft_test_qids())
+    payload = {
+        "protocol": REFERENCE_PROTOCOL, "qids": qids, "languages": LANGS,
+        "runner": dict(judge_source_closure()),
+        "reference_entry": code_sha(Path(__file__).read_text(encoding="utf-8")),
+        "run_timeout_s": REFERENCE_TIMEOUT_S, "memory_mb": runner.DOCKER_MEM_MB,
+        "image": image_digest() if include_env else "diagnostic-without-environment",
+        "cases": {str(q): corpus_content_sha(q, TESTCASES_DIR) for q in qids},
+        "templates": {str(q): template_sha(q, "python3") for q in qids},
+        "references": {f"{q}/{lang}": code_sha(load_reference(q, lang))
+                       for q in qids for lang in LANGS},
+    }
+    if any(value is None for value in payload["cases"].values()):
+        raise ValueError("Missing corpus in requested reference matrix")
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
 def corpus_size() -> int:
@@ -183,15 +142,19 @@ def would_drop_legal(old: list, new: list, qid: int, check_fn=None) -> list:
 
 def rebuild(differential_file: Path, yes: bool, args=None) -> dict[int, list[dict]]:
     if args is None:
-        args = type(A, (), {allow_stale_source: False,
-                              allow_drop: False})()
+        from types import SimpleNamespace
+        args = SimpleNamespace(allow_stale_source=False, allow_drop=False, backend="docker")
     results = load_json(differential_file)
+    preimages = {}
     corpus: dict[int, list[dict]] = {}
     for r in results:
         if not r.get("ok") or not r.get("cases"):
             print(f"qid {r['qid']}: skipped ({r.get('reason', 'no cases')})")
             continue
-        corpus[int(r["qid"])] = r["cases"]
+        qid = int(r["qid"])
+        corpus[qid] = r["cases"]
+        path = TESTCASES_DIR / str(qid) / "cases.json"
+        preimages[qid] = path.read_bytes() if path.exists() else None
 
     # 先算清楚会改什么，让"要不要覆盖"是个有依据的决定
     changes = []
@@ -297,7 +260,7 @@ def rebuild(differential_file: Path, yes: bool, args=None) -> dict[int, list[dic
     #
     # B-113（P2）：如果"unparsed 非空就整批拒绝"，当前 **47/100** 题会被拦
     # → 保护会变成"每次都要绕过的旗标"（规范正是反对这种）。所以这里
-    # **按题记录并跳过写盘**，而不是整批失败；要整批严格请加 --strict-unparsed。
+    # 未核验约束默认拒绝；补齐人工规则和证据后才可重建。
     #
     # B-102（P1）：原代码 `:259` 引用了**从未赋值**的 `skipped_unparsed`，
     # 任何**条数变化**的重建都会在写盘前 NameError 崩掉（条数不变则绕过 →
@@ -322,8 +285,7 @@ def rebuild(differential_file: Path, yes: bool, args=None) -> dict[int, list[dic
             fatal.append(f"q{qid}: {len(miss_exp)} 条候选缺 expected")
         if _c_unparsed(qid):
             skipped_unverified.append(qid)
-            if getattr(args, "strict_unparsed", False):
-                fatal.append(f"q{qid}: 有 {len(_c_unparsed(qid))} 行未核验约束")
+            fatal.append(f"q{qid}: 有 {len(_c_unparsed(qid))} 行未核验约束；补齐规则后再发布")
     if fatal:
         print(f"\n** 写盘前校验失败：{len(fatal)} 项 **")
         for f in fatal[:15]:
@@ -332,10 +294,15 @@ def rebuild(differential_file: Path, yes: bool, args=None) -> dict[int, list[dic
             print(f"    … 另 {len(fatal)-15} 项")
         print("** 未写入任何文件 **")
         sys.exit(3)
-    if skipped_unverified:
-        print(f"\n  注意：{len(skipped_unverified)} 题含未核验约束 "
-              f"({skipped_unverified[:8]}{'…' if len(skipped_unverified) > 8 else ''})"
-              f" —— 按未知处理，**仍会写盘**；整批严格请加 --strict-unparsed")
+    # Nonempty expected is not evidence of correctness. Exercise every
+    # supported reference/checker against exactly the proposed input/answer.
+    expected_evidence = {}
+    for qid, cases in sorted(corpus.items()):
+        try:
+            expected_evidence[str(qid)] = validate_expected(qid, cases, getattr(args, "backend", "docker"))
+        except Exception as e:
+            print(f"q{qid}: expected 校验失败，未写入任何文件：{e}")
+            raise SystemExit(3) from e
 
     # ---------------------------------------------------------------
     # 两阶段写盘（B 的设计审查回答 1）：
@@ -356,47 +323,35 @@ def rebuild(differential_file: Path, yes: bool, args=None) -> dict[int, list[dic
         old = load_json(p) or [] if p.exists() else []
         plan.append({"qid": qid, "old": len(old), "new": len(corpus[qid]),
                      "backup": f"cases.json.bak_pre_rebuild" if p.exists() else None,
-                     "changed": len(old) != len(corpus[qid])})
+                     "changed": old != corpus[qid],
+                     "old_sha256": hashlib.sha256(json.dumps(old, sort_keys=True).encode()).hexdigest(),
+                     "new_sha256": hashlib.sha256(json.dumps(corpus[qid], sort_keys=True).encode()).hexdigest()})
     planp = logdir / f"validate_rebuild-{stamp}-plan.json"
     planp.write_text(json.dumps(
         {"intent": plan, "would_drop": len(would_drop),
-         "unverified_problems": skipped_unverified},
+         "unverified_problems": skipped_unverified,
+         "source_sha256": hashlib.sha256(differential_file.read_bytes()).hexdigest(),
+         "expected_evidence": expected_evidence},
         ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"  意图清单已落盘（{len(plan)} 题）: {planp.name}")
 
-    outcome = []
+    updates = []
     for qid in sorted(corpus):
-        d = TESTCASES_DIR / str(qid)
-        p = d / "cases.json"
-        try:
-            if p.exists():
-                unique_backup(p, ".bak_pre_rebuild")   # 只增不覆盖
-            atomic_save(p, corpus[qid], indent=1)
-            # B-111（P2）：原代码用**相对路径** `Path("local/testcases/_seed/…")`，
-            # 依赖运行时 cwd —— 从别处跑时所有题的 source 都会写成 official-examples。
-            seed = (REPO_ROOT / "local" / "testcases" / "_seed" /
-                    f"lcd_{qid}.json")
-            meta_p = d / "meta.json"
-            save_json(meta_p, {
-                "source": "LeetCodeDataset"
-                          if (qid not in DESIGN_QIDS and seed.exists())
-                          else "official-examples",
-                "n_cases": len(corpus[qid]),
-            }, indent=1)
-            outcome.append({"qid": qid, "ok": True})
-            print(f"qid {qid}: {len(corpus[qid])} final cases -> {d}")
-        except Exception as e:  # noqa: BLE001
-            outcome.append({"qid": qid, "ok": False,
-                            "error": f"{type(e).__name__}: {e}"})
-            print(f"qid {qid}: **写入失败** {type(e).__name__}: {e}")
+        path = TESTCASES_DIR / str(qid) / "cases.json"
+        from local.gen_testcases.corpus_io import prepare_checked_metadata
+        meta = prepare_checked_metadata(path, corpus[qid], preimages[qid],
+                                        "validate_rebuild",
+                                        reference_evidence=expected_evidence[str(qid)])
+        updates.append((path, corpus[qid], meta, preimages[qid]))
+    from local.gen_testcases.corpus_io import publish_batch
     outp = logdir / f"validate_rebuild-{stamp}-outcome.json"
-    outp.write_text(json.dumps(outcome, ensure_ascii=False, indent=1),
-                    encoding="utf-8")
-    failed_write = [o["qid"] for o in outcome if not o["ok"]]
-    if failed_write:
-        print(f"\n** 有 {len(failed_write)} 题写入失败：{failed_write[:8]} **")
-        print(f"    结果清单: {outp.name}（意图清单: {planp.name}）")
-        sys.exit(4)
+    try:
+        publish_batch(TESTCASES_DIR, updates)
+    except Exception as error:
+        save_json(outp, {"ok": False, "error": str(error),
+                        "recovery_required": (TESTCASES_DIR / ".publishing").exists()})
+        raise SystemExit(4) from error
+    save_json(outp, {"ok": True, "qids": sorted(corpus)})
     return corpus
 
 
@@ -417,16 +372,43 @@ def load_corpus() -> dict[int, list[dict]]:
 
 
 def _run_reference(qid: int, lang: str, cases: list[dict], backend: str):
-    if qid in DESIGN_QIDS:
-        drv = render_design_driver(lang, qid, load_reference(qid, lang), cases)
-    else:
-        sig = parse_python_snippet(load_snippet(qid, "python3"))
-        assert isinstance(sig, PlainSig)
-        entry = extract_plain_entry(lang, load_snippet(qid, lang))
-        drv = render_plain_driver(lang, sig, entry, cases,
-                                  load_reference(qid, lang), qid)
+    from local.harness.output_drivers import render_output_driver
+    from local.harness.output_protocol import OutputVerifier
+    sig = parse_python_snippet(load_snippet(qid, "python3"))
+    entry = {} if qid in DESIGN_QIDS else extract_plain_entry(lang, load_snippet(qid, lang))
+    drv = render_output_driver(lang, sig, entry, cases, load_reference(qid, lang))
     return run_submission(lang, drv, limit=len(cases), backend=backend,
-                          run_timeout_s=30)
+                          run_timeout_s=REFERENCE_TIMEOUT_S,
+                          output_verifier=OutputVerifier(qid, cases, signature=sig))
+
+
+def validate_expected(qid: int, cases: list[dict], backend: str) -> dict:
+    """Recompute evidence using all references; no candidate is silently dropped.
+
+    For multiple-answer problems acceptance is the problem-specific predicate,
+    not equality with one arbitrarily chosen reference output.
+    """
+    from local.harness.identity import code_sha, template_sha, judge_source_closure, image_digest
+    from local.harness import runner
+    if backend != "docker":
+        raise ValueError("Publication requires the Docker reference profile")
+    runner.DOCKER_IMAGE = image_digest()
+    def inputs():
+        return {"references": {lang: code_sha(load_reference(qid, lang)) for lang in LANGS},
+                "templates": template_sha(qid, "python3"),
+                "judge": dict(judge_source_closure()), "image": runner.DOCKER_IMAGE,
+                "backend": backend, "run_timeout_s": 30, "memory_mb": runner.DOCKER_MEM_MB,
+                "candidate_sha256": hashlib.sha256(json.dumps(cases, sort_keys=True).encode()).hexdigest()}
+    before = inputs()
+    checked = {}
+    for lang in LANGS:
+        result = _run_reference(qid, lang, cases, backend)
+        checked[lang] = result.status
+        if result.status != "Accepted":
+            raise ValueError(f"{lang}: {result.status}, case={result.failed_case}, {result.log[:160]}")
+    if inputs() != before:
+        raise ValueError("Reference inputs changed during validation")
+    return {"protocol": 1, "inputs": before, "statuses": checked, "n_cases": len(cases)}
 
 
 def golden_one(qid: int, lang: str, cases: list[dict], backend: str) -> dict:
@@ -444,7 +426,8 @@ def golden_one(qid: int, lang: str, cases: list[dict], backend: str) -> dict:
            # 需要多久"从未留下任何数据 —— 标定缺少最直接的基线。
            # 记下来之后才能判断"5 s 对正确解是否宽松"，以及哪些题的参考解
            # 本身就接近预算（那种题的**任何**解都可能在本地假 TLE）。
-           "runtime": "", "memory": ""}
+           "runtime": "", "memory": "", "runtime_ms": None, "memory_mb": None,
+           "wall_ms": None, "protocol": REFERENCE_PROTOCOL}
     voted_cases = [c for c in cases if lang in c.get("votes", ["python3"])]
     out["n_voted"] = len(voted_cases)
 
@@ -454,10 +437,13 @@ def golden_one(qid: int, lang: str, cases: list[dict], backend: str) -> dict:
             out["status_full"] = res.status
             out["failed_case_full"] = res.failed_case
             # 字段名是 runtime_ms / memory_mb（ExecResult），不是 runtime/memory
-            out["runtime"] = (f"{res.runtime_ms:.0f} ms"
-                               if getattr(res, "runtime_ms", 0) else "")
-            out["memory"] = (f"{res.memory_mb:.1f} MB"
-                              if getattr(res, "memory_mb", 0) else "")
+            out["runtime_ms"] = res.runtime_ms if res.runtime_available else None
+            out["memory_mb"] = res.memory_mb if res.memory_available else None
+            out["wall_ms"] = res.wall_ms
+            out["runtime"] = f"{res.runtime_ms:.0f} ms" if res.runtime_available else ""
+            out["memory"] = f"{res.memory_mb:.1f} MB" if res.memory_available else ""
+            out["timing_source"] = res.timing_source if res.runtime_available else "unavailable"
+            out["execution_supervisor"] = res.supervisor_protocol
             if res.status != "Accepted":
                 out["error_full"] = res.log[:400]
         except Exception as e:  # noqa: BLE001
@@ -466,6 +452,10 @@ def golden_one(qid: int, lang: str, cases: list[dict], backend: str) -> dict:
 
     if not voted_cases:
         out["error"] = out["error_full"] or "no case carries this language's vote"
+        return out
+    if voted_cases == cases:
+        out["status"] = out["status_full"]
+        out["error"] = out["error_full"]
         return out
     try:
         res = _run_reference(qid, lang, voted_cases, backend)
@@ -502,7 +492,14 @@ def main() -> None:
         print("    python -m local.gen_testcases.validate")
         return
 
+    if args.backend != "docker":
+        raise SystemExit("The reference baseline requires Docker")
+    from local.harness import runner
+    from local.harness.identity import image_digest
+    runner.DOCKER_IMAGE = image_digest()
     corpus = load_corpus()
+    if set(corpus) != set(load_ft_test_qids()):
+        raise SystemExit("Reference matrix incomplete: some requested problems lack corpus")
     fp = fingerprint(list(corpus))
     total = sum(len(v) for v in corpus.values())
     print(f"只读自检：{len(corpus)} 题 / {total} 条用例   指纹 {fp}")
@@ -510,25 +507,27 @@ def main() -> None:
     tasks = [(q, lang) for q in sorted(corpus) for lang in LANGS]
     out = Path(args.out)
 
-    # 缓存按**指纹**复用：语料或判题器一变，旧的"Accepted"就作废。
-    done: set[tuple[int, str]] = set()
-    stale = 0
-    if out.exists() and not args.no_reuse:
-        for line in out.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line:
+    # Reuse only complete rows from the exact protocol, including an interrupted
+    # partial file. A dict prevents duplicate history rows from inflating coverage.
+    partial = out.with_suffix(out.suffix + ".partial")
+    reusable = {}
+    if not args.no_reuse:
+        for source in (out, partial):
+            if not source.exists():
                 continue
-            try:
-                r = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if r.get("fingerprint") == fp:
-                done.add((r["qid"], r["lang"]))
-            else:
-                stale += 1
-    if stale:
-        print(f"  {stale} 条旧结果因指纹不符作废，将重跑")
-    remaining = [t for t in tasks if t not in done]
+            for line in source.read_text(encoding="utf-8").splitlines():
+                try:
+                    row = load_evidence(line)
+                except ValueError:
+                    continue
+                pair = (row.get("qid"), row.get("lang"))
+                if (pair in tasks and row.get("fingerprint") == fp
+                        and row.get("protocol") == REFERENCE_PROTOCOL
+                        and row.get("status_full") == "Accepted"
+                        and valid_measurement(row.get("runtime_ms"))):
+                    reusable[pair] = row
+    done = set(reusable)
+    remaining = [task for task in tasks if task not in done]
     print(f"  已完成 {len(done)}，待跑 {len(remaining)}")
     if remaining:
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -542,18 +541,7 @@ def main() -> None:
         # 复用缓存仍从 `out`（上一份完整产物）读 —— `done` 已在上面算好。
         partial = out.with_suffix(out.suffix + ".partial")
         # 指纹变了就整体重写（不复用旧行）；否则把已复用的旧行先写进 partial
-        kept_lines: list[str] = []
-        if done:
-            for line in out.read_text(encoding="utf-8").splitlines():
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    r = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if (r.get("qid"), r.get("lang")) in done:
-                    kept_lines.append(json.dumps(r, ensure_ascii=False))
+        kept_lines = [json.dumps(reusable[pair], ensure_ascii=False, allow_nan=False) for pair in sorted(reusable)]
         partial.write_text(("\n".join(kept_lines) + "\n") if kept_lines else "",
                            encoding="utf-8")
         with ThreadPoolExecutor(max_workers=args.max_workers) as ex:
@@ -563,19 +551,27 @@ def main() -> None:
                 r["fingerprint"] = fp
                 print(f"{r['qid']:>5} {r['lang']:11s} {r['status']}", flush=True)
                 with partial.open("a", encoding="utf-8") as f:
-                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                    f.write(json.dumps(r, ensure_ascii=False, allow_nan=False) + "\n")
         # 原子替换：此刻之前 `out` 一直是**上一份完整产物**
+        if fingerprint(list(corpus)) != fp:
+            raise SystemExit("Inputs changed during reference run; partial results not published")
         partial.replace(out)
         print(f"  **产物已原子替换**：{out.name}"
               f"（{len(kept_lines)} 条复用 + {len(remaining)} 条新跑）")
+
+    if not remaining:
+        partial.parent.mkdir(parents=True, exist_ok=True)
+        partial.write_text("\n".join(json.dumps(reusable[pair], ensure_ascii=False, allow_nan=False)
+                          for pair in sorted(reusable)) + "\n", encoding="utf-8")
+        partial.replace(out)
 
     results = []
     for line in out.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line:
             try:
-                results.append(json.loads(line))
-            except json.JSONDecodeError:
+                results.append(load_evidence(line))
+            except ValueError:
                 pass
     results = [r for r in results if r.get("fingerprint") == fp]
     bad = [r for r in results if r["status"] != "Accepted"]
@@ -593,7 +589,9 @@ def main() -> None:
     if bad_full:
         print("\n全语料失败说明**语料**可疑，不是模型：一个合法用例必须能被"
               "每一个能表达它的参考解通过。")
-    sys.exit(1 if bad_full else 0)
+    pairs = [(r.get("qid"), r.get("lang")) for r in results]
+    complete = set(pairs) == set(tasks) and len(pairs) == len(tasks)
+    sys.exit(1 if bad_full or not complete else 0)
 
 
 if __name__ == "__main__":

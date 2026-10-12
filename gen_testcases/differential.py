@@ -33,6 +33,8 @@ from local.gen_testcases.design_cases import DESIGN_QIDS, design_seed_cases
 from local.harness.render import (build_entries, extract_plain_entry,
                                   render_design_driver, render_plain_driver,
                                   render_py_probe, render_py_probe_design)
+from local.harness.output_drivers import render_output_driver
+from local.harness.output_protocol import OutputVerifier, OutputCollector
 from local.harness.runner import run_submission
 from local.harness.typespec import (DesignSig, PlainSig, drop_unrepresentable,
                                     parse_python_snippet)
@@ -202,21 +204,15 @@ def python_outputs(qid: int, cases: list[dict], backend: str) -> list:
     outputs = [None] * len(cases)
     for idxs in chunk_indices(cases):
         sub = [cases[i] for i in idxs]
-        if qid in DESIGN_QIDS:
-            drv = render_py_probe_design(qid, user, sub)
-        else:
-            sig = parse_python_snippet(load_snippet(qid, "python3"))
-            assert isinstance(sig, PlainSig)
-            drv = render_py_probe(sig, sub, user, qid)
+        sig = parse_python_snippet(load_snippet(qid, "python3"))
+        entry = {} if qid in DESIGN_QIDS else extract_plain_entry('python3', load_snippet(qid, 'python3'))
+        drv = render_output_driver('python3', sig, entry, sub, user)
+        collector = OutputCollector(qid, sub, signature=sig)
         res = run_submission("python3", drv, limit=len(sub), backend=backend,
-                             run_timeout_s=30)
-        for line in res.stdout.splitlines():
-            m = re.match(r"CASE (\d+) (.*)$", line.strip())
-            if m:
-                try:
-                    outputs[idxs[int(m.group(1))]] = ast.literal_eval(m.group(2))
-                except (ValueError, SyntaxError):
-                    pass
+                             run_timeout_s=30, output_verifier=collector)
+        if res.status == 'Collected':
+            for i, value in zip(idxs, collector.outputs):
+                outputs[i] = value
     return outputs
 
 
@@ -235,13 +231,14 @@ def _probe_crashes(qid: int, lang: str, cases: list[dict], expected: list,
         user = load_reference(qid, lang)
         try:
             if qid in DESIGN_QIDS:
-                drv = render_design_driver(lang, qid, user, sub)
+                sig = parse_python_snippet(load_snippet(qid, "python3"))
+                drv = render_output_driver(lang, sig, {}, sub, user)
             else:
                 sig = parse_python_snippet(load_snippet(qid, "python3"))
                 entry = extract_plain_entry(lang, load_snippet(qid, lang))
-                drv = render_plain_driver(lang, sig, entry, sub, user, qid)
+                drv = render_output_driver(lang, sig, entry, sub, user)
             res = run_submission(lang, drv, limit=1, backend=backend,
-                                 run_timeout_s=30)
+                                 run_timeout_s=30, output_verifier=OutputVerifier(qid, sub, signature=sig))
         except Exception:  # noqa: BLE001
             continue
         if res.status in ("Runtime Error", "Time Limit Exceeded",
@@ -296,13 +293,14 @@ def _verify_chunk(qid: int, lang: str, cases: list[dict], expected: list,
         try:
             if qid in DESIGN_QIDS:
                 assert isinstance(sig, DesignSig)
-                drv = render_design_driver(lang, qid, user, sub)
+                sig = parse_python_snippet(load_snippet(qid, "python3"))
+                drv = render_output_driver(lang, sig, {}, sub, user)
             else:
                 assert isinstance(sig, PlainSig)
                 entry = extract_plain_entry(lang, load_snippet(qid, lang))
-                drv = render_plain_driver(lang, sig, entry, sub, user, qid)
+                drv = render_output_driver(lang, sig, entry, sub, user)
             res = run_submission(lang, drv, limit=len(sub), backend=backend,
-                                 run_timeout_s=30)
+                                 run_timeout_s=30, output_verifier=OutputVerifier(qid, sub, signature=sig))
         except Exception as e:  # noqa: BLE001
             reason = f"render/exec error: {type(e).__name__}: {e}"
             if verbose:

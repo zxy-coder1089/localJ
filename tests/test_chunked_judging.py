@@ -80,6 +80,7 @@ def test_chunked_verdict_matches_unchunked(tmp: Path) -> None:
         parts = _judge(code, tmp)
     assert whole["ac_status"] == parts["ac_status"], (
         f"判定不一致：不分块 {whole['ac_status']} vs 分块 {parts['ac_status']}")
+    assert whole["state"] == parts["state"] == "SUCCESS", "必要检查未完成，不能视为参考解通过"
     assert parts["_meta"].get("chunks", 1) > 1, "没走分块路径"
     print(f"    判定一致 OK：{whole['ac_status']}（分块 {parts['_meta']['chunks']} 块）")
 
@@ -117,11 +118,11 @@ def test_runtime_is_accumulated(tmp: Path) -> None:
 def test_timeout_budget_not_multiplied(tmp: Path) -> None:
     """总超时预算不得因分块而放大。
 
-    用**总截止时间**模型后，每块拿到的是"距截止还剩多少"，所以：
+    使用累计实测执行预算后，每块拿到的是总预算减去已测执行时间，所以：
       - 每个授予的预算都 <= 单块预算
       - 授予值是**非递增**的（截止时间在走）
       - 各块实际运行时间之和 <= 单块预算（超时不会攒）
-    块一旦 TLE 就 break，所以"每块至少 1s"的下限在实际中不会累积。
+    预算耗尽后不再启动下一块；不足一秒时使用实际剩余预算。
 
     注意**墙钟**会因分块而变长（每块都要重新编译，实测 12 块共 27.7s）——
     那是开销，不是超时口径，不影响 TLE 判定。
@@ -195,6 +196,9 @@ TESTS = {
 
 
 def main() -> None:
+    from local.harness import runner
+    from local.harness.identity import image_digest
+    runner.DOCKER_IMAGE = image_digest()
     from local.harness.runner import docker_available
     ok, info = docker_available()
     print(f"docker: {ok} {info}")

@@ -28,7 +28,7 @@ from local.gen_testcases import validate as V  # noqa: E402
 
 QID = 2616
 # 题面 `0 <= p <= (nums.length)/2`：len=2 时 p<=1
-LEGAL_1 = {"args": {"nums": [10, 20], "p": 1}, "expected": 0, "votes": ["python3"]}
+LEGAL_1 = {"args": {"nums": [10, 20], "p": 1}, "expected": 10, "votes": ["python3"]}
 LEGAL_2 = {"args": {"nums": [10, 20], "p": 0}, "expected": 0, "votes": ["python3"]}
 ILLEGAL = {"args": {"nums": [10, 20], "p": 9}, "expected": 0, "votes": ["python3"]}
 
@@ -74,7 +74,13 @@ def run_rebuild(old_cases, new_cases, tmp: Path, extra_args=()):
         setattr(args, a, True)
     code = 0
     try:
-        V.rebuild(diff, True, args)
+        from unittest.mock import patch
+        # Control-flow test only: execution is covered separately.
+        with patch.object(V, "validate_expected", return_value={"test_stub": True}), \
+             patch("local.gen_testcases.apply_found.verify_candidate", return_value={
+                 "planned": 1, "executed": 1, "missing": 0, "judge_error": 0,
+                 "broken": 0, "regressed": 0}):
+            V.rebuild(diff, True, args)
     except SystemExit as e:
         code = e.code or 0
     except Exception as e:  # noqa: BLE001

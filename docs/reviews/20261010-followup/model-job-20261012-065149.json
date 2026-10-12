@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Users\\33740\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-u",
+    "-m",
+    "local.dashboard.scripts.judge_all_models",
+    "--all",
+    "--max_workers",
+    "2"
+  ],
+  "wrapper_pid": 8280,
+  "started": "2026-10-12T06:51:50.076739",
+  "status": "completed",
+  "log": "D:\\MCIBench-main\\local\\docs\\reviews\\20261010-followup\\model-job-20261012-065149.log",
+  "pid": 17740,
+  "exit_code": 0,
+  "finished": "2026-10-12T11:55:59.828411"
+}

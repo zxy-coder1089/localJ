@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-12T08:11:52.525642",
+  "model": "glm-4",
+  "identities": {
+    "current": 800
+  },
+  "verdicts": {
+    "Accepted": 559,
+    "Wrong Answer": 163,
+    "Compile Error": 54,
+    "Runtime Error": 17,
+    "Time Limit Exceeded": 7
+  },
+  "errors": []
+}

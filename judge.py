@@ -43,13 +43,16 @@ from local.gen_testcases.differential import (DRIVER_SIZE_BUDGET,  # noqa: E402
                                               chunk_indices)
 from local.harness.render import (extract_plain_entry, render_design_driver,  # noqa: E402
                                   render_plain_driver)
-from local.harness.runner import (DOCKER_IMAGE, InfrastructureError,  # noqa: E402
+from local.harness.runner import (DOCKER_IMAGE, InfrastructureError, ExecResult,  # noqa: E402
                                   run_submission)
 from local.harness.typespec import (DesignSig, PlainSig, UnsupportedProblemError,
                                     drop_unrepresentable,
                                     parse_python_snippet)  # noqa: E402
 
-JUDGE_VERSION = "0.1.0"
+from local.harness.output_drivers import render_output_driver
+from local.harness.output_protocol import OutputVerifier, PROTOCOL
+
+JUDGE_VERSION = "0.2.0"
 
 # ASan 确认 pass：常规判定为 Accepted 的 C/C++ 提交再跑一次 AddressSanitizer，
 # 命中未定义行为（越界读写等）就改判 Runtime Error，以对齐 LeetCode 的口径
@@ -114,6 +117,55 @@ def _clamp_failed(failed: int, n: int) -> int:
     return max(0, min(int(failed), int(n)))
 
 
+def _confirm_asan(out: dict, lang: str, driver: str, n_cases: int,
+                  backend: str, run_timeout_s: float, *, qid: int, cases: list[dict], case_offset: int = 0) -> bool:
+    """Return true only when the sanitizer check completed and accepted."""
+    meta = out["_meta"]
+    attempts = meta.setdefault("asan_attempts", [])
+    for attempt in range(2):
+        try:
+            checked = run_submission(lang, driver, limit=n_cases, backend=backend,
+                                     run_timeout_s=run_timeout_s, asan=True,
+                                     output_verifier=OutputVerifier(qid, cases))
+        except Exception as error:
+            attempts.append({"status": "infrastructure_error", "error": str(error)})
+            if attempt == 0:
+                continue
+            meta["asan_status"] = "infrastructure_error"
+            meta["asan_error"] = f"{type(error).__name__}: {error}"
+            out["state"] = "INCOMPLETE"
+            return False
+        attempts.append({"status": checked.status, "supervisor_protocol": checked.supervisor_protocol})
+        if checked.status == "Accepted":
+            meta["asan_status"] = "passed"
+            return True
+        if (checked.status == "Wrong Answer" and checked.output_protocol == PROTOCOL
+                and type(checked.total_correct) is int
+                and 0 <= checked.total_correct < n_cases):
+            # A host-checked wrong value is a completed negative observation,
+            # even without an ASan diagnostic (e.g. uninitialized heap data).
+            # Do not claim a sanitizer-diagnosed memory violation.
+            meta["asan_status"] = "output_mismatch"
+            meta["error"] = "ASan execution output rejected by host checker: " + checked.log[:400]
+            meta["asan_failed_case"] = case_offset + checked.total_correct
+            out["ac_status"] = "Wrong Answer"
+            out["total_correct"] = case_offset + checked.total_correct
+            return False
+        if checked.status == "Runtime Error" and "AddressSanitizer" in (checked.stderr or ""):
+            meta["asan_status"] = "failed"
+            meta["asan"] = "undefined behaviour detected"
+            meta["error"] = (checked.log or "")[:500]
+            out["ac_status"] = "Runtime Error"
+            return False
+        # A timeout, failed sanitizer compilation or unexplained crash is not
+        # evidence that the required check passed, nor a normal-submission TLE.
+        meta["asan_status"] = "timeout" if checked.status == "Time Limit Exceeded" else "incomplete"
+        meta["asan_error"] = f"ASan check did not complete: {checked.status}: {checked.log[:300]}"
+        out["state"] = "INCOMPLETE"
+        return False
+    return False
+
+
 def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
               run_timeout_s: int = 5,
               cases_override: Optional[list[dict]] = None) -> dict:
@@ -134,7 +186,9 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
         "runtime": "0 ms", "runtime_percentile": 0.0,
         "memory": "0 MB", "memory_percentile": 0.0,
         "_meta": {"qid": qid, "lang": lang, "task": task,
-                  "code": str(code_path), "error": ""},
+                  "code": str(code_path), "error": "",
+                  "asan_required": bool(ASAN_CONFIRM and lang in ("c", "cpp") and backend == "docker"),
+                  "asan_status": "not_applicable", "output_protocol": PROTOCOL},
     }
     if cases is None:
         out["state"] = "UNKNOWN"
@@ -165,11 +219,12 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
             return out
         if qid in DESIGN_QIDS:
             assert isinstance(sig, DesignSig)
-            drv = render_design_driver(lang, qid, user_code, cases)
+            entry = {}
+            drv = render_output_driver(lang, sig, entry, cases, user_code)
         else:
             assert isinstance(sig, PlainSig)
             entry = extract_plain_entry(lang, load_snippet(qid, lang))
-            drv = render_plain_driver(lang, sig, entry, cases, user_code, qid)
+            drv = render_output_driver(lang, sig, entry, cases, user_code)
     except UnsupportedProblemError as e:
         # The harness cannot build a driver for this problem shape (unsupported
         # signature, or a design problem with no op table). ac_status must stay
@@ -183,6 +238,7 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
         return out
     except Exception as e:  # noqa: BLE001
         out["ac_status"] = "Compile Error"
+        out["state"] = "INCOMPLETE"
         out["_meta"]["error"] = f"driver render failed: {type(e).__name__}: {e}"
         return out
 
@@ -195,105 +251,113 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
     # 来**强制走分块路径** —— 否则分块相关的问题永远不会被测到。
     groups = chunk_indices(cases, DRIVER_SIZE_BUDGET)
     if len(groups) > 1:
-        # 分块：把语料切成多块分别判，语义是"第一个失败的用例说了算"。
-        #
-        # 分块会**改变两件事**，这里逐一处理（此前都被忽略了）：
-        #
-        # 1) 超时预算。不分块时整题共享 run_timeout_s；分块后若每块各自拿到完整
-        #    预算，总时限就被放大 len(groups) 倍，同一份代码会因分块与否而
-        #    TLE/AC 不同。
-        #
-        #    规则：**时限是整题的，不是单例的** —— 与不分块路径一致。
-        #    实现用一个**总截止时间**，每块只拿到"到截止还剩多少"。
-        #    （按用例数比例分配是不行的：小块各有下限，累积起来仍会把总量放大
-        #    —— 实测 12 块时合计 15s vs 预算 5s，被回归测试抓到。）
-        #
-        # 2) 进程状态。每块是独立进程，模型若有全局/静态状态，行为与"单进程跑
-        #    完全部用例"不同。这一点无法在不放弃分块的前提下消除，所以**记录
-        #    在结果里**（_meta.chunk_state_reset），并在文档中说明。
-        #    根治方案是"编译一次、运行时读数据"（见 harness/dataio.py 的编码
-        #    通路，目前只接了 java/rust）。当前语料已无题需要分块（预算提到
-        #    6 MB 后），所以这条只对将来的大语料生效。
-        deadline = time.monotonic() + run_timeout_s
+        # Charge measured execution only. Compilation, rendering and container
+        # startup are excluded just as they are on the unchunked path.
+        # Separate processes still reset submission state; record that limitation.
         total_runtime_ms = 0.0
         peak_mem_mb = 0.0
+        runtime_observed = memory_observed = True
+        total_wall_ms = 0.0
+        wall_observed = True
         chunk_rows: list[dict] = []
+        supervisor_protocols = set()
+        timing_sources = set()
         res = None
         correct = 0
         for ci, idxs in enumerate(groups):
             sub = [cases[i] for i in idxs]
-            # 距截止还剩多少；下限 1s 保证块能启动（否则会凭空 TLE）
-            share = max(1, int(deadline - time.monotonic() + 0.999))
+            share = run_timeout_s - total_runtime_ms / 1000.0
+            if share <= 0:
+                res = ExecResult("Time Limit Exceeded", log="Aggregate execution budget exhausted")
+                break
             try:
                 if qid in DESIGN_QIDS:
-                    d = render_design_driver(lang, qid, user_code, sub)
+                    d = render_output_driver(lang, sig, entry, sub, user_code)
                 else:
-                    d = render_plain_driver(lang, sig, entry, sub, user_code, qid)
+                    d = render_output_driver(lang, sig, entry, sub, user_code)
             except Exception as e:  # noqa: BLE001
+                out["state"] = "INCOMPLETE"
                 out["ac_status"] = "Compile Error"
                 out["_meta"]["error"] = f"driver render failed: {type(e).__name__}: {e}"
                 return out
             res = run_submission(lang, d, limit=len(sub), backend=backend,
-                                 run_timeout_s=share)
-            total_runtime_ms += res.runtime_ms or 0.0
-            peak_mem_mb = max(peak_mem_mb, res.memory_mb or 0.0)
+                                 run_timeout_s=share, output_verifier=OutputVerifier(qid, sub, signature=sig))
+            supervisor_protocols.add(res.supervisor_protocol)
+            timing_sources.add(res.timing_source)
+            runtime_observed = runtime_observed and res.runtime_available
+            memory_observed = memory_observed and res.memory_available
+            wall_observed = wall_observed and res.wall_ms is not None
+            if res.runtime_available:
+                total_runtime_ms += res.runtime_ms
+            if res.memory_available:
+                peak_mem_mb = max(peak_mem_mb, res.memory_mb)
+            if res.wall_ms is not None:
+                total_wall_ms += res.wall_ms
             chunk_rows.append({
                 "chunk": ci, "cases": len(sub), "timeout_s": share,
-                "status": res.status, "runtime_ms": round(res.runtime_ms or 0.0, 1),
-                "memory_mb": round(res.memory_mb or 0.0, 1),
-                "failed_case": res.failed_case,
+                "status": res.status,
+                "runtime_ms": res.runtime_ms if res.runtime_available else None,
+                "memory_mb": res.memory_mb if res.memory_available else None,
+                "wall_ms": res.wall_ms, "failed_case": res.failed_case,
             })
+            if res.status == "Accepted" and not res.runtime_available:
+                out["state"] = "INCOMPLETE"
+                out["_meta"]["timing_error"] = "Cannot enforce aggregate budget without observed runtime"
+                break
+            if res.status == "Accepted" and total_runtime_ms > run_timeout_s * 1000:
+                res = ExecResult("Time Limit Exceeded", log="Aggregate execution budget exceeded")
+                break
             if res.status == "Accepted":
                 correct += len(sub)
                 continue
-            if res.status == "Wrong Answer" and res.failed_case is not None:
+            if res.total_correct is not None:
+                correct += res.total_correct
+            elif res.status == "Wrong Answer" and res.failed_case is not None:
                 correct += _clamp_failed(res.failed_case, len(sub))
             break
         out["ac_status"] = res.status
         # 耗时**累加**（各块串行执行，总耗时就是它们之和）、内存取**峰值**
-        out["runtime"] = f"{total_runtime_ms:.0f} ms"
-        out["memory"] = f"{peak_mem_mb:.1f} MB"
+        out["runtime"] = f"{total_runtime_ms:.0f} ms" if runtime_observed else ""
+        out["memory"] = f"{peak_mem_mb:.1f} MB" if memory_observed else ""
+        out["_meta"]["timing"] = {
+            "runtime_ms": total_runtime_ms if runtime_observed else None,
+            "memory_mb": peak_mem_mb if memory_observed else None,
+            "wall_ms": total_wall_ms if wall_observed else None,
+            "source": next(iter(timing_sources)) if runtime_observed and len(timing_sources) == 1 else "unavailable",
+            "scope": "sum of submission and output-driver execution; excludes compilation, host checking and ASan",
+            "budget_s": run_timeout_s,
+        }
         out["total_testcases"] = len(cases)
         out["total_correct"] = correct
         out["_meta"]["error"] = res.log[:500]
         out["_meta"]["chunks"] = len(groups)
         out["_meta"]["chunk_detail"] = chunk_rows
         out["_meta"]["chunk_state_reset"] = True
+        if len(supervisor_protocols) == 1:
+            out['_meta']['execution_supervisor'] = next(iter(supervisor_protocols))
 
-        # ASan 确认 pass —— **分块路径此前直接 return，完全跳过了它**，
-        # 于是同一份 C/C++ 代码"语料够大就绕过越界检测"。这里补上：
-        # 逐块跑 ASan，任一块检出未定义行为即改判 Runtime Error。
-        # 与不分块时一样，只会把 AC 收紧成 RE。
-        if (ASAN_CONFIRM and out["ac_status"] == "Accepted"
-                and lang in ("c", "cpp") and backend == "docker"):
-            asan_note = ""
+        if out["state"] == "SUCCESS" and out["_meta"]["asan_required"] and out["ac_status"] == "Accepted":
+            out["_meta"]["asan_status"] = "pending"
             for idxs in groups:
                 sub = [cases[i] for i in idxs]
-                try:
-                    if qid in DESIGN_QIDS:
-                        d = render_design_driver(lang, qid, user_code, sub)
-                    else:
-                        d = render_plain_driver(lang, sig, entry, sub,
-                                                user_code, qid)
-                    chk = run_submission(lang, d, limit=len(sub), backend=backend,
-                                         run_timeout_s=run_timeout_s, asan=True)
-                    if (chk.status == "Runtime Error"
-                            and "AddressSanitizer" in (chk.stderr or "")):
-                        out["ac_status"] = "Runtime Error"
-                        out["_meta"]["asan"] = "undefined behaviour detected"
-                        out["_meta"]["error"] = (chk.log or "")[:500]
-                        break
-                except Exception as e:  # noqa: BLE001
-                    asan_note = f"{type(e).__name__}: {e}"
-            if asan_note:
-                out["_meta"]["asan_error"] = asan_note
+                d = render_output_driver(lang, sig, entry, sub, user_code)
+                if not _confirm_asan(out, lang, d, len(sub), backend, run_timeout_s, qid=qid, cases=sub, case_offset=idxs[0]):
+                    break
         return out
 
     res = run_submission(lang, drv, limit=len(cases), backend=backend,
-                         run_timeout_s=run_timeout_s)
+                         run_timeout_s=run_timeout_s, output_verifier=OutputVerifier(qid, cases, signature=sig))
     out["ac_status"] = res.status
-    out["runtime"] = f"{res.runtime_ms:.0f} ms"
-    out["memory"] = f"{res.memory_mb:.1f} MB"
+    out['_meta']['execution_supervisor'] = res.supervisor_protocol
+    out["runtime"] = f"{res.runtime_ms:.0f} ms" if res.runtime_available else ""
+    out["memory"] = f"{res.memory_mb:.1f} MB" if res.memory_available else ""
+    out["_meta"]["timing"] = {
+        "runtime_ms": res.runtime_ms if res.runtime_available else None,
+        "memory_mb": res.memory_mb if res.memory_available else None,
+        "wall_ms": res.wall_ms,
+        "source": res.timing_source if res.runtime_available else "unavailable",
+        "scope": "submission and output-driver execution; excludes compilation, host checking and ASan",
+    }
     if res.status == "Accepted":
         out["total_testcases"] = len(cases)
         out["total_correct"] = len(cases)
@@ -303,26 +367,13 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
     else:
         out["total_testcases"] = len(cases)
         out["total_correct"] = 0
+    if res.total_correct is not None:
+        out["total_correct"] = res.total_correct
     out["_meta"]["error"] = res.log[:500]
 
-    # ASan 确认 pass（仅 C/C++，且仅当常规判定已经是 Accepted）。
-    # LeetCode 对越界读报 Runtime Error，而普通编译会静默容忍——实测 q1550 的
-    # C 版本在任何 n>=3 的输入下都读 arr[-1]，本地却判 AC。设计上这个 pass
-    # **只能把 AC 改成 RE**，不会影响 WA/TLE/CE 等其它判定，所以对既有口径是
-    # 单向收紧。ASan 运行会变慢，因此超时结果一律忽略（保守）。
-    if (ASAN_CONFIRM and out["ac_status"] == "Accepted" and lang in ("c", "cpp")
-            and backend == "docker"):
-        try:
-            chk = run_submission(lang, drv, limit=len(cases), backend=backend,
-                                 run_timeout_s=run_timeout_s, asan=True)
-            if (chk.status == "Runtime Error"
-                    and "AddressSanitizer" in (chk.stderr or "")):
-                out["ac_status"] = "Runtime Error"
-                out["_meta"]["asan"] = "undefined behaviour detected"
-                out["_meta"]["error"] = (chk.log or "")[:500]
-        except Exception as e:  # noqa: BLE001
-            # 确认 pass 失败绝不能影响主判定。
-            out["_meta"]["asan_error"] = f"{type(e).__name__}: {e}"
+    if out["state"] == "SUCCESS" and out["_meta"]["asan_required"] and out["ac_status"] == "Accepted":
+        out["_meta"]["asan_status"] = "pending"
+        _confirm_asan(out, lang, drv, len(cases), backend, run_timeout_s, qid=qid, cases=cases)
     return out
 
 

@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-10-12T13:31:16.201814",
+  "command": "python -B -X utf8 -u -m local.tools.verify_release",
+  "session_id": 60431,
+  "exit_code": 0,
+  "log_sha256": "827cbbece76a84e045c82c663277ebdf3409df0ff0cf313684ca3a344d75dc27",
+  "offline_tests": 112,
+  "source_plan_slots": 8768,
+  "reference_accepted": 800,
+  "reference_planned": 800,
+  "reference_fingerprint": "bf66b8b8500d86db3248bb2153ec5a8d53ab12a52f975ffd1c0dad0668934d61",
+  "build_id": "af7f4e920faa5ed9a7b5a74312760253e6a9bacb19c1a249db209efa58fe3f39",
+  "default_coverage": {
+    "planned": 7946,
+    "current": 7168,
+    "unverifiable": 778,
+    "stale": 0,
+    "missing": 0
+  },
+  "comparable": 7148,
+  "exact_agrees": 6883,
+  "binary_agrees": 7000,
+  "verification_failures": 0
+}
