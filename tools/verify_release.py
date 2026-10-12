@@ -91,6 +91,51 @@ def main():
             print(f"Database coverage: {snapshot['coverage']}")
         except Exception as exc:
             errors.append("database/service verification unavailable: " + str(exc))
+    # ------------------------------------------------------------------
+    # 宿主解释器诊断（2026-10-12 复核补充）
+    #
+    # 结果身份里含 `config.host_python`（`platform.python_version()`）——
+    # 判据本身是对的：宿主 Python 负责输出校验与答案比对，版本变了判定可能变。
+    # 但**没有文档说明**，于是用另一个解释器验收时，几千个槽位会被判 stale，
+    # 看起来像"结果全废了"。实测：用 msys64 的 3.14.5 跑，4000 个槽位报
+    # `stale: config.host_python`；换成产出结果时用的 3.12.14 就 0 失败。
+    #
+    # 这里不改变判定（stale 仍然是 stale），只是把原因**单独说清楚**，
+    # 并给出该用哪个解释器。
+    # ------------------------------------------------------------------
+    hp = [e for e in errors if "host_python" in e]
+    if hp:
+        try:
+            import json as _json
+            import platform as _plat
+            from local.common import LABEL_TO_KEY, LANGS as _L, load_ft_test_qids as _q
+            from local.dashboard.scripts import judge_all_models as _b
+            want = None
+            for _qid in _q():
+                for _lang in _L:
+                    _p = (_b.OUT_ROOT / "gpt-4o" / "results" / str(_qid)
+                          / f"{_qid}_{_lang}_1.json")
+                    if _p.exists():
+                        _d = _json.loads(_p.read_text(encoding="utf-8"))
+                        want = ((_d.get("_identity") or {}).get("config")
+                                or {}).get("host_python")
+                        break
+                if want:
+                    break
+            print()
+            print("=" * 70)
+            print("宿主解释器不匹配 —— 这不是结果过期，是验收用错了 Python")
+            print("=" * 70)
+            print(f"  结果是用 host_python = {want} 产出的")
+            print(f"  本次验收用的是       = {_plat.python_version()}"
+                  f"   ({sys.executable})")
+            print(f"  受影响槽位           = {len(hp)}")
+            print("  结果身份绑定宿主解释器版本（它负责输出校验与答案比对），"
+                  "所以必须用同一个解释器验收。")
+            print("  修复：改用产出这批结果时的解释器重跑本命令。")
+            print("=" * 70)
+        except Exception:  # noqa: BLE001
+            pass
     for error in errors[:30]:
         print("FAIL:", error)
     print(f"verification failures: {len(errors)}")
