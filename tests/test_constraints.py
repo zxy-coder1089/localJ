@@ -121,10 +121,12 @@ def test_truncation_fixed() -> None:
 
 def test_unparsed_is_reported() -> None:
     """无法解析的约束必须显式报告，不能默默当作通过。"""
-    # q2398 的 `1 <= chargeTimes[i], runningCosts[i] <= 105` 带 i 下标，
-    # 当前解析器不认——必须出现在未解析列表里，而不是被忽略。
-    u = unparsed(2398)
-    assert u, "q2398 有带下标的约束行，应当被报告为未解析"
+    from unittest.mock import patch
+    from local.gen_testcases.constraints import _desc_text
+    text = _desc_text(1298) + "\nThe boxes satisfy an unreviewed relationship.\n"
+    with patch('local.gen_testcases.constraints._desc_text', return_value=text):
+        u = unparsed(1298)
+    assert u, "未知保证必须被报告为未解析"
     print(f"    未解析约束被报告 OK：{u[0][:52]}")
 
 

@@ -75,7 +75,8 @@ class RebuildExpectedTest(unittest.TestCase):
         case = {"args": {"chargeTimes": [1], "runningCosts": [1], "budget": 2}, "expected": 1}
         path = self.prepare(2398, case, case)
         original = path.read_bytes()
-        with self.assertRaises(SystemExit) as raised:
+        with patch('local.gen_testcases.constraints.unparsed',return_value=['unreviewed constraint']), \
+                self.assertRaises(SystemExit) as raised:
             self.rebuild()
         self.assertEqual(raised.exception.code, 3)
         self.run.assert_not_called()

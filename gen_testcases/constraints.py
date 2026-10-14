@@ -261,11 +261,74 @@ def _lenof(v) -> int:
 # 人工核验过的约束。键为题号，值为规则；这里的规则**覆盖**自动解析的结果。
 # 只在机器解析不了、或解析错了的时候才写。
 VERIFIED: dict[int, dict] = {
+    # 2026-10-13: checked against the repository's complete Constraints blocks.
+    # Explicit bounds also cover shared-name syntax the regex parser misses.
+    2070: {
+        "items": {"min_len": 1, "max_len": 100000, "row_op": "==", "row_len": 2},
+        "queries": {"min_len": 1, "max_len": 100000, "min_v": 1, "max_v": 1000000000},
+        "_rows": {"items": [{"min": 1, "max": 1000000000}, {"min": 1, "max": 1000000000}]},
+        "_verified_lines": ["1 <= pricei, beautyi, queries[j] <= 109"],
+    },
+    2187: {
+        "time": {"min_len": 1, "max_len": 100000, "min_v": 1, "max_v": 10000000},
+        "totalTrips": {"min_v": 1, "max_v": 10000000},
+        "_verified_lines": ["1 <= time[i], totalTrips <= 107"],
+    },
+    2200: {
+        "key": {"member_of": "nums"},
+        "_verified_lines": ["key is an integer from the array nums."],
+    },
+    2332: {
+        "buses": {"min_len": 1, "max_len": 100000, "min_v": 2, "max_v": 1000000000, "uniq_elem": True},
+        "passengers": {"min_len": 1, "max_len": 100000, "min_v": 2, "max_v": 1000000000, "uniq_elem": True},
+        "_verified_lines": ["2 <= buses[i], passengers[i] <= 109"],
+    },
+    2398: {
+        "chargeTimes": {"min_len": 1, "max_len": 50000, "min_v": 1, "max_v": 100000},
+        "runningCosts": {"min_len": 1, "max_len": 50000, "min_v": 1, "max_v": 100000, "len_from": "chargeTimes"},
+        "_verified_lines": ["1 <= chargeTimes[i], runningCosts[i] <= 105"],
+    },
+    2580: {
+        "ranges": {"min_len": 1, "max_len": 100000, "min_v": 0, "max_v": 1000000000,
+                   "row_op": "==", "row_len": 2, "ordered_rows": True},
+        "_verified_lines": ["0 <= starti <= endi <= 109"],
+    },
+    2597: {
+        "nums": {"min_v": 1, "max_v": 1000},
+        "k": {"min_v": 1, "max_v": 1000},
+        "_verified_lines": ["1 <= nums[i], k <= 1000"],
+    },
+    2610: {
+        "nums": {"min_v": 1, "max_v_from_len": "nums"},
+        "_verified_lines": ["1 <= nums[i] <= nums.length"],
+    },
     1298: {
-        # 题面：Each box is contained in one box at most.
-        # 措辞里没有 unique，自动解析不出来 → 写进人工核验表。
-        # 审查代理 B 独立判定现语料 **13/29** 条违反它（跨行重复）。
-        "containedBoxes": {"uniq_global": True},
+        # Full Constraints block reviewed on 2026-10-14. Relative indices and
+        # row lengths are checked by _reviewed_relations; no DAG or initial
+        # box uniqueness requirement is invented.
+        "status": {"min_len": 1, "max_len": 1000, "min_v": 0, "max_v": 1},
+        "candies": {"len_from": "status", "min_v": 1, "max_v": 1000},
+        "keys": {"len_from": "status", "uniq_row_elems": True},
+        "containedBoxes": {"len_from": "status", "uniq_global": True, "uniq_row_elems": True},
+        "_verified_lines": ["status[i] is either 0 or 1.",
+            "0 <= keys[i].length <= n", "0 <= keys[i][j] < n",
+            "0 <= containedBoxes[i].length <= n", "0 <= containedBoxes[i][j] < n",
+            "Each box is contained in one box at most.",
+            "0 <= initialBoxes.length <= n", "0 <= initialBoxes[i] < n"],
+    },
+    2145: {
+        "lower": {"min_v": -100000, "max_v": 100000},
+        "upper": {"min_v": -100000, "max_v": 100000},
+        "_verified_lines": ["-105 <= lower <= upper <= 105"],
+    },
+    2438: {
+        "queries": {"row_op": "==", "row_len": 2, "min_v": 0, "ordered_rows": True},
+        "_verified_lines": ["0 <= starti <= endi < powers.length"],
+    },
+    2537: {
+        "nums": {"min_len": 1, "max_len": 100000, "min_v": 1, "max_v": 1000000000},
+        "k": {"min_v": 1, "max_v": 1000000000},
+        "_verified_lines": ["1 <= nums[i], k <= 109"],
     },
     2140: {
         # 题面原文：`1 <= pointsi, brainpoweri <= 105`，**两个元素都是 1..10^5**。
@@ -447,6 +510,37 @@ def _rev(rules: dict, m) -> None:
         r.setdefault("max_len", sc["max_v"])
 
 
+def _reviewed_relations(qid: int, args: dict) -> list[str]:
+    """Only explicit cross-parameter relations from the reviewed problem text."""
+    bad = []
+    if qid == 1298 and isinstance(args.get("status"), list):
+        n = len(args["status"])
+        for name in ("keys", "containedBoxes"):
+            for row in args.get(name, []):
+                if not isinstance(row, list):
+                    bad.append(f"{name}: every entry must be a row")
+                    continue
+                if len(row) > n:
+                    bad.append(f"{name}[i].length exceeds n={n}")
+                if any(not isinstance(x, int) or not 0 <= x < n for x in row):
+                    bad.append(f"{name}: box index outside [0,{n})")
+        initial = args.get("initialBoxes", [])
+        if len(initial) > n:
+            bad.append(f"initialBoxes.length exceeds n={n}")
+        if any(not isinstance(x, int) or not 0 <= x < n for x in initial):
+            bad.append(f"initialBoxes: box index outside [0,{n})")
+    if qid == 2145 and "lower" in args and "upper" in args and args["lower"] > args["upper"]:
+        bad.append("lower must not exceed upper")
+    if qid == 2438 and isinstance(args.get("n"), int) and args["n"] > 0:
+        # powers is the unique minimal sum decomposition: one power for each
+        # set bit. This is an index bound, not the numerical value of n.
+        limit = args["n"].bit_count()
+        if any(isinstance(row, list) and any(not isinstance(x, int) or not 0 <= x < limit for x in row)
+               for row in args.get("queries", [])):
+            bad.append(f"queries: index outside powers.length={limit}")
+    return bad
+
+
 def check(qid: int, case: dict, sig_params=None, rules: dict | None = None,
           strict_unparsed: bool = False) -> list[str]:
     """返回违规原因列表；空列表 = 通过。
@@ -474,6 +568,8 @@ def check(qid: int, case: dict, sig_params=None, rules: dict | None = None,
     rules = rules if rules is not None else parse(qid)
     args = case.get("args", {})
     bad: list[str] = []
+    if isinstance(args, dict):
+        bad.extend(_reviewed_relations(qid, args))
 
     if sig_params is None:
         sig_params = _params(qid)
@@ -512,6 +608,12 @@ def check(qid: int, case: dict, sig_params=None, rules: dict | None = None,
     cs = rules.get("_charset")
     for p, v in pairs:
         rl = rules.get(p.name, {})
+        member = rl.get("member_of")
+        if member and (member not in a_lookup or v not in a_lookup[member]):
+            bad.append(f"{p.name} is not an element of {member}")
+        if rl.get("ordered_rows") and isinstance(v, list):
+            if any(isinstance(row, list) and len(row) == 2 and row[0] > row[1] for row in v):
+                bad.append(f"{p.name}: start must not exceed end")
 
         # ---- 字符集（B-006：此前解析出来却从没人执行）----
         if cs:
@@ -604,6 +706,9 @@ def check(qid: int, case: dict, sig_params=None, rules: dict | None = None,
             if "max_len" in rl and n > rl["max_len"]:
                 bad.append(f"{p.name}.length={n} > {rl['max_len']}")
             lo, hi = rl.get("min_v"), rl.get("max_v")
+            length_bound = rl.get("max_v_from_len")
+            if length_bound and length_bound in a_lookup:
+                hi = min(hi, len(a_lookup[length_bound])) if hi is not None else len(a_lookup[length_bound])
             if lo is not None or hi is not None:
                 for x in _flatten(v):
                     if not isinstance(x, int):

@@ -73,7 +73,8 @@ def verify_slots(qid: int) -> None:
 
 def verify_candidate(qid: int, candidate: list[dict], backend: str,
                      workers: int = 2, run_timeout_s: int = 5,
-                     baseline_corpus: list[dict] | None = None) -> dict:
+                     baseline_corpus: list[dict] | None = None,
+                     slot_plan: list[tuple] | None = None) -> dict:
     """Compare a fixed submission set, using fresh baseline and LC truth."""
     from local.judge import judge_one
     from local.harness.identity import verification_identity, result_errors
@@ -96,6 +97,14 @@ def verify_candidate(qid: int, candidate: list[dict], backend: str,
         slots = list(con.execute(
             "SELECT model,lang,cand,task,leetcode FROM slots WHERE qid=? "
             "AND lc_origin='submissions' AND local_origin='all_models'", (qid,)))
+        if slot_plan is not None:
+            expected = list(con.execute(
+                "SELECT model,lang,cand,task,leetcode FROM slots WHERE qid=? "
+                "AND lc_origin='submissions' AND local_origin='all_models' "
+                "AND identity_status='current' AND task='gen' AND leetcode<>''", (qid,)))
+            if len(slot_plan) != len(set(slot_plan)) or set(slot_plan) != set(expected):
+                return {"skipped": "frozen current slot plan differs from database"}
+            slots = slot_plan
     finally:
         con.close()
     valid_lc = {"Accepted", "Wrong Answer", "Compile Error", "Runtime Error",
