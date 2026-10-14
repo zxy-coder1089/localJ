@@ -1,0 +1,1144 @@
+[
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "runningCosts": [
+    100000,
+    100000,
+    100000,
+    100000,
+    100000
+   ],
+   "budget": 500000
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    7,
+    7,
+    7,
+    7
+   ],
+   "runningCosts": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 20
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "runningCosts": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "budget": 20
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    100000,
+    100000,
+    100000
+   ],
+   "runningCosts": [
+    1,
+    1,
+    1
+   ],
+   "budget": 300001
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    5,
+    11,
+    2,
+    7
+   ],
+   "runningCosts": [
+    3,
+    9,
+    1,
+    10
+   ],
+   "budget": 30
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    11,
+    12,
+    19
+   ],
+   "runningCosts": [
+    10,
+    8,
+    7
+   ],
+   "budget": 19
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    2,
+    3
+   ],
+   "runningCosts": [
+    10,
+    20,
+    30
+   ],
+   "budget": 100
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "runningCosts": [
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "budget": 20
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "runningCosts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 15
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    3,
+    6,
+    1,
+    3,
+    4
+   ],
+   "runningCosts": [
+    2,
+    1,
+    3,
+    4,
+    5
+   ],
+   "budget": 25
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500
+   ],
+   "runningCosts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "budget": 500
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "runningCosts": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "budget": 50
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    3,
+    2,
+    4,
+    5,
+    3,
+    2,
+    1,
+    4,
+    5
+   ],
+   "runningCosts": [
+    5,
+    1,
+    4,
+    2,
+    3,
+    5,
+    1,
+    4,
+    2,
+    3
+   ],
+   "budget": 25
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "runningCosts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 20
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "runningCosts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 30
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+   ],
+   "runningCosts": [
+    19,
+    17,
+    15,
+    13,
+    11,
+    9,
+    7,
+    5,
+    3,
+    1
+   ],
+   "budget": 100
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "runningCosts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 10
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    20,
+    10,
+    15,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100
+   ],
+   "runningCosts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "budget": 300
+  },
+  "expected": 7,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    3,
+    6,
+    1,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    2,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "runningCosts": [
+    2,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "budget": 100
+  },
+  "expected": 5,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "runningCosts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "budget": 40
+  },
+  "expected": 3,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "runningCosts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 20
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "runningCosts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "budget": 300
+  },
+  "expected": 10,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "runningCosts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "budget": 1000
+  },
+  "expected": 10,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "runningCosts": [
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "budget": 500
+  },
+  "expected": 9,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    3,
+    7,
+    9,
+    8,
+    5,
+    6,
+    2,
+    4
+   ],
+   "runningCosts": [
+    10,
+    8,
+    5,
+    3,
+    9,
+    6,
+    7,
+    2
+   ],
+   "budget": 50
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "runningCosts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "budget": 100
+  },
+  "expected": 5,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "runningCosts": [
+    5,
+    15,
+    25,
+    35,
+    45
+   ],
+   "budget": 500
+  },
+  "expected": 4,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "csharp",
+   "java",
+   "javascript",
+   "golang",
+   "rust"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    3
+   ],
+   "runningCosts": [
+    12
+   ],
+   "budget": 8
+  },
+  "expected": 0,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "chargeTimes": [
+    2,
+    99999,
+    100000,
+    100000,
+    100000,
+    1,
+    100000,
+    2,
+    1,
+    2,
+    99999,
+    99999,
+    1,
+    100000,
+    2,
+    100000,
+    99999,
+    1,
+    99999,
+    1,
+    1,
+    2,
+    1,
+    1,
+    100000,
+    2,
+    99999,
+    2,
+    2
+   ],
+   "runningCosts": [
+    1,
+    2,
+    100000,
+    2,
+    100000,
+    100000,
+    100000,
+    2,
+    1,
+    1,
+    1,
+    2,
+    99999,
+    99999,
+    1,
+    100000,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    100000,
+    2,
+    99999,
+    100000,
+    2,
+    99999,
+    1
+   ],
+   "budget": 795124
+  },
+  "expected": 6,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ }
+]

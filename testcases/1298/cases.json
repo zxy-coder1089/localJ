@@ -1015,5 +1015,40 @@
    "csharp"
   ],
   "_note": "B3-006：合法触发用例 —— 恢复 3 个 C 提交（堆溢出）的覆盖"
+ },
+ {
+  "args": {
+   "status": [
+    0,
+    1
+   ],
+   "candies": [
+    1,
+    1
+   ],
+   "keys": [
+    [],
+    [
+     0
+    ]
+   ],
+   "containedBoxes": [
+    [],
+    []
+   ],
+   "initialBoxes": [
+    0,
+    1
+   ]
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

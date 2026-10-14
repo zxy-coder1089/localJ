@@ -893,5 +893,53 @@
    "rust",
    "csharp"
   ]
+ },
+ {
+  "args": {
+   "nums": [
+    28,
+    27
+   ],
+   "k": 1
+  },
+  "expected": 2,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "nums": [
+    4,
+    10,
+    5,
+    5,
+    13,
+    27,
+    15,
+    13,
+    24,
+    5,
+    9,
+    5,
+    22,
+    22
+   ],
+   "k": 2
+  },
+  "expected": 6399,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

@@ -600868,5 +600868,22 @@
    "rust",
    "csharp"
   ]
+ },
+ {
+  "args": {
+   "time": [
+    9999999
+   ],
+   "totalTrips": 9999999
+  },
+  "expected": 99999980000001,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]
