@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:8090/",
+  "binary": "D:/MCIBench-main/local/dashboard/packages/server/local-dashboard-server.exe",
+  "build_id": "af7f4e920faa5ed9a7b5a74312760253e6a9bacb19c1a249db209efa58fe3f39",
+  "pid": 4212,
+  "session_id": 79984,
+  "started_at": "2026-10-14T01:25:44.1915325+08:00",
+  "overview_checked": true,
+  "launch_mode": "tool-managed foreground process"
+}

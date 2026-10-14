@@ -40,7 +40,8 @@ def main():
                   "test_publication", "test_publication_lock", "test_checked_publication", "test_asan_admission", "test_chunk_budget",
                   "test_release_evidence", "test_image_resolution", "test_status_table", "test_dashboard_reconciliation",
                   "test_unverified_recovery", "test_output_protocol", "test_output_integration", "test_process_capture",
-                  "test_supervisor_report", "test_output_collection", "test_wide_evidence"]
+                  "test_supervisor_report", "test_output_collection", "test_wide_evidence",
+                  "test_gap_workflow", "test_routed_constraints", "test_routed_cleanup"]
         command = [sys.executable, "-B", "-X", "utf8", "-m", "unittest", "-q",
                    *["local.tests." + name for name in suites]]
         result = subprocess.run(command, cwd=ROOT)
