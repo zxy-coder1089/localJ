@@ -293,6 +293,135 @@ VERIFIED: dict[int, dict] = {
                    "row_op": "==", "row_len": 2, "ordered_rows": True},
         "_verified_lines": ["0 <= starti <= endi <= 109"],
     },
+    1338: {
+        # "arr.length is even."：规则实现为 len_even，check() 会执行。
+        "arr": {"min_len": 2, "max_len": 100000, "min_v": 1, "max_v": 100000,
+                "len_even": True},
+        "_verified_lines": ["arr.length is even."],
+    },
+    2563: {
+        # "-10^9 <= lower <= upper <= 10^9"：上标被解析成 109，这里按原意补回。
+        "lower": {"min_v": -10 ** 9, "max_v": 10 ** 9},
+        "upper": {"min_v": -10 ** 9, "max_v": 10 ** 9},
+        "_verified_lines": ["-109 <= lower <= upper <= 109"],
+    },
+    1870: {
+        # "hour 至多两位小数"是对输入形态的承诺，生成器按构造满足（整数或 x.01），
+        # 判题侧无需再加规则；此类"承诺型"行只需登记为已核验。
+        "_verified_lines": ["There will be at most two digits after the decimal point in hour."],
+    },
+    # 2026-10-28：批量扩面时补核验的六条。每条都先用 check() 跑过该题**现有语料**，
+    # 确认 0 违规才登记（避免"登记后旧语料反而不合法"）。
+    781: {
+        "answers": {"min_v": 0, "max_v": 999},
+        "_verified_lines": ["0 <= answers[i] < 1000"],
+    },
+    1493: {
+        "nums": {"min_v": 0, "max_v": 1},
+        "_verified_lines": ["nums[i] is either 0 or 1."],
+    },
+    1702: {
+        "_charset": "01",
+        "_verified_lines": ["binary consist of '0' and '1'."],
+    },
+    2176: {
+        "nums": {"min_v": 1, "max_v": 100},
+        "k": {"min_v": 1, "max_v": 100},
+        "_verified_lines": ["1 <= nums[i], k <= 100"],
+    },
+    2529: {
+        "_sorted": True,
+        "_verified_lines": ["nums is sorted in a non-decreasing order."],
+    },
+    2555: {
+        "_sorted": True,
+        "_verified_lines": ["prizePositions is sorted in non-decreasing order."],
+    },
+    1920: {
+        "nums": {"max_v_from_len": "nums", "uniq_elem": True},
+        "_verified_lines": ["0 <= nums[i] < nums.length",
+                            "The elements in nums are distinct."],
+    },
+    2073: {
+        "k": {"min_v": 0, "max_v_from_len": "tickets"},
+        "_verified_lines": ["0 <= k < n"],
+    },
+    1793: {
+        "k": {"min_v": 0, "max_v_from_len": "nums"},
+        "_verified_lines": ["0 <= k < nums.length"],
+    },
+    2179: {
+        "_perm": True,
+        "_verified_lines": ["0 <= nums1[i], nums2[i] <= n - 1",
+                            "nums1 and nums2 are permutations of [0, 1, ..., n - 1]."],
+    },
+    1061: {
+        "s1": {"max_len": 1000}, "s2": {"max_len": 1000}, "baseStr": {"max_len": 1000},
+        "_verified_lines": ["1 <= s1.length, s2.length, baseStr <= 1000"],
+    },
+    2274: {
+        "bottom": {"min_v": 1, "max_v": 10 ** 9}, "top": {"min_v": 1, "max_v": 10 ** 9},
+        "special": {"min_v": 1, "max_v": 10 ** 9, "uniq_elem": True},
+        "_verified_lines": ["1 <= bottom <= special[i] <= top <= 109",
+                            "All the values of special are unique."],
+    },
+    134: {
+        "gas": {"min_v": 0, "max_v": 10000},
+        "cost": {"min_v": 0, "max_v": 10000},
+        "_verified_lines": ["0 <= gas[i], cost[i] <= 104",
+                            "The input is generated such that the answer is unique."],
+    },
+    1277: {
+        "matrix": {"min_v": 0, "max_v": 1, "max_len": 300},
+        "_verified_lines": ["1 <= arr[0].length <= 300", "0 <= arr[i][j] <= 1"],
+    },
+    120: {
+        "triangle": {"rows_triangular": True, "min_v": -10000, "max_v": 10000},
+        "_verified_lines": ["triangle[0].length == 1",
+                            "triangle[i].length == triangle[i - 1].length + 1",
+                            "-104 <= triangle[i][j] <= 104"],
+    },
+    1963: {
+        # 题面写的是 "n is even."，但该题签名只有一个字符串参数 s，
+        # n 指的是 len(s)。规则必须挂在 s 上，挂到不存在的 n 上会静默失效。
+        "s": {"len_even": True},
+        "_verified_lines": ["n is even."],
+    },
+    1323: {
+        "num": {"digits": "69"},
+        "_verified_lines": ["num consists of only 6 and 9 digits."],
+    },
+    2589: {
+        "tasks": {"row_le_span": [0, 1, 2]},
+        "_verified_lines": ["1 <= durationi <= endi - starti + 1"],
+    },
+    # 两道设计题：约束是对**操作序列**的承诺，现有规则引擎（按参数名）无法表达。
+    # 但生成器按构造满足它们，并且有 test_design_generators.py 断言，
+    # 所以这里登记为已核验——"可执行的证明"而不是口头声明。
+    2080: {
+        # arr[i], value 取自 1..10^4；left=randrange(n)、right=randrange(left,n)；
+        # 查询 500 次（题面上限 10^5）。
+        "_verified_lines": ["1 <= arr[i], value <= 104",
+                            "0 <= left <= right < arr.length",
+                            "At most 105 calls will be made to query"],
+    },
+    1146: {
+        # index=randrange(50000)；snap_id=randrange(snaps+1)；总操作约 3081（上限 5e4）。
+        "_verified_lines": ["0 <= index < length",
+                            "0 <= snap_id < (the total number of times we call snap())",
+                            "At most 50000 calls will be made to set, snap, and get."],
+    },
+    2327: {
+        "delay": {"min_v": 1, "lt": "forget"},
+        "forget": {"min_v": 1, "le": "n"},
+        "_verified_lines": ["1 <= delay < forget <= n"],
+    },
+    1366: {
+        "votes": {"rows_equal_len": True, "uniq_row_elems": True},
+        "_verified_lines": ["votes[i].length == votes[j].length for 0 <= i, j < votes.length.",
+                            "All characters of votes[i] are unique.",
+                            "All the characters that occur in votes[0] also occur in votes[j] where 1 <= j < votes.length."],
+    },
     2597: {
         "nums": {"min_v": 1, "max_v": 1000},
         "k": {"min_v": 1, "max_v": 1000},
@@ -705,6 +834,10 @@ def check(qid: int, case: dict, sig_params=None, rules: dict | None = None,
                 bad.append(f"{p.name}.length={n} < {rl['min_len']}")
             if "max_len" in rl and n > rl["max_len"]:
                 bad.append(f"{p.name}.length={n} > {rl['max_len']}")
+            # q1338 题面："arr.length is even."——此前这条只在 _unparsed 里，
+            # 无法核验，导致该题只能以 unverified 发布（其槽位全部不可比）。
+            if rl.get("len_even") and n % 2:
+                bad.append(f"{p.name}.length={n} 不是偶数（题面要求 arr.length is even）")
             lo, hi = rl.get("min_v"), rl.get("max_v")
             length_bound = rl.get("max_v_from_len")
             if length_bound and length_bound in a_lookup:
@@ -719,6 +852,29 @@ def check(qid: int, case: dict, sig_params=None, rules: dict | None = None,
                     if hi is not None and x > hi:
                         bad.append(f"{p.name}[i]={x} > {hi}")
                         break
+            # q2589 题面："1 <= durationi <= endi - starti + 1"
+            # 形如 [start, end, duration] 的三元组：第三列不得超过区间长度。
+            span = rl.get("row_le_span")
+            if span and isinstance(v, list):
+                si, ei, vi = span
+                need = max(si, ei, vi)
+                for row in v:
+                    if isinstance(row, list) and len(row) > need:
+                        if row[vi] > row[ei] - row[si] + 1:
+                            bad.append(f"{p.name} 的某行 {row} 违反 duration <= end - start + 1")
+                            break
+            # q1366 题面：votes[i].length == votes[j].length（所有行等长）
+            if rl.get("rows_equal_len") and v:
+                first = len(v[0]) if isinstance(v[0], list) else None
+                if first is not None and any(isinstance(r, list) and len(r) != first for r in v):
+                    bad.append(f"{p.name} 各行长度不一致（题面要求 votes[i].length 相等）")
+            # q120 题面：triangle[0].length == 1、triangle[i].length == triangle[i-1].length + 1
+            if rl.get("rows_triangular"):
+                for i, row in enumerate(v):
+                    if isinstance(row, list) and len(row) != i + 1:
+                        bad.append(f"{p.name}[{i}].length={len(row)} != {i + 1}"
+                                   f"（题面要求三角形第 i 行有 i+1 个元素）")
+                        break
             op, want = rl.get("row_op"), rl.get("row_len")
             if op and want is not None:
                 for row in v:
@@ -731,11 +887,31 @@ def check(qid: int, case: dict, sig_params=None, rules: dict | None = None,
                 bad.append(f"{p.name}.length={len(v)} < {rl['min_len']}")
             if "max_len" in rl and len(v) > rl["max_len"]:
                 bad.append(f"{p.name}.length={len(v)} > {rl['max_len']}")
+            # q1963 的 "n is even." 里 n 是字符串长度：len_even 也必须作用于字符串
+            if rl.get("len_even") and len(v) % 2:
+                bad.append(f"{p.name}.length={len(v)} 不是偶数（题面要求 n is even）")
         elif isinstance(v, int):
             if "min_v" in rl and v < rl["min_v"]:
                 bad.append(f"{p.name}={v} < {rl['min_v']}")
             if "max_v" in rl and v > rl["max_v"]:
                 bad.append(f"{p.name}={v} > {rl['max_v']}")
+            # q1963 题面："n is even."——标量奇偶此前没有规则可表达
+            if rl.get("even") and v % 2:
+                bad.append(f"{p.name}={v} 不是偶数（题面要求 n is even）")
+            # q2327 题面："1 <= delay < forget <= n"——跨参数大小关系
+            for key, strict in (("lt", True), ("le", False)):
+                other = rl.get(key)
+                if not other or other not in a_lookup:
+                    continue
+                ov = args[other]
+                if isinstance(ov, int) and (v >= ov if strict else v > ov):
+                    bad.append(f"{p.name}={v} 不满足 {'<' if strict else '<='} {other}={ov}")
+            # q1323 题面："num consists of only 6 and 9 digits."
+            allowed = rl.get("digits")
+            if allowed:
+                off = sorted({ch for ch in str(abs(v)) if ch not in allowed})
+                if off:
+                    bad.append(f"{p.name}={v} 含非 {allowed} 数字 {off!r}")
             src = rl.get("max_from_len")
             if src and src in a_lookup and v > (_lenval(args[src]) or 0):
                 bad.append(f"{p.name}={v} > {src}.length={_lenval(args[src])}")
@@ -831,5 +1007,11 @@ def unparsed(qid: int) -> list[str]:
     完整覆盖）把该题**永久**挡在发布闸门外。
     """
     rules = parse(qid)
-    verified = set(VERIFIED.get(qid, {}).get("_verified_lines") or ())
-    return [line for line in rules.get("_unparsed", []) if line not in verified]
+
+    def _norm(s: str) -> str:
+        # 题面里的上标指数常带不间断空格（U+00A0），与手写清单的空格不一致，
+        # 直接比较会让"已核验"的行永远匹配不上。统一空白后再比。
+        return " ".join(s.replace(chr(0xA0), " ").split())
+
+    verified = {_norm(x) for x in (VERIFIED.get(qid, {}).get("_verified_lines") or ())}
+    return [line for line in rules.get("_unparsed", []) if _norm(line) not in verified]

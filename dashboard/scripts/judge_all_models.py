@@ -179,9 +179,13 @@ def list_models(attempt: int) -> list[tuple[str, int]]:
     return ordered
 
 
-def extract(model: str, attempt: int) -> list[Path]:
-    """把该模型的代码从主库写到 codes/ 目录，返回本次选中并写入的文件，避免扫描其他 attempt 的残留。"""
-    ft = load_ft_test_qids()
+def extract(model: str, attempt: int, qids: list[int] | None = None) -> list[Path]:
+    """把该模型的代码从主库写到 codes/ 目录，返回本次选中并写入的文件，避免扫描其他 attempt 的残留。
+
+    qids 为空时用 FT100（原有行为）；传了就用它——否则新导入的题目
+    （如 LCB 的 154 题）永远取不到代码，批量判题会显示"待判 0"。
+    """
+    ft = qids if qids else load_ft_test_qids()
     qs = ",".join(str(q) for q in ft)
     labels = ",".join(f"'{l}'" for l in LANG_LABELS)
     code_dir = OUT_ROOT / model / "codes"
@@ -205,6 +209,10 @@ def extract(model: str, attempt: int) -> list[Path]:
     for (qid, label), code in sorted(selected.items()):
         path = code_dir / f"{qid}_{label}_{attempt}.txt"
         from local.harness.identity import normalize_code
+        # 注意：**不要在这里做 lstrip**。判题身份会校验
+        # "执行代码（文件） == 库里的 code"，单边归一化会触发
+        # executed_code:database_mismatch 并拒绝判题。
+        # 前导空白应在**入库时**清理（见 local/tools/trim_gen_codes.py）。
         path.write_text(normalize_code(code), encoding="utf-8", newline="\n")
         files.append(path)
     return files
@@ -305,8 +313,9 @@ def main() -> None:
         print("已关闭 C/C++ 的 ASan 确认 pass")
 
     grand = time.time()
+    want_qids = sorted(int(x) for x in args.qids.split(",") if x.strip().isdigit()) if args.qids else None
     for mi, model in enumerate(models, 1):
-        files = extract(model, args.attempt)
+        files = extract(model, args.attempt, want_qids)
         n_code = len(files)
         code_dir = OUT_ROOT / model / "codes"
         out_dir = OUT_ROOT / model / "results"

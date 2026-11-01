@@ -110,18 +110,33 @@ def prepare_checked_metadata(path: Path, cases: list, expected_old: bytes | None
     if (verification.get("skipped") or verification.get("planned", 0) <= 0
             or verification.get("executed") != verification.get("planned")
             or any(verification.get(key, 0) for key in ("missing", "judge_error", "broken", "regressed"))):
-        raise ValueError(f"q{qid}: model admission failed: {verification}")
+        # 损坏率异常高时给出定向提示：实测 q1287 是 50/72 损坏，根因是**用例本身**
+        # 各语言期望值不一致（大规模下参考解超时/溢出），不是 50 个解法同时退化。
+        broken = verification.get("broken", 0) + verification.get("regressed", 0)
+        planned = max(1, verification.get("planned", 0))
+        hint = ""
+        if broken / planned > 0.1:
+            hint = (chr(10) + "  提示：损坏率 %.0f%%（%d/%d）异常高。" % (broken * 100 / planned, broken, planned)
+                    + chr(10) + "  优先怀疑**新用例本身**（各语言期望值不一致、参考解在大规模下超时或溢出），"
+                    + "而不是几十个解法同时退化。")
+        raise ValueError(f"q{qid}: model admission failed: {verification}{hint}")
     mp = path.with_name("meta.json")
     meta = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
     if not isinstance(meta, dict):
         raise ValueError(f"Invalid metadata: {mp}")
     meta["n_cases"] = len(cases)
     meta["expected_validation"] = evidence
+    # 条数必须进发布记录：此前只存 sha，导致"这批加了多少条用例"只能去翻日志
+    # （batch_acceptance 一度靠正则解析"（原 N 条）"补这个缺口）。
+    _old_count = len(json.loads(expected_old)) if expected_old is not None else 0
     meta.setdefault("publications", []).append({
         "recorded_at": datetime.now().isoformat(timespec="seconds"),
         "status": "unverified" if unknown else "verified",
         "reasons": ["unparsed constraints explicitly allowed"] if unknown else [],
         "operation": reason,
+        "n_cases_before": _old_count,
+        "n_cases_after": len(cases),
+        "n_cases_added": len(cases) - _old_count,
         "old_sha256": hashlib.sha256(expected_old).hexdigest() if expected_old is not None else None,
         "new_sha256": hashlib.sha256(json.dumps(cases, ensure_ascii=False, indent=1).encode("utf-8")).hexdigest(),
         "verification": verification,
