@@ -186,7 +186,10 @@ def slot_fields_full(leetcode: str, lv: str, has: bool, l_origin: str,
                                ("identity not available" if lv else "no result")}
 
 
-CURRENT_CONFIG = {"max_cases": 1000, "run_timeout_s": 5}
+# 2026-11-02：1000 -> 100。全部 254 道题的语料都不超过 100 条（实测最大 100），
+# 两者在现有数据上完全等价；统一到 100 是为了和 judge_lcb_batch 的落盘配置一致，
+# 否则导入时会把刚判完的 16k 个槽位全部判成 stale（config.max_cases 不匹配）。
+CURRENT_CONFIG = {"max_cases": 100, "run_timeout_s": 5}
 
 
 def inspect_result(payload: dict, *, model: str, qid: int, lang: str, cand: int,
@@ -551,6 +554,27 @@ def import_database(args) -> None:
     if skipped:
         print(f"  已排除 {len(EXCLUDED_MODELS)} 个模型的 {skipped} 个槽位："
               f"{', '.join(EXCLUDED_MODELS)}")
+
+    # 2026-11-02：骨架来自"LeetCode 提交"，而新导入的题库（LCB 154 题）
+    # 没有 LeetCode 判定，压根不在骨架里 —— 只按骨架建槽会把这些题的
+    # 本地结果**静默丢弃**（实测 8,556 条只进了 204 条）。
+    # 这里补一轮：有本地结果但骨架里没有的，按 no_lc 建槽。
+    added = 0
+    for k, r in local_idx.items():
+        if k in slots or r["model"] in EXCLUDED_MODELS:
+            continue
+        slots[k] = {
+            "run": f"{r['model']}_local", "model": r["model"], "task": r["task"],
+            "source_type": r.get("source_type") or "generation",
+            "qid": r["qid"], "lang": r["lang"],
+            "src_lang": r["src_lang"], "tgt_lang": r["tgt_lang"], "cand": r["cand"],
+            "leetcode": "", "origin": "local_only", "lc_origin": "",
+            "local_origin": r.get("local_origin") or "all_models",
+            "has_corpus": 1 if corpus_size(r["qid"]) > 0 else 0,
+        }
+        added += 1
+    if added:
+        print(f"  骨架外补入 {added} 个槽位（无 LeetCode 判定的新题）")
 
     if args.show:
         kl = Counter(classify(s.get("leetcode", ""),

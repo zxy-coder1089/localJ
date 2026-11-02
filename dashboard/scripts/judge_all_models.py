@@ -260,7 +260,7 @@ def main() -> None:
     ap.add_argument("--models", default="", help="逗号分隔；留空需配 --all")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--attempt", type=int, default=1)
-    ap.add_argument("--max_cases", type=int, default=1000, help="用完整语料")
+    ap.add_argument("--max_cases", type=int, default=100, help="用完整语料（现有语料均 <=100 条）")
     ap.add_argument("--max_workers", type=int, default=2)
     ap.add_argument("--run_timeout_s", type=int, default=5)
     ap.add_argument("--limit", type=int, default=0, help="每个模型最多判多少槽位（抽样计时用）")

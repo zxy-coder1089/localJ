@@ -30,6 +30,8 @@ def main() -> None:
     ap.add_argument("--langs", default="")
     ap.add_argument("--max-cases", type=int, default=100)
     ap.add_argument("--timeout", type=int, default=5)
+    ap.add_argument("--force", action="store_true",
+                    help="忽略已有结果重新判（判题闭包/资源上限变化后必须加）")
     args = ap.parse_args()
 
     qids = [int(x) for x in Path(args.qids_file).read_text(encoding="utf-8").split(",") if x.strip()]
@@ -55,7 +57,7 @@ def main() -> None:
                 if want_langs and meta["lang"] not in want_langs:
                     continue
                 rp = result_path(out_dir, meta, meta["task"])
-                if rp.exists():
+                if rp.exists() and not args.force:
                     skipped += 1
                     continue
                 todo.append((f, rp))

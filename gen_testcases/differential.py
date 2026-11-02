@@ -155,8 +155,11 @@ def coerce_expected(raw, ret) -> object:
 # 与原来 47% 的安全比例相当。提到 6 MB 的直接好处：**当前没有任何语料需要分块**
 # （最大 4.80 MB），从而避免分块带来的进程状态重置（见 judge.py）。
 # 以后语料再长，应按上表重新实测，不要只按比例推算。
-DRIVER_SIZE_BUDGET = 6_000_000   # bytes of embedded args per rendered driver
-                                 # -> python3 峰值约 820 MB / 1536 MB 上限
+# 2026-11-01：6 MB -> 1.5 MB。LCB 有单条 5.6 MB 的用例（q2736 合计 13 MB），
+# 6 MB 预算下生成的驱动让 gcc 编译时被 OOM 杀。降到 1.5 MB：
+#   * 每个驱动更小，编译峰值随之下降（按上表 137 MB/驱动MB 估算约 200 MB）；
+#   * 代价是分块变多，单题要多起几次容器（进程状态在块间会重置）。
+DRIVER_SIZE_BUDGET = 1_500_000   # bytes of embedded args per rendered driver
 
 
 def _case_bytes(c: dict) -> int:

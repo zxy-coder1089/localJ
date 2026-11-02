@@ -29,7 +29,11 @@ DOCKER_IMAGE = "local-judge:1"
 # Trade-off: a program that genuinely needs 512 MB-1.5 GB is no longer flagged
 # Memory Limit Exceeded. That cost is small (MLE was 4 of 15,400 audited slots)
 # next to silently mislabelling correct code as non-compiling.
-DOCKER_MEM_MB = 1536
+# 2026-11-01：1536 -> 3072。LCB 的大用例让 C/C++ 驱动达到数 MB，
+# 编译峰值超过 1.5 GB，cc1 被 OOM 杀（q2736 单题 13 MB 用例）。
+# 同时把 differential.DRIVER_SIZE_BUDGET 从 6 MB 降到 1.5 MB，
+# 两者配合：驱动更小 + 编译内存更宽松。
+DOCKER_MEM_MB = 3072
 # Compile failure sentinel for the single-container path: exit code + stderr
 # marker, so a user program that happens to exit 90 cannot be mistaken for it.
 _CE_EXIT = 90
