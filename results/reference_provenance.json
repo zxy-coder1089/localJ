@@ -1,0 +1,287 @@
+{
+ "generated_at": "2026-11-05T13:47:07",
+ "note": "这些参考解是用独立的紧凑判题器验证的（token 流解码，绕开大语料编译 OOM）。判题时不读参考解，所以不影响任何评测结果；此处仅用于审计追溯。",
+ "cross_validation": {
+  "compact_judge(C++)": "在 12 道已有 C++ 参考解的题上对比正式判题器，11/12 一致（差异为未支持 double）",
+  "compact_judge_c(C)": "在 8 道已有 C 参考解的题上对比，修 bug 后 8/8 一致"
+ },
+ "count": 46,
+ "entries": {
+  "2672:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "2672:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "2747:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "2747:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "2781:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "2781:C++": {
+   "validated_by": "compact_judge",
+   "model": "qwen3.5-122b-a10b",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "2830:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "2830:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "2857:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3093:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3187:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3187:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3203:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3203:C++": {
+   "validated_by": "compact_judge",
+   "model": "qwen3.5-122b-a10b",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3213:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3239:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3239:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3241:C": {
+   "validated_by": "compact_judge_c",
+   "model": "deepseek-v4.1-flash-1017",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3241:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3245:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3245:C++": {
+   "validated_by": "compact_judge",
+   "model": "qwen3.5-122b-a10b",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3275:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3277:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3277:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3288:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3288:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3295:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3367:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3367:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3389:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3394:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3394:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3413:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3413:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3414:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3414:C++": {
+   "validated_by": "compact_judge",
+   "model": "qwen3.5-122b-a10b",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3419:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3425:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3425:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3429:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3429:C++": {
+   "validated_by": "compact_judge",
+   "model": "deepseek-v4.1-flash-1017",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3464:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3464:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3485:C": {
+   "validated_by": "compact_judge_c",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "8/8 与正式判题器一致"
+  },
+  "3485:C++": {
+   "validated_by": "compact_judge",
+   "model": "qwen3.5-122b-a10b",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  },
+  "3509:C++": {
+   "validated_by": "compact_judge",
+   "model": "gpt-6-luna",
+   "date": "2026-11-05",
+   "cross_check": "11/12 与正式判题器一致"
+  }
+ }
+}

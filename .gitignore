@@ -1,5 +1,11 @@
 __pycache__/
 *.pyc
+dashboard/packages/server/data/lab.sqlite3*
+dashboard/packages/server/data/lab_corpus/
+dashboard/packages/server/data/lab_correctness/
+dashboard/packages/server/data/lab_problem_packages/
+dashboard/packages/server/data/lab_native_adapters/
+dashboard/packages/server/data/lab_mysql_gates/
 docker/local-judge-*.tar.gz
 
 # 补用例/修语料过程中留下的回滚备份。Git 历史本身就能承担这个作用，
@@ -18,6 +24,8 @@ docker/local-judge-*.tar.gz
 # 都被重新包含进来——实测就是这样误暂存了一大片。
 results/*
 !results/golden_check.json
+# 参考解来源台账：审计用的小体积证据，必须进版本库
+!results/reference_provenance.json
 
 # ---------------------------------------------------------------------------
 # 大体量备份与快照：**故意不入库**，但**文件仍在磁盘上**（没有删除）。
