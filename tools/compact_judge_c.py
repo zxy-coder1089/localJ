@@ -74,6 +74,7 @@ def py_type(t) -> str:
         if isinstance(t.inner, Int): return "list_int"
         if isinstance(t.inner, Str): return "list_str"
         if isinstance(t.inner, ListT) and isinstance(t.inner.inner, Int): return "list_list_int"
+        if isinstance(t.inner, ListT) and isinstance(t.inner.inner, Str): return "list_list_str"
     return "?"
 
 
@@ -126,6 +127,14 @@ def build(qid: int, code: str, cases: list, snippet: str) -> str:
                     parts.append(f"        char** _v_{name} = (char**) malloc(sizeof(char*) * (_n_{name} ? _n_{name} : 1));\n")
                     parts.append(f"        for (int _i = 0; _i < _n_{name}; _i++) _v_{name}[_i] = rds();\n")
                     args.append(f"_v_{name}"); seen[name] = "list"
+                elif k == "list_list_str":
+                    parts.append(f"        int _rn_{name} = (int) rdi();\n")
+                    parts.append(f"        char*** _m_{name} = (char***) malloc(sizeof(char**) * (_rn_{name} ? _rn_{name} : 1));\n")
+                    parts.append(f"        int* _cn_{name} = (int*) malloc(sizeof(int) * (_rn_{name} ? _rn_{name} : 1));\n")
+                    parts.append(f"        for (int _i = 0; _i < _rn_{name}; _i++) {{ int _m = (int) rdi(); _cn_{name}[_i] = _m;\n")
+                    parts.append(f"            _m_{name}[_i] = (char**) malloc(sizeof(char*) * (_m ? _m : 1));\n")
+                    parts.append(f"            for (int _j = 0; _j < _m; _j++) _m_{name}[_i][_j] = rds(); }}\n")
+                    args.append(f"_m_{name}"); seen[name] = "matrix"
                 elif k == "list_list_int":
                     parts.append(f"        int _rn_{name} = (int) rdi();\n")
                     parts.append(f"        int** _m_{name} = (int**) malloc(sizeof(int*) * (_rn_{name} ? _rn_{name} : 1));\n")
@@ -159,6 +168,9 @@ def build(qid: int, code: str, cases: list, snippet: str) -> str:
         elif rt == "int*":
             parts.append(f"        int* _got = {fname}({', '.join(args)});\n")
             parts.append('        printf("[");\n        for (int _i = 0; _i < _rs; _i++) { if (_i) printf(","); printf("%d", _got[_i]); }\n        printf("]\\n");\n')
+        elif rt == "char":
+            parts.append(f"        char _got = {fname}({', '.join(args)});\n")
+            parts.append('        printf("%c\\n", _got);\n')
         elif rt == "char*":
             parts.append(f"        char* _got = {fname}({', '.join(args)});\n")
             parts.append('        printf("%s\\n", _got ? _got : "");\n')

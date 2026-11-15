@@ -80,6 +80,9 @@ def main() -> None:
                 judge = CJC.judge if lang == "C" else CJ.judge
                 r = judge(meta["qid"], code)
                 status = r.get("status") or "Unknown"
+                # 紧凑判题器的状态名映射到判题器标准口径
+                status = {"CompileOrRunError": "Compile Error",
+                          "OutputCountMismatch": "Wrong Answer"}.get(status, status)
                 total = r.get("n") or 0
                 correct = total if status == "Accepted" else int(r.get("case", 0))
                 out = {

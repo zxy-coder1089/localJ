@@ -89,6 +89,7 @@ def dec(t: str, i: int):
         "vector<string>": [f"    vector<string> _a{i} = rd.sl();"],
         "vector<vector<int>>": [f"    auto _m{i} = rd.ml(); vector<vector<int>> _a{i};",
                                 f"    for (auto& _r : _m{i}) {{ vector<int> _t(_r.begin(), _r.end()); _a{i}.push_back(_t); }}"],
+        "vector<vector<string>>": [f"    auto _m{i} = rd.sl(); vector<vector<string>> _a{i};"],
     }
     if t0 not in table:
         raise ValueError(f"不支持参数类型 {t0}")
