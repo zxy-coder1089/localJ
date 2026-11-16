@@ -362,6 +362,10 @@ def load_local_all_models() -> list[dict]:
     for model_dir in sorted(ALL_MODELS.iterdir()):
         if not model_dir.is_dir():
             continue
+        # 白名单外的模型直接跳过：身份校验要逐条哈希代码与判题闭包，
+        # 一个模型约 4000 条、耗时数分钟；批次导入只需要本批模型。
+        if ONLY_MODELS and model_dir.name not in ONLY_MODELS:
+            continue
         run_name = f"{model_dir.name}_local"
         for f in sorted((model_dir / "results").rglob("*.json")):
             m = re.match(r"^(?P<qid>\d+)_(?P<lang>[a-zA-Z0-9#]+)_(?P<cand>\d+)\.json$",
