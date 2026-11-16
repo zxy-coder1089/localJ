@@ -157,14 +157,13 @@ def main() -> None:
                     continue
         status.model(model, judged=judged, state="done")
 
-    # 导入本批独立库：排除所有不属于本批的模型
+    # 导入本批独立库：用白名单（--only-models）。
+    # 白名单能让导入器跳过其它模型的身份校验：1 个模型约 2 分钟，
+    # 用"排除法"则要对全部 4 万多条结果逐条校验，要 30 分钟以上。
     status.set(stage="import", message="写入批次库")
-    all_models = sorted(p.name for p in (ROOT / "local" / "results" / "all_models").iterdir()
-                        if p.is_dir() and (p / "results").exists())
-    others = [m for m in all_models if m not in models]
     out_db = DATA / f"local_{args.batch}.db"
     cmd = [PY, "-u", "-B", "-X", "utf8", "-m", "local.dashboard.scripts.import_local_results",
-           "--out", str(out_db), "--exclude-models", ",".join(others)]
+           "--out", str(out_db), "--only-models", ",".join(models)]
     rc = run(cmd, log)
     status.set(state="done" if rc == 0 else "failed", stage="done",
                message="批次库已生成" if rc == 0 else "批次库导入失败，见日志")
