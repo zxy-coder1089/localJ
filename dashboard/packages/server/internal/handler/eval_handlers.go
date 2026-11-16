@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -207,6 +208,7 @@ func itoa(n int) string {
 	return string(b)
 }
 // ServeBatch 为某个批次起一个独立实例（独立端口、独立库），返回可访问地址。
+// 同一批次复用已有实例；空闲超过 idleLimit 的实例会被后台回收。
 func (h *Handler) ServeBatch(c *gin.Context) {
 	batch := strings.TrimSpace(c.Query("batch"))
 	if batch == "" || strings.ContainsAny(batch, "/\\..") {
@@ -221,6 +223,14 @@ func (h *Handler) ServeBatch(c *gin.Context) {
 			c.JSON(http.StatusNotFound, gin.H{"error": "该批次还没有生成数据库"})
 			return
 		}
+	}
+	// 复用：注册表里有记录且端口还活着，就直接返回（避免每次点击都起新实例）
+	if e, ok := h.loadServe(batch); ok && h.pingPort(e.Port) {
+		e.LastUsed = time.Now().Format(time.RFC3339)
+		h.saveServe(batch, e)
+		c.JSON(http.StatusOK, gin.H{"url": fmt.Sprintf("http://127.0.0.1:%d/", e.Port),
+			"database": dbPath, "pid": e.PID, "reused": true})
+		return
 	}
 	port := h.reservePort()
 	if port == 0 {
@@ -239,14 +249,96 @@ func (h *Handler) ServeBatch(c *gin.Context) {
 	}
 	cmd := exec.Command(exe, "-config", cfgPath)
 	cmd.Dir = filepath.Dir(cfgPath)
+	// Windows 下用 DETACHED_PROCESS + CREATE_NEW_PROCESS_GROUP，让批次实例脱离父进程，
+	// 主服务重启时不会把已打开的批次页一起带走（之前正是因此显示"拒绝连接"）。
+	cmd.SysProcAttr = detachedProcAttr()
 	if err := cmd.Start(); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "启动实例失败: " + err.Error()})
 		return
 	}
 	go func() { _ = cmd.Wait() }()
+	now := time.Now().Format(time.RFC3339)
+	h.saveServe(batch, serveEntry{Port: port, PID: cmd.Process.Pid, Started: now, LastUsed: now})
 	time.Sleep(1500 * time.Millisecond)
 	c.JSON(http.StatusOK, gin.H{"url": fmt.Sprintf("http://127.0.0.1:%d/", port),
-		"database": dbPath, "pid": cmd.Process.Pid})
+		"database": dbPath, "pid": cmd.Process.Pid, "reused": false})
+}
+
+
+// detachedProcAttr 返回平台相关的"脱离父进程"属性（非 Windows 返回 nil）。
+func detachedProcAttr() *syscall.SysProcAttr {
+	return detachedAttr
+}
+
+var _ = syscall.SysProcAttr{}
+
+type serveEntry struct {
+	Port     int    `json:"port"`
+	PID      int    `json:"pid"`
+	Started  string `json:"started_at"`
+	LastUsed string `json:"last_used"`
+}
+
+func (h *Handler) servePath(batch string) string {
+	return filepath.Join(h.batchesDir(), batch+".serve.json")
+}
+
+func (h *Handler) loadServe(batch string) (serveEntry, bool) {
+	var e serveEntry
+	data, err := os.ReadFile(h.servePath(batch))
+	if err != nil || json.Unmarshal(data, &e) != nil || e.Port == 0 {
+		return e, false
+	}
+	return e, true
+}
+
+func (h *Handler) saveServe(batch string, e serveEntry) {
+	data, _ := json.MarshalIndent(e, "", " ")
+	_ = os.MkdirAll(h.batchesDir(), 0o755)
+	_ = os.WriteFile(h.servePath(batch), data, 0o644)
+}
+
+func (h *Handler) pingPort(port int) bool {
+	client := http.Client{Timeout: 700 * time.Millisecond}
+	resp, err := client.Get(fmt.Sprintf("http://127.0.0.1:%d/api/v1/version", port))
+	if err != nil {
+		return false
+	}
+	defer resp.Body.Close()
+	return resp.StatusCode == http.StatusOK
+}
+
+// ReapIdle 回收空闲实例：超过 idleMinutes 没有被"打开"的批次实例会被杀掉。
+func (h *Handler) ReapIdle(idleMinutes int) {
+	if idleMinutes <= 0 {
+		idleMinutes = 30
+	}
+	entries, err := os.ReadDir(h.batchesDir())
+	if err != nil {
+		return
+	}
+	cutoff := time.Now().Add(-time.Duration(idleMinutes) * time.Minute)
+	for _, ent := range entries {
+		if ent.IsDir() || !strings.HasSuffix(ent.Name(), ".serve.json") {
+			continue
+		}
+		batch := strings.TrimSuffix(ent.Name(), ".serve.json")
+		e, ok := h.loadServe(batch)
+		if !ok {
+			continue
+		}
+		last, err := time.Parse(time.RFC3339, e.LastUsed)
+		if err != nil {
+			last = cutoff.Add(-time.Minute)
+		}
+		if last.After(cutoff) {
+			continue
+		}
+		if p, err := os.FindProcess(e.PID); err == nil {
+			_ = p.Kill()
+		}
+		_ = os.Remove(h.servePath(batch))
+	}
 }
 
 func (h *Handler) dbPathForBatch(batch string) string {

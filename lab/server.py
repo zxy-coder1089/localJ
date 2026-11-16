@@ -20,7 +20,10 @@ from local.lab.catalog import catalog
 
 _CATALOG_CACHE = {"at": 0.0, "payload": None}
 _SUMMARY_CACHE = {}
-_CATALOG_TTL = 60.0
+# 目录要逐个题校验语料与参考解哈希（500 题约 11 秒）。原来只有 60 秒 TTL，
+# 等于每分钟冻结一次前端，用户看到的就是"页面经常卡、要刷新"。
+# 目录只在题库/语料变化时变，这里放宽到 1 小时；改题库后重启服务即可。
+_CATALOG_TTL = 3600.0
 _CATALOG_LOCK = threading.Lock()
 
 

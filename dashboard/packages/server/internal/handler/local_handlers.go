@@ -2,8 +2,10 @@ package handler
 
 import (
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/m1inato/mcibench-board/internal/config"
@@ -18,7 +20,22 @@ type Handler struct {
 }
 
 func NewHandler(db *gorm.DB, cfg *config.Config) *Handler {
-	return &Handler{db: db, cfg: cfg}
+	h := &Handler{db: db, cfg: cfg}
+	// 后台回收空闲的"批次实例"（点开批次时起的独立服务），默认 30 分钟。
+	idle := 30
+	if v := os.Getenv("MCIBENCH_SERVE_IDLE_MIN"); v != "" {
+		if n, err := strconv.Atoi(v); err == nil && n > 0 {
+			idle = n
+		}
+	}
+	go func() {
+		ticker := time.NewTicker(2 * time.Minute)
+		defer ticker.Stop()
+		for range ticker.C {
+			h.ReapIdle(idle)
+		}
+	}()
+	return h
 }
 
 // klassDoc 分类口径，与 local/audit/report.py 的 KLASS_DOC 保持一致。
