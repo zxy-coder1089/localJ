@@ -47,6 +47,11 @@ export function getEvalStatus(batch: string) {
   return api.get<EvalStatus>('/eval/status', { params: { batch } })
 }
 
+/** 为该批次起一个独立实例，返回可访问地址 */
+export function serveBatch(batch: string) {
+  return api.post<{ url: string; database: string }>('/eval/serve', null, { params: { batch } })
+}
+
 export function listEvalBatches() {
   return api.get<{ data: EvalBatchSummary[] }>('/eval/batches')
 }

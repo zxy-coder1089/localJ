@@ -2,6 +2,8 @@ package handler
 
 import (
 	"encoding/json"
+	"fmt"
+	"net"
 	"net/http"
 	"os"
 	"os/exec"
@@ -203,4 +205,105 @@ func itoa(n int) string {
 		return "-" + string(b)
 	}
 	return string(b)
+}
+// ServeBatch 为某个批次起一个独立实例（独立端口、独立库），返回可访问地址。
+func (h *Handler) ServeBatch(c *gin.Context) {
+	batch := strings.TrimSpace(c.Query("batch"))
+	if batch == "" || strings.ContainsAny(batch, "/\\..") {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "批次名无效"})
+		return
+	}
+	dbPath, ok := h.batchDatabase(batch)
+	if !ok {
+		if _, err := os.Stat(h.dbPathForBatch(batch)); err == nil {
+			dbPath = h.dbPathForBatch(batch)
+		} else {
+			c.JSON(http.StatusNotFound, gin.H{"error": "该批次还没有生成数据库"})
+			return
+		}
+	}
+	port := h.reservePort()
+	if port == 0 {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "找不到可用端口"})
+		return
+	}
+	cfgPath, err := h.writeBatchConfig(dbPath, port)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "写配置失败: " + err.Error()})
+		return
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "找不到自身可执行文件"})
+		return
+	}
+	cmd := exec.Command(exe, "-config", cfgPath)
+	cmd.Dir = filepath.Dir(cfgPath)
+	if err := cmd.Start(); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "启动实例失败: " + err.Error()})
+		return
+	}
+	go func() { _ = cmd.Wait() }()
+	time.Sleep(1500 * time.Millisecond)
+	c.JSON(http.StatusOK, gin.H{"url": fmt.Sprintf("http://127.0.0.1:%d/", port),
+		"database": dbPath, "pid": cmd.Process.Pid})
+}
+
+func (h *Handler) dbPathForBatch(batch string) string {
+	root := h.repoRoot()
+	return filepath.Join(root, "local", "dashboard", "packages", "server", "data", "local_"+batch+".db")
+}
+
+func (h *Handler) batchDatabase(batch string) (string, bool) {
+	data, err := os.ReadFile(filepath.Join(h.batchesDir(), batch+".status.json"))
+	if err != nil {
+		return "", false
+	}
+	var v struct {
+		Database string `json:"database"`
+	}
+	if json.Unmarshal(data, &v) != nil || v.Database == "" {
+		return "", false
+	}
+	return v.Database, true
+}
+
+func (h *Handler) reservePort() int {
+	for i := 0; i < 80; i++ {
+		port := 8100 + i
+		conn, err := net.DialTimeout("tcp", fmt.Sprintf("127.0.0.1:%d", port), 200*time.Millisecond)
+		if err != nil {
+			return port
+		}
+		_ = conn.Close()
+	}
+	return 0
+}
+
+func (h *Handler) writeBatchConfig(dbPath string, port int) (string, error) {
+	root := h.repoRoot()
+	dist := "../../web/dist"
+	if h.cfg != nil && h.cfg.Web.DistPath != "" {
+		if abs, err := filepath.Abs(h.cfg.Web.DistPath); err == nil {
+			dist = abs
+		}
+	}
+	body := fmt.Sprintf(`server:
+  port: %d
+  mode: release
+database:
+  path: %q
+web:
+  dist_path: %q
+lab:
+  enabled: false
+auth:
+  enabled: false
+`, port, dbPath, dist)
+	path := filepath.Join(root, "local", "dashboard", "packages", "server", "config",
+		fmt.Sprintf("config.autoserve.%d.yaml", port))
+	if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+		return "", err
+	}
+	return path, nil
 }

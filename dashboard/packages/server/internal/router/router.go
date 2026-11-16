@@ -60,6 +60,7 @@ func Setup(db *gorm.DB, cfg *config.Config, authStore *auth.Store) *gin.Engine {
 		v1.POST("/eval/start", h.StartEval)
 		v1.GET("/eval/status", h.GetEvalStatus)
 		v1.GET("/eval/batches", h.ListEvalBatches)
+		v1.POST("/eval/serve", h.ServeBatch)
 	}
 
 	if cfg.Web.DistPath != "" {

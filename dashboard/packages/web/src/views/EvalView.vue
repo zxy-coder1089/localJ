@@ -5,6 +5,7 @@ import {
   getEvalStatus,
   listEvalBatches,
   listEvalModels,
+  serveBatch,
   startEval,
   type EvalBatchSummary,
   type EvalStatus,
@@ -79,6 +80,16 @@ async function start() {
     err.value = e?.response?.data?.error || e?.message || String(e)
   } finally {
     starting.value = false
+  }
+}
+
+async function open(name: string) {
+  err.value = ''
+  try {
+    const res = await serveBatch(name)
+    window.open(res.data.url, '_blank')
+  } catch (e: any) {
+    err.value = e?.response?.data?.error || e?.message || String(e)
   }
 }
 
@@ -167,6 +178,11 @@ onBeforeUnmount(() => {
           <template #default="{ row }">{{ (row.models || []).join(', ') }}</template>
         </el-table-column>
         <el-table-column prop="updated_at" :label="t('更新时间')" width="170" />
+        <el-table-column :label="t('操作')" width="110">
+          <template #default="{ row }">
+            <el-button size="small" type="primary" plain @click="open(row.batch)">{{ t('打开') }}</el-button>
+          </template>
+        </el-table-column>
       </el-table>
     </el-card>
   </div>
