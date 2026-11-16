@@ -10,10 +10,14 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/m1inato/mcibench-board/internal/model"
+	"gorm.io/driver/sqlite"
+	"gorm.io/gorm"
 )
 
 // 批量评测：前端选模型 -> 后台跑 local.tools.run_batch -> 结果写独立批次库。
@@ -421,4 +425,75 @@ auth:
 		return "", err
 	}
 	return path, nil
+}
+// ---- 批次数据：在当前页面里直接读批次库（不起新实例） ----
+
+var (
+	batchDBMu    sync.Mutex
+	batchDBCache = map[string]batchDBEntry{}
+)
+
+type batchDBEntry struct {
+	db   *gorm.DB
+	used time.Time
+}
+
+// openBatchDB 打开（并缓存）某个批次的库，只读。
+func (h *Handler) openBatchDB(batch string) (*gorm.DB, error) {
+	batchDBMu.Lock()
+	defer batchDBMu.Unlock()
+	if e, ok := batchDBCache[batch]; ok {
+		e.used = time.Now()
+		batchDBCache[batch] = e
+		return e.db, nil
+	}
+	path, ok := h.batchDatabase(batch)
+	if !ok {
+		path = h.dbPathForBatch(batch)
+	}
+	if st, err := os.Stat(path); err != nil || st.Size() < 1<<20 {
+		return nil, fmt.Errorf("该批次还没有生成数据库（批次未完成或已中断）")
+	}
+	db, err := gorm.Open(sqlite.Open(path+"?mode=ro"), &gorm.Config{})
+	if err != nil {
+		return nil, err
+	}
+	batchDBCache[batch] = batchDBEntry{db: db, used: time.Now()}
+	return db, nil
+}
+
+// GetBatchSummary 批次摘要：模型数、槽位、通过数、分类分布。
+func (h *Handler) GetBatchSummary(c *gin.Context) {
+	batch := strings.TrimSpace(c.Query("batch"))
+	if batch == "" || strings.ContainsAny(batch, "/\\..") {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "批次名无效"})
+		return
+	}
+	db, err := h.openBatchDB(batch)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	type modelRow struct {
+		Model    string `json:"model"`
+		Slots    int64  `json:"slots"`
+		Accepted int64  `json:"accepted"`
+	}
+	rows := []modelRow{}
+	db.Raw(`SELECT model, COUNT(*) AS slots,
+		COALESCE(SUM(CASE WHEN local='Accepted' THEN 1 ELSE 0 END),0) AS accepted
+		FROM slots GROUP BY model ORDER BY slots DESC`).Scan(&rows)
+	var total int64
+	db.Model(&model.Slot{}).Count(&total)
+	klass := map[string]int64{}
+	type krow struct {
+		Klass string
+		N     int64
+	}
+	krows := []krow{}
+	db.Raw("SELECT klass, COUNT(*) AS n FROM slots GROUP BY klass").Scan(&krows)
+	for _, r := range krows {
+		klass[r.Klass] = r.N
+	}
+	c.JSON(http.StatusOK, gin.H{"batch": batch, "total": total, "models": rows, "klass": klass})
 }

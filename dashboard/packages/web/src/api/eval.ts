@@ -47,9 +47,23 @@ export function getEvalStatus(batch: string) {
   return api.get<EvalStatus>('/eval/status', { params: { batch } })
 }
 
-/** 为该批次起一个独立实例，返回可访问地址 */
-export function serveBatch(batch: string) {
-  return api.post<{ url: string; database: string }>('/eval/serve', null, { params: { batch } })
+export interface BatchSummary {
+  batch: string
+  total: number
+  models: { model: string; slots: number; accepted: number }[]
+  klass: Record<string, number>
+}
+
+/** 批次摘要（直接读批次库，不起实例） */
+export function getBatchSummary(batch: string) {
+  return api.get<BatchSummary>('/eval/summary', { params: { batch } })
+}
+
+/** 批次里的槽位（复用 /slots 的 batch 参数） */
+export function getBatchSlots(batch: string, page = 1, size = 20) {
+  return api.get<{ data: any[]; total: number }>('/slots', {
+    params: { batch, scope: 'all', page, page_size: size },
+  })
 }
 
 export function listEvalBatches() {

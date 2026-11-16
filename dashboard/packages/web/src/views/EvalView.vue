@@ -2,11 +2,13 @@
 import { t } from '@/i18n'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import {
+  getBatchSlots,
+  getBatchSummary,
   getEvalStatus,
   listEvalBatches,
   listEvalModels,
-  serveBatch,
   startEval,
+  type BatchSummary,
   type EvalBatchSummary,
   type EvalStatus,
 } from '@/api/eval'
@@ -83,15 +85,37 @@ async function start() {
   }
 }
 
+// 批次详情弹窗：直接读批次库，不再另起实例/新端口
+const dialog = ref(false)
+const dialogBatch = ref('')
+const dialogLoading = ref(false)
+const summary = ref<BatchSummary | null>(null)
+const slots = ref<any[]>([])
+const slotTotal = ref(0)
+const slotPage = ref(1)
+
+async function loadSlots(page = 1) {
+  slotPage.value = page
+  const res = await getBatchSlots(dialogBatch.value, page, 10)
+  slots.value = res.data.data
+  slotTotal.value = res.data.total
+}
+
 async function open(name: string) {
   err.value = ''
+  dialogBatch.value = name
+  dialog.value = true
+  dialogLoading.value = true
+  summary.value = null
+  slots.value = []
   try {
-    const res = await serveBatch(name)
-    // 后端返回的 URL 已指向该实例的数据页（/slots），批次库没有 LC 侧数据也不会空白
-    window.open(res.data.url, '_blank')
-    await loadBatches()
+    summary.value = (await getBatchSummary(name)).data
+    await loadSlots(1)
   } catch (e: any) {
     err.value = e?.response?.data?.error || e?.message || String(e)
+    dialog.value = false
+  } finally {
+    dialogLoading.value = false
   }
 }
 
@@ -187,5 +211,42 @@ onBeforeUnmount(() => {
         </el-table-column>
       </el-table>
     </el-card>
+
+    <el-dialog v-model="dialog" :title="t('批次详情') + '：' + dialogBatch" width="82%" top="6vh">
+      <div v-loading="dialogLoading">
+        <el-alert v-if="err" type="error" :title="err" :closable="false" show-icon style="margin-bottom:10px" />
+        <template v-if="summary">
+          <div style="margin-bottom:10px;color:#666;font-size:13px">
+            {{ t('槽位总数') }}：<b>{{ summary.total }}</b>
+          </div>
+          <el-table :data="summary.models" size="small" border style="margin-bottom:14px">
+            <el-table-column prop="model" :label="t('模型')" min-width="220" />
+            <el-table-column prop="slots" :label="t('槽位')" width="110" />
+            <el-table-column prop="accepted" :label="t('通过')" width="110" />
+            <el-table-column :label="t('通过率')" width="110">
+              <template #default="{ row }">
+                {{ row.slots ? ((row.accepted / row.slots) * 100).toFixed(1) + '%' : '—' }}
+              </template>
+            </el-table-column>
+          </el-table>
+          <el-table :data="slots" size="small" border height="320">
+            <el-table-column prop="qid" :label="t('题号')" width="90" />
+            <el-table-column prop="model" :label="t('模型')" min-width="200" />
+            <el-table-column prop="lang" :label="t('语言')" width="110" />
+            <el-table-column prop="local" :label="t('本地判定')" width="150" />
+            <el-table-column prop="klass" :label="t('分类')" width="120" />
+          </el-table>
+          <div style="margin-top:10px;text-align:right">
+            <el-pagination
+              layout="prev, pager, next"
+              :total="slotTotal"
+              :page-size="10"
+              :current-page="slotPage"
+              @current-change="loadSlots"
+            />
+          </div>
+        </template>
+      </div>
+    </el-dialog>
   </div>
 </template>

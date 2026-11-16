@@ -527,7 +527,17 @@ func (h *Handler) GetModelStats(c *gin.Context) {
 // ListSlots 分页列出槽位，支持模型/语言/任务/分类/题号筛选。
 func (h *Handler) ListSlots(c *gin.Context) {
 	page, size := pageParams(c)
-	q := h.db.Model(&model.Slot{})
+	db := h.db
+	// batch=xxx 时改读该批次的独立库（在当前页面里直接看，不必另起实例）
+	if batch := strings.TrimSpace(c.Query("batch")); batch != "" {
+		bdb, err := h.openBatchDB(batch)
+		if err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+			return
+		}
+		db = bdb
+	}
+	q := db.Model(&model.Slot{})
 	// 与总览用同一个范围过滤，否则槽位列表会出现总览里没有的旧口径记录。
 	sw, sargs := scopeWhere(c.Query("scope"))
 	if sw != "" {
