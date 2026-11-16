@@ -13,6 +13,9 @@ SNIPPETS_DIR = REPO_ROOT / "MCIBench-test" / "metadata" / "templates" / "snippet
 REFERENCE_DIR = REPO_ROOT / "MCIBench-test" / "solutions" / "reference"
 DESCRIPTIONS_DIR = REPO_ROOT / "MCIBench-test" / "metadata" / "problems" / "descriptions"
 FT_TEST_FILE = REPO_ROOT / "SFT" / "data" / "datasets" / "FT_test.txt"
+# 当前评测题库：8 语言参考解齐全的 500 题（由 tools/refresh_eval_bank.py 生成）。
+# FT_test.txt 保留为历史 100 题清单，旧结果的身份仍指向它。
+EVAL_BANK_FILE = LOCAL_DIR / "eval_bank.txt"
 
 # LeetCode language keys as used in result filenames and snippets dirs.
 LANGS = ["python3", "c", "cpp", "csharp", "java", "javascript", "golang", "rust"]
@@ -23,6 +26,20 @@ LABEL_TO_KEY = dict(zip(LANG_LABELS, LANGS))
 
 TARGET_TEST_CASES = 8  # minimum effective cases per problem (BootTrans ~8 is lossless)
 DEFAULT_MAX_CASES = 30  # default cap used by the judge
+
+
+def load_eval_bank_qids() -> list[int]:
+    """当前评测题库（500 题）。文件缺失时回退到历史 FT100。"""
+    try:
+        text = EVAL_BANK_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return load_ft_test_qids()
+    out = []
+    for line in text.splitlines():
+        s = line.split("#", 1)[0].strip()
+        if s.isdigit():
+            out.append(int(s))
+    return out or load_ft_test_qids()
 
 
 def load_ft_test_qids() -> list[int]:

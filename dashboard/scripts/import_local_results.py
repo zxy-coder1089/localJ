@@ -43,7 +43,7 @@ from types import SimpleNamespace
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
-from local.common import LABEL_TO_KEY, load_ft_test_qids  # noqa: E402
+from local.common import LABEL_TO_KEY, load_eval_bank_qids, load_ft_test_qids  # noqa: E402
 
 DASH = REPO / "local" / "dashboard"
 OUT_DB = DASH / "packages" / "server" / "data" / "local.db"
@@ -488,8 +488,10 @@ def main() -> None:
 
 def import_database(args) -> None:
     corpus_size.cache_clear()
+    # LC 骨架只有历史 100 题有 LeetCode 提交侧；评测题库标记（in_ft_test）改用当前 500 题。
     ft = load_ft_test_qids()
-    print(f"FT_test 题数 = {len(ft)}")
+    bank = load_eval_bank_qids()
+    print(f"FT_test 题数 = {len(ft)}；当前评测题库 = {len(bank)} 题")
 
     global SPLIT
     SPLIT = load_split()
@@ -611,7 +613,7 @@ def import_database(args) -> None:
                 (q, m.get("title", ""), m.get("slug", ""), m.get("difficulty", ""),
                  f"https://leetcode.com/problems/{m.get('slug','')}/" if m.get("slug") else "",
                  m.get("is_benchmark", 0), m.get("is_generation_benchmark", 0),
-                 m.get("is_translation_benchmark", 0), cc, int(q in set(ft)),
+                 m.get("is_translation_benchmark", 0), cc, int(q in set(bank)),
                  SPLIT.get(q, "")))
 
         by_model: dict[str, list] = defaultdict(list)
@@ -668,7 +670,34 @@ def import_database(args) -> None:
               f"  corpus_fixes={conn.execute('SELECT COUNT(*) FROM corpus_fixes').fetchone()[0]}")
         print(f"  分类分布: {n_kl}")
     finally:
+        _close_and_compact(conn)
+
+
+def _close_and_compact(conn) -> None:
+    """关连接后压缩 WAL 并切回 DELETE 日志模式。
+
+    之前每次导入都会留下一个不断增长的 -wal（实测涨到 200 MB）。WAL 模式下
+    读请求要沿着 WAL 走，服务端页面就会越来越卡、必须经常刷新。这里在导入
+    结束时做一次 TRUNCATE checkpoint，把 -wal 清掉，下次读直接命中主文件。
+    """
+    try:
         conn.close()
+    except Exception:  # noqa: BLE001
+        return
+    try:
+        c = sqlite3.connect(str(OUT_DB), timeout=60)
+        try:
+            c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            c.execute("PRAGMA journal_mode=DELETE")
+        finally:
+            c.close()
+        leftover = OUT_DB.with_name(OUT_DB.name + "-wal")
+        if leftover.exists():
+            print(f"  WAL 仍未清空: {leftover.stat().st_size/1e6:.1f} MB")
+        else:
+            print("  WAL 已清空，日志模式 = DELETE")
+    except sqlite3.Error as e:  # noqa: BLE001
+        print(f"  WAL 清理失败（服务可能正在使用该库）: {e}")
 
 
 if __name__ == "__main__":
