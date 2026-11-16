@@ -19,6 +19,13 @@ const models = ref<{ id: string; name: string }[]>([])
 const selected = ref<string[]>([])
 const langs = ref<string[]>([...LANGS])
 const workers = ref(4)
+const batchName = ref('')
+function defaultBatchName() {
+  const d = new Date()
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `eval_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`
+}
+batchName.value = defaultBatchName()
 const starting = ref(false)
 const err = ref('')
 const batch = ref('')
@@ -75,6 +82,7 @@ async function start() {
       models: selected.value,
       languages: langs.value,
       workers: workers.value,
+      batch: batchName.value.trim() || undefined,
     })
     batch.value = res.data.batch
     await poll()
@@ -153,6 +161,12 @@ onBeforeUnmount(() => {
           <el-select v-model="langs" multiple style="width:100%">
             <el-option v-for="l in LANGS" :key="l" :label="l" :value="l" />
           </el-select>
+        </el-form-item>
+        <el-form-item :label="t('批次名称')">
+          <el-input v-model="batchName" style="width:320px" :placeholder="t('例如 eval_20261116_2130')" />
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('只允许字母、数字、下划线和短横线') }}
+          </span>
         </el-form-item>
         <el-form-item :label="t('并发')">
           <el-input-number v-model="workers" :min="1" :max="8" />

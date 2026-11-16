@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"sync"
@@ -27,9 +28,12 @@ import (
 type evalStartRequest struct {
 	Models       []string `json:"models"`
 	Languages    []string `json:"languages"`
+	Batch        string   `json:"batch"`
 	SkipGenerate bool     `json:"skip_generate"`
 	Workers      int      `json:"workers"`
 }
+
+var batchNameRe = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
 
 // repoRoot 解析仓库根目录（服务默认在 packages/server 下运行）。
 func (h *Handler) repoRoot() string {
@@ -81,6 +85,17 @@ func (h *Handler) StartEval(c *gin.Context) {
 		return
 	}
 	batch := "eval_" + time.Now().Format("20060102_150405")
+	if name := strings.TrimSpace(req.Batch); name != "" {
+		if !batchNameRe.MatchString(name) {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "批次名只能包含字母、数字、下划线和短横线，最长 64 字符"})
+			return
+		}
+		if _, err := os.Stat(filepath.Join(h.batchesDir(), name+".status.json")); err == nil {
+			c.JSON(http.StatusConflict, gin.H{"error": "批次名已存在，请换一个"})
+			return
+		}
+		batch = name
+	}
 	args := []string{"-u", "-B", "-X", "utf8", "-m", "local.tools.run_batch",
 		"--batch", batch, "--models", strings.Join(models, ",")}
 	if len(req.Languages) > 0 {

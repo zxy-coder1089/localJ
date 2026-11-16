@@ -37,6 +37,7 @@ export function listEvalModels() {
 export function startEval(payload: {
   models: string[]
   languages?: string[]
+  batch?: string
   skip_generate?: boolean
   workers?: number
 }) {
