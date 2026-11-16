@@ -469,6 +469,10 @@ def main() -> None:
                     help="输出库路径；默认写 local.db。不同评测批次用不同文件，避免混在一起")
     ap.add_argument("--exclude-models", default="",
                     help="逗号分隔的模型名，本次构建不纳入（用于把其它批次排除在外）")
+    ap.add_argument("--only-models", default="",
+                    help="白名单：只纳入这些模型。批次隔离优先用它，比排除法可靠")
+    ap.add_argument("--list-models", action="store_true",
+                    help="只打印最终纳入的模型，不建库（用于校验过滤）")
     args = ap.parse_args()
 
     global OUT_DB
@@ -478,12 +482,27 @@ def main() -> None:
         for name in (x.strip() for x in args.exclude_models.split(",")):
             if name:
                 EXCLUDED_MODELS[name] = "其它评测批次：本库按批次隔离，该模型属于别的批次。"
+    global ONLY_MODELS
+    ONLY_MODELS = {x.strip() for x in args.only_models.split(",") if x.strip()}
+    if ONLY_MODELS:
+        # 白名单模式下，凡是白名单外的模型一律排除；对不在白名单里的名字补上原因，
+        # 让 excluded_models 表完整反映"本库为什么没有它"。
+        for p in ALL_MODELS.iterdir() if ALL_MODELS.exists() else []:
+            if p.is_dir() and p.name not in ONLY_MODELS:
+                EXCLUDED_MODELS.setdefault(p.name, "其它评测批次：本库按批次隔离，该模型属于别的批次。")
 
     if args.incremental:
         refresh_local_only()
         return
 
     import_database(args)
+
+
+ONLY_MODELS: set[str] = set()
+
+
+def _allowed(model: str) -> bool:
+    return (not ONLY_MODELS) or model in ONLY_MODELS
 
 
 def import_database(args) -> None:
@@ -551,14 +570,14 @@ def import_database(args) -> None:
     slots: dict[tuple, dict] = {}
     skipped = 0
     for s in skeleton:
-        if s["model"] in EXCLUDED_MODELS:
+        if s["model"] in EXCLUDED_MODELS or not _allowed(s["model"]):
             skipped += 1
             continue
         k = key(s["model"], s["task"], s["qid"], s["lang"],
                 s["src_lang"], s["tgt_lang"], s["cand"])
         slots[k] = dict(s)
     for r in cache:
-        if r["model"] in EXCLUDED_MODELS:
+        if r["model"] in EXCLUDED_MODELS or not _allowed(r["model"]):
             skipped += 1
             continue
         k = key(r["model"], r["task"], r["qid"], r["lang"],
@@ -575,7 +594,7 @@ def import_database(args) -> None:
     # 这里补一轮：有本地结果但骨架里没有的，按 no_lc 建槽。
     added = 0
     for k, r in local_idx.items():
-        if k in slots or r["model"] in EXCLUDED_MODELS:
+        if k in slots or r["model"] in EXCLUDED_MODELS or not _allowed(r["model"]):
             continue
         slots[k] = {
             "run": f"{r['model']}_local", "model": r["model"], "task": r["task"],
@@ -589,6 +608,12 @@ def import_database(args) -> None:
         added += 1
     if added:
         print(f"  骨架外补入 {added} 个槽位（无 LeetCode 判定的新题）")
+
+    if args.list_models:
+        models = sorted({s["model"] for s in slots.values()})
+        print(f"纳入模型 {len(models)} 个: {', '.join(models)}")
+        print(f"槽位 {len(slots)}")
+        return
 
     if args.show:
         kl = Counter(classify(s.get("leetcode", ""),
