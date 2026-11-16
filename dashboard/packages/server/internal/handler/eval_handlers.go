@@ -170,6 +170,14 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 				names = append(names, name)
 			}
 			sort.Strings(names)
+			// 进程被杀/机器重启时状态文件会停在 running；超过 10 分钟没更新就标成中断，
+			// 否则前端会一直显示"评测进行中"。
+			if v.State == "running" || v.State == "pending" {
+				if info, err := e.Info(); err == nil && time.Since(info.ModTime()) > 10*time.Minute {
+					v.State = "interrupted"
+					v.Stage = v.Stage + "（进程已退出）"
+				}
+			}
 			out = append(out, item{Batch: batch, State: v.State, Stage: v.Stage,
 				Models: names, Database: v.Database, Updated: v.Updated})
 		}
