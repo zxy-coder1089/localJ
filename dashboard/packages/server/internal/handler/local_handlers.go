@@ -21,6 +21,16 @@ type Handler struct {
 
 func NewHandler(db *gorm.DB, cfg *config.Config) *Handler {
 	h := &Handler{db: db, cfg: cfg}
+	// 探测：默认口径（对拍 current 槽位）在这个库里是否有数据。
+	// 批次库往往全是 local_only 或身份未验证，默认口径会命中 0 条，
+	// 页面看起来"没有数据"。此时自动切到 all。
+	var defCount int64
+	if err := db.Raw(`SELECT COUNT(*) FROM slots
+		WHERE lc_origin='submissions' AND local_origin='all_models'
+		  AND identity_status='current'
+		  AND qid IN (SELECT qid FROM problems WHERE in_ft_test=1)`).Scan(&defCount).Error; err == nil {
+		defaultScopeAll = defCount == 0
+	}
 	// 后台回收空闲的"批次实例"（点开批次时起的独立服务），默认 30 分钟。
 	idle := 30
 	if v := os.Getenv("MCIBENCH_SERVE_IDLE_MIN"); v != "" {
@@ -178,7 +188,14 @@ func pageParams(c *gin.Context) (page, size int) {
 //	lc_origin='submissions' AND local_origin='all_models'
 const comparableWhere = "slots.klass IN ('agrees','same_neg','false_ac','false_wa')"
 
+// 批次库里没有 LeetCode 侧槽位（全是 local_only），默认口径会让页面一条都不显示。
+// NewHandler 启动时探测一次，把默认 scope 切成 all。
+var defaultScopeAll bool
+
 func scopeWhere(scope string) (string, []any) {
+	if scope == "" && defaultScopeAll {
+		scope = "all"
+	}
 	switch scope {
 	case "audit":
 		return "slots.lc_origin = ?", []any{"audit_cache"}

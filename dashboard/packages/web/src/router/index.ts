@@ -35,22 +35,37 @@ const router = createRouter({
       meta: { title: '生成与质量评测', icon: 'Experiment' },
     },
     {
+      // 分组入口：只负责在侧边栏展开子项，本身重定向到总览
+      path: '/corpus',
+      name: 'corpus',
+      redirect: '/dashboard',
+      meta: {
+        title: '语料质量',
+        icon: 'Files',
+        children: [
+          { path: '/dashboard', title: '总览', icon: 'Odometer' },
+          { path: '/agreement', title: '一致性分析', icon: 'ScaleToOriginal' },
+          { path: '/slots', title: '对拍槽位', icon: 'List' },
+        ],
+      },
+    },
+    {
       path: '/dashboard',
       name: 'dashboard',
       component: () => import('@/views/DashboardView.vue'),
-      meta: { title: '总览', icon: 'Odometer' },
+      meta: { title: '总览', icon: 'Odometer', hidden: true },
     },
     {
       path: '/agreement',
       name: 'agreement',
       component: () => import('@/views/AgreementView.vue'),
-      meta: { title: '一致性分析', icon: 'ScaleToOriginal' },
+      meta: { title: '一致性分析', icon: 'ScaleToOriginal', hidden: true },
     },
     {
       path: '/slots',
       name: 'slots',
       component: () => import('@/views/SlotsView.vue'),
-      meta: { title: '对拍槽位', icon: 'List' },
+      meta: { title: '对拍槽位', icon: 'List', hidden: true },
     },
     {
       path: '/problems',

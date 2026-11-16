@@ -87,7 +87,9 @@ async function open(name: string) {
   err.value = ''
   try {
     const res = await serveBatch(name)
+    // 后端返回的 URL 已指向该实例的数据页（/slots），批次库没有 LC 侧数据也不会空白
     window.open(res.data.url, '_blank')
+    await loadBatches()
   } catch (e: any) {
     err.value = e?.response?.data?.error || e?.message || String(e)
   }

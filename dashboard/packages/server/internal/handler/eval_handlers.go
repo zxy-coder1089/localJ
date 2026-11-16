@@ -224,11 +224,17 @@ func (h *Handler) ServeBatch(c *gin.Context) {
 			return
 		}
 	}
+	// 批次没跑完就不会有库文件；中断的批次还会留下一个 0 字节的空库，
+	// 实例启动时会报"数据库为空"。这里用文件大小兜住这两种情况。
+	if st, err := os.Stat(dbPath); err != nil || st.Size() < 1<<20 {
+		c.JSON(http.StatusNotFound, gin.H{"error": "该批次还没有生成数据库（批次未完成或已中断）"})
+		return
+	}
 	// 复用：注册表里有记录且端口还活着，就直接返回（避免每次点击都起新实例）
 	if e, ok := h.loadServe(batch); ok && h.pingPort(e.Port) {
 		e.LastUsed = time.Now().Format(time.RFC3339)
 		h.saveServe(batch, e)
-		c.JSON(http.StatusOK, gin.H{"url": fmt.Sprintf("http://127.0.0.1:%d/", e.Port),
+		c.JSON(http.StatusOK, gin.H{"url": fmt.Sprintf("http://127.0.0.1:%d/slots", e.Port),
 			"database": dbPath, "pid": e.PID, "reused": true})
 		return
 	}
@@ -249,9 +255,14 @@ func (h *Handler) ServeBatch(c *gin.Context) {
 	}
 	cmd := exec.Command(exe, "-config", cfgPath)
 	cmd.Dir = filepath.Dir(cfgPath)
-	// Windows 下用 DETACHED_PROCESS + CREATE_NEW_PROCESS_GROUP，让批次实例脱离父进程，
-	// 主服务重启时不会把已打开的批次页一起带走（之前正是因此显示"拒绝连接"）。
+	// Windows 下用 DETACHED_PROCESS + CREATE_NEW_PROCESS_GROUP，让批次实例脱离父进程。
 	cmd.SysProcAttr = detachedProcAttr()
+	serveLog := filepath.Join(h.batchesDir(), batch+".serve.log")
+	if f, err := os.OpenFile(serveLog, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
+		cmd.Stdout = f
+		cmd.Stderr = f
+		defer f.Close()
+	}
 	if err := cmd.Start(); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "启动实例失败: " + err.Error()})
 		return
@@ -259,8 +270,20 @@ func (h *Handler) ServeBatch(c *gin.Context) {
 	go func() { _ = cmd.Wait() }()
 	now := time.Now().Format(time.RFC3339)
 	h.saveServe(batch, serveEntry{Port: port, PID: cmd.Process.Pid, Started: now, LastUsed: now})
-	time.Sleep(1500 * time.Millisecond)
-	c.JSON(http.StatusOK, gin.H{"url": fmt.Sprintf("http://127.0.0.1:%d/", port),
+	ready := false
+	for i := 0; i < 16; i++ {
+		if h.pingPort(port) {
+			ready = true
+			break
+		}
+		time.Sleep(500 * time.Millisecond)
+	}
+	if !ready {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "批次实例启动后未监听端口，详见 " + serveLog})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"url": fmt.Sprintf("http://127.0.0.1:%d/slots", port),
 		"database": dbPath, "pid": cmd.Process.Pid, "reused": false})
 }
 
