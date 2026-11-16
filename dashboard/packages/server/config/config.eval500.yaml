@@ -1,0 +1,27 @@
+server:
+  # 8091：与主库实例（8090）并行，用于单独查看某一批评测的结果。
+  port: 8091
+  mode: debug
+
+database:
+  # 本批评测专用库：只含本批测试的模型，不与历史批次混合。
+  # 生成命令（示例）：
+  #   python -m local.dashboard.scripts.import_local_results \
+  #     --out local/dashboard/packages/server/data/local_eval500_20261116.db \
+  #     --exclude-models qwen3-4b,qwen3-8b,...（历史批次模型）
+  path: ./data/local_eval500_20261116.db
+
+web:
+  dist_path: "../web/dist"
+
+lab:
+  enabled: false
+  python_path: "C:/Users/33740/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe"
+  workspace_root: "../../../.."
+  data_path: "./data/lab.sqlite3"
+
+auth:
+  enabled: false
+  database_path: "./data/auth.sqlite3"
+  session_hours: 8
+  secure_cookie: false

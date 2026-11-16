@@ -465,7 +465,19 @@ def main() -> None:
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--incremental", action="store_true",
                     help="只把新出的本地判定写回，不重建库（可服务运行中执行）")
+    ap.add_argument("--out", default="",
+                    help="输出库路径；默认写 local.db。不同评测批次用不同文件，避免混在一起")
+    ap.add_argument("--exclude-models", default="",
+                    help="逗号分隔的模型名，本次构建不纳入（用于把其它批次排除在外）")
     args = ap.parse_args()
+
+    global OUT_DB
+    if args.out:
+        OUT_DB = Path(args.out).resolve()
+    if args.exclude_models:
+        for name in (x.strip() for x in args.exclude_models.split(",")):
+            if name:
+                EXCLUDED_MODELS[name] = "其它评测批次：本库按批次隔离，该模型属于别的批次。"
 
     if args.incremental:
         refresh_local_only()
