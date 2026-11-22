@@ -282,11 +282,11 @@ onBeforeUnmount(() => {
                 <table style="border-collapse:collapse">
                   <tr>
                     <td></td>
-                    <td v-for="l in langs[lang].labels" :key="l"
-                        style="padding:2px 4px;color:#999;font-size:10px">{{ l.split('#')[1] }}</td>
+                    <td v-for="(l, k) in langs[lang].labels" :key="k"
+                        style="padding:2px 4px;color:#999;font-size:10px">{{ k + 1 }}</td>
                   </tr>
                   <tr v-for="(row, i) in matrixRows(model, lang)" :key="i">
-                    <td style="padding:2px 6px;color:#999;font-size:10px">{{ row.label.split('#')[1] }}</td>
+                    <td style="padding:2px 6px;color:#999;font-size:10px">{{ i + 1 }}</td>
                     <td v-for="(v, j) in row.cells" :key="j"
                         :style="{ background: simColor(v), color: v > 0.6 ? '#fff' : '#333',
                                   padding: '6px 8px', fontSize: '10px', textAlign: 'center' }">

@@ -123,7 +123,7 @@ def main() -> None:
             vecs = [vectors[(model, lang, a)] for a in attempts]
             label = KEY_TO_LABEL.get(lang, lang)
             per_lang[lang] = {
-                "labels": [f"{label}#{a}" for a in attempts],
+                "labels": [str(a) for a in attempts],
                 "vectors": vecs,
                 "matrix": similarity(vecs),
             }
