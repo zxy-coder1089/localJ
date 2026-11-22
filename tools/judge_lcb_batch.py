@@ -32,6 +32,8 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=5)
     ap.add_argument("--force", action="store_true",
                     help="忽略已有结果重新判（判题闭包/资源上限变化后必须加）")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="并发判题数。默认 1（串行）；LCB 大题分块多，串行约 37s/槽位")
     args = ap.parse_args()
 
     qids = [int(x) for x in Path(args.qids_file).read_text(encoding="utf-8").split(",") if x.strip()]
@@ -62,18 +64,32 @@ def main() -> None:
                     continue
                 todo.append((f, rp))
             print(f"[{model}] 待判 {len(todo)}（已存在 {skipped}）", flush=True)
-            for i, (f, rp) in enumerate(todo, 1):
+            from concurrent.futures import ThreadPoolExecutor, as_completed
+            lock_done = [0]
+
+            def run_one(pair):
+                f, rp = pair
                 meta = parse_code_filename(f.name)
                 try:
                     judge_slot(f, rp, ns)
-                    done += 1
+                    return ("ok", meta)
                 except Exception as e:  # noqa: BLE001
-                    failed += 1
-                    w.writerow([model, meta["qid"], meta["lang"], f"{type(e).__name__}: {str(e)[:160]}"])
-                    fh.flush()
-                if i % 25 == 0:
-                    rate = (time.time() - t0) / i
-                    print(f"  {i}/{len(todo)} 已用 {rate*i/60:.0f} min，预计还需 {rate*(len(todo)-i)/60:.0f} min", flush=True)
+                    return ("fail", meta, f"{type(e).__name__}: {str(e)[:160]}")
+
+            with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+                futs = [pool.submit(run_one, p) for p in todo]
+                for i, fut in enumerate(as_completed(futs), 1):
+                    res = fut.result()
+                    if res[0] == "ok":
+                        done += 1
+                    else:
+                        failed += 1
+                        _, meta, err = res
+                        w.writerow([model, meta["qid"], meta["lang"], err])
+                        fh.flush()
+                    if i % 25 == 0:
+                        rate = (time.time() - t0) / i
+                        print(f"  {i}/{len(todo)} 已用 {rate*i/60:.0f} min，预计还需 {rate*(len(todo)-i)/60:.0f} min", flush=True)
             print(f"[{model}] 完成：成功 {done}，失败 {failed}, 用时 {(time.time()-t0)/60:.1f} min", flush=True)
     print(json.dumps({"done": done, "failed": failed, "skipped": skipped}, ensure_ascii=False))
 

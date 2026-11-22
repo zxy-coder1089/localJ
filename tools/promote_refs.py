@@ -42,7 +42,8 @@ def main() -> None:
                     continue
             except Exception:
                 continue
-            code_file = ROOT / f"local/results/all_models/{args.model}/codes/{qid}_{key}_1.txt"
+            # 代码文件名用的是**显示名**（C++/C#/Golang...），不是小写键
+            code_file = ROOT / f"local/results/all_models/{args.model}/codes/{qid}_{lang}_1.txt"
             if not code_file.exists():
                 continue
             todo.append((qid, lang, code_file.read_text(encoding="utf-8")))

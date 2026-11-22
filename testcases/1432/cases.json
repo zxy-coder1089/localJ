@@ -207,5 +207,75 @@
    "c",
    "javascript"
   ]
+ },
+ {
+  "args": {
+   "num": 100000000
+  },
+  "expected": 800000000,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "num": 1
+  },
+  "expected": 8,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "num": 2004858
+  },
+  "expected": 8000000,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "num": 33086348
+  },
+  "expected": 88000800,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "num": 67154424
+  },
+  "expected": 80000000,
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

@@ -13,12 +13,30 @@ type Config struct {
 	Server   ServerConfig   `mapstructure:"server"`
 	Database DatabaseConfig `mapstructure:"database"`
 	Web      WebConfig      `mapstructure:"web"`
+	Lab      LabConfig      `mapstructure:"lab"`
+	Auth     AuthConfig     `mapstructure:"auth"`
+}
+
+// AuthConfig 最小登录与权限。默认关闭，启用需要先创建首个管理员。
+type AuthConfig struct {
+	Enabled      bool   `mapstructure:"enabled"`
+	DatabasePath string `mapstructure:"database_path"`
+	SessionHours int    `mapstructure:"session_hours"`
+	SecureCookie bool   `mapstructure:"secure_cookie"`
 }
 
 // ServerConfig 服务器配置
 type ServerConfig struct {
+	Host string `mapstructure:"host"`
 	Port int    `mapstructure:"port"`
 	Mode string `mapstructure:"mode"`
+}
+
+type LabConfig struct {
+	Enabled       bool   `mapstructure:"enabled"`
+	PythonPath    string `mapstructure:"python_path"`
+	WorkspaceRoot string `mapstructure:"workspace_root"`
+	DataPath      string `mapstructure:"data_path"`
 }
 
 // DatabaseConfig 数据库配置
@@ -37,9 +55,18 @@ func Load(cfgPath string) (*Config, error) {
 
 	// 默认值
 	v.SetDefault("server.port", 8080)
+	v.SetDefault("server.host", "127.0.0.1")
 	v.SetDefault("server.mode", "debug")
 	v.SetDefault("database.path", "./data/mcibench.db")
 	v.SetDefault("web.dist_path", "")
+	v.SetDefault("lab.enabled", false)
+	v.SetDefault("lab.python_path", "python")
+	v.SetDefault("lab.workspace_root", "../../../..")
+	v.SetDefault("lab.data_path", "./data/lab.sqlite3")
+	v.SetDefault("auth.enabled", false)
+	v.SetDefault("auth.database_path", "./data/auth.sqlite3")
+	v.SetDefault("auth.session_hours", 8)
+	v.SetDefault("auth.secure_cookie", false)
 
 	// 配置文件路径
 	if cfgPath != "" {

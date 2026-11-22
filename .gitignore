@@ -54,3 +54,8 @@ docs/reviews/**/*.zip
 docs/reviews/**/*.db
 docs/reviews/**/model-plan-*.json
 
+
+# 仪表盘数据库是生成物，体积 100MB+，不进版本库
+dashboard/packages/server/data/*.db
+dashboard/packages/server/data/*.db-wal
+dashboard/packages/server/data/*.db-shm

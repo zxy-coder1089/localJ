@@ -11,7 +11,9 @@
 export type Klass = 'agrees' | 'same_neg' | 'false_ac' | 'false_wa'
     | 'no_corpus' | 'no_lc' | 'pending'
 
-export const KLASS_LABEL: Record<Klass, string> = {
+import { localizedLabels } from '@/i18n'
+
+export const KLASS_LABEL = localizedLabels({
     agrees: '一致',
     same_neg: '双方都不过',
     false_ac: '本地过 / LC 不过',
@@ -19,9 +21,9 @@ export const KLASS_LABEL: Record<Klass, string> = {
     no_corpus: '无本地语料',
     no_lc: '无 LC 判定',
     pending: '待本地判定',
-}
+})
 
-export const KLASS_DOC: Record<Klass, string> = {
+export const KLASS_DOC = localizedLabels({
     agrees: '本地与 LeetCode 判定一致',
     same_neg: '双方都判不通过（类型可能不同；多为环境/编译差异）',
     false_ac: '本地 AC、LeetCode 非 AC —— 本地用例太弱（覆盖不足）',
@@ -29,7 +31,7 @@ export const KLASS_DOC: Record<Klass, string> = {
     no_corpus: '该题不在本地评测集内，无法对拍',
     no_lc: 'LeetCode 侧没有判定记录 —— 无对照，不参与一致性统计',
     pending: '有 LeetCode 判定，但本地还没判过 —— 跑 judge_all_models 即可补上',
-}
+})
 
 /** Element Plus 的 tag 颜色 */
 export const KLASS_TAG: Record<Klass, string> = {

@@ -1,14 +1,21 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"log"
+	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
+	"syscall"
+	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/m1inato/mcibench-board/internal/auth"
 	"github.com/m1inato/mcibench-board/internal/config"
+	"github.com/m1inato/mcibench-board/internal/lab"
 	"github.com/m1inato/mcibench-board/internal/router"
 	"github.com/m1inato/mcibench-board/internal/store"
 )
@@ -46,12 +53,48 @@ func main() {
 	// 4. 设置 Gin 运行模式
 	gin.SetMode(cfg.Server.Mode)
 
-	// 5. 注册路由并启动服务
-	r := router.Setup(db, cfg)
-	addr := fmt.Sprintf(":%d", cfg.Server.Port)
+	// 5. 认证：默认关闭；启用前必须已有账号，避免把所有人挡在门外
+	var authStore *auth.Store
+	if cfg.Auth.Enabled {
+		authStore, err = auth.Open(cfg.Auth.DatabasePath, cfg.Auth.SessionHours)
+		if err != nil {
+			log.Fatalf("[致命] 初始化认证数据库失败: %v", err)
+		}
+		defer authStore.Close()
+		total, countErr := authStore.Count()
+		if countErr != nil {
+			log.Fatalf("[致命] 读取账号失败: %v", countErr)
+		}
+		if total == 0 {
+			log.Fatalf("[致命] 认证已启用但没有账号；请先运行 " +
+				"go run ./cmd/admin -command bootstrap -config ./config/config.yaml")
+		}
+		log.Printf("[信息] 认证已启用（会话 %d 小时，账号 %d 个）", authStore.SessionHours, total)
+	}
+
+	// 6. 注册路由并启动服务
+	r := router.Setup(db, cfg, authStore)
+	if cfg.Lab.Enabled {
+		service, err := lab.Start(cfg)
+		if err != nil {
+			log.Fatalf("[致命] 启动实验服务失败: %v", err)
+		}
+		defer service.Close()
+		service.Register(r)
+	}
+	addr := fmt.Sprintf("%s:%d", cfg.Server.Host, cfg.Server.Port)
 	log.Printf("[信息] 服务启动于 %s", addr)
-	if err := r.Run(addr); err != nil {
-		log.Fatalf("[致命] 服务启动失败: %v", err)
+	server := &http.Server{Addr: addr, Handler: r, ReadHeaderTimeout: 10 * time.Second}
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+	go func() {
+		<-stop
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		server.Shutdown(ctx)
+	}()
+	if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		log.Printf("[错误] 服务启动失败: %v", err)
 	}
 }
 

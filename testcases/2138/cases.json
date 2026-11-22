@@ -602,5 +602,211 @@
    "golang",
    "rust"
   ]
+ },
+ {
+  "args": {
+   "s": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "k": 100,
+   "fill": "z"
+  },
+  "expected": [
+   "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "k": 1,
+   "fill": "a"
+  },
+  "expected": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a"
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "s": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuv",
+   "k": 35,
+   "fill": "a"
+  },
+  "expected": [
+   "abcdefghijklmnopqrstuvwxyzabcdefghi",
+   "jklmnopqrstuvwxyzabcdefghijklmnopqr",
+   "stuvwxyzabcdefghijklmnopqrstuvaaaaa"
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "s": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuv",
+   "k": 21,
+   "fill": "a"
+  },
+  "expected": [
+   "abcdefghijklmnopqrstu",
+   "vwxyzabcdefghijklmnop",
+   "qrstuvwxyzabcdefghijk",
+   "lmnopqrstuvwxyzabcdef",
+   "ghijklmnopqrstuvaaaaa"
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "s": "aqldjziycwzktdkqovbllpzswpxanbyacqehuzrvfqoxgdkgnxpvnwwaqkbrszfpjapbnubsjruaoggvaywssofawkyfrvmvjfep",
+   "k": 9,
+   "fill": "a"
+  },
+  "expected": [
+   "aqldjziyc",
+   "wzktdkqov",
+   "bllpzswpx",
+   "anbyacqeh",
+   "uzrvfqoxg",
+   "dkgnxpvnw",
+   "waqkbrszf",
+   "pjapbnubs",
+   "jruaoggva",
+   "ywssofawk",
+   "yfrvmvjfe",
+   "paaaaaaaa"
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

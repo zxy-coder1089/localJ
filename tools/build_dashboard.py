@@ -15,6 +15,11 @@ def source_hashes():
     files = list(SERVER.rglob('*.go')) + [SERVER/'go.mod', SERVER/'go.sum']
     files += [p for p in (WEB/'src').rglob('*') if p.is_file()]
     files += [p for p in WEB.iterdir() if p.is_file() and p.suffix in ('.json', '.ts', '.html')]
+    files += list((ROOT/'local/lab').glob('*.py'))
+    files += list((ROOT/'local/lab/data').glob('*.json'))
+    files += [ROOT/'local/tools/extend_lab_catalog.py']
+    files += [ROOT/'local/tools/llm_testcases.py', ROOT/'local/tools/gap_workflow.py']
+    files += [ROOT/'local/tools/verify_judge_correctness.py']
     return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(set(files)) if p.exists()}
 

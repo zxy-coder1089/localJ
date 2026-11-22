@@ -240,7 +240,23 @@ def repair_wa(task, job, directory, args):
     if candidate_dir:
         external=Path(candidate_dir)/f'{qid}.json'
         if not external.is_file():raise ValueError(f'No reviewed input file for q{qid}')
-    if external:
+    if getattr(args, 'llm_corpus', False):
+        from local.lab.testcase_workflow import read_bundle
+        from local.harness.identity import image_digest
+        reviewed = read_bundle(qid, image=image_digest())
+        if not reviewed:
+            return {'status': 'blocked_llm_corpus', 'reason': 'No fresh oracle/reference-verified generated corpus; run llm_testcases first.'}
+        for generated in reviewed['generated_cases']:
+            case = {'args': generated['args']}
+            key = json.dumps(case['args'], sort_keys=True)
+            if key not in seen and violates_constraints(qid, case) is None:
+                candidates.append(case)
+                seen.add(key)
+        save(directory / 'generated-source.json', {'cases_sha256': reviewed['cases_sha256'],
+             'generated_sha256': reviewed['generated_sha256'], 'model': reviewed['model'],
+             'oracle': reviewed['independent_oracle'], 'leetcode_alignment': 'not_measured'})
+        modes = ('llm_verified_inputs',)
+    elif external:
         proposal=json.loads(Path(external).read_bytes())
         if proposal.get('qid')!=qid:raise ValueError('candidate problem differs from task')
         case={'args':proposal['case']['args']}
@@ -571,6 +587,7 @@ def main():
     proposals=ap.add_mutually_exclusive_group()
     proposals.add_argument('--candidate-file',type=Path,help='Reviewed input proposal; answers and all gates are recomputed')
     proposals.add_argument('--candidate-dir',type=Path,help='Reviewed <qid>.json inputs; missing files block rather than fall back')
+    proposals.add_argument('--llm-corpus',action='store_true',help='Search verified LLM-generated inputs; all existing dev-only, eight-reference and zero-regression publication gates remain mandatory')
     args = ap.parse_args()
     if args.mode=='cleanup' and not args.qids:ap.error('cleanup requires explicit --qids')
     if args.cleanup_qids and args.mode!='run':ap.error('--cleanup-qids is only valid in run mode')

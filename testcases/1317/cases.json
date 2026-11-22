@@ -473,5 +473,90 @@
    "golang",
    "rust"
   ]
+ },
+ {
+  "args": {
+   "n": 10000
+  },
+  "expected": [
+   1,
+   9999
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "n": 2
+  },
+  "expected": [
+   1,
+   1
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "n": 4448
+  },
+  "expected": [
+   1,
+   4447
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "n": 2398
+  },
+  "expected": [
+   1,
+   2397
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
+ },
+ {
+  "args": {
+   "n": 5188
+  },
+  "expected": [
+   1,
+   5187
+  ],
+  "votes": [
+   "python3",
+   "c",
+   "cpp",
+   "java",
+   "rust",
+   "csharp"
+  ]
  }
 ]

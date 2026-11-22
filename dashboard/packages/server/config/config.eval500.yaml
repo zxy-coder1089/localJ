@@ -15,7 +15,7 @@ web:
   dist_path: "../web/dist"
 
 lab:
-  enabled: false
+  enabled: true
   python_path: "C:/Users/33740/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe"
   workspace_root: "../../../.."
   data_path: "./data/lab.sqlite3"
