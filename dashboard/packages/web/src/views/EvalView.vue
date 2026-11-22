@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import { t } from '@/i18n'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import {
-  getBatchMetrics,
-  getBatchSlots,
-  getBatchSummary,
   getEvalStatus,
   listEvalBatches,
   listEvalModels,
   startEval,
-  type BatchMetrics,
-  type BatchSummary,
   type EvalBatchSummary,
   type EvalStatus,
 } from '@/api/eval'
+
+const router = useRouter()
 
 const LANGS = ['C', 'C++', 'C#', 'Golang', 'Java', 'JavaScript', 'Python3', 'Rust']
 
@@ -95,45 +93,9 @@ async function start() {
   }
 }
 
-// 批次详情弹窗：直接读批次库，不再另起实例/新端口
-const dialog = ref(false)
-const dialogBatch = ref('')
-const dialogLoading = ref(false)
-const summary = ref<BatchSummary | null>(null)
-const metrics = ref<BatchMetrics | null>(null)
-const slots = ref<any[]>([])
-const slotTotal = ref(0)
-const slotPage = ref(1)
-
-async function loadSlots(page = 1) {
-  slotPage.value = page
-  const res = await getBatchSlots(dialogBatch.value, page, 10)
-  slots.value = res.data.data
-  slotTotal.value = res.data.total
-}
-
-async function open(name: string) {
-  err.value = ''
-  dialogBatch.value = name
-  dialog.value = true
-  dialogLoading.value = true
-  summary.value = null
-  metrics.value = null
-  slots.value = []
-  try {
-    summary.value = (await getBatchSummary(name)).data
-    try {
-      metrics.value = (await getBatchMetrics(name)).data
-    } catch {
-      metrics.value = null   // 单候选批次没有指标文件
-    }
-    await loadSlots(1)
-  } catch (e: any) {
-    err.value = e?.response?.data?.error || e?.message || String(e)
-    dialog.value = false
-  } finally {
-    dialogLoading.value = false
-  }
+// 查看批次：直接跳到「批次指标」页并选中它（弹窗已废弃）
+function open(name: string) {
+  router.push({ path: '/batch-metrics', query: { batch: name } })
 }
 
 onMounted(async () => {
@@ -235,60 +197,5 @@ onBeforeUnmount(() => {
       </el-table>
     </el-card>
 
-    <el-dialog v-model="dialog" :title="t('批次详情') + '：' + dialogBatch" width="82%" top="6vh">
-      <div v-loading="dialogLoading">
-        <el-alert v-if="err" type="error" :title="err" :closable="false" show-icon style="margin-bottom:10px" />
-        <template v-if="summary">
-          <div style="margin-bottom:10px;color:#666;font-size:13px">
-            {{ t('槽位总数') }}：<b>{{ summary.total }}</b>
-          </div>
-          <el-table :data="summary.models" size="small" border style="margin-bottom:14px">
-            <el-table-column prop="model" :label="t('模型')" min-width="220" />
-            <el-table-column prop="slots" :label="t('槽位')" width="110" />
-            <el-table-column prop="accepted" :label="t('通过')" width="110" />
-            <el-table-column :label="t('通过率')" width="110">
-              <template #default="{ row }">
-                {{ row.slots ? ((row.accepted / row.slots) * 100).toFixed(1) + '%' : '—' }}
-              </template>
-            </el-table-column>
-          </el-table>
-          <template v-if="metrics">
-            <el-divider content-position="left">{{ t('候选一致性') }}（{{ metrics.samples }} 个候选）</el-divider>
-            <el-table :data="Object.entries(metrics.models).map(([m, v]) => ({ model: m, ...v }))"
-                      size="small" border style="margin-bottom:14px">
-              <el-table-column prop="model" :label="t('模型')" min-width="200" />
-              <el-table-column :label="t('pass@1')" width="100">
-                <template #default="{ row }">{{ (row.pass1 * 100).toFixed(1) }}%</template>
-              </el-table-column>
-              <el-table-column :label="t('pass@N')" width="100">
-                <template #default="{ row }">{{ (row.passN_rate * 100).toFixed(1) }}%</template>
-              </el-table-column>
-              <el-table-column prop="all_correct" :label="t('全过')" width="90" />
-              <el-table-column prop="all_wrong" :label="t('全不过')" width="90" />
-              <el-table-column prop="unstable" :label="t('不稳定')" width="90" />
-              <el-table-column :label="t('不确定性')" width="110">
-                <template #default="{ row }">{{ (row.instability * 100).toFixed(1) }}%</template>
-              </el-table-column>
-            </el-table>
-          </template>
-          <el-table :data="slots" size="small" border height="320">
-            <el-table-column prop="qid" :label="t('题号')" width="90" />
-            <el-table-column prop="model" :label="t('模型')" min-width="200" />
-            <el-table-column prop="lang" :label="t('语言')" width="110" />
-            <el-table-column prop="local" :label="t('本地判定')" width="150" />
-            <el-table-column prop="klass" :label="t('分类')" width="120" />
-          </el-table>
-          <div style="margin-top:10px;text-align:right">
-            <el-pagination
-              layout="prev, pager, next"
-              :total="slotTotal"
-              :page-size="10"
-              :current-page="slotPage"
-              @current-change="loadSlots"
-            />
-          </div>
-        </template>
-      </div>
-    </el-dialog>
   </div>
 </template>

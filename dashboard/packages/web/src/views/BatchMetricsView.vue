@@ -2,6 +2,7 @@
 import { t } from '@/i18n'
 import * as echarts from 'echarts'
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { getBatchMetrics, listEvalBatches, type BatchMetrics, type EvalBatchSummary } from '@/api/eval'
 
 const batches = ref<EvalBatchSummary[]>([])
@@ -126,11 +127,16 @@ async function pickModel(m: string) {
   drawLang()
 }
 
+const route = useRoute()
+
 onMounted(async () => {
   window.addEventListener('resize', onResize)
   try {
     batches.value = (await listEvalBatches()).data.data
-    if (batches.value[0]) await load(batches.value[0].batch)
+    // 从「模型评测」点进来时带 ?batch=xxx，直接选中它
+    const q = String(route.query.batch || '')
+    const target = batches.value.find((b) => b.batch === q) || batches.value[0]
+    if (target) await load(target.batch)
   } catch (e: any) {
     err.value = e?.message || String(e)
   }
