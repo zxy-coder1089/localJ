@@ -29,6 +29,12 @@ const router = createRouter({
       meta: { title: '模型评测', icon: 'DataLine' },
     },
     {
+      path: '/batch-metrics',
+      name: 'batch-metrics',
+      component: () => import('@/views/BatchMetricsView.vue'),
+      meta: { title: '批次指标', icon: 'TrendCharts' },
+    },
+    {
       path: '/lab',
       name: 'lab',
       component: () => import('@/views/LabView.vue'),
