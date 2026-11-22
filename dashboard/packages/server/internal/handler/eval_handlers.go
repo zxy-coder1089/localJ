@@ -164,6 +164,7 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 		Models   []string        `json:"models"`
 		Database string          `json:"database"`
 		Updated  string          `json:"updated_at"`
+		Failed   int             `json:"failed"`
 		Raw      json.RawMessage `json:"-"`
 	}
 	out := []item{}
@@ -189,8 +190,15 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 				continue
 			}
 			names := make([]string, 0, len(v.Models))
-			for name := range v.Models {
+			failedTotal := 0
+			for name, raw := range v.Models {
 				names = append(names, name)
+				var mm struct {
+					Failed int `json:"failed"`
+				}
+				if json.Unmarshal(raw, &mm) == nil {
+					failedTotal += mm.Failed
+				}
 			}
 			sort.Strings(names)
 			// 进程被杀/机器重启时状态文件会停在 running；超过 10 分钟没更新就标成中断，
@@ -202,7 +210,7 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 				}
 			}
 			out = append(out, item{Batch: batch, State: v.State, Stage: v.Stage,
-				Models: names, Database: v.Database, Updated: v.Updated})
+				Models: names, Database: v.Database, Updated: v.Updated, Failed: failedTotal})
 		}
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Updated > out[j].Updated })
@@ -618,7 +626,7 @@ func (h *Handler) GetBehavior(c *gin.Context) {
 			python = h.cfg.Lab.PythonPath
 		}
 		cmd := exec.Command(python, "-u", "-B", "-X", "utf8", "-m", "local.tools.behavior_matrix",
-			"--batch", batch, "--qid", qidStr, "--workers", "6", "--max-cases", "12")
+			"--batch", batch, "--qid", qidStr, "--workers", "6", "--max-cases", "5")
 		cmd.Dir = root
 		cmd.Env = append(os.Environ(), "PYTHONPATH="+root)
 		_ = os.MkdirAll(filepath.Dir(path), 0o755)

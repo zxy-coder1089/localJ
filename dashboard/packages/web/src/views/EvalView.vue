@@ -188,6 +188,12 @@ onBeforeUnmount(() => {
         <el-table-column :label="t('模型')" min-width="220">
           <template #default="{ row }">{{ (row.models || []).join(', ') }}</template>
         </el-table-column>
+        <el-table-column :label="t('失败')" width="90">
+          <template #default="{ row }">
+            <el-tag v-if="row.failed > 0" type="danger" size="small">{{ row.failed }}</el-tag>
+            <span v-else style="color:#bbb">0</span>
+          </template>
+        </el-table-column>
         <el-table-column prop="updated_at" :label="t('更新时间')" width="170" />
         <el-table-column :label="t('操作')" width="110">
           <template #default="{ row }">

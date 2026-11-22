@@ -26,6 +26,8 @@ export interface EvalBatchSummary {
   models: string[]
   database: string
   updated_at: string
+  /** 判题失败的槽位数（多为 Docker 掉线），非 0 说明数据不完整 */
+  failed?: number
 }
 
 /** 可选模型：来自 lab 配置的模型档案 */
