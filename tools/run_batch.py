@@ -43,16 +43,19 @@ LANG_KEY = {"C": "c", "C++": "cpp", "C#": "csharp", "Golang": "golang",
 
 
 def compute_metrics(models: list[str], qids: list[int], langs: list[str], samples: int) -> dict:
-    """按批次统计 pass@1 / pass@N / 稳定性。
+    """按批次统计 pass@1 / pass@N / 稳定性，以及模型两两的行为相似度。
 
     pass@1：所有候选的平均通过率（单次生成能过的概率估计）
     pass@N：N 个候选里至少一个通过的比例
     稳定性：N 个候选全过 / 全不过 / 混合 三种情况各占多少
+    相似度：同一槽位上两个模型的通过率越接近越相似（1 - 平均绝对差）
     """
-    out = {"samples": samples, "models": {}}
+    out = {"samples": samples, "models": {}, "similarity": {"models": [], "matrix": [], "verdict": []}}
+    vectors: dict[str, dict[tuple[int, str], float]] = {}
     for model in models:
         res_dir = ROOT / "local" / "results" / "all_models" / model / "results"
         per_lang = {}
+        vec: dict[tuple[int, str], float] = {}
         tot_slots = tot_pass = 0
         all_correct = all_wrong = unstable = passed_any = 0
         for q in qids:
@@ -71,8 +74,10 @@ def compute_metrics(models: list[str], qids: list[int], langs: list[str], sample
                     continue
                 n = len(votes)
                 c = sum(1 for v in votes if v == "Accepted")
+                rate = c / n
+                vec[(q, lang)] = rate
                 tot_slots += 1
-                tot_pass += c / n
+                tot_pass += rate
                 if c > 0:
                     passed_any += 1
                 if c == n:
@@ -83,11 +88,12 @@ def compute_metrics(models: list[str], qids: list[int], langs: list[str], sample
                     unstable += 1
                 row = per_lang.setdefault(lang, {"slots": 0, "pass1": 0.0, "passN": 0, "unstable": 0})
                 row["slots"] += 1
-                row["pass1"] += c / n
+                row["pass1"] += rate
                 row["passN"] += 1 if c > 0 else 0
                 row["unstable"] += 1 if 0 < c < n else 0
         if tot_slots == 0:
             continue
+        vectors[model] = vec
         for row in per_lang.values():
             row["pass1"] = round(row["pass1"] / row["slots"], 4)
             row["passN_rate"] = round(row["passN"] / row["slots"], 4)
@@ -103,6 +109,25 @@ def compute_metrics(models: list[str], qids: list[int], langs: list[str], sample
             "instability": round(unstable / tot_slots, 4),
             "per_lang": per_lang,
         }
+
+    # 行为相似性矩阵：只比较两个模型都有结果的槽位
+    names = [m for m in models if m in vectors]
+    matrix, verdict = [], []
+    for a in names:
+        row_s, row_v = [], []
+        for b in names:
+            common = set(vectors[a]) & set(vectors[b])
+            if not common:
+                row_s.append(None)
+                row_v.append(None)
+                continue
+            diff = sum(abs(vectors[a][s] - vectors[b][s]) for s in common) / len(common)
+            same = sum(1 for s in common if (vectors[a][s] >= 0.5) == (vectors[b][s] >= 0.5))
+            row_s.append(round(1 - diff, 4))
+            row_v.append(round(same / len(common), 4))
+        matrix.append(row_s)
+        verdict.append(row_v)
+    out["similarity"] = {"models": names, "matrix": matrix, "verdict": verdict}
     return out
 
 

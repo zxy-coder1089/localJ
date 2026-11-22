@@ -15,6 +15,7 @@ const activeModel = ref('')
 const barEl = ref<HTMLDivElement>()
 const stackEl = ref<HTMLDivElement>()
 const langEl = ref<HTMLDivElement>()
+const matrixEl = ref<HTMLDivElement>()
 
 const COLORS = { pass1: '#8ba0fa', passN: '#67c23a', correct: '#67c23a', wrong: '#f56c6c', unstable: '#e6a23c' }
 
@@ -60,6 +61,43 @@ function drawStack() {
   }, true)
 }
 
+/** 行为相似性矩阵：两模型在同一槽位的通过率越接近越相似 */
+function drawMatrix() {
+  if (!matrixEl.value) return
+  const sim = metrics.value?.similarity
+  if (!sim || sim.models.length < 2) return
+  const ch = echarts.getInstanceByDom(matrixEl.value) || echarts.init(matrixEl.value)
+  const names = sim.models
+  const data: any[] = []
+  for (let i = 0; i < names.length; i++) {
+    for (let j = 0; j < names.length; j++) {
+      const v = sim.matrix[i]?.[j]
+      const vd = sim.verdict?.[i]?.[j]
+      data.push([j, i, v, vd])
+    }
+  }
+  ch.setOption({
+    tooltip: {
+      formatter: (p: any) =>
+        `${names[p.data[1]]} ↔ ${names[p.data[0]]}<br/>相似度 ${(p.data[2] * 100).toFixed(1)}%<br/>判定一致 ${(p.data[3] * 100).toFixed(1)}%`,
+    },
+    grid: { left: 180, right: 90, top: 20, bottom: 60 },
+    xAxis: { type: 'category', data: names, axisLabel: { fontSize: 10, rotate: 18 } },
+    yAxis: { type: 'category', data: names, axisLabel: { fontSize: 10 } },
+    visualMap: {
+      min: 0.4, max: 1, calculable: true, orient: 'vertical', right: 0, top: 'middle',
+      textStyle: { fontSize: 10 }, formatter: (v: any) => `${Math.round(v * 100)}%`,
+      inRange: { color: ['#f56c6c', '#e6a23c', '#f7e08a', '#a3d977', '#67c23a'] },
+    },
+    series: [{
+      type: 'heatmap',
+      data,
+      label: { show: true, fontSize: 11, formatter: (p: any) => `${(p.data[2] * 100).toFixed(1)}%` },
+      emphasis: { itemStyle: { shadowBlur: 6, shadowColor: 'rgba(0,0,0,0.3)' } },
+    }],
+  }, true)
+}
+
 /** 选中模型的按语言 pass@1 / pass@N */
 function drawLang() {
   if (!langEl.value) return
@@ -95,11 +133,12 @@ function drawLang() {
 function drawAll() {
   drawBar()
   drawStack()
+  drawMatrix()
   drawLang()
 }
 
 function onResize() {
-  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
+  ;[barEl, stackEl, langEl, matrixEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
 }
 
 async function load(batch: string) {
@@ -144,7 +183,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', onResize)
-  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
+  ;[barEl, stackEl, langEl, matrixEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
 })
 </script>
 
@@ -172,6 +211,17 @@ onBeforeUnmount(() => {
       <el-card shadow="never" style="margin-bottom:14px">
         <template #header><b>{{ t('稳定性分布') }}</b></template>
         <div ref="stackEl" style="height:280px"></div>
+      </el-card>
+
+      <el-card v-if="metrics.similarity && metrics.similarity.models.length > 1"
+               shadow="never" style="margin-bottom:14px">
+        <template #header>
+          <b>{{ t('行为相似性矩阵') }}</b>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('同一槽位两模型通过率越接近越相似；对角线为自己') }}
+          </span>
+        </template>
+        <div ref="matrixEl" style="height:320px"></div>
       </el-card>
 
       <el-card shadow="never" style="margin-bottom:14px">

@@ -62,6 +62,7 @@ export function getBatchSummary(batch: string) {
 
 export interface BatchMetrics {
   samples: number
+  similarity?: { models: string[]; matrix: (number | null)[][]; verdict: (number | null)[][] }
   models: Record<string, {
     slots: number
     pass1: number
