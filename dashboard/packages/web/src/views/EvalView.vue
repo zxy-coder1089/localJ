@@ -2,12 +2,14 @@
 import { t } from '@/i18n'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import {
+  getBatchMetrics,
   getBatchSlots,
   getBatchSummary,
   getEvalStatus,
   listEvalBatches,
   listEvalModels,
   startEval,
+  type BatchMetrics,
   type BatchSummary,
   type EvalBatchSummary,
   type EvalStatus,
@@ -98,6 +100,7 @@ const dialog = ref(false)
 const dialogBatch = ref('')
 const dialogLoading = ref(false)
 const summary = ref<BatchSummary | null>(null)
+const metrics = ref<BatchMetrics | null>(null)
 const slots = ref<any[]>([])
 const slotTotal = ref(0)
 const slotPage = ref(1)
@@ -115,9 +118,15 @@ async function open(name: string) {
   dialog.value = true
   dialogLoading.value = true
   summary.value = null
+  metrics.value = null
   slots.value = []
   try {
     summary.value = (await getBatchSummary(name)).data
+    try {
+      metrics.value = (await getBatchMetrics(name)).data
+    } catch {
+      metrics.value = null   // 单候选批次没有指标文件
+    }
     await loadSlots(1)
   } catch (e: any) {
     err.value = e?.response?.data?.error || e?.message || String(e)
@@ -243,6 +252,25 @@ onBeforeUnmount(() => {
               </template>
             </el-table-column>
           </el-table>
+          <template v-if="metrics">
+            <el-divider content-position="left">{{ t('候选一致性') }}（{{ metrics.samples }} 个候选）</el-divider>
+            <el-table :data="Object.entries(metrics.models).map(([m, v]) => ({ model: m, ...v }))"
+                      size="small" border style="margin-bottom:14px">
+              <el-table-column prop="model" :label="t('模型')" min-width="200" />
+              <el-table-column :label="t('pass@1')" width="100">
+                <template #default="{ row }">{{ (row.pass1 * 100).toFixed(1) }}%</template>
+              </el-table-column>
+              <el-table-column :label="t('pass@N')" width="100">
+                <template #default="{ row }">{{ (row.passN_rate * 100).toFixed(1) }}%</template>
+              </el-table-column>
+              <el-table-column prop="all_correct" :label="t('全过')" width="90" />
+              <el-table-column prop="all_wrong" :label="t('全不过')" width="90" />
+              <el-table-column prop="unstable" :label="t('不稳定')" width="90" />
+              <el-table-column :label="t('不确定性')" width="110">
+                <template #default="{ row }">{{ (row.instability * 100).toFixed(1) }}%</template>
+              </el-table-column>
+            </el-table>
+          </template>
           <el-table :data="slots" size="small" border height="320">
             <el-table-column prop="qid" :label="t('题号')" width="90" />
             <el-table-column prop="model" :label="t('模型')" min-width="200" />

@@ -27,11 +27,12 @@ def clean_code(text: str) -> str:
 API = "https://www.dmxapi.cn/v1/chat/completions"
 
 
-def _post(key: str, model: str, prompt: str, timeout: float, max_tokens: int) -> dict:
+def _post(key: str, model: str, prompt: str, timeout: float, max_tokens: int,
+          temperature: float = 0.0) -> dict:
     body = json.dumps({
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.0,
+        "temperature": temperature,
         "max_tokens": max_tokens,
     }).encode("utf-8")
     req = urllib.request.Request(API, data=body, headers={
@@ -40,12 +41,13 @@ def _post(key: str, model: str, prompt: str, timeout: float, max_tokens: int) ->
         return json.loads(r.read().decode("utf-8"))
 
 
-def call(key: str, model: str, prompt: str, timeout: float = 180.0, max_tokens: int = 4096) -> str:
+def call(key: str, model: str, prompt: str, timeout: float = 180.0, max_tokens: int = 4096,
+         temperature: float = 0.0) -> str:
     """取模型输出。推理型模型（gpt-5-mini / deepseek-v4.1-flash 等）在思维链
     吃满预算时，content 会是空串，而代码常常完整落在 reasoning_content 里。
     只读 content 会把这类响应存成 1 字节空代码（实测 gpt-5-mini 95 条、
     deepseek 72 条），所以这里先取 content，为空再回退 reasoning_content。"""
-    data = _post(key, model, prompt, timeout, max_tokens)
+    data = _post(key, model, prompt, timeout, max_tokens, temperature)
     msg = data["choices"][0]["message"]
     text = (msg.get("content") or "").strip()
     if text:
@@ -61,6 +63,8 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--records", default=str(ROOT / "SFT/data/eval_materials/generation_lcb56.jsonl"))
     ap.add_argument("--max-tokens", type=int, default=4096)
+    # pass@k 需要多次采样；temperature=0 时多次调用结果几乎相同，必须升温
+    ap.add_argument("--temperature", type=float, default=0.0)
     args = ap.parse_args()
 
     records = [json.loads(l) for l in Path(args.records)
@@ -73,7 +77,8 @@ def main() -> None:
         # 空输出不能当成功：先翻倍 max_tokens 重试一次，仍为空就抛错，
         # 让该槽位进 failed 列表（之前空串被存成 1 字节文件，判题器无法判定）。
         for _ in range(2):
-            text = call(args.key, args.model, rec["prompt"], max_tokens=args.max_tokens)
+            text = call(args.key, args.model, rec["prompt"], max_tokens=args.max_tokens,
+                        temperature=args.temperature)
             code = clean_code(text)
             if code.strip():
                 return rec, code

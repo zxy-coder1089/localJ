@@ -34,13 +34,16 @@ def main() -> None:
                     help="忽略已有结果重新判（判题闭包/资源上限变化后必须加）")
     ap.add_argument("--workers", type=int, default=1,
                     help="并发判题数。默认 1（串行）；LCB 大题分块多，串行约 37s/槽位")
+    ap.add_argument("--attempt", type=int, default=1,
+                    help="候选序号（pass@k 的第 k 个候选）")
     args = ap.parse_args()
 
     qids = [int(x) for x in Path(args.qids_file).read_text(encoding="utf-8").split(",") if x.strip()]
     models = [m for m in args.models.split(",") if m]
     want_langs = {x.strip() for x in args.langs.split(",") if x.strip()}
 
-    ns = argparse.Namespace(max_cases=args.max_cases, run_timeout_s=args.timeout, attempt=1, qids=",".join(map(str, qids)))
+    ns = argparse.Namespace(max_cases=args.max_cases, run_timeout_s=args.timeout,
+                            attempt=args.attempt, qids=",".join(map(str, qids)))
 
     fail_csv = ROOT / "local/results/lcb_judge_failures.csv"
     done = skipped = failed = 0
@@ -49,7 +52,7 @@ def main() -> None:
         w.writerow(["model", "qid", "lang", "error"])
         for model in models:
             t0 = time.time()
-            files = extract(model, 1, qids)
+            files = extract(model, args.attempt, qids)
             out_dir = OUT_ROOT / model / "results"
             todo = []
             for f in files:

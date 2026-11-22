@@ -60,6 +60,25 @@ export function getBatchSummary(batch: string) {
   return api.get<BatchSummary>('/eval/summary', { params: { batch } })
 }
 
+export interface BatchMetrics {
+  samples: number
+  models: Record<string, {
+    slots: number
+    pass1: number
+    passN_rate: number
+    all_correct: number
+    all_wrong: number
+    unstable: number
+    stability: number
+    instability: number
+    per_lang: Record<string, { slots: number; pass1: number; passN_rate: number; unstable: number }>
+  }>
+}
+
+export function getBatchMetrics(batch: string) {
+  return api.get<BatchMetrics>('/eval/metrics', { params: { batch } })
+}
+
 /** 批次里的槽位（复用 /slots 的 batch 参数） */
 export function getBatchSlots(batch: string, page = 1, size = 20) {
   return api.get<{ data: any[]; total: number }>('/slots', {

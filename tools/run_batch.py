@@ -37,6 +37,75 @@ def now() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
+
+LANG_KEY = {"C": "c", "C++": "cpp", "C#": "csharp", "Golang": "golang",
+            "Java": "java", "JavaScript": "javascript", "Python3": "python3", "Rust": "rust"}
+
+
+def compute_metrics(models: list[str], qids: list[int], langs: list[str], samples: int) -> dict:
+    """按批次统计 pass@1 / pass@N / 稳定性。
+
+    pass@1：所有候选的平均通过率（单次生成能过的概率估计）
+    pass@N：N 个候选里至少一个通过的比例
+    稳定性：N 个候选全过 / 全不过 / 混合 三种情况各占多少
+    """
+    out = {"samples": samples, "models": {}}
+    for model in models:
+        res_dir = ROOT / "local" / "results" / "all_models" / model / "results"
+        per_lang = {}
+        tot_slots = tot_pass = 0
+        all_correct = all_wrong = unstable = passed_any = 0
+        for q in qids:
+            for lang in langs:
+                key = LANG_KEY.get(lang, lang.lower())
+                votes = []
+                for k in range(1, samples + 1):
+                    f = res_dir / str(q) / f"{q}_{key}_{k}.json"
+                    if not f.exists():
+                        continue
+                    try:
+                        votes.append(json.loads(f.read_text(encoding="utf-8")).get("ac_status"))
+                    except Exception:  # noqa: BLE001
+                        continue
+                if not votes:
+                    continue
+                n = len(votes)
+                c = sum(1 for v in votes if v == "Accepted")
+                tot_slots += 1
+                tot_pass += c / n
+                if c > 0:
+                    passed_any += 1
+                if c == n:
+                    all_correct += 1
+                elif c == 0:
+                    all_wrong += 1
+                else:
+                    unstable += 1
+                row = per_lang.setdefault(lang, {"slots": 0, "pass1": 0.0, "passN": 0, "unstable": 0})
+                row["slots"] += 1
+                row["pass1"] += c / n
+                row["passN"] += 1 if c > 0 else 0
+                row["unstable"] += 1 if 0 < c < n else 0
+        if tot_slots == 0:
+            continue
+        for row in per_lang.values():
+            row["pass1"] = round(row["pass1"] / row["slots"], 4)
+            row["passN_rate"] = round(row["passN"] / row["slots"], 4)
+            row["unstable_rate"] = round(row["unstable"] / row["slots"], 4)
+        out["models"][model] = {
+            "slots": tot_slots,
+            "pass1": round(tot_pass / tot_slots, 4),
+            "passN_rate": round(passed_any / tot_slots, 4),
+            "all_correct": all_correct,
+            "all_wrong": all_wrong,
+            "unstable": unstable,
+            "stability": round(all_correct / tot_slots, 4),
+            "instability": round(unstable / tot_slots, 4),
+            "per_lang": per_lang,
+        }
+    return out
+
+
 class Status:
     def __init__(self, batch: str, models: list[str]):
         self.path = BATCH_DIR / f"{batch}.status.json"
@@ -86,6 +155,10 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-tokens", default="8192")
     ap.add_argument("--skip-generate", action="store_true", help="只用已有代码，重判并导入")
+    ap.add_argument("--samples", type=int, default=1,
+                    help="每个槽位生成几个候选（pass@k 的 k）；>1 时会升温采样")
+    ap.add_argument("--temperature", type=float, default=0.0,
+                    help="采样温度；samples>1 时默认 0.7")
     args = ap.parse_args()
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
@@ -93,14 +166,20 @@ def main() -> None:
     qids = []
     for line in Path(args.qids_file).read_text(encoding="utf-8").splitlines():
         s = line.split("#", 1)[0].strip()
-        if s.isdigit():
-            qids.append(int(s))
+        # 兼容两种写法：一行一个题号，或逗号分隔（其它工具用的是后者）
+        for part in s.replace(",", " ").split():
+            if part.isdigit():
+                qids.append(int(part))
     qset = set(qids)
 
     BATCH_DIR.mkdir(parents=True, exist_ok=True)
     log = BATCH_DIR / f"{args.batch}.log"
     status = Status(args.batch, models)
-    qids_file = BATCH_DIR / f"{args.batch}.qids.txt"
+    if not qids:
+        raise SystemExit(f"题目清单为空：{args.qids_file}")
+    # 注意：不要写回 --qids-file 本身。之前用 <batch>.qids.txt 作输出，
+    # 与用户传入的清单同名，解析失败时会把源文件覆盖成空。
+    qids_file = BATCH_DIR / f"{args.batch}.qids.used.txt"
     qids_file.write_text(",".join(str(q) for q in qids), encoding="utf-8")
 
     status.set(state="running", stage="prepare",
@@ -118,33 +197,40 @@ def main() -> None:
     records.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in recs) + "\n", encoding="utf-8")
     status.set(stage="prepare", message=f"待生成 {len(recs)} 条/模型")
 
+    samples = max(1, args.samples)
+    temperature = args.temperature if args.temperature > 0 else (0.7 if samples > 1 else 0.0)
+
     for model in models:
-        status.model(model, state="generating")
-        status.set(stage=f"generate:{model}")
-        out = BATCH_DIR / f"{args.batch}.{model}.json"
-        if not args.skip_generate:
-            if not args.key:
-                status.set(state="failed", message="缺少 API key（--key 或 MCIBENCH_API_KEY）")
-                return
-            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.gen_pilot", "--key", args.key,
-                 "--model", model, "--workers", str(args.workers), "--max-tokens", str(args.max_tokens),
-                 "--records", str(records.relative_to(ROOT)), "--out", str(out.relative_to(ROOT))], log)
-        if out.exists():
-            run([PY, "-B", "-X", "utf8", str(ROOT / "tmp" / "insert_eval500.py"), model, str(out)], log)
-            try:
-                d = json.loads(out.read_text(encoding="utf-8"))
-                status.model(model, generated=len(d.get("results") or []))
-            except Exception:  # noqa: BLE001
-                pass
+        status.model(model, state="generating", samples=samples)
+        for k in range(1, samples + 1):
+            status.set(stage=f"generate:{model}:{k}/{samples}")
+            out = BATCH_DIR / f"{args.batch}.{model}.s{k}.json"
+            if not args.skip_generate:
+                if not args.key:
+                    status.set(state="failed", message="缺少 API key（--key 或 MCIBENCH_API_KEY）")
+                    return
+                run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.gen_pilot", "--key", args.key,
+                     "--model", model, "--workers", str(args.workers), "--max-tokens", str(args.max_tokens),
+                     "--temperature", str(temperature),
+                     "--records", str(records.relative_to(ROOT)), "--out", str(out.relative_to(ROOT))], log)
+            if out.exists():
+                run([PY, "-B", "-X", "utf8", str(ROOT / "tmp" / "insert_eval500.py"), model, str(out),
+                     "--attempt", str(k)], log)
+                try:
+                    d = json.loads(out.read_text(encoding="utf-8"))
+                    status.model(model, generated=len(d.get("results") or []))
+                except Exception:  # noqa: BLE001
+                    pass
 
         status.model(model, state="judging")
-        status.set(stage=f"judge:{model}")
-        run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_lcb_batch",
-             "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
-             "--workers", "3"], log)
-        run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_compact_fallback",
-             "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
-             "--langs", "c,cpp"], log)
+        for k in range(1, samples + 1):
+            status.set(stage=f"judge:{model}:{k}/{samples}")
+            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_lcb_batch",
+                 "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
+                 "--workers", "3", "--attempt", str(k)], log)
+            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_compact_fallback",
+                 "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
+                 "--langs", "c,cpp"], log)
         # 只统计本批题目范围内的结果，避免把历史结果算进本批进度
         res_dir = ROOT / "local" / "results" / "all_models" / model / "results"
         judged = 0
@@ -156,6 +242,13 @@ def main() -> None:
                 except ValueError:
                     continue
         status.model(model, judged=judged, state="done")
+
+    # 计算 pass@k 与稳定性指标（多候选时才有意义）
+    status.set(stage="metrics", message="计算 pass@k 与稳定性")
+    metrics = compute_metrics(models, qids, langs, samples)
+    metrics_path = BATCH_DIR / f"{args.batch}.metrics.json"
+    metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
+    status.set(metrics=str(metrics_path))
 
     # 导入本批独立库：用白名单（--only-models）。
     # 白名单能让导入器跳过其它模型的身份校验：1 个模型约 2 分钟，

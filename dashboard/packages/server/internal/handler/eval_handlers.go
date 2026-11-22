@@ -512,3 +512,23 @@ func (h *Handler) GetBatchSummary(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{"batch": batch, "total": total, "models": rows, "klass": klass})
 }
+// GetBatchMetrics 返回批次的 pass@k / 稳定性指标（由 runner 写出的 metrics.json）。
+func (h *Handler) GetBatchMetrics(c *gin.Context) {
+	batch := strings.TrimSpace(c.Query("batch"))
+	if batch == "" || strings.ContainsAny(batch, "/\\..") {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "批次名无效"})
+		return
+	}
+	path := filepath.Join(h.batchesDir(), batch+".metrics.json")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "该批次没有指标文件（可能只跑了 1 个候选）"})
+		return
+	}
+	var payload any
+	if err := json.Unmarshal(data, &payload); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "指标文件损坏"})
+		return
+	}
+	c.JSON(http.StatusOK, payload)
+}
