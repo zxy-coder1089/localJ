@@ -164,7 +164,9 @@ def main() -> None:
     models = [m.strip() for m in args.models.split(",") if m.strip()]
     langs = [x.strip() for x in args.languages.split(",") if x.strip()]
     qids = []
-    for line in Path(args.qids_file).read_text(encoding="utf-8").splitlines():
+    # utf-8-sig：Windows 下用 PowerShell 生成的清单常带 BOM，
+    # 用 utf-8 读会让第一个题号变成 "﻿40" 而被丢弃。
+    for line in Path(args.qids_file).read_text(encoding="utf-8-sig").splitlines():
         s = line.split("#", 1)[0].strip()
         # 兼容两种写法：一行一个题号，或逗号分隔（其它工具用的是后者）
         for part in s.replace(",", " ").split():
@@ -231,6 +233,19 @@ def main() -> None:
             run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_compact_fallback",
                  "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
                  "--langs", "c,cpp"], log)
+        # 判题失败要显式暴露：Docker 掉线时 judge 会逐条失败但退出码仍是 0，
+        # 批次看起来"完成"其实没有结果。
+        fails = ROOT / "local/results/lcb_judge_failures.csv"
+        if fails.exists():
+            try:
+                rows = fails.read_text(encoding="utf-8-sig").splitlines()[1:]
+                mine = [r for r in rows if r.startswith(model + ",")]
+                if mine:
+                    status.model(model, failed=len(mine))
+                    status.set(message=f"{model} 有 {len(mine)} 条判题失败（多为 Docker 未运行）")
+            except Exception:  # noqa: BLE001
+                pass
+
         # 只统计本批题目范围内的结果，避免把历史结果算进本批进度
         res_dir = ROOT / "local" / "results" / "all_models" / model / "results"
         judged = 0
