@@ -23,7 +23,7 @@ const activeModel = ref('')
 const barEl = ref<HTMLDivElement>()
 const stackEl = ref<HTMLDivElement>()
 const langEl = ref<HTMLDivElement>()
-const matrixEl = ref<HTMLDivElement>()
+
 
 // 行为相似性：选一道题，看每个模型 5 个候选之间的一致性
 const qids = ref<number[]>([])
@@ -174,12 +174,11 @@ function drawLang() {
 function drawAll() {
   drawBar()
   drawStack()
-  drawMatrix()
   drawLang()
 }
 
 function onResize() {
-  ;[barEl, stackEl, langEl, matrixEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
+  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
 }
 
 async function load(batch: string) {
@@ -225,7 +224,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', onResize)
-  ;[barEl, stackEl, langEl, matrixEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
+  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
 })
 </script>
 
