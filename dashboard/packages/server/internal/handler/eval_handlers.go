@@ -559,7 +559,16 @@ func (h *Handler) BatchQids(c *gin.Context) {
 	}
 	var qids []int
 	db.Raw("SELECT DISTINCT qid FROM slots ORDER BY qid").Scan(&qids)
-	c.JSON(http.StatusOK, gin.H{"data": qids})
+	// 标出已经预算好行为矩阵的题目，前端可直接秒开
+	ready := []int{}
+	root := h.repoRoot()
+	for _, q := range qids {
+		if _, err := os.Stat(filepath.Join(root, "local", "results", "behavior",
+			fmt.Sprintf("%s__%d.json", batch, q))); err == nil {
+			ready = append(ready, q)
+		}
+	}
+	c.JSON(http.StatusOK, gin.H{"data": qids, "ready": ready})
 }
 
 // GetBehavior 返回某批次某题的行为相似性矩阵；没有缓存就在后台开算。

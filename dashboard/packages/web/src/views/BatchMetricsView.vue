@@ -27,6 +27,7 @@ const langEl = ref<HTMLDivElement>()
 
 // 行为相似性：选一道题，看每个模型 5 个候选之间的一致性
 const qids = ref<number[]>([])
+const readyQids = ref<number[]>([])
 const qid = ref<number | null>(null)
 const behavior = ref<BehaviorMatrix | null>(null)
 const behaviorState = ref<'idle' | 'running' | 'done' | 'error'>('idle')
@@ -44,7 +45,14 @@ async function loadQids(batch: string) {
   behavior.value = null
   behaviorState.value = 'idle'
   try {
-    qids.value = (await listBatchQids(batch)).data.data || []
+    const res = await listBatchQids(batch)
+    qids.value = res.data.data || []
+    readyQids.value = res.data.ready || []
+    // 有预算好的题就直接打开第一道，点击即看
+    if (readyQids.value.length) {
+      qid.value = readyQids.value[0]
+      await fetchBehavior()
+    }
   } catch {
     /* 批次库还没生成 */
   }
@@ -259,7 +267,8 @@ onBeforeUnmount(() => {
           <b>{{ t('行为相似性矩阵') }}</b>
           <el-select v-model="qid" :placeholder="t('选择题目')" style="width:180px;margin-left:12px"
                      filterable @change="pickQid">
-            <el-option v-for="q in qids" :key="q" :label="'q' + q" :value="q" />
+            <el-option v-for="q in qids" :key="q"
+                       :label="'q' + q + (readyQids.includes(q) ? ' ✓' : '')" :value="q" />
           </el-select>
           <span style="margin-left:10px;color:#888;font-size:12px">
             {{ t('同一模型、同一道题的多个候选之间的一致性（5×5）') }}

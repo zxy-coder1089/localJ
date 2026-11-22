@@ -89,7 +89,7 @@ export interface BehaviorMatrix {
 
 /** 批次里出现过的题目 */
 export function listBatchQids(batch: string) {
-  return api.get<{ data: number[] }>('/eval/qids', { params: { batch } })
+  return api.get<{ data: number[]; ready: number[] }>('/eval/qids', { params: { batch } })
 }
 
 /** 行为相似性矩阵：有缓存返回 done，否则后台开算并返回 running */

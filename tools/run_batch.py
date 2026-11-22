@@ -184,6 +184,10 @@ def main() -> None:
                     help="每个槽位生成几个候选（pass@k 的 k）；>1 时会升温采样")
     ap.add_argument("--temperature", type=float, default=0.0,
                     help="采样温度；samples>1 时默认 0.7")
+    ap.add_argument("--behavior-problems", type=int, default=5,
+                    help="批次末尾为前 N 道题预算行为矩阵（0=不算）；点击即可查看")
+    ap.add_argument("--behavior-cases", type=int, default=5,
+                    help="预算行为矩阵时每题采样多少个用例")
     args = ap.parse_args()
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
@@ -289,6 +293,15 @@ def main() -> None:
     metrics_path = BATCH_DIR / f"{args.batch}.metrics.json"
     metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
     status.set(metrics=str(metrics_path))
+
+    # 预算行为矩阵：判题阶段就生成，前端点开即看（不再现场重跑）
+    if args.behavior_problems > 0 and samples > 1:
+        status.set(stage="behavior", message="计算行为相似性矩阵")
+        for q in qids[: args.behavior_problems]:
+            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.behavior_matrix",
+                 "--batch", args.batch, "--qid", str(q),
+                 "--samples", str(samples), "--max-cases", str(args.behavior_cases),
+                 "--workers", str(args.workers)], log)
 
     # 导入本批独立库：用白名单（--only-models）。
     # 白名单能让导入器跳过其它模型的身份校验：1 个模型约 2 分钟，
