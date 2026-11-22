@@ -14,6 +14,7 @@ const activeModel = ref('')
 const barEl = ref<HTMLDivElement>()
 const stackEl = ref<HTMLDivElement>()
 const langEl = ref<HTMLDivElement>()
+const rankNEl = ref<HTMLDivElement>()
 
 const COLORS = { pass1: '#8ba0fa', passN: '#67c23a', correct: '#67c23a', wrong: '#f56c6c', unstable: '#e6a23c' }
 
@@ -59,7 +60,27 @@ function drawStack() {
   }, true)
 }
 
-/** 选中模型的按语言 pass@1 */
+/** pass@N 排名：只画多候选至少一次通过的比例 */
+function drawRankN() {
+  if (!rankNEl.value) return
+  const ch = echarts.getInstanceByDom(rankNEl.value) || echarts.init(rankNEl.value)
+  const data = rows().slice().sort((a, b) => a.passN_rate - b.passN_rate)
+  ch.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: any) => `${(Number(v) * 100).toFixed(1)}%` },
+    grid: { left: 150, right: 60, top: 20, bottom: 30 },
+    xAxis: { type: 'value', max: 1, axisLabel: { fontSize: 10, formatter: (v: any) => `${Math.round(v * 100)}%` } },
+    yAxis: { type: 'category', data: data.map((d) => d.model), axisLabel: { fontSize: 10 } },
+    series: [{
+      type: 'bar',
+      data: data.map((d) => d.passN_rate),
+      itemStyle: { color: COLORS.passN, borderRadius: [0, 3, 3, 0] },
+      barMaxWidth: 26,
+      label: { show: true, position: 'right', fontSize: 10, formatter: (p: any) => `${(Number(p.value) * 100).toFixed(1)}%` },
+    }],
+  }, true)
+}
+
+/** 选中模型的按语言 pass@1 / pass@N */
 function drawLang() {
   if (!langEl.value) return
   const m = metrics.value?.models[activeModel.value]
@@ -71,26 +92,35 @@ function drawLang() {
     grid: { left: 60, right: 24, top: 24, bottom: 40 },
     xAxis: { type: 'category', data: langs, axisLabel: { fontSize: 10 } },
     yAxis: { type: 'value', max: 1, axisLabel: { fontSize: 10, formatter: (v: any) => `${Math.round(v * 100)}%` } },
-    series: [{
-      type: 'bar',
-      data: langs.map((l) => ({
-        value: m.per_lang[l].pass1,
-        itemStyle: { color: m.per_lang[l].unstable > 0 ? COLORS.unstable : COLORS.pass1, borderRadius: [3, 3, 0, 0] },
-      })),
-      barMaxWidth: 34,
-      label: { show: true, position: 'top', fontSize: 9, formatter: (p: any) => `${Math.round(Number(p.value) * 100)}%` },
-    }],
+    legend: { bottom: 0, textStyle: { fontSize: 11 } },
+    series: [
+      {
+        name: 'pass@1',
+        type: 'bar',
+        data: langs.map((l) => m.per_lang[l].pass1),
+        itemStyle: { color: COLORS.pass1, borderRadius: [3, 3, 0, 0] },
+        barMaxWidth: 26,
+      },
+      {
+        name: `pass@${metrics.value?.samples}`,
+        type: 'bar',
+        data: langs.map((l) => m.per_lang[l].passN_rate),
+        itemStyle: { color: COLORS.passN, borderRadius: [3, 3, 0, 0] },
+        barMaxWidth: 26,
+      },
+    ],
   }, true)
 }
 
 function drawAll() {
   drawBar()
   drawStack()
+  drawRankN()
   drawLang()
 }
 
 function onResize() {
-  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
+  ;[barEl, stackEl, langEl, rankNEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
 }
 
 async function load(batch: string) {
@@ -130,7 +160,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', onResize)
-  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
+  ;[barEl, stackEl, langEl, rankNEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
 })
 </script>
 
@@ -150,16 +180,21 @@ onBeforeUnmount(() => {
     </el-card>
 
     <template v-if="metrics">
+      <el-card shadow="never" style="margin-bottom:14px">
+        <template #header><b>{{ t('单次通过 vs 多候选通过') }}</b></template>
+        <div ref="barEl" style="height:300px"></div>
+      </el-card>
+
       <el-row :gutter="14" style="margin-bottom:14px">
         <el-col :span="12">
           <el-card shadow="never">
-            <template #header><b>{{ t('单次通过 vs 多候选通过') }}</b></template>
-            <div ref="barEl" style="height:300px"></div>
+            <template #header><b>{{ `多候选通过率 pass@${metrics.samples}` }}</b></template>
+            <div ref="rankNEl" style="height:300px"></div>
           </el-card>
         </el-col>
         <el-col :span="12">
           <el-card shadow="never">
-            <template #header><b>{{ t('稳定性分布') }}</b></template>
+            <template #header><b>{{ t('稳定性明细') }}</b></template>
             <div ref="stackEl" style="height:300px"></div>
           </el-card>
         </el-col>
@@ -167,7 +202,7 @@ onBeforeUnmount(() => {
 
       <el-card shadow="never" style="margin-bottom:14px">
         <template #header>
-          <b>{{ t('按语言 pass@1') }}</b>
+          <b>{{ t('按语言 pass@1 / pass@N') }}</b>
           <el-radio-group v-model="activeModel" size="small" style="margin-left:12px" @change="pickModel">
             <el-radio-button v-for="m in Object.keys(metrics.models)" :key="m" :value="m">{{ m }}</el-radio-button>
           </el-radio-group>
