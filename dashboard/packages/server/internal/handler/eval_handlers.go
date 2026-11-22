@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"syscall"
@@ -531,4 +532,95 @@ func (h *Handler) GetBatchMetrics(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, payload)
+}
+// ---- 行为相似性矩阵（按题目，按需重跑） ----
+
+var (
+	behaviorMu      sync.Mutex
+	behaviorRunning = map[string]bool{}
+)
+
+func (h *Handler) behaviorPath(batch string, qid int) string {
+	root := h.repoRoot()
+	return filepath.Join(root, "local", "results", "behavior", fmt.Sprintf("%s__%d.json", batch, qid))
+}
+
+// BatchQids 返回批次库里出现过的题目（供下拉框使用）。
+func (h *Handler) BatchQids(c *gin.Context) {
+	batch := strings.TrimSpace(c.Query("batch"))
+	if batch == "" || strings.ContainsAny(batch, "/\\..") {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "批次名无效"})
+		return
+	}
+	db, err := h.openBatchDB(batch)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	var qids []int
+	db.Raw("SELECT DISTINCT qid FROM slots ORDER BY qid").Scan(&qids)
+	c.JSON(http.StatusOK, gin.H{"data": qids})
+}
+
+// GetBehavior 返回某批次某题的行为相似性矩阵；没有缓存就在后台开算。
+func (h *Handler) GetBehavior(c *gin.Context) {
+	batch := strings.TrimSpace(c.Query("batch"))
+	qidStr := strings.TrimSpace(c.Query("qid"))
+	if batch == "" || strings.ContainsAny(batch, "/\\..") || qidStr == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "参数无效"})
+		return
+	}
+	qid, err := strconv.Atoi(qidStr)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "题目号无效"})
+		return
+	}
+	path := h.behaviorPath(batch, qid)
+	if data, err := os.ReadFile(path); err == nil {
+		var payload any
+		if json.Unmarshal(data, &payload) == nil {
+			c.JSON(http.StatusOK, gin.H{"status": "done", "data": payload})
+			return
+		}
+	}
+	key := fmt.Sprintf("%s__%d", batch, qid)
+	behaviorMu.Lock()
+	running := behaviorRunning[key]
+	if !running {
+		behaviorRunning[key] = true
+	}
+	behaviorMu.Unlock()
+	if !running {
+		root := h.repoRoot()
+		python := "python"
+		if h.cfg != nil && h.cfg.Lab.PythonPath != "" {
+			python = h.cfg.Lab.PythonPath
+		}
+		cmd := exec.Command(python, "-u", "-B", "-X", "utf8", "-m", "local.tools.behavior_matrix",
+			"--batch", batch, "--qid", qidStr, "--workers", "6", "--max-cases", "12")
+		cmd.Dir = root
+		cmd.Env = append(os.Environ(), "PYTHONPATH="+root)
+		_ = os.MkdirAll(filepath.Dir(path), 0o755)
+		if f, err := os.OpenFile(filepath.Join(h.batchesDir(), fmt.Sprintf("%s__%d.behavior.log", batch, qid)),
+			os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
+			cmd.Stdout = f
+			cmd.Stderr = f
+			defer f.Close()
+		}
+		if err := cmd.Start(); err == nil {
+			go func() {
+				_ = cmd.Wait()
+				behaviorMu.Lock()
+				delete(behaviorRunning, key)
+				behaviorMu.Unlock()
+			}()
+		} else {
+			behaviorMu.Lock()
+			delete(behaviorRunning, key)
+			behaviorMu.Unlock()
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "启动计算失败: " + err.Error()})
+			return
+		}
+	}
+	c.JSON(http.StatusAccepted, gin.H{"status": "running", "qid": qid})
 }

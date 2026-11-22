@@ -76,6 +76,28 @@ export interface BatchMetrics {
   }>
 }
 
+export interface BehaviorMatrix {
+  batch: string
+  qid: number
+  cases: number
+  models: Record<string, Record<string, {
+    labels: string[]
+    vectors: number[][]
+    matrix: number[][]
+  }>>
+}
+
+/** 批次里出现过的题目 */
+export function listBatchQids(batch: string) {
+  return api.get<{ data: number[] }>('/eval/qids', { params: { batch } })
+}
+
+/** 行为相似性矩阵：有缓存返回 done，否则后台开算并返回 running */
+export function getBehaviorMatrix(batch: string, qid: number) {
+  return api.get<{ status: 'done' | 'running'; data?: BehaviorMatrix; qid?: number }>(
+    '/eval/behavior', { params: { batch, qid }, timeout: 60000 })
+}
+
 export function getBatchMetrics(batch: string) {
   return api.get<BatchMetrics>('/eval/metrics', { params: { batch } })
 }

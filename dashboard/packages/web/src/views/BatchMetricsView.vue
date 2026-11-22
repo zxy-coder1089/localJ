@@ -3,7 +3,15 @@ import { t } from '@/i18n'
 import * as echarts from 'echarts'
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { getBatchMetrics, listEvalBatches, type BatchMetrics, type EvalBatchSummary } from '@/api/eval'
+import {
+  getBatchMetrics,
+  getBehaviorMatrix,
+  listBatchQids,
+  listEvalBatches,
+  type BatchMetrics,
+  type BehaviorMatrix,
+  type EvalBatchSummary,
+} from '@/api/eval'
 
 const batches = ref<EvalBatchSummary[]>([])
 const current = ref('')
@@ -16,6 +24,62 @@ const barEl = ref<HTMLDivElement>()
 const stackEl = ref<HTMLDivElement>()
 const langEl = ref<HTMLDivElement>()
 const matrixEl = ref<HTMLDivElement>()
+
+// 行为相似性：选一道题，看每个模型 5 个候选之间的一致性
+const qids = ref<number[]>([])
+const qid = ref<number | null>(null)
+const behavior = ref<BehaviorMatrix | null>(null)
+const behaviorState = ref<'idle' | 'running' | 'done' | 'error'>('idle')
+const behaviorMsg = ref('')
+let pollTimer: ReturnType<typeof setTimeout> | undefined
+
+function langsOf(model: string) {
+  const m = behavior.value?.models?.[model] || {}
+  return Object.keys(m)
+}
+
+async function loadQids(batch: string) {
+  qids.value = []
+  qid.value = null
+  behavior.value = null
+  behaviorState.value = 'idle'
+  try {
+    qids.value = (await listBatchQids(batch)).data.data || []
+  } catch {
+    /* 批次库还没生成 */
+  }
+}
+
+async function fetchBehavior() {
+  if (!current.value || !qid.value) return
+  try {
+    const res = await getBehaviorMatrix(current.value, qid.value)
+    if (res.status === 200 && (res.data as any).status === 'done') {
+      behavior.value = (res.data as any).data
+      behaviorState.value = 'done'
+    } else {
+      behaviorState.value = 'running'
+      pollTimer = setTimeout(fetchBehavior, 15000)
+    }
+  } catch (e: any) {
+    const st = e?.response?.status
+    if (st === 202) {
+      behaviorState.value = 'running'
+      pollTimer = setTimeout(fetchBehavior, 15000)
+    } else {
+      behaviorState.value = 'error'
+      behaviorMsg.value = e?.response?.data?.error || e?.message || String(e)
+    }
+  }
+}
+
+async function pickQid(val: number) {
+  if (pollTimer) clearTimeout(pollTimer)
+  qid.value = val
+  behavior.value = null
+  behaviorState.value = 'running'
+  await fetchBehavior()
+}
 
 const COLORS = { pass1: '#8ba0fa', passN: '#67c23a', correct: '#67c23a', wrong: '#f56c6c', unstable: '#e6a23c' }
 
@@ -61,41 +125,18 @@ function drawStack() {
   }, true)
 }
 
-/** 行为相似性矩阵：两模型在同一槽位的通过率越接近越相似 */
-function drawMatrix() {
-  if (!matrixEl.value) return
-  const sim = metrics.value?.similarity
-  if (!sim || sim.models.length < 2) return
-  const ch = echarts.getInstanceByDom(matrixEl.value) || echarts.init(matrixEl.value)
-  const names = sim.models
-  const data: any[] = []
-  for (let i = 0; i < names.length; i++) {
-    for (let j = 0; j < names.length; j++) {
-      const v = sim.matrix[i]?.[j]
-      const vd = sim.verdict?.[i]?.[j]
-      data.push([j, i, v, vd])
-    }
-  }
-  ch.setOption({
-    tooltip: {
-      formatter: (p: any) =>
-        `${names[p.data[1]]} ↔ ${names[p.data[0]]}<br/>相似度 ${(p.data[2] * 100).toFixed(1)}%<br/>判定一致 ${(p.data[3] * 100).toFixed(1)}%`,
-    },
-    grid: { left: 180, right: 90, top: 20, bottom: 60 },
-    xAxis: { type: 'category', data: names, axisLabel: { fontSize: 10, rotate: 18 } },
-    yAxis: { type: 'category', data: names, axisLabel: { fontSize: 10 } },
-    visualMap: {
-      min: 0.4, max: 1, calculable: true, orient: 'vertical', right: 0, top: 'middle',
-      textStyle: { fontSize: 10 }, formatter: (v: any) => `${Math.round(v * 100)}%`,
-      inRange: { color: ['#f56c6c', '#e6a23c', '#f7e08a', '#a3d977', '#67c23a'] },
-    },
-    series: [{
-      type: 'heatmap',
-      data,
-      label: { show: true, fontSize: 11, formatter: (p: any) => `${(p.data[2] * 100).toFixed(1)}%` },
-      emphasis: { itemStyle: { shadowBlur: 6, shadowColor: 'rgba(0,0,0,0.3)' } },
-    }],
-  }, true)
+/** 候选间相似度 → 颜色（1 绿色，0.5 黄色，0 红） */
+function simColor(v: number) {
+  const t = Math.max(0, Math.min(1, v))
+  const r = Math.round(245 - 145 * t)
+  const g = Math.round(108 + 110 * t)
+  return `rgb(${r},${g},108)`
+}
+
+function matrixRows(model: string, lang: string) {
+  const cell = behavior.value?.models?.[model]?.[lang]
+  if (!cell) return []
+  return cell.matrix.map((row, i) => ({ label: cell.labels[i], cells: row }))
 }
 
 /** 选中模型的按语言 pass@1 / pass@N */
@@ -153,6 +194,7 @@ async function load(batch: string) {
     activeModel.value = first || ''
     await nextTick()
     drawAll()
+    await loadQids(batch)
   } catch (e: any) {
     err.value = e?.response?.data?.error || e?.message || String(e)
   } finally {
@@ -213,15 +255,49 @@ onBeforeUnmount(() => {
         <div ref="stackEl" style="height:280px"></div>
       </el-card>
 
-      <el-card v-if="metrics.similarity && metrics.similarity.models.length > 1"
-               shadow="never" style="margin-bottom:14px">
+      <el-card shadow="never" style="margin-bottom:14px">
         <template #header>
           <b>{{ t('行为相似性矩阵') }}</b>
+          <el-select v-model="qid" :placeholder="t('选择题目')" style="width:180px;margin-left:12px"
+                     filterable @change="pickQid">
+            <el-option v-for="q in qids" :key="q" :label="'q' + q" :value="q" />
+          </el-select>
           <span style="margin-left:10px;color:#888;font-size:12px">
-            {{ t('同一槽位两模型通过率越接近越相似；对角线为自己') }}
+            {{ t('同一模型、同一道题的多个候选之间的一致性（5×5）') }}
           </span>
         </template>
-        <div ref="matrixEl" style="height:320px"></div>
+        <div v-if="behaviorState === 'running'" style="color:#888;font-size:13px">
+          {{ t('正在逐个用例重跑候选，约 5–10 分钟…') }}
+        </div>
+        <el-alert v-else-if="behaviorState === 'error'" type="error" :title="behaviorMsg" :closable="false" show-icon />
+        <div v-else-if="behaviorState === 'idle'" style="color:#888;font-size:13px">
+          {{ t('先选一道题') }}
+        </div>
+        <template v-else-if="behavior">
+          <div v-for="(langs, model) in behavior.models" :key="model" style="margin-bottom:18px">
+            <div style="font-weight:600;margin-bottom:8px">{{ model }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:14px">
+              <div v-for="lang in Object.keys(langs)" :key="lang" style="font-size:12px">
+                <div style="color:#666;margin-bottom:4px">{{ lang }}</div>
+                <table style="border-collapse:collapse">
+                  <tr>
+                    <td></td>
+                    <td v-for="l in langs[lang].labels" :key="l"
+                        style="padding:2px 4px;color:#999;font-size:10px">{{ l.split('#')[1] }}</td>
+                  </tr>
+                  <tr v-for="(row, i) in matrixRows(model, lang)" :key="i">
+                    <td style="padding:2px 6px;color:#999;font-size:10px">{{ row.label.split('#')[1] }}</td>
+                    <td v-for="(v, j) in row.cells" :key="j"
+                        :style="{ background: simColor(v), color: v > 0.6 ? '#fff' : '#333',
+                                  padding: '6px 8px', fontSize: '10px', textAlign: 'center' }">
+                      {{ Math.round(v * 100) }}
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </template>
       </el-card>
 
       <el-card shadow="never" style="margin-bottom:14px">
