@@ -14,7 +14,6 @@ const activeModel = ref('')
 const barEl = ref<HTMLDivElement>()
 const stackEl = ref<HTMLDivElement>()
 const langEl = ref<HTMLDivElement>()
-const rankNEl = ref<HTMLDivElement>()
 
 const COLORS = { pass1: '#8ba0fa', passN: '#67c23a', correct: '#67c23a', wrong: '#f56c6c', unstable: '#e6a23c' }
 
@@ -60,26 +59,6 @@ function drawStack() {
   }, true)
 }
 
-/** pass@N 排名：只画多候选至少一次通过的比例 */
-function drawRankN() {
-  if (!rankNEl.value) return
-  const ch = echarts.getInstanceByDom(rankNEl.value) || echarts.init(rankNEl.value)
-  const data = rows().slice().sort((a, b) => a.passN_rate - b.passN_rate)
-  ch.setOption({
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: any) => `${(Number(v) * 100).toFixed(1)}%` },
-    grid: { left: 150, right: 60, top: 20, bottom: 30 },
-    xAxis: { type: 'value', max: 1, axisLabel: { fontSize: 10, formatter: (v: any) => `${Math.round(v * 100)}%` } },
-    yAxis: { type: 'category', data: data.map((d) => d.model), axisLabel: { fontSize: 10 } },
-    series: [{
-      type: 'bar',
-      data: data.map((d) => d.passN_rate),
-      itemStyle: { color: COLORS.passN, borderRadius: [0, 3, 3, 0] },
-      barMaxWidth: 26,
-      label: { show: true, position: 'right', fontSize: 10, formatter: (p: any) => `${(Number(p.value) * 100).toFixed(1)}%` },
-    }],
-  }, true)
-}
-
 /** 选中模型的按语言 pass@1 / pass@N */
 function drawLang() {
   if (!langEl.value) return
@@ -115,12 +94,11 @@ function drawLang() {
 function drawAll() {
   drawBar()
   drawStack()
-  drawRankN()
   drawLang()
 }
 
 function onResize() {
-  ;[barEl, stackEl, langEl, rankNEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
+  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
 }
 
 async function load(batch: string) {
@@ -160,7 +138,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', onResize)
-  ;[barEl, stackEl, langEl, rankNEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
+  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
 })
 </script>
 
@@ -185,20 +163,10 @@ onBeforeUnmount(() => {
         <div ref="barEl" style="height:300px"></div>
       </el-card>
 
-      <el-row :gutter="14" style="margin-bottom:14px">
-        <el-col :span="12">
-          <el-card shadow="never">
-            <template #header><b>{{ `多候选通过率 pass@${metrics.samples}` }}</b></template>
-            <div ref="rankNEl" style="height:300px"></div>
-          </el-card>
-        </el-col>
-        <el-col :span="12">
-          <el-card shadow="never">
-            <template #header><b>{{ t('稳定性明细') }}</b></template>
-            <div ref="stackEl" style="height:300px"></div>
-          </el-card>
-        </el-col>
-      </el-row>
+      <el-card shadow="never" style="margin-bottom:14px">
+        <template #header><b>{{ t('稳定性分布') }}</b></template>
+        <div ref="stackEl" style="height:280px"></div>
+      </el-card>
 
       <el-card shadow="never" style="margin-bottom:14px">
         <template #header>
