@@ -213,7 +213,7 @@ def main() -> None:
     qids_file = BATCH_DIR / f"{args.batch}.qids.used.txt"
     qids_file.write_text(",".join(str(q) for q in qids), encoding="utf-8")
 
-    status.set(state="running", stage="prepare",
+    status.set(state="running", stage="prepare", qids=sorted(qset),
                message=f"{len(models)} 个模型 × {len(qset)} 题 × {len(langs)} 语言")
 
     # 本批要生成的材料
@@ -309,7 +309,8 @@ def main() -> None:
     status.set(stage="import", message="写入批次库")
     out_db = DATA / f"local_{args.batch}.db"
     cmd = [PY, "-u", "-B", "-X", "utf8", "-m", "local.dashboard.scripts.import_local_results",
-           "--out", str(out_db), "--only-models", ",".join(models)]
+           "--out", str(out_db), "--only-models", ",".join(models),
+           "--qids", ",".join(str(q) for q in qids)]
     rc = run(cmd, log)
     status.set(state="done" if rc == 0 else "failed", stage="done",
                message="批次库已生成" if rc == 0 else "批次库导入失败，见日志")

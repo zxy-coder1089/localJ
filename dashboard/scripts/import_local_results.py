@@ -475,6 +475,8 @@ def main() -> None:
                     help="逗号分隔的模型名，本次构建不纳入（用于把其它批次排除在外）")
     ap.add_argument("--only-models", default="",
                     help="白名单：只纳入这些模型。批次隔离优先用它，比排除法可靠")
+    ap.add_argument("--qids", default="",
+                    help="只导入这些题号（逗号分隔）；批次库应该只含本批题目")
     ap.add_argument("--list-models", action="store_true",
                     help="只打印最终纳入的模型，不建库（用于校验过滤）")
     args = ap.parse_args()
@@ -613,6 +615,14 @@ def import_database(args) -> None:
     if added:
         print(f"  骨架外补入 {added} 个槽位（无 LeetCode 判定的新题）")
 
+    # 批次库只收本批题目：否则会把同一模型的历史结果（几百题）一起带进来，
+    # 页面上的"题目列表"和通过率口径都会和批次对不上。
+    if args.qids:
+        qset = {int(x) for x in args.qids.replace(" ", ",").split(",") if x.strip().isdigit()}
+        before = len(slots)
+        slots = {k: v for k, v in slots.items() if v["qid"] in qset}
+        print(f"  按题目过滤：{before} -> {len(slots)} 个槽位（{len(qset)} 道题）")
+
     if args.list_models:
         models = sorted({s["model"] for s in slots.values()})
         print(f"纳入模型 {len(models)} 个: {', '.join(models)}")
@@ -634,6 +644,8 @@ def import_database(args) -> None:
         conn.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
 
         all_qids = set(meta) | {s["qid"] for s in slots.values()} | {r["qid"] for r in local_rows}
+        if args.qids:
+            all_qids &= {s["qid"] for s in slots.values()} or set()
         for q in sorted(all_qids):
             m = meta.get(q, {})
             cc = corpus_size(q)

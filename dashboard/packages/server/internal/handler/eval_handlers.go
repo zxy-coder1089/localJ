@@ -557,8 +557,20 @@ func (h *Handler) BatchQids(c *gin.Context) {
 		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
 		return
 	}
+	// 优先用批次状态里记录的题目清单（批次跑多少题就显示多少题）；
+	// 老批次没有这个字段，退回按库里的槽位推断。
 	var qids []int
-	db.Raw("SELECT DISTINCT qid FROM slots ORDER BY qid").Scan(&qids)
+	if data, err := os.ReadFile(filepath.Join(h.batchesDir(), batch+".status.json")); err == nil {
+		var st struct {
+			Qids []int `json:"qids"`
+		}
+		if json.Unmarshal(data, &st) == nil && len(st.Qids) > 0 {
+			qids = st.Qids
+		}
+	}
+	if len(qids) == 0 {
+		db.Raw("SELECT DISTINCT qid FROM slots ORDER BY qid").Scan(&qids)
+	}
 	// 标出已经预算好行为矩阵的题目，前端可直接秒开
 	ready := []int{}
 	root := h.repoRoot()
