@@ -58,10 +58,10 @@ async function loadQids(batch: string) {
   }
 }
 
-async function fetchBehavior() {
+async function fetchBehavior(force = false) {
   if (!current.value || !qid.value) return
   try {
-    const res = await getBehaviorMatrix(current.value, qid.value)
+    const res = await getBehaviorMatrix(current.value, qid.value, force)
     if (res.status === 200 && (res.data as any).status === 'done') {
       behavior.value = (res.data as any).data
       behaviorState.value = 'done'
@@ -87,6 +87,15 @@ async function pickQid(val: number) {
   behavior.value = null
   behaviorState.value = 'running'
   await fetchBehavior()
+}
+
+/** 强制用 Code-MUE 口径重算当前题（旧缓存是"通过/不通过"口径） */
+async function recomputeBehavior() {
+  if (!current.value || !qid.value) return
+  if (pollTimer) clearTimeout(pollTimer)
+  behavior.value = null
+  behaviorState.value = 'running'
+  await fetchBehavior(true)
 }
 
 const COLORS = { pass1: '#8ba0fa', passN: '#67c23a', correct: '#67c23a', wrong: '#f56c6c', unstable: '#e6a23c' }
@@ -270,8 +279,10 @@ onBeforeUnmount(() => {
             <el-option v-for="q in qids" :key="q"
                        :label="'q' + q + (readyQids.includes(q) ? ' ✓' : '')" :value="q" />
           </el-select>
+          <el-button size="small" style="margin-left:8px" :loading="behaviorState === 'running'"
+                     @click="recomputeBehavior">{{ t('重算') }}</el-button>
           <span style="margin-left:10px;color:#888;font-size:12px">
-            {{ t('同一模型、同一道题的多个候选之间的一致性（5×5）') }}
+            {{ t('Code-MUE：按输出语义 token 比较候选，值 = 5 个 probe 中输出相同的比例') }}
           </span>
         </template>
         <div v-if="behaviorState === 'running'" style="color:#888;font-size:13px">
@@ -282,23 +293,32 @@ onBeforeUnmount(() => {
           {{ t('先选一道题') }}
         </div>
         <template v-else-if="behavior">
-          <div v-for="(langs, model) in behavior.models" :key="model" style="margin-bottom:18px">
-            <div style="font-weight:600;margin-bottom:8px">{{ model }}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:14px">
-              <div v-for="lang in Object.keys(langs)" :key="lang" style="font-size:12px">
-                <div style="color:#666;margin-bottom:4px">{{ lang }}</div>
-                <table style="border-collapse:collapse">
+          <div v-for="(langs, model) in behavior.models" :key="model" class="behavior-model">
+            <div class="behavior-model-name">{{ model }}</div>
+            <div class="behavior-grid">
+              <div v-for="lang in Object.keys(langs)" :key="lang" class="behavior-card">
+                <div class="behavior-card-title">
+                  <b>{{ lang }}</b>
+                  <span v-if="langs[lang].uncertainty != null">
+                    · {{ t('谱熵 U') }}={{ Number(langs[lang].uncertainty).toFixed(2) }}
+                  </span>
+                  <span v-if="langs[lang].mean_pairwise_agreement != null">
+                    · {{ t('平均一致') }}={{ Number(langs[lang].mean_pairwise_agreement).toFixed(2) }}
+                  </span>
+                  <span v-if="langs[lang].behavior_groups != null">
+                    · {{ t('行为簇') }}={{ langs[lang].behavior_groups }}
+                  </span>
+                </div>
+                <table class="behavior-table">
                   <tr>
-                    <td></td>
-                    <td v-for="(l, k) in langs[lang].labels" :key="k"
-                        style="padding:2px 4px;color:#999;font-size:10px">{{ k + 1 }}</td>
+                    <td class="behavior-axis"></td>
+                    <td v-for="(l, k) in langs[lang].labels" :key="k" class="behavior-axis">{{ k + 1 }}</td>
                   </tr>
                   <tr v-for="(row, i) in matrixRows(model, lang)" :key="i">
-                    <td style="padding:2px 6px;color:#999;font-size:10px">{{ i + 1 }}</td>
-                    <td v-for="(v, j) in row.cells" :key="j"
-                        :style="{ background: simColor(v), color: v > 0.6 ? '#fff' : '#333',
-                                  padding: '6px 8px', fontSize: '10px', textAlign: 'center' }">
-                      {{ Math.round(v * 100) }}
+                    <td class="behavior-axis">{{ i + 1 }}</td>
+                    <td v-for="(v, j) in row.cells" :key="j" class="behavior-cell"
+                        :style="{ background: simColor(v), color: v > 0.6 ? '#fff' : '#333' }">
+                      {{ Number(v).toFixed(2) }}
                     </td>
                   </tr>
                 </table>
@@ -340,3 +360,63 @@ onBeforeUnmount(() => {
     </template>
   </div>
 </template>
+
+<style scoped>
+/* 行为矩阵：卡片式排布，格子之间留足呼吸感 */
+.behavior-model {
+  margin-bottom: 34px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #f0f2f5;
+}
+.behavior-model:last-child {
+  margin-bottom: 8px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.behavior-model-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1f2733;
+  margin-bottom: 16px;
+}
+.behavior-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+  gap: 26px 30px;
+}
+.behavior-card {
+  background: #fbfcfe;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+}
+.behavior-card-title {
+  color: #8a93a3;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.behavior-card-title b {
+  color: #2b3444;
+  font-size: 13px;
+  margin-right: 2px;
+}
+.behavior-table {
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+.behavior-axis {
+  padding: 2px 4px;
+  color: #9aa3b2;
+  font-size: 10px;
+  text-align: center;
+}
+.behavior-cell {
+  padding: 8px 9px;
+  font-size: 10.5px;
+  text-align: center;
+  border-radius: 5px;
+  min-width: 36px;
+}
+</style>
+

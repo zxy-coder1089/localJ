@@ -33,6 +33,14 @@ if [ "$mode" = "compile" ]; then
         golang) go build -o driver_bin driver.go ;;
         rust) rustc -O --edition 2021 -o driver_bin driver.rs ;;
         csharp) dotnet build -c Release -v q --ignore-failed-sources runner.csproj ;;
+        # 仓颉：cjc 直接产出原生可执行文件；--skip-check 会跳过类型检查，
+        # 这里**不能**加，否则与 LeetCode 的“编译即类型检查”口径不一致。
+        cangjie) cjc -O2 driver.cj -o driver_bin ;;
+        # ArkTS：用华为官方编译器前端（ohos-typescript，DevEco 同源）转成 JS。
+        # --noEmitOnError 保证类型错误算 Compile Error，而不是跑起来再崩。
+        arkts) node /opt/arkts/node_modules/ohos-typescript/bin/tsc \
+                   --target ES2020 --module commonjs --outDir . --skipLibCheck \
+                   --noEmitOnError driver.ts ;;
         *) echo "unknown lang: $lang" >&2; exit 2 ;;
     esac
     exit $?
@@ -45,7 +53,8 @@ case "$lang" in
     javascript) exec /usr/bin/time -v node driver.js "$limit" ;;
     java)       exec /usr/bin/time -v java -cp . Judge "$limit" ;;
     csharp)     exec /usr/bin/time -v dotnet bin/Release/net8.0/driver_bin.dll "$limit" ;;
-    c|cpp|golang|rust) exec env ASAN_OPTIONS=detect_leaks=0:abort_on_error=0 \
+    c|cpp|golang|rust|cangjie) exec env ASAN_OPTIONS=detect_leaks=0:abort_on_error=0 \
                           /usr/bin/time -v ./driver_bin "$limit" ;;
+    arkts)      exec /usr/bin/time -v node driver.js "$limit" ;;
     *) echo "unknown lang: $lang" >&2; exit 2 ;;
 esac

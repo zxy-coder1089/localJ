@@ -220,11 +220,11 @@ def judge_one(code_path: Path, task: str, max_cases: int, backend: str,
         if qid in DESIGN_QIDS:
             assert isinstance(sig, DesignSig)
             entry = {}
-            drv = render_output_driver(lang, sig, entry, cases, user_code)
+            drv = render_output_driver(lang, sig, entry, cases, user_code, qid=qid)
         else:
             assert isinstance(sig, PlainSig)
             entry = extract_plain_entry(lang, load_snippet(qid, lang))
-            drv = render_output_driver(lang, sig, entry, cases, user_code)
+            drv = render_output_driver(lang, sig, entry, cases, user_code, qid=qid)
     except UnsupportedProblemError as e:
         # The harness cannot build a driver for this problem shape (unsupported
         # signature, or a design problem with no op table). ac_status must stay

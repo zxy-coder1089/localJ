@@ -17,6 +17,13 @@ export interface EvalStatus {
   started_at?: string
   updated_at?: string
   message?: string
+  qids?: number[]
+  languages?: string[]
+  /** 每模型期望槽位数 = 记录数 × 采样数，进度条用 */
+  slots_expected?: number
+  /** 行为矩阵：已完成题数 / 总题数 */
+  behavior_done?: number
+  behavior_total?: number
 }
 
 export interface EvalBatchSummary {
@@ -42,6 +49,10 @@ export function startEval(payload: {
   batch?: string
   skip_generate?: boolean
   workers?: number
+  limit?: number
+  samples?: number
+  behavior?: number
+  qids?: string
 }) {
   return api.post<{ batch: string; models: string[]; log: string }>('/eval/start', payload)
 }
@@ -82,10 +93,20 @@ export interface BehaviorMatrix {
   batch: string
   qid: number
   cases: number
+  /** 新口径为 code-mue-v1-spec-normalized；老缓存没有该字段 */
+  method?: string
   models: Record<string, Record<string, {
     labels: string[]
-    vectors: number[][]
-    matrix: number[][]
+    /** 老口径的 0/1 通过向量；MUE 口径下可能不存在 */
+    vectors?: number[][]
+    matrix: number[][] | null
+    uncertainty?: number | null
+    reason?: string
+    mean_pairwise_agreement?: number | null
+    behavior_groups?: number | null
+    outcome_counts?: Record<string, number>
+    selected?: string | null
+    tokens?: string[][]
   }>>
 }
 
@@ -95,9 +116,9 @@ export function listBatchQids(batch: string) {
 }
 
 /** 行为相似性矩阵：有缓存返回 done，否则后台开算并返回 running */
-export function getBehaviorMatrix(batch: string, qid: number) {
+export function getBehaviorMatrix(batch: string, qid: number, force = false) {
   return api.get<{ status: 'done' | 'running'; data?: BehaviorMatrix; qid?: number }>(
-    '/eval/behavior', { params: { batch, qid }, timeout: 60000 })
+    '/eval/behavior', { params: { batch, qid, force: force ? 1 : undefined }, timeout: 60000 })
 }
 
 export function getBatchMetrics(batch: string) {

@@ -9,11 +9,15 @@ import json
 from local.harness.output_protocol import PREFIX
 from local.harness.typespec import PlainSig, DesignSig, UnsupportedProblemError
 
-OUTPUT_LANGUAGES = frozenset({'python3', 'javascript', 'cpp', 'csharp', 'golang', 'java', 'rust', 'c'})
+OUTPUT_LANGUAGES = frozenset({
+    'python3', 'javascript', 'cpp', 'csharp', 'golang', 'java', 'rust', 'c',
+    'cangjie', 'arkts',
+})
 
 
 def render_output_driver(lang: str, sig: PlainSig | DesignSig, entry: dict,
-                         cases: list[dict], user_code: str) -> str:
+                         cases: list[dict], user_code: str,
+                         qid: int | None = None) -> str:
     from local.harness.render import PRELUDE, _py_repr, _arg_expr, _CALL, _OBJ_NEW
     if lang not in OUTPUT_LANGUAGES:
         raise UnsupportedProblemError(f'External output protocol adapter not implemented: {lang}')
@@ -37,6 +41,12 @@ def render_output_driver(lang: str, sig: PlainSig | DesignSig, entry: dict,
     if lang == 'c':
         from local.harness.output_c import render_c_output
         return render_c_output(sig, entry, inputs, user_code)
+    if lang == 'cangjie':
+        from local.harness.output_cangjie import render_cangjie_output
+        return render_cangjie_output(sig, entry, inputs, user_code, qid=qid)
+    if lang == 'arkts':
+        from local.harness.output_arkts import render_arkts_output
+        return render_arkts_output(sig, entry, inputs, user_code, qid=qid)
     if lang == 'python3':
         parts = [PRELUDE[lang], 'import json as _output_json\n', user_code.rstrip() + '\n']
         def emit(case, op, value):

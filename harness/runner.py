@@ -18,9 +18,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
-LANGS = ["python3", "c", "cpp", "csharp", "java", "javascript", "golang", "rust"]
+LANGS = ["python3", "c", "cpp", "csharp", "java", "javascript", "golang", "rust",
+         "cangjie", "arkts"]
 
-DOCKER_IMAGE = "local-judge:1"
+DOCKER_IMAGE = "local-judge:2"
 # The container cap must fit COMPILATION, not just the graded run. Compiling is
 # memory-hungry and measured peaks are ~1.11 GB for C (with the bundled
 # uthash.h) and ~0.96 GB for C++ on q47's driver. With the old 512 MB cap the
@@ -151,7 +152,11 @@ _SRC_NAME = {
     "python3": "driver.py", "c": "driver.c", "cpp": "driver.cpp",
     "csharp": "Program.cs", "java": "Judge.java", "javascript": "driver.js",
     "golang": "driver.go", "rust": "driver.rs",
+    "cangjie": "driver.cj", "arkts": "driver.ts",
 }
+
+# ArkTS 用镜像内烘好的华为官方编译器前端（ohos-typescript），产物是 JS，由 node 执行。
+_ARKTS_TSC = "/opt/arkts/node_modules/ohos-typescript/bin/tsc"
 _BIN_NAME = "driver_bin"
 
 # Judged C# projects have zero PackageReferences, so restore needs no network
@@ -210,6 +215,11 @@ def compile_source(lang_key: str, workdir: Path, src: Path,
         (workdir / "runner.csproj").write_text(_CSPROJ, encoding="utf-8")
         return _cc(["dotnet", "build", "-c", "Release", "-v", "q",
                     "--ignore-failed-sources", "runner.csproj"])
+    if lang_key == "cangjie":
+        return _cc(["cjc", "-O2", "-o", _bin_name(), str(src)])
+    if lang_key == "arkts":
+        return _cc(["node", _ARKTS_TSC, "--target", "ES2020", "--module", "commonjs",
+                    "--outDir", ".", "--skipLibCheck", "--noEmitOnError", str(src)])
     raise ValueError(f"unknown lang {lang_key}")
 
 
@@ -225,7 +235,9 @@ def run_binary(lang_key: str, workdir: Path, limit: int,
         cmd = ["java", "-cp", ".", "Judge", str(limit)]
     elif lang_key == "csharp":
         cmd = ["dotnet", "bin/Release/net8.0/driver_bin.dll", str(limit)]
-    elif lang_key in ("c", "cpp", "golang", "rust"):
+    elif lang_key == "arkts":
+        cmd = ["node", "driver.js", str(limit)]
+    elif lang_key in ("c", "cpp", "golang", "rust", "cangjie"):
         exe = _bin_name()
         cmd = [str(workdir / exe), str(limit)]
     else:

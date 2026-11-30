@@ -1,12 +1,19 @@
 # -*- coding: utf-8 -*-
-"""同一模型、同一题目的多个候选之间的行为相似性矩阵。
+"""行为相似性矩阵（Code-MUE 口径）。
 
-判题结果只存"通过多少用例"，不存"通过的是哪几个"，所以这里按需重跑：
-对每个候选，用 cases_override 逐个用例单独跑，得到 0/1 行为向量；
-再按向量一致率算候选两两相似度。
+旧口径只记「这个用例通过没有」，于是：
+  * 两个候选都答错、但错法完全不同 → 记 0/0 → 被判成"行为一致"；
+  * 编译失败和超时同样记 0 → 也可能互相"撞成"一致。
+
+新口径直接沿用 Lab 里的 Code-MUE 内核（local/lab/metrics.py）：
+  每个 probe 收集候选的**输出**，归一化成语义 token（浮点 12 位、按题目
+  规格决定列表是否保序、多解题通过校验器的答案折叠成同一个 token），
+  两个候选的相似度 = token 完全相同的 probe 比例。
+  编译失败 / 超时 / 未分类失败用「隔离 token」，永不制造虚假共识。
+  同时给出谱熵 U、平均两两一致率、行为簇数与代表候选。
 
 用法:
-    python -m local.tools.behavior_matrix --batch pass5_100x8 --qid 40 --max-cases 12
+    python -m local.tools.behavior_matrix --batch eval10_q40 --qid 40 --max-cases 5
 输出:
     local/results/behavior/<batch>__<qid>.json
 """
@@ -15,12 +22,21 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
-import tempfile
+import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path("D:/MCIBench-main")
+sys.path.insert(0, str(ROOT))
+
+from local.common import KEY_TO_LABEL  # noqa: E402
+from local.judge import load_cases  # noqa: E402
+from local.lab import metrics as mue  # noqa: E402
+from local.lab.behavior import observe  # noqa: E402
+
 DB = ROOT / "MCIBench-test/dashboard/packages/server/data/mcibench.db"
 OUT = ROOT / "local/results/behavior"
+LANG_KEY = {label: key for key, label in KEY_TO_LABEL.items()}
 
 
 def load_codes(model: str, qid: int, samples: int) -> dict[tuple[str, int], str]:
@@ -33,34 +49,38 @@ def load_codes(model: str, qid: int, samples: int) -> dict[tuple[str, int], str]
     return {(lang, attempt): code for lang, attempt, code in rows if code}
 
 
-def behavior_vector(code: str, label: str, qid: int, cases: list[dict], backend: str,
-                    run_timeout_s: int = 20) -> list[int]:
-    """逐用例执行，返回 0/1 向量（1=该用例通过）。"""
-    import local.judge as J
+def outcome_vector(qid: int, lang_key: str, code: str, probes: list[dict], backend: str,
+                   timeout: int) -> list[dict]:
+    """逐个 probe 执行并记录 outcome；编译错误只需跑一次。"""
+    outs: list[dict] = []
+    broken = False
+    for probe in probes:
+        if broken:
+            outs.append({"kind": "compile_error", "status": "Compile Error"})
+            continue
+        try:
+            outcome = observe(qid, lang_key, code, probe, backend=backend, timeout=timeout)
+        except Exception as exc:  # noqa: BLE001  基础设施故障要显式记录
+            outcome = {"kind": "infrastructure_error",
+                       "error": f"{type(exc).__name__}: {exc}"[:200]}
+        if outcome.get("kind") == "compile_error":
+            broken = True
+        outs.append(outcome)
+    return outs
 
-    vec: list[int] = []
-    with tempfile.TemporaryDirectory(prefix="bm_") as td:
-        p = Path(td) / f"{qid}_{label}_1.txt"
-        p.write_text(code, encoding="utf-8")
-        for case in cases:
-            r = J.judge_one(p, "gen", 1, backend, run_timeout_s=run_timeout_s,
-                            cases_override=[case])
-            vec.append(1 if (r or {}).get("ac_status") == "Accepted" else 0)
-    return vec
 
-
-def similarity(vecs: list[list[int]]) -> list[list[float]]:
-    n = len(vecs)
-    m = [[0.0] * n for _ in range(n)]
-    for i in range(n):
-        for j in range(n):
-            if i == j:
-                m[i][j] = 1.0
-                continue
-            a, b = vecs[i], vecs[j]
-            k = min(len(a), len(b))
-            m[i][j] = round(sum(1 for x in range(k) if a[x] == b[x]) / k, 4) if k else 0.0
-    return m
+def token_rows(outcomes: list[dict]) -> list[str]:
+    """把 token 元组转成可读字符串，供前端 tooltip 用。"""
+    rows = []
+    for i, o in enumerate(outcomes):
+        t = mue.token(o, candidate=0, probe=i)
+        if t[0] == "value":
+            rows.append("value:" + str(t[1])[:120])
+        elif t[0] == "exception":
+            rows.append("exception:" + str(t[1]))
+        else:
+            rows.append("isolated")
+    return rows
 
 
 def main() -> None:
@@ -68,14 +88,13 @@ def main() -> None:
     ap.add_argument("--batch", required=True)
     ap.add_argument("--qid", type=int, required=True)
     ap.add_argument("--models", default="")
+    ap.add_argument("--langs", default="", help="逗号分隔的语言 key；空=全部")
     ap.add_argument("--samples", type=int, default=5)
     ap.add_argument("--max-cases", type=int, default=12)
     ap.add_argument("--backend", default="docker")
-    ap.add_argument("--workers", type=int, default=6, help="并发重跑数（每次是一个容器）")
+    ap.add_argument("--timeout", type=int, default=20, help="单个 probe 的执行超时秒数")
+    ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
-
-    import local.judge as J
-    from local.common import KEY_TO_LABEL
 
     if args.models:
         models = [m for m in args.models.split(",") if m]
@@ -83,49 +102,64 @@ def main() -> None:
         status = ROOT / "local/results/batches" / f"{args.batch}.status.json"
         models = list(json.loads(status.read_text(encoding="utf-8"))["models"].keys())
 
-    cases = (J.load_cases(args.qid) or [])[: args.max_cases]
+    cases = (load_cases(args.qid) or [])[: args.max_cases]
     if not cases:
         raise SystemExit(f"q{args.qid} 没有用例")
+    probes = cases
 
-    # 每个 (模型, 语言, 候选) 是一次独立的重跑；串行 1000+ 次太慢，这里并发。
+    want = {x.strip() for x in (args.langs or "").split(",") if x.strip()}
     tasks = []
     for model in models:
         codes = load_codes(model, args.qid, args.samples)
-        for lang in sorted({k[0] for k in codes}):
-            label = KEY_TO_LABEL.get(lang, lang)
-            for a in sorted(k[1] for k in codes if k[0] == lang):
-                tasks.append((model, lang, label, a, codes[(lang, a)]))
+        langs_here = {k[0] for k in codes}
+        if want:
+            # gen_codes 是全局表：不限语言时会把历史批次的其它语言也重跑一遍。
+            # want 里可能同时给 key（arkts）和 label（ArkTS），统一成 label 再比。
+            langs_here &= {KEY_TO_LABEL.get(w, w) for w in want}
+        for label in sorted(langs_here):
+            key = LANG_KEY.get(label, label.lower())
+            for a in sorted(k[1] for k in codes if k[0] == label):
+                tasks.append((model, label, key, a, codes[(label, a)]))
 
-    from concurrent.futures import ThreadPoolExecutor, as_completed
-    vectors: dict[tuple[str, str, int], list[int]] = {}
+    print(f"q{args.qid}: {len(tasks)} 个候选 × {len(probes)} 个 probe", flush=True)
+    vectors: dict[tuple[str, str, int], list[dict]] = {}
     done = 0
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futs = {
-            pool.submit(behavior_vector, code, label, args.qid, cases, args.backend): (model, lang, a)
-            for model, lang, label, a, code in tasks
+            pool.submit(outcome_vector, args.qid, key, code, probes, args.backend, args.timeout):
+                (model, label, a)
+            for model, label, key, a, code in tasks
         }
         for fut in as_completed(futs):
-            model, lang, a = futs[fut]
+            model, label, a = futs[fut]
             try:
-                vectors[(model, lang, a)] = fut.result()
+                vectors[(model, label, a)] = fut.result()
             except Exception as exc:  # noqa: BLE001
-                print(f"  失败 {model} {lang} #{a}: {exc}", flush=True)
-                vectors[(model, lang, a)] = [0] * len(cases)
+                print(f"  失败 {model} {label} #{a}: {exc}", flush=True)
+                vectors[(model, label, a)] = [
+                    {"kind": "infrastructure_error", "error": str(exc)[:120]} for _ in probes]
             done += 1
             if done % 20 == 0 or done == len(tasks):
                 print(f"  进度 {done}/{len(tasks)}", flush=True)
 
-    result = {"batch": args.batch, "qid": args.qid, "cases": len(cases), "models": {}}
+    result = {"batch": args.batch, "qid": args.qid, "cases": len(probes),
+              "method": mue.METHOD, "models": {}}
     for model in models:
         per_lang = {}
-        for lang in sorted({k[1] for k in vectors if k[0] == model}):
-            attempts = sorted(k[2] for k in vectors if k[0] == model and k[1] == lang)
-            vecs = [vectors[(model, lang, a)] for a in attempts]
-            label = KEY_TO_LABEL.get(lang, lang)
-            per_lang[lang] = {
+        for label in sorted({k[1] for k in vectors if k[0] == model}):
+            attempts = sorted(k[2] for k in vectors if k[0] == model and k[1] == label)
+            cands = [{"id": str(a), "outcomes": vectors[(model, label, a)]} for a in attempts]
+            analysis = mue.analyze(cands)
+            per_lang[label] = {
                 "labels": [str(a) for a in attempts],
-                "vectors": vecs,
-                "matrix": similarity(vecs),
+                "matrix": analysis.get("matrix"),
+                "uncertainty": analysis.get("uncertainty"),
+                "reason": analysis.get("reason"),
+                "mean_pairwise_agreement": analysis.get("mean_pairwise_agreement"),
+                "behavior_groups": analysis.get("behavior_groups"),
+                "outcome_counts": analysis.get("outcome_counts"),
+                "selected": analysis.get("selected_candidate"),
+                "tokens": [token_rows(c["outcomes"]) for c in cands],
             }
         result["models"][model] = per_lang
 

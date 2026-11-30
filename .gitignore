@@ -62,3 +62,6 @@ dashboard/packages/server/data/*.db-shm
 
 # ½»½ÓÎÄµµÖ»ÔÚ±¾µØ±£Áô£¬²»Èë¿â
 docs/½»½ÓÎÄµµ*.md
+# åˆ¤é¢˜é•œåƒçš„ç¦»çº¿ä¾èµ–åŒ…ï¼ˆä»“é¢‰ SDK / ohos-typescriptï¼Œçº¦ 275 MBï¼‰
+docker/vendor/
+

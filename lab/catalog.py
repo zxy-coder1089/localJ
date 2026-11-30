@@ -41,7 +41,10 @@ def _fresh(row):
                 and len({sha(c['args']) for c in row['cases']}) >= 3
                 and all(sha(c) in official for c in row['cases'])
                 and binding['description_sha256'] == sha(description)
-                and all(binding['snippets_sha256'][lang] == sha(load_snippet(qid, lang)) for lang in LANGS)
+                # 只校验快照里记录过的语言：LANGS 扩语言后，旧快照没有新语言的
+                # 哈希，按 LANGS 遍历会 KeyError → 整行被判失效。
+                and all(sha(load_snippet(qid, lang)) == digest
+                        for lang, digest in binding['snippets_sha256'].items() if lang in LANGS)
                 and {'python3', 'cpp'} <= set(row['languages'])
                 and all(binding['references_sha256'][lang] == sha(load_reference(qid, lang)) for lang in row['languages'])
                 and all(any(g['language'] == lang and g['state'] == 'SUCCESS' and g['status'] == 'Accepted'
@@ -200,8 +203,11 @@ def catalog():
             problems[-1]['correctness_evidence'] = correctness_evidence(qid,cases)
     if read_context is not None:read_context.verify()
     if closure!=dict(judge_source_closure()):raise ValueError('目录读取期间正式判题来源已变化，请重新核验')
+    # scope 仍沿用 'ft100' 保持前端兼容（见上面注释），但"历史"口径应当是
+    # 原始 FT100，而不是 500 题的评测题库。
     counts = {'total': len(problems), 'ready': sum(p['ready'] for p in problems),
-              'historical': sum(p['scope'] == 'ft100' for p in problems),
+              'historical': sum(1 for p in problems if p['qid'] in ft),
+              'bank': sum(1 for p in problems if p['qid'] in bank and p['qid'] not in ft),
               'extension': sum(p['scope'] == 'extension' for p in problems),
               'generated_ready': sum(p['generated_cases'] >= 12 for p in problems),
               'can_generate_tests': sum(p['test_generation_available'] for p in problems)}

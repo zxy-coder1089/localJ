@@ -45,6 +45,12 @@ _CSHARP_METHOD_RE = re.compile(r"public\s+([\w\[\]<>]+)\s+(\w+)\s*\(([^)]*)\)")
 _GO_FUNC_RE = re.compile(r"func\s+(\w+)\s*\(([^)]*)\)")
 _JS_VAR_RE = re.compile(r"var\s+(\w+)\s*=\s*function\s*\(([^)]*)\)")
 _RUST_FN_RE = re.compile(r"impl\s+\w+\s*{\s*pub\s+fn\s+(\w+)\s*\(([^)]*)\)")
+# 仓颉：class Solution { func name(a: Int64, b: Array<Int64>): ArrayList<Int64> { ... } }
+_CANGJIE_FUNC_RE = re.compile(
+    r"func\s+(\w+)\s*\(([^)]*)\)\s*(?::\s*([^\{\n]+?))?\s*\{", re.S)
+# ArkTS：class Solution { name(a: number[]): number { ... } }
+_ARKTS_METHOD_RE = re.compile(
+    r"^\s{4}([A-Za-z_]\w*)\s*\(([^)]*)\)\s*:\s*([^\{\n]+)\{", re.M)
 _C_FUNC_RE = re.compile(
     r"([A-Za-z_][A-Za-z0-9_ *]+?)\s+(\w+)\s*\(([^)]*)\)\s*\{", re.S
 )
@@ -153,6 +159,38 @@ def extract_plain_entry(lang_key: str, code: str) -> dict[str, Any]:
             params.append(CParam(am.group(1), am.group(2)))
         return {"class_name": None, "method_name": name, "c_ret": ctype.strip(),
                 "c_params": params}
+    if lang_key == "arkts":
+        m = _ARKTS_METHOD_RE.search(code)
+        assert m, f"no method found in ArkTS snippet: {code[:160]}"
+        return {"class_name": "Solution", "method_name": m.group(1),
+                "param_types": [p.rsplit(":", 1)[1].strip() for p in m.group(2).split(",") if p.strip()],
+                "ret_type": m.group(3).strip()}
+    if lang_key == "cangjie":
+        m = _CANGJIE_FUNC_RE.search(code)
+        assert m, f"no func found in Cangjie snippet: {code[:160]}"
+        raw_params = m.group(2)
+        # 泛型参数里有逗号（如 Map<String, Int64>），必须按角括号深度切分。
+        chunks, depth, cur = [], 0, ""
+        for ch in raw_params:
+            if ch == "<":
+                depth += 1
+            elif ch == ">":
+                depth -= 1
+            if ch == "," and depth == 0:
+                chunks.append(cur)
+                cur = ""
+            else:
+                cur += ch
+        chunks.append(cur)
+        ptypes = []
+        for a in chunks:
+            a = a.strip()
+            if not a:
+                continue
+            assert ":" in a, f"cannot parse Cangjie param {a!r} in {code[:160]}"
+            ptypes.append(a.rsplit(":", 1)[1].strip())
+        return {"class_name": "Solution", "method_name": m.group(1),
+                "param_types": ptypes, "ret_type": (m.group(3) or "").strip()}
     raise ValueError(f"unknown lang {lang_key}")
 
 
@@ -1554,6 +1592,12 @@ def render_plain_driver(lang_key: str, sig: PlainSig, entry: dict,
                         cases: list[dict], user_code: str,
                         qid: int = 0) -> str:
     """cases: [{"args": {name: value}, "expected": value}] (args keyed by Python names)."""
+    if lang_key in ("cangjie", "arkts"):
+        # 仓颉/ArkTS 走输出协议（返回值由宿主比对，驱动里不含期望值），
+        # 见 local/harness/output_cangjie.py 与 output_arkts.py。
+        raise UnsupportedProblemError(
+            f"{lang_key} uses the return-value output protocol; "
+            f"render it through output_drivers.render_output_driver")
     if sig.ret is None:
         raise UnsupportedProblemError(
             f"qid {qid}: {sig.method_name}() returns nothing. Judging a "

@@ -9,7 +9,9 @@ refs = {}
 for qid, lang in main.execute('SELECT DISTINCT qid, language FROM "references"'):
     refs.setdefault(qid, set()).add(lang)
 tc = sorted(int(d.name) for d in (ROOT / "local/testcases").iterdir() if (d / "meta.json").exists())
-full = [q for q in tc if len(refs.get(q, ())) == 8]
+from local.common import CORE_LANGS  # noqa: E402
+
+full = [q for q in tc if len(refs.get(q, ())) == len(CORE_LANGS)]
 
 out = ROOT / "local" / "eval_bank.txt"
 out.write_text("# 评测题库：8 语言参考解齐全（自有 100 + LiveCodeBench 400）\n# 由 tools/refresh_eval_bank.py 生成，共 %d 题\n" % len(full)

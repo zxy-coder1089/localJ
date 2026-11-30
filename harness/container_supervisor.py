@@ -20,7 +20,8 @@ PROTOCOL = 2
 UID = 65534
 SOURCES = {'python3': 'driver.py', 'javascript': 'driver.js', 'cpp': 'driver.cpp',
            'c': 'driver.c', 'java': 'Judge.java', 'csharp': 'Program.cs',
-           'golang': 'driver.go', 'rust': 'driver.rs'}
+           'golang': 'driver.go', 'rust': 'driver.rs',
+           'cangjie': 'driver.cj', 'arkts': 'driver.ts'}
 
 
 def drop_privileges():
@@ -146,7 +147,8 @@ def main():
     if compile_result['exit_code'] == 0 and compile_result['reason'] is None:
         commands = {'python3': ['python3', 'driver.py'], 'javascript': ['node', 'driver.js'],
                     'java': ['java', '-cp', '.', 'Judge'],
-                    'csharp': ['dotnet', 'bin/Release/net8.0/driver_bin.dll']}
+                    'csharp': ['dotnet', 'bin/Release/net8.0/driver_bin.dll'],
+                    'arkts': ['node', 'driver.js']}
         report['run'] = measure(commands.get(lang, ['./driver_bin']) + [limit],
                                 run_s, stdout_cap, stderr_cap, stream_output=True)
     print(json.dumps({'event': 'result', 'report': report}, allow_nan=False), flush=True)

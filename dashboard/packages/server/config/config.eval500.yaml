@@ -25,3 +25,7 @@ auth:
   database_path: "./data/auth.sqlite3"
   session_hours: 8
   secure_cookie: false
+
+eval:
+  # 前端「开始评测」用的模型 API key（dmxapi）；留空则回退到进程环境变量 MCIBENCH_API_KEY
+  api_key: ""

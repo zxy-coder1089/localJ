@@ -30,7 +30,8 @@ PY = sys.executable
 DATA = ROOT / "local" / "dashboard" / "packages" / "server" / "data"
 BATCH_DIR = ROOT / "local" / "results" / "batches"
 RECORDS = ROOT / "SFT" / "data" / "eval_materials" / "generation_eval500.jsonl"
-LANGS = ["C", "C++", "C#", "Golang", "Java", "JavaScript", "Python3", "Rust"]
+LANGS = ["C", "C++", "C#", "Golang", "Java", "JavaScript", "Python3", "Rust",
+        "Cangjie", "ArkTS"]
 
 
 def now() -> str:
@@ -39,7 +40,8 @@ def now() -> str:
 
 
 LANG_KEY = {"C": "c", "C++": "cpp", "C#": "csharp", "Golang": "golang",
-            "Java": "java", "JavaScript": "javascript", "Python3": "python3", "Rust": "rust"}
+            "Java": "java", "JavaScript": "javascript", "Python3": "python3", "Rust": "rust",
+            "Cangjie": "cangjie", "ArkTS": "arkts"}
 
 
 def compute_metrics(models: list[str], qids: list[int], langs: list[str], samples: int) -> dict:
@@ -229,6 +231,8 @@ def main() -> None:
     status.set(stage="prepare", message=f"待生成 {len(recs)} 条/模型")
 
     samples = max(1, args.samples)
+    # 前端进度条用：期望槽位 = 记录数 × 采样数（每模型）
+    status.set(languages=langs, slots_expected=len(recs) * samples)
     temperature = args.temperature if args.temperature > 0 else (0.7 if samples > 1 else 0.0)
 
     for model in models:
@@ -254,6 +258,25 @@ def main() -> None:
                     pass
 
         status.model(model, state="judging")
+
+        def count_judged(upto: int) -> int:
+            """只数本批 (qid, 语言, 第 k 次) 对应的结果文件。
+
+            旧实现用 rglob 按 qid 数，会把历史批次同题的结果也算进来
+            （q40 上就多算了 50 条），进度条会瞬间跳过 55%。
+            """
+            n = 0
+            base = ROOT / "local" / "results" / "all_models" / model / "results"
+            for rec in recs:
+                q = rec["problem_id"]
+                label = rec["target_lang"]
+                key = LANG_KEY.get(label, label.lower())
+                d = base / str(q)
+                for kk in range(1, upto + 1):
+                    if (d / f"{q}_{key}_{kk}.json").exists():
+                        n += 1
+            return n
+
         for k in range(1, samples + 1):
             status.set(stage=f"judge:{model}:{k}/{samples}")
             run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_lcb_batch",
@@ -262,6 +285,7 @@ def main() -> None:
             run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_compact_fallback",
                  "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
                  "--langs", "c,cpp"], log)
+            status.model(model, judged=count_judged(k))
         # 判题失败要显式暴露：Docker 掉线时 judge 会逐条失败但退出码仍是 0，
         # 批次看起来"完成"其实没有结果。
         fails = ROOT / "local/results/lcb_judge_failures.csv"
@@ -275,17 +299,7 @@ def main() -> None:
             except Exception:  # noqa: BLE001
                 pass
 
-        # 只统计本批题目范围内的结果，避免把历史结果算进本批进度
-        res_dir = ROOT / "local" / "results" / "all_models" / model / "results"
-        judged = 0
-        if res_dir.exists():
-            for f in res_dir.rglob("*.json"):
-                try:
-                    if int(f.parent.name) in qset:
-                        judged += 1
-                except ValueError:
-                    continue
-        status.model(model, judged=judged, state="done")
+        status.model(model, judged=count_judged(samples), state="done")
 
     # 计算 pass@k 与稳定性指标（多候选时才有意义）
     status.set(stage="metrics", message="计算 pass@k 与稳定性")
@@ -296,12 +310,15 @@ def main() -> None:
 
     # 预算行为矩阵：判题阶段就生成，前端点开即看（不再现场重跑）
     if args.behavior_problems > 0 and samples > 1:
-        status.set(stage="behavior", message="计算行为相似性矩阵")
-        for q in qids[: args.behavior_problems]:
+        behave = qids[: min(args.behavior_problems, len(qids))]
+        status.set(stage="behavior", message="计算行为相似性矩阵",
+                   behavior_total=len(behave), behavior_done=0)
+        for i, q in enumerate(behave, 1):
             run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.behavior_matrix",
                  "--batch", args.batch, "--qid", str(q),
                  "--samples", str(samples), "--max-cases", str(args.behavior_cases),
-                 "--workers", str(args.workers)], log)
+                 "--workers", str(args.workers), "--langs", ",".join(langs)], log)
+            status.set(behavior_done=i, message=f"行为矩阵 {i}/{len(behave)}（q{q}）")
 
     # 导入本批独立库：用白名单（--only-models）。
     # 白名单能让导入器跳过其它模型的身份校验：1 个模型约 2 分钟，

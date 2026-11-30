@@ -63,6 +63,11 @@ def declared_bits(lang_key: str, entry: dict | None, j: int | None = None,
         return None                      # Python int is unbounded
     if lang_key == "javascript":
         return 53                        # doubles are exact to 2**53-1
+    if lang_key == "arkts":
+        # ArkTS has a single numeric type, IEEE-754 double (same as JS): exact
+        # integers to 2**53-1. Without this, the generic path reads "number" as
+        # int32 and drops legitimate cases (q3229 expects 306470161810).
+        return 53
     if not entry:
         return 32
     decl = None

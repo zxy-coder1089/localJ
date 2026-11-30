@@ -18,9 +18,13 @@ FT_TEST_FILE = REPO_ROOT / "SFT" / "data" / "datasets" / "FT_test.txt"
 EVAL_BANK_FILE = LOCAL_DIR / "eval_bank.txt"
 
 # LeetCode language keys as used in result filenames and snippets dirs.
-LANGS = ["python3", "c", "cpp", "csharp", "java", "javascript", "golang", "rust"]
+# 原有 8 语言（历史批次的判题口径）；新增语言追加在 LANGS 里，
+# 但"8 语言"相关的历史门禁仍应按 CORE_LANGS 判断。
+CORE_LANGS = ["python3", "c", "cpp", "csharp", "java", "javascript", "golang", "rust"]
+LANGS = CORE_LANGS + ["cangjie", "arkts"]
 # Snippet/reference filename language labels (display names as in the repo).
-LANG_LABELS = ["Python3", "C", "C++", "C#", "Java", "JavaScript", "Golang", "Rust"]
+LANG_LABELS = ["Python3", "C", "C++", "C#", "Java", "JavaScript", "Golang", "Rust",
+               "Cangjie", "ArkTS"]
 KEY_TO_LABEL = dict(zip(LANGS, LANG_LABELS))
 LABEL_TO_KEY = dict(zip(LANG_LABELS, LANGS))
 

@@ -23,15 +23,24 @@ class JudgeOutputTest(unittest.TestCase):
                 return judge.judge_one(path, 'gen', 1000, 'docker', 5, cases_override=cases)
 
     def test_all_language_references(self):
+        # 仓颉/ArkTS 的参考解尚未生成（由 Agent+Skill 流程后补），先跳过。
+        missing = []
         for lang in LANGS:
+            try:
+                code = load_reference(2140, lang)
+            except (FileNotFoundError, OSError):
+                missing.append(lang)
+                continue
             with self.subTest(lang=lang):
-                result = self.execute(lang, load_reference(2140, lang))
+                result = self.execute(lang, code)
                 self.assertEqual(result['state'], 'SUCCESS', result)
                 self.assertEqual(result['ac_status'], 'Accepted', result)
                 self.assertEqual(result['total_correct'], 2)
                 self.assertEqual(result['_meta']['output_protocol'], PROTOCOL)
                 if lang in ('c', 'cpp'):
                     self.assertEqual(result['_meta']['asan_status'], 'passed', result)
+        if missing:
+            self.skipTest(f"no reference solution yet for: {', '.join(missing)}")
 
     def test_full_corpus_compatibility_regressions(self):
         from local.gen_testcases.validate import load_corpus, _run_reference

@@ -144,8 +144,9 @@ def gate(verification, references, target=None):
             verification.get(k, 0) for k in ('missing', 'judge_error', 'broken', 'regressed')):
         raise ValueError('coverage or nonregression gate failed')
     from local.common import LANGS
-    if len(references) != 8 or {r.get('lang') for r in references} != set(LANGS) or any(r.get('status_full') != 'Accepted' for r in references):
-        raise ValueError('eight-language reference gate failed')
+    # 语言集合跟随 common.LANGS（扩语言后不能再写死 8）
+    if len(references) != len(LANGS) or {r.get('lang') for r in references} != set(LANGS) or any(r.get('status_full') != 'Accepted' for r in references):
+        raise ValueError('reference gate failed')
     from local.harness.evidence import valid_measurement
     if any(not valid_measurement(r.get('runtime_ms')) for r in references):
         raise ValueError('reference timing evidence missing')

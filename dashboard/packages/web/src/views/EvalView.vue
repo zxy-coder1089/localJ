@@ -13,12 +13,20 @@ import {
 
 const router = useRouter()
 
-const LANGS = ['C', 'C++', 'C#', 'Golang', 'Java', 'JavaScript', 'Python3', 'Rust']
+const LANGS = ['C', 'C++', 'C#', 'Golang', 'Java', 'JavaScript', 'Python3', 'Rust', 'Cangjie', 'ArkTS']
 
 const models = ref<{ id: string; name: string }[]>([])
 const selected = ref<string[]>([])
 const langs = ref<string[]>([...LANGS])
 const workers = ref(4)
+// 题量：只跑题库前 N 题（500 = 整库）
+const limit = ref(500)
+// 采样次数：pass@k 的 k；行为矩阵需要 >=2 次采样才有意义
+const samples = ref(5)
+// 批次结束时为前 N 题预算行为矩阵（0 = 不算）
+const behavior = ref(5)
+// 指定题号（逗号分隔）；非空时优先于「题量」
+const qidList = ref('')
 const batchName = ref('')
 function defaultBatchName() {
   const d = new Date()
@@ -43,6 +51,65 @@ const running = computed(() => {
 const total = computed(() => {
   if (!status.value) return 0
   return Object.values(status.value.models || {}).reduce((n, m) => n + (m.judged || 0), 0)
+})
+
+const generatedTotal = computed(() =>
+  Object.values(status.value?.models || {}).reduce((n, m) => n + (m.generated || 0), 0))
+
+/** 期望总槽位 = 每模型槽位 × 模型数；老批次没有这个字段时为 0 */
+const slotTotal = computed(() => {
+  const per = Number(status.value?.slots_expected || 0)
+  return per * Object.keys(status.value?.models || {}).length
+})
+
+/** 阶段权重：没有精确计数时至少让进度条动起来 */
+const STAGE_PERCENT: Record<string, number> = {
+  prepare: 4, generate: 20, judge: 55, metrics: 70, behavior: 85, import: 97, done: 100,
+}
+
+const progress = computed(() => {
+  const s = status.value
+  if (!s) return { percent: 0, label: '', tip: '' }
+  const stage = String(s.stage || '')
+  const key = Object.keys(STAGE_PERCENT).find((k) => stage.startsWith(k)) || ''
+  const expected = slotTotal.value
+  if (key === 'generate' && expected) {
+    return {
+      percent: Math.min(20, 4 + (16 * generatedTotal.value) / expected),
+      label: `生成 ${generatedTotal.value}/${expected}`,
+      tip: t('生成阶段：向模型发起请求'),
+    }
+  }
+  if (key === 'judge' && expected) {
+    return {
+      percent: Math.min(55, 20 + (35 * total.value) / expected),
+      label: `判题 ${total.value}/${expected}`,
+      tip: t('判题阶段：容器内编译并逐用例执行'),
+    }
+  }
+  if (key === 'behavior' && s.behavior_total) {
+    const done = Number(s.behavior_done || 0)
+    return {
+      percent: Math.min(97, 85 + (12 * done) / Number(s.behavior_total)),
+      label: `${t('行为矩阵')} ${done}/${s.behavior_total}`,
+      tip: s.message || t('计算行为相似矩阵'),
+    }
+  }
+  const label = key === 'behavior' ? t('计算行为相似矩阵') : stage || s.state
+  return { percent: STAGE_PERCENT[key] ?? 0, label, tip: s.message || '' }
+})
+
+/** 已用时（跟 updated_at 取较大值，跑动时用当前时间） */
+const elapsed = computed(() => {
+  const s = status.value
+  if (!s?.started_at) return ''
+  const start = new Date(s.started_at).getTime()
+  if (!Number.isFinite(start)) return ''
+  const end = running.value ? Date.now() : new Date(s.updated_at || s.started_at).getTime()
+  const sec = Math.max(0, Math.round((end - start) / 1000))
+  const mm = Math.floor(sec / 60)
+  const ss = sec % 60
+  return mm ? `${mm} 分 ${ss} 秒` : `${ss} 秒`
 })
 
 async function loadBatches() {
@@ -82,6 +149,10 @@ async function start() {
       models: selected.value,
       languages: langs.value,
       workers: workers.value,
+      limit: limit.value > 0 ? limit.value : undefined,
+      samples: samples.value,
+      behavior: behavior.value,
+      qids: qidList.value.trim() || undefined,
       batch: batchName.value.trim() || undefined,
     })
     batch.value = res.data.batch
@@ -133,6 +204,37 @@ onBeforeUnmount(() => {
             <el-option v-for="l in LANGS" :key="l" :label="l" :value="l" />
           </el-select>
         </el-form-item>
+        <el-form-item :label="t('题量')">
+          <el-input-number v-model="limit" :min="1" :max="500" :step="1" style="width:120px"
+                           :disabled="!!qidList.trim()" />
+          <el-button size="small" style="margin-left:8px" @click="limit = 1">1</el-button>
+          <el-button size="small" @click="limit = 5">5</el-button>
+          <el-button size="small" @click="limit = 10">10</el-button>
+          <el-button size="small" @click="limit = 50">50</el-button>
+          <el-button size="small" @click="limit = 500">{{ t('全部') }}</el-button>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('取当前评测题库的前 N 题（共 500 题）') }}
+          </span>
+        </el-form-item>
+        <el-form-item :label="t('指定题号')">
+          <el-input v-model="qidList" style="width:320px" :placeholder="t('例如 40,120,134')"
+                    :disabled="limit !== 500 && limit > 0 && !!qidList.trim()" />
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('留空则按「题量」取前 N 题；填了就只跑这些题号') }}
+          </span>
+        </el-form-item>
+        <el-form-item :label="t('采样次数')">
+          <el-input-number v-model="samples" :min="1" :max="5" style="width:120px" />
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('pass@k 的 k；行为矩阵需要 ≥2 次采样') }}
+          </span>
+        </el-form-item>
+        <el-form-item :label="t('行为矩阵')">
+          <el-input-number v-model="behavior" :min="0" :max="20" style="width:120px" />
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('批次结束时为前 N 题预算行为相似矩阵；0 = 不算') }}
+          </span>
+        </el-form-item>
         <el-form-item :label="t('批次名称')">
           <el-input v-model="batchName" style="width:320px" :placeholder="t('例如 eval_20261116_2130')" />
           <span style="margin-left:10px;color:#888;font-size:12px">
@@ -142,7 +244,7 @@ onBeforeUnmount(() => {
         <el-form-item :label="t('并发')">
           <el-input-number v-model="workers" :min="1" :max="8" />
           <span style="margin-left:10px;color:#888;font-size:12px">
-            {{ t('题目来自当前评测题库（500 题）') }}
+            {{ t('同时向模型发起的生成请求数') }}
           </span>
         </el-form-item>
         <el-form-item>
@@ -164,6 +266,17 @@ onBeforeUnmount(() => {
           {{ status.state }} / {{ status.stage }}
         </el-tag>
       </template>
+      <div style="margin-bottom:10px">
+        <el-progress :percentage="Math.round(progress.percent)" :stroke-width="16"
+                     :status="status.state === 'done' ? 'success' : status.state === 'failed' ? 'exception' : undefined">
+          <span style="font-size:13px">{{ progress.label }}</span>
+        </el-progress>
+        <div style="margin-top:6px;color:#888;font-size:12px">
+          {{ progress.tip }}
+          <span v-if="elapsed"> · {{ t('已用时') }} {{ elapsed }}</span>
+          <span v-if="slotTotal"> · {{ t('期望槽位') }} {{ slotTotal }}</span>
+        </div>
+      </div>
       <div style="margin-bottom:8px;color:#666;font-size:13px">
         {{ t('已判槽位') }}：{{ total }}
         <span v-if="status.message"> · {{ status.message }}</span>

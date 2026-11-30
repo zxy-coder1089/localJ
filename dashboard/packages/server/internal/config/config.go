@@ -15,6 +15,13 @@ type Config struct {
 	Web      WebConfig      `mapstructure:"web"`
 	Lab      LabConfig      `mapstructure:"lab"`
 	Auth     AuthConfig     `mapstructure:"auth"`
+	Eval     EvalConfig     `mapstructure:"eval"`
+}
+
+// EvalConfig 前端「开始评测」调用 run_batch 时用的模型 API key。
+// 为空时 run_batch 会回退到进程环境变量 MCIBENCH_API_KEY。
+type EvalConfig struct {
+	APIKey string `mapstructure:"api_key"`
 }
 
 // AuthConfig 最小登录与权限。默认关闭，启用需要先创建首个管理员。

@@ -32,6 +32,15 @@ type evalStartRequest struct {
 	Batch        string   `json:"batch"`
 	SkipGenerate bool     `json:"skip_generate"`
 	Workers      int      `json:"workers"`
+	// Limit 只取题库前 N 题（0 或负数表示整库）。前端「题量」用它，
+	// 否则想先跑一两题验证链路也只能跑满 500 题。
+	Limit int `json:"limit"`
+	// Samples 每个槽位生成几个候选（pass@k 的 k）。行为矩阵需要 ≥2。
+	Samples int `json:"samples"`
+	// Behavior 批次末尾为前 N 题预算行为矩阵（0=不预算）。
+	Behavior int `json:"behavior"`
+	// Qids 指定题号（逗号/空格分隔）。非空时优先于 Limit。
+	Qids string `json:"qids"`
 }
 
 var batchNameRe = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
@@ -102,11 +111,81 @@ func (h *Handler) StartEval(c *gin.Context) {
 	if len(req.Languages) > 0 {
 		args = append(args, "--languages", strings.Join(req.Languages, ","))
 	}
+	// 指定题号：直接写成本批的 qids 文件，优先于「题量」。
+	if raw := strings.TrimSpace(req.Qids); raw != "" {
+		fields := strings.FieldsFunc(raw, func(r rune) bool {
+			return r == ',' || r == ' ' || r == '\t' || r == '\n' || r == '，'
+		})
+		qids := make([]string, 0, len(fields))
+		for _, f := range fields {
+			if f == "" {
+				continue
+			}
+			n, err := strconv.Atoi(f)
+			if err != nil || n <= 0 {
+				c.JSON(http.StatusBadRequest, gin.H{"error": "题号只能是正整数：" + f})
+				return
+			}
+			qids = append(qids, strconv.Itoa(n))
+		}
+		if len(qids) == 0 {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "题号列表为空"})
+			return
+		}
+		qfile := filepath.Join(h.batchesDir(), batch+".qids.txt")
+		if err := os.WriteFile(qfile, []byte(strings.Join(qids, ",")), 0o644); err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "写入题目清单失败: " + err.Error()})
+			return
+		}
+		args = append(args, "--qids-file", qfile)
+	} else if req.Limit > 0 {
+		// 题量：从 local/eval_bank.txt 取前 N 题写成本批的 qids 文件。
+		bank := filepath.Join(root, "local", "eval_bank.txt")
+		raw, err := os.ReadFile(bank)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "读取题库失败: " + err.Error()})
+			return
+		}
+		qids := make([]string, 0, req.Limit)
+		for _, line := range strings.Split(string(raw), "\n") {
+			s := strings.TrimSpace(line)
+			if s == "" || strings.HasPrefix(s, "#") {
+				continue
+			}
+			qids = append(qids, s)
+			if len(qids) >= req.Limit {
+				break
+			}
+		}
+		if len(qids) == 0 {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "题库为空，无法确定题量"})
+			return
+		}
+		qfile := filepath.Join(h.batchesDir(), batch+".qids.txt")
+		if err := os.WriteFile(qfile, []byte(strings.Join(qids, ",")), 0o644); err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "写入题目清单失败: " + err.Error()})
+			return
+		}
+		args = append(args, "--qids-file", qfile)
+	}
 	if req.SkipGenerate {
 		args = append(args, "--skip-generate")
 	}
 	if req.Workers > 0 {
 		args = append(args, "--workers", itoa(req.Workers))
+	}
+	if req.Samples > 0 {
+		args = append(args, "--samples", itoa(req.Samples))
+	}
+	// 行为相似矩阵在批次结束时就预算好，前端点题号直接读缓存，
+	// 不再"点一下等几分钟"。
+	if req.Behavior > 0 {
+		args = append(args, "--behavior-problems", itoa(req.Behavior))
+	} else {
+		args = append(args, "--behavior-problems", "0")
+	}
+	if h.cfg != nil && h.cfg.Eval.APIKey != "" {
+		args = append(args, "--key", h.cfg.Eval.APIKey)
 	}
 	python := "python"
 	if h.cfg != nil && h.cfg.Lab.PythonPath != "" {
@@ -605,11 +684,18 @@ func (h *Handler) GetBehavior(c *gin.Context) {
 		return
 	}
 	path := h.behaviorPath(batch, qid)
-	if data, err := os.ReadFile(path); err == nil {
-		var payload any
-		if json.Unmarshal(data, &payload) == nil {
-			c.JSON(http.StatusOK, gin.H{"status": "done", "data": payload})
-			return
+	force := c.Query("force") == "1"
+	if force {
+		// 强制重算：老缓存可能是旧口径（通过/不通过），删掉让后台重新生成。
+		_ = os.Remove(path)
+	}
+	if !force {
+		if data, err := os.ReadFile(path); err == nil {
+			var payload any
+			if json.Unmarshal(data, &payload) == nil {
+				c.JSON(http.StatusOK, gin.H{"status": "done", "data": payload})
+				return
+			}
 		}
 	}
 	key := fmt.Sprintf("%s__%d", batch, qid)
