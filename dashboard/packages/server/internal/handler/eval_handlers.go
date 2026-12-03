@@ -677,13 +677,8 @@ func (h *Handler) BatchQids(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "批次名无效"})
 		return
 	}
-	db, err := h.openBatchDB(batch)
-	if err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
-		return
-	}
-	// 优先用批次状态里记录的题目清单（批次跑多少题就显示多少题）；
-	// 老批次没有这个字段，退回按库里的槽位推断。
+	// 优先用批次状态里记录的题目清单（批次跑多少题就显示多少题）。
+	// 翻译批次不写批次库，所以这里不能先开库——没有状态清单时才回退到库里推断。
 	var qids []int
 	if data, err := os.ReadFile(filepath.Join(h.batchesDir(), batch+".status.json")); err == nil {
 		var st struct {
@@ -694,6 +689,11 @@ func (h *Handler) BatchQids(c *gin.Context) {
 		}
 	}
 	if len(qids) == 0 {
+		db, err := h.openBatchDB(batch)
+		if err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+			return
+		}
 		db.Raw("SELECT DISTINCT qid FROM slots ORDER BY qid").Scan(&qids)
 	}
 	// 标出已经预算好行为矩阵的题目，前端可直接秒开

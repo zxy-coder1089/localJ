@@ -241,8 +241,20 @@ def run_trans(args, models: list[str], qids: list[int], status, log: Path) -> No
         metrics["models"][m] = compute_trans_metrics(m, qids, src_key, tgt_keys, samples, result_dir)["models"][m]
     metrics_path = BATCH_DIR / f"{args.batch}.metrics.json"
     metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
-    status.set(metrics=str(metrics_path), stage="done", state="done",
-               message="翻译批次完成")
+    status.set(metrics=str(metrics_path))
+
+    # 预算行为矩阵：翻译批次的矩阵 = 源程序 + 各目标语言译文（同一组 probe 比输出）
+    if args.behavior_problems > 0:
+        behave = qids[: min(args.behavior_problems, len(qids))]
+        status.set(stage="behavior", message="计算行为相似性矩阵",
+                   behavior_total=len(behave), behavior_done=0)
+        for i, q in enumerate(behave, 1):
+            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.behavior_matrix",
+                 "--batch", args.batch, "--qid", str(q), "--samples", str(samples),
+                 "--max-cases", str(args.behavior_cases), "--workers", str(args.workers)], log)
+            status.set(behavior_done=i, message=f"行为矩阵 {i}/{len(behave)}（q{q}）")
+
+    status.set(stage="done", state="done", message="翻译批次完成")
 
 
 def compute_metrics(models: list[str], qids: list[int], langs: list[str], samples: int) -> dict:

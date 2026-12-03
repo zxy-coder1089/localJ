@@ -390,13 +390,12 @@ onBeforeUnmount(() => {
         </template>
       </el-card>
 
-      <template v-if="!isTrans">
-      <el-card shadow="never" style="margin-bottom:14px">
+      <el-card v-if="!isTrans" shadow="never" style="margin-bottom:14px">
         <template #header><b>{{ t('单次通过 vs 多候选通过') }}</b></template>
         <div ref="barEl" style="height:300px"></div>
       </el-card>
 
-      <el-card shadow="never" style="margin-bottom:14px">
+      <el-card v-if="!isTrans" shadow="never" style="margin-bottom:14px">
         <template #header><b>{{ t('稳定性分布') }}</b></template>
         <div ref="stackEl" style="height:280px"></div>
       </el-card>
@@ -412,7 +411,9 @@ onBeforeUnmount(() => {
           <el-button size="small" style="margin-left:8px" :loading="behaviorState === 'running'"
                      @click="recomputeBehavior">{{ t('重算') }}</el-button>
           <span style="margin-left:10px;color:#888;font-size:12px">
-            {{ t('Code-MUE：按输出语义 token 比较候选，值 = 5 个 probe 中输出相同的比例') }}
+            {{ isTrans
+              ? t('翻译批次：源程序 + 各目标语言译文放在同一张矩阵，1.00 = 输出完全一致')
+              : t('Code-MUE：按输出语义 token 比较候选，值 = 5 个 probe 中输出相同的比例') }}
           </span>
         </template>
         <div v-if="behaviorState === 'running'" style="color:#888;font-size:13px">
@@ -458,7 +459,7 @@ onBeforeUnmount(() => {
         </template>
       </el-card>
 
-      <el-card shadow="never" style="margin-bottom:14px">
+      <el-card v-if="!isTrans" shadow="never" style="margin-bottom:14px">
         <template #header>
           <b>{{ t('按语言 pass@1 / pass@N') }}</b>
           <el-radio-group v-model="activeModel" size="small" style="margin-left:12px" @change="pickModel">
@@ -468,7 +469,7 @@ onBeforeUnmount(() => {
         <div ref="langEl" style="height:280px"></div>
       </el-card>
 
-      <el-card shadow="never">
+      <el-card v-if="!isTrans" shadow="never">
         <template #header><b>{{ t('明细') }}</b></template>
         <el-table :data="rows()" size="small" border>
           <el-table-column prop="model" :label="t('模型')" min-width="220" />
@@ -487,7 +488,6 @@ onBeforeUnmount(() => {
           </el-table-column>
         </el-table>
       </el-card>
-      </template>
     </template>
   </div>
 </template>

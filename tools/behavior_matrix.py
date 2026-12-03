@@ -83,6 +83,78 @@ def token_rows(outcomes: list[dict]) -> list[str]:
     return rows
 
 
+def trans_main(args, work: Path) -> None:
+    """翻译批次的行为矩阵：源程序 + 各语言译文放在同一张矩阵里。
+
+    生成批次比较的是"同一 (题, 语言) 的多个采样候选"；翻译批次的槽位天然
+    只有一两个候选，但**不同目标语言的译文**正好构成一组可比的候选：
+    它们接收相同的 probe 输入，输出应当一致——不一致就说明翻译改变了行为。
+    """
+    status = json.loads((ROOT / "local/results/batches" / f"{args.batch}.status.json")
+                        .read_text(encoding="utf-8"))
+    src_label = status["src"]
+    src_key = LANG_KEY[src_label]
+    model = next(iter(status["models"]))
+
+    probes = (load_cases(args.qid) or [])[: args.max_cases]
+    if not probes:
+        raise SystemExit(f"q{args.qid} 没有用例")
+
+    cands: list[tuple[str, str, str, str]] = []   # (id, label, lang_key, code)
+    for k in range(1, args.samples + 1):
+        p = work / "sources" / f"{args.qid}_{src_label}_{k}.txt"
+        if p.exists():
+            cands.append((f"src#{k}", f"源({src_label})", src_key, p.read_text(encoding="utf-8")))
+    for tgt in status.get("targets", []):
+        for k in range(1, args.samples + 1):
+            p = work / "codes" / f"{args.qid}_{src_label}_{tgt}_{k}.txt"
+            if p.exists():
+                suffix = f"#{k}" if args.samples > 1 else ""
+                cands.append((f"{tgt}{suffix}", f"{tgt}{suffix}",
+                              LANG_KEY.get(tgt, tgt.lower()), p.read_text(encoding="utf-8")))
+    if len(cands) < 2:
+        raise SystemExit("翻译候选不足两个，无法计算矩阵")
+
+    print(f"q{args.qid}（翻译）: {len(cands)} 个候选 × {len(probes)} 个 probe", flush=True)
+    vectors: dict[str, list[dict]] = {}
+    done = 0
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futs = {pool.submit(outcome_vector, args.qid, key, code, probes, args.backend, args.timeout): cid
+                for cid, _label, key, code in cands}
+        for fut in as_completed(futs):
+            cid = futs[fut]
+            try:
+                vectors[cid] = fut.result()
+            except Exception as exc:  # noqa: BLE001
+                print(f"  失败 {cid}: {exc}", flush=True)
+                vectors[cid] = [{"kind": "infrastructure_error", "error": str(exc)[:120]} for _ in probes]
+            done += 1
+            if done % 10 == 0 or done == len(cands):
+                print(f"  进度 {done}/{len(cands)}", flush=True)
+
+    ids = [c[0] for c in cands]
+    labels = [c[1] for c in cands]
+    analysis = mue.analyze([{"id": cid, "outcomes": vectors[cid]} for cid in ids])
+    group = {
+        "labels": labels,
+        "matrix": analysis.get("matrix"),
+        "uncertainty": analysis.get("uncertainty"),
+        "reason": analysis.get("reason"),
+        "mean_pairwise_agreement": analysis.get("mean_pairwise_agreement"),
+        "behavior_groups": analysis.get("behavior_groups"),
+        "outcome_counts": analysis.get("outcome_counts"),
+        "selected": analysis.get("selected_candidate"),
+        "tokens": [token_rows(vectors[cid]) for cid in ids],
+    }
+    result = {"batch": args.batch, "qid": args.qid, "cases": len(probes),
+              "method": mue.METHOD, "task": "trans",
+              "models": {model: {f"{src_label}→目标": group}}}
+    OUT.mkdir(parents=True, exist_ok=True)
+    dest = OUT / f"{args.batch}__{args.qid}.json"
+    dest.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("写入", dest)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch", required=True)
@@ -95,6 +167,11 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=20, help="单个 probe 的执行超时秒数")
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
+
+    trans_dir = ROOT / "local" / "results" / "trans" / args.batch
+    if trans_dir.is_dir():
+        trans_main(args, trans_dir)
+        return
 
     if args.models:
         models = [m for m in args.models.split(",") if m]
