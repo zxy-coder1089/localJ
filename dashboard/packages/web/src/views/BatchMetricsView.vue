@@ -86,6 +86,18 @@ async function pickQid(val: number) {
   if (pollTimer) clearTimeout(pollTimer)
   qid.value = val
   behavior.value = null
+  // 已预算的题直接读缓存；没预算的不要自动开算（一次要几分钟），等用户点按钮
+  if (readyQids.value.includes(val)) {
+    behaviorState.value = 'running'
+    await fetchBehavior()
+  } else {
+    behaviorState.value = 'idle'
+  }
+}
+
+/** 用户显式要求计算某题的矩阵（未预算时） */
+async function computeBehavior() {
+  if (!current.value || !qid.value) return
   behaviorState.value = 'running'
   await fetchBehavior()
 }
@@ -109,16 +121,17 @@ const transQid = ref<number | null>(null)
 const transModel = ref('')
 const transDetail = ref<any>(null)
 const transLoading = ref(false)
-const activeCell = ref<{ tgt: string; attempt: number } | null>(null)
+// 语言对选择：key = "<tgt>#<attempt>"，比一排标签更好点
+const activeKey = ref<string>('')
 
 async function loadTransDetail(qid: number) {
   if (!current.value || !qid) return
   transLoading.value = true
-  activeCell.value = null
+  activeKey.value = ''
   try {
     transDetail.value = (await getTransDetail(current.value, qid, transModel.value || undefined)).data
     const first = transDetail.value?.targets?.[0]?.attempts?.[0]
-    if (first) activeCell.value = { tgt: transDetail.value.targets[0].key, attempt: first.attempt }
+    if (first) activeKey.value = `${transDetail.value.targets[0].key}#${first.attempt}`
   } catch (e: any) {
     transDetail.value = null
     err.value = e?.response?.data?.error || e?.message || String(e)
@@ -127,13 +140,30 @@ async function loadTransDetail(qid: number) {
   }
 }
 
+/** 所有 (目标语言, 候选) 组合，给下拉框用 */
+const pairOptions = computed(() => {
+  const d = transDetail.value
+  const out: { key: string; label: string }[] = []
+  if (!d) return out
+  for (const tgt of d.targets || []) {
+    for (const a of tgt.attempts || []) {
+      const status = a.status ? ` · ${a.status}` : ''
+      out.push({
+        key: `${tgt.key}#${a.attempt}`,
+        label: `${d.src} → ${tgt.label} · #${a.attempt}${status}`,
+      })
+    }
+  }
+  return out
+})
+
 const activeCode = computed(() => {
   const d = transDetail.value
-  const cell = activeCell.value
-  if (!d || !cell) return null
-  const tgt = (d.targets || []).find((t: any) => t.key === cell.tgt)
-  const att = tgt?.attempts?.find((a: any) => a.attempt === cell.attempt)
-  return att ? { ...att, label: tgt.label } : null
+  if (!d || !activeKey.value) return null
+  const [key, attemptStr] = activeKey.value.split('#')
+  const tgt = (d.targets || []).find((t: any) => t.key === key)
+  const att = tgt?.attempts?.find((a: any) => a.attempt === Number(attemptStr))
+  return att ? { ...att, label: tgt.label, tgtKey: key } : null
 })
 
 const transRows = computed(() => {
@@ -364,35 +394,33 @@ onBeforeUnmount(() => {
             <el-option v-for="m in Object.keys(metrics.models)" :key="m" :label="m" :value="m" />
           </el-select>
           <span style="margin-left:10px;color:#888;font-size:12px">
-            {{ t('左边是源程序，右边是译文；点判题结果切换候选') }}
+            {{ t('选择语言对，左右对照源程序与译文') }}
           </span>
         </template>
         <template v-if="transDetail">
-          <div v-for="tgt in transDetail.targets" :key="tgt.key" style="margin-bottom:10px">
-            <b style="font-size:13px">{{ transDetail.src }} → {{ tgt.label }}</b>
-            <span v-for="a in tgt.attempts" :key="a.attempt" style="margin-left:10px;font-size:12px">
-              <el-tag size="small" :type="a.status === 'Accepted' ? 'success' : 'danger'"
-                      style="cursor:pointer"
-                      @click="activeCell = { tgt: tgt.key, attempt: a.attempt }">
-                #{{ a.attempt }} {{ a.status || t('未判') }} {{ a.total ? '(' + a.correct + '/' + a.total + ')' : '' }}
-              </el-tag>
-            </span>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+            <span style="color:#666;font-size:13px">{{ t('语言对') }}</span>
+            <el-select v-model="activeKey" style="width:340px">
+              <el-option v-for="o in pairOptions" :key="o.key" :label="o.label" :value="o.key" />
+            </el-select>
+            <el-tag v-if="activeCode" size="small"
+                    :type="activeCode.status === 'Accepted' ? 'success' : 'danger'">
+              {{ activeCode.status || t('未判') }}
+              <template v-if="activeCode.total">（{{ activeCode.correct }}/{{ activeCode.total }}）</template>
+            </el-tag>
           </div>
 
-          <div v-if="activeCode" style="display:flex;gap:14px;margin-top:10px">
-            <div style="flex:1;min-width:0">
-              <div style="color:#666;font-size:12px;margin-bottom:6px">
-                {{ t('源程序') }} · {{ transDetail.src }}（{{ activeCode.attempt }} 号）
-              </div>
+          <div v-if="activeCode" class="code-grid">
+            <div>
+              <div class="code-title">{{ t('源程序') }} · {{ transDetail.src }}</div>
               <pre class="code-pane">{{ activeCode.source_code }}</pre>
             </div>
-            <div style="flex:1;min-width:0">
-              <div style="color:#666;font-size:12px;margin-bottom:6px">
-                {{ t('译文') }} · {{ activeCode.label }}（{{ activeCode.status || t('未判') }}）
-              </div>
+            <div>
+              <div class="code-title">{{ t('译文') }} · {{ activeCode.label }}</div>
               <pre class="code-pane">{{ activeCode.code }}</pre>
             </div>
           </div>
+          <el-empty v-else :description="t('没有可显示的译文')" :image-size="60" />
         </template>
       </el-card>
 
@@ -427,7 +455,14 @@ onBeforeUnmount(() => {
         </div>
         <el-alert v-else-if="behaviorState === 'error'" type="error" :title="behaviorMsg" :closable="false" show-icon />
         <div v-else-if="behaviorState === 'idle'" style="color:#888;font-size:13px">
-          {{ t('先选一道题') }}
+          <template v-if="qid">
+            {{ t('这道题还没有预算矩阵。') }}
+            <el-button size="small" type="primary" plain style="margin-left:8px" @click="computeBehavior">
+              {{ t('计算本题矩阵') }}
+            </el-button>
+            <span style="margin-left:8px">{{ t('（约 1–5 分钟）') }}</span>
+          </template>
+          <template v-else>{{ t('先选一道题') }}</template>
         </div>
         <template v-else-if="behavior">
           <div v-for="(langs, model) in behavior.models" :key="model" class="behavior-model">
@@ -547,6 +582,17 @@ onBeforeUnmount(() => {
   color: #9aa3b2;
   font-size: 10px;
   text-align: center;
+}
+.code-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.code-title {
+  color: #4a5568;
+  font-size: 12px;
+  margin-bottom: 6px;
+  font-weight: 600;
 }
 .code-pane {
   margin: 0;
