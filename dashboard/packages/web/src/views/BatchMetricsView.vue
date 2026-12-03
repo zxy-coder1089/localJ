@@ -143,14 +143,18 @@ async function loadTransDetail(qid: number) {
 /** 所有 (目标语言, 候选) 组合，给下拉框用 */
 const pairOptions = computed(() => {
   const d = transDetail.value
-  const out: { key: string; label: string }[] = []
+  const out: { key: string; label: string; ok: boolean; color: string }[] = []
   if (!d) return out
   for (const tgt of d.targets || []) {
     for (const a of tgt.attempts || []) {
+      const ok = a.status === 'Accepted'
       const status = a.status ? ` · ${a.status}` : ''
       out.push({
         key: `${tgt.key}#${a.attempt}`,
         label: `${d.src} → ${tgt.label} · #${a.attempt}${status}`,
+        ok,
+        // 绿=通过、红=没通过（编译错误/WA/TLE 都算红）
+        color: ok ? '#67c23a' : '#f56c6c',
       })
     }
   }
@@ -400,8 +404,11 @@ onBeforeUnmount(() => {
         <template v-if="transDetail">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
             <span style="color:#666;font-size:13px">{{ t('语言对') }}</span>
-            <el-select v-model="activeKey" style="width:340px">
-              <el-option v-for="o in pairOptions" :key="o.key" :label="o.label" :value="o.key" />
+            <el-select v-model="activeKey" style="width:360px"
+                       :class="activeCode ? (activeCode.status === 'Accepted' ? 'pair-ok' : 'pair-bad') : ''">
+              <el-option v-for="o in pairOptions" :key="o.key" :label="o.label" :value="o.key">
+                <span :style="{ color: o.color }">● {{ o.label }}</span>
+              </el-option>
             </el-select>
             <el-tag v-if="activeCode" size="small"
                     :type="activeCode.status === 'Accepted' ? 'success' : 'danger'">
@@ -582,6 +589,13 @@ onBeforeUnmount(() => {
   color: #9aa3b2;
   font-size: 10px;
   text-align: center;
+}
+/* 选中的语言对也按状态着色（下拉项在 JS 里用行内色） */
+.pair-ok :deep(.el-select__selected-item) {
+  color: #67c23a;
+}
+.pair-bad :deep(.el-select__selected-item) {
+  color: #f56c6c;
 }
 .code-grid {
   display: grid;
