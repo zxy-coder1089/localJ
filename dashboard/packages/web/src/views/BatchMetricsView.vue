@@ -192,7 +192,9 @@ const transRows = computed(() => {
       out.push({ model, pair, ...row })
     }
   }
-  return out
+  // 按语言顺序排：先源语言、再目标语言，读表时不会跳来跳去
+  const idx = (k: string) => LANG_ORDER.indexOf(LANG_LABEL[k] || k)
+  return out.sort((a: any, b: any) => (idx(a.src) - idx(b.src)) || (idx(a.tgt) - idx(b.tgt)))
 })
 
 function rows() {
@@ -428,8 +430,11 @@ onBeforeUnmount(() => {
           <span style="margin-left:10px;color:#888;font-size:12px">
             {{ t('行为保持率 = 译文与源程序在同一批用例上判定一致的比例') }}
           </span>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            · {{ t('共') }} {{ transRows.length }} {{ t('个语言对') }}
+          </span>
         </template>
-        <el-table :data="transRows" size="small" border>
+        <el-table :data="transRows" size="small" border max-height="380">
           <el-table-column prop="model" :label="t('模型')" min-width="200" />
           <el-table-column prop="pair" :label="t('语言对')" min-width="150" />
           <el-table-column prop="slots" :label="t('槽位')" width="90" />
