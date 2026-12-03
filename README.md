@@ -96,6 +96,33 @@ python -m local.tools.run_batch --batch eval_xxx --models "kimi-k2.5,deepseek-v4
 仪表盘（`local/dashboard`，端口 8091）里也能直接发起：模型、语言、题量（前 N 题）、
 指定题号、采样次数、行为矩阵题数都是表单参数。
 
+## 代码翻译（trans）
+
+除代码生成外，平台也支持**代码翻译**评测：把源语言代码翻成目标语言，按目标语言跑同一套用例。
+
+```bash
+# 单源语言：Python3 -> Rust/Cangjie
+python -m local.tools.run_batch --batch trans_demo --models deepseek-v4.1-flash-1017 \
+  --task trans --src-lang python3 --languages "Rust,Cangjie" \
+  --qids-file local/results/batches/demo.qids.txt --samples 1 --key sk-xxx
+
+# 全语言对（10 个源 × 9 个目标 = 90 对）
+python -m local.tools.run_batch --batch trans_all --models kimi-k2.5 \
+  --task trans --src-lang all --qids-file ... --samples 1 --key sk-xxx
+```
+
+| 环节 | 说明 |
+|---|---|
+| 源程序 | 复用该模型已有的生成结果（`gen_codes`）；`--source-mode generate` 时缺失的源语言代码会先现场生成并判题 |
+| 翻译 | `local/tools/trans_pilot.py`，提示词与 SFT 训练数据一致（`build_translation_prompt`），空输出翻倍重试 |
+| 判题 | `local.judge -submit_trans`：译文按目标语言编译运行，与生成判题同一套用例 |
+| 指标 | pass@1 / pass@N / 稳定性 / **行为保持率**（译文与源程序判定一致的比例）/ 源程序 pass@1 |
+| 产物 | `local/results/trans/<batch>/{sources,codes,results}/<model>/`；独立库 `local_<batch>.db`（`trans_slots` 表） |
+| 行为矩阵 | 源程序 + 各目标语言译文放在同一张矩阵（Code-MUE 口径），编译失败的译文被隔离 |
+| 详情页 | `GET /eval/trans?batch=&qid=&model=` 返回源程序/译文/逐候选判题结果，前端双栏对照 |
+
+实测（deepseek，10 题 × Python3→9 语言）：8 种语言译文 100% 保持，`Python3→Cangjie` 70%（3 份译文输出被截断/含省略号，编译失败）。
+
 ## 判题语义
 
 - 测试形式：**函数级测试**——驱动构造语言原生参数直接调用、比对返回值，不经过文本序列化。

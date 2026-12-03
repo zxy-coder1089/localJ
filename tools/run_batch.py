@@ -186,8 +186,55 @@ def _ensure_sources(models, src_keys, qids, samples, args, work, qids_file, temp
                      "--workers", "3", "--attempt", str(k), "--langs", src_key], log)
 
 
+def _write_trans_db(batch: str, models: list[str], qids: list[int], src_keys: list[str],
+                    tgt_all: list[str], samples: int, work: Path, metrics: dict) -> Path | None:
+    """翻译批次也落一个独立库，方便事后查/做切片（不写主库）。"""
+    import sqlite3
+    from local.common import KEY_TO_LABEL as K2L
+
+    out = DATA / f"local_{batch}.db"
+    if out.exists():
+        out.unlink()
+    con = sqlite3.connect(str(out))
+    try:
+        con.execute(
+            "CREATE TABLE trans_slots (model TEXT, qid INTEGER, src TEXT, tgt TEXT,"
+            " attempt INTEGER, status TEXT, correct INTEGER, total INTEGER,"
+            " PRIMARY KEY (model, qid, src, tgt, attempt))")
+        rows = 0
+        for model in models:
+            result_root = work / "results" / model
+            if not result_root.is_dir():
+                continue
+            for src_key in src_keys:
+                for tgt in tgt_all:
+                    if tgt == src_key:
+                        continue
+                    for q in qids:
+                        for k in range(1, samples + 1):
+                            p = result_root / str(q) / f"{q}_{src_key}_{tgt}_{k}.json"
+                            if not p.exists():
+                                continue
+                            try:
+                                d = json.loads(p.read_text(encoding="utf-8"))
+                            except Exception:  # noqa: BLE001
+                                continue
+                            con.execute(
+                                "INSERT OR REPLACE INTO trans_slots VALUES (?,?,?,?,?,?,?,?)",
+                                (model, q, K2L[src_key], K2L[tgt], k,
+                                 d.get("ac_status"), d.get("total_correct", 0),
+                                 d.get("total_testcases", 0)))
+                            rows += 1
+        con.commit()
+    finally:
+        con.close()
+    print(f"写入 {out}（{rows} 个翻译槽位）", flush=True)
+    return out
+
 def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status, log: Path) -> None:
-    from local.common import KEY_TO_LABEL as K2L, LANGS, load_snippet
+    # 注意：不要 import local.common.LANGS（那是 key 列表），本模块顶层的 LANGS
+    # 才是标签列表（Python3/Rust/...），这里用标签做全语言对展开。
+    from local.common import KEY_TO_LABEL as K2L, load_snippet
 
     label_to_key = {v: k for k, v in K2L.items()}
 
@@ -316,7 +363,8 @@ def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status,
         metrics["models"][model] = {"pairs": pairs}
     metrics_path = BATCH_DIR / f"{args.batch}.metrics.json"
     metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
-    status.set(metrics=str(metrics_path))
+    db_path = _write_trans_db(args.batch, models, qids, src_keys, tgt_all, samples, work, metrics)
+    status.set(metrics=str(metrics_path), **({"database": str(db_path)} if db_path else {}))
 
     # 预算行为矩阵（单源语言时才有明确的"源程序"行）
     if args.behavior_problems > 0 and len(src_keys) == 1:
