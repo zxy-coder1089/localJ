@@ -128,6 +128,8 @@ const isTrans = computed(() => (metrics.value as any)?.task === 'trans')
 // 翻译详情：某题的源程序 / 译文 / 判题结果
 const transQid = ref<number | null>(null)
 const transModel = ref('')
+// 全语言对批次里，同一道题有多个源语言，详情页要能切
+const transSrc = ref('')
 const transDetail = ref<any>(null)
 const transLoading = ref(false)
 // 语言对选择：key = "<tgt>#<attempt>"，比一排标签更好点
@@ -138,7 +140,9 @@ async function loadTransDetail(qid: number) {
   transLoading.value = true
   activeKey.value = ''
   try {
-    transDetail.value = (await getTransDetail(current.value, qid, transModel.value || undefined)).data
+    transDetail.value = (await getTransDetail(current.value, qid, transModel.value || undefined,
+      transSrc.value || undefined)).data
+    if (transDetail.value?.src) transSrc.value = transDetail.value.src
     const first = transDetail.value?.targets?.[0]?.attempts?.[0]
     if (first) activeKey.value = `${transDetail.value.targets[0].key}#${first.attempt}`
   } catch (e: any) {
@@ -482,6 +486,13 @@ onBeforeUnmount(() => {
         </template>
         <template v-if="transDetail">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+            <template v-if="(transDetail.sources || []).length > 1">
+              <span style="color:#666;font-size:13px">{{ t('源语言') }}</span>
+              <el-select v-model="transSrc" style="width:150px"
+                         @change="transQid && loadTransDetail(transQid)">
+                <el-option v-for="s in transDetail.sources" :key="s" :label="s" :value="s" />
+              </el-select>
+            </template>
             <span style="color:#666;font-size:13px">{{ t('语言对') }}</span>
             <el-select v-model="activeKey" style="width:360px"
                        :class="activeCode ? (activeCode.status === 'Accepted' ? 'pair-ok' : 'pair-bad') : ''">

@@ -851,11 +851,7 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 			model = names[0]
 		}
 	}
-	srcKey, ok := labelToLangKey[st.Src]
-	if !ok {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "批次源语言无效"})
-		return
-	}
+	srcParam := strings.TrimSpace(c.Query("src"))
 	dir := filepath.Join(root, "local", "results", "trans", batch)
 	if _, err := os.Stat(dir); err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "批次工作目录不存在"})
@@ -880,13 +876,54 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 			resRoot = p
 		}
 	}
-	out := make([]transTarget, 0, len(st.Targets))
-	for _, label := range st.Targets {
+
+	// 从文件名反推本题真实存在的 (源, 目标) 组合。全语言对批次的 status.src 是"全部"，
+	// 不能直接当语言用；单源批次也以文件为准，避免目标语言列里出现没有产物的项。
+	present := map[string]map[string]bool{}
+	files, _ := filepath.Glob(filepath.Join(codeDir, fmt.Sprintf("%d_*_*_*.txt", qid)))
+	for _, f := range files {
+		parts := strings.Split(strings.TrimSuffix(filepath.Base(f), ".txt"), "_")
+		if len(parts) < 4 {
+			continue
+		}
+		srcLabel, tgtLabel := parts[1], parts[2]
+		if present[srcLabel] == nil {
+			present[srcLabel] = map[string]bool{}
+		}
+		present[srcLabel][tgtLabel] = true
+	}
+	sources := make([]string, 0, len(present))
+	for s := range present {
+		sources = append(sources, s)
+	}
+	sort.Strings(sources)
+
+	srcLabel := srcParam
+	if srcLabel == "" {
+		if st.Src != "" && st.Src != "全部" {
+			srcLabel = st.Src
+		} else if len(sources) > 0 {
+			srcLabel = sources[0]
+		}
+	}
+	srcKey, ok := labelToLangKey[srcLabel]
+	if !ok || present[srcLabel] == nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "批次源语言无效"})
+		return
+	}
+	targetLabels := make([]string, 0, len(present[srcLabel]))
+	for t := range present[srcLabel] {
+		targetLabels = append(targetLabels, t)
+	}
+	sort.Strings(targetLabels)
+
+	out := make([]transTarget, 0, len(targetLabels))
+	for _, label := range targetLabels {
 		key, ok := labelToLangKey[label]
 		if !ok {
 			continue
 		}
-		pattern := filepath.Join(codeDir, fmt.Sprintf("%d_%s_%s_*.txt", qid, st.Src, label))
+		pattern := filepath.Join(codeDir, fmt.Sprintf("%d_%s_%s_*.txt", qid, srcLabel, label))
 		files, _ := filepath.Glob(pattern)
 		sort.Strings(files)
 		attempts := make([]transAttempt, 0, len(files))
@@ -895,7 +932,7 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 			parts := strings.Split(base, "_")
 			attempt, _ := strconv.Atoi(parts[len(parts)-1])
 			code, _ := os.ReadFile(f)
-			src, _ := os.ReadFile(filepath.Join(srcDir, fmt.Sprintf("%d_%s_%d.txt", qid, st.Src, attempt)))
+			src, _ := os.ReadFile(filepath.Join(srcDir, fmt.Sprintf("%d_%s_%d.txt", qid, srcLabel, attempt)))
 			item := transAttempt{Attempt: attempt, Code: string(code), SourceCode: string(src)}
 			resPath := filepath.Join(resRoot, strconv.Itoa(qid),
 				fmt.Sprintf("%d_%s_%s_%d.json", qid, srcKey, key, attempt))
@@ -913,5 +950,6 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 		}
 		out = append(out, transTarget{Key: key, Label: label, Attempts: attempts})
 	}
-	c.JSON(http.StatusOK, gin.H{"batch": batch, "qid": qid, "src": st.Src, "model": model, "targets": out})
+	c.JSON(http.StatusOK, gin.H{"batch": batch, "qid": qid, "src": srcLabel,
+		"sources": sources, "model": model, "targets": out})
 }
