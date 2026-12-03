@@ -6,6 +6,7 @@ import { useRoute } from 'vue-router'
 import {
   getBatchMetrics,
   getBehaviorMatrix,
+  getTransDetail,
   listBatchQids,
   listEvalBatches,
   type BatchMetrics,
@@ -102,6 +103,37 @@ const COLORS = { pass1: '#8ba0fa', passN: '#67c23a', correct: '#67c23a', wrong: 
 
 /** 翻译批次：metrics 里是 {task:'trans', src, targets, models[m].pairs} */
 const isTrans = computed(() => (metrics.value as any)?.task === 'trans')
+
+// 翻译详情：某题的源程序 / 译文 / 判题结果
+const transQid = ref<number | null>(null)
+const transDetail = ref<any>(null)
+const transLoading = ref(false)
+const activeCell = ref<{ tgt: string; attempt: number } | null>(null)
+
+async function loadTransDetail(qid: number) {
+  if (!current.value || !qid) return
+  transLoading.value = true
+  activeCell.value = null
+  try {
+    transDetail.value = (await getTransDetail(current.value, qid)).data
+    const first = transDetail.value?.targets?.[0]?.attempts?.[0]
+    if (first) activeCell.value = { tgt: transDetail.value.targets[0].key, attempt: first.attempt }
+  } catch (e: any) {
+    transDetail.value = null
+    err.value = e?.response?.data?.error || e?.message || String(e)
+  } finally {
+    transLoading.value = false
+  }
+}
+
+const activeCode = computed(() => {
+  const d = transDetail.value
+  const cell = activeCell.value
+  if (!d || !cell) return null
+  const tgt = (d.targets || []).find((t: any) => t.key === cell.tgt)
+  const att = tgt?.attempts?.find((a: any) => a.attempt === cell.attempt)
+  return att ? { ...att, label: tgt.label } : null
+})
 
 const transRows = computed(() => {
   const out: any[] = []
@@ -227,8 +259,11 @@ async function load(batch: string) {
     activeModel.value = first || ''
     await nextTick()
     drawAll()
-    // 翻译批次没有行为矩阵（要看的是"译文保不保持行为"，另有一套指标）
-    if (!isTrans.value) await loadQids(batch)
+    await loadQids(batch)
+    if (isTrans.value && qids.value.length) {
+      transQid.value = qids.value[0]
+      await loadTransDetail(transQid.value)
+    }
   } catch (e: any) {
     err.value = e?.response?.data?.error || e?.message || String(e)
   } finally {
@@ -308,6 +343,46 @@ onBeforeUnmount(() => {
             </template>
           </el-table-column>
         </el-table>
+      </el-card>
+
+      <el-card v-if="isTrans" shadow="never" style="margin-bottom:14px" v-loading="transLoading">
+        <template #header>
+          <b>{{ t('单题对照') }}</b>
+          <el-select v-model="transQid" :placeholder="t('选择题目')" style="width:180px;margin-left:12px"
+                     filterable @change="loadTransDetail">
+            <el-option v-for="q in qids" :key="q" :label="'q' + q" :value="q" />
+          </el-select>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('左边是源程序，右边是译文；点判题结果切换候选') }}
+          </span>
+        </template>
+        <template v-if="transDetail">
+          <div v-for="tgt in transDetail.targets" :key="tgt.key" style="margin-bottom:10px">
+            <b style="font-size:13px">{{ transDetail.src }} → {{ tgt.label }}</b>
+            <span v-for="a in tgt.attempts" :key="a.attempt" style="margin-left:10px;font-size:12px">
+              <el-tag size="small" :type="a.status === 'Accepted' ? 'success' : 'danger'"
+                      style="cursor:pointer"
+                      @click="activeCell = { tgt: tgt.key, attempt: a.attempt }">
+                #{{ a.attempt }} {{ a.status || t('未判') }} {{ a.total ? '(' + a.correct + '/' + a.total + ')' : '' }}
+              </el-tag>
+            </span>
+          </div>
+
+          <div v-if="activeCode" style="display:flex;gap:14px;margin-top:10px">
+            <div style="flex:1;min-width:0">
+              <div style="color:#666;font-size:12px;margin-bottom:6px">
+                {{ t('源程序') }} · {{ transDetail.src }}（{{ activeCode.attempt }} 号）
+              </div>
+              <pre class="code-pane">{{ activeCode.source_code }}</pre>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="color:#666;font-size:12px;margin-bottom:6px">
+                {{ t('译文') }} · {{ activeCode.label }}（{{ activeCode.status || t('未判') }}）
+              </div>
+              <pre class="code-pane">{{ activeCode.code }}</pre>
+            </div>
+          </div>
+        </template>
       </el-card>
 
       <template v-if="!isTrans">
@@ -461,6 +536,19 @@ onBeforeUnmount(() => {
   color: #9aa3b2;
   font-size: 10px;
   text-align: center;
+}
+.code-pane {
+  margin: 0;
+  padding: 10px 12px;
+  background: #f7f9fc;
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  max-height: 460px;
+  overflow: auto;
+  white-space: pre;
+  font-family: ui-monospace, Consolas, monospace;
 }
 .behavior-cell {
   padding: 8px 9px;

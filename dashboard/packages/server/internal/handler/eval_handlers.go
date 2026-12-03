@@ -777,3 +777,99 @@ func (h *Handler) GetBehavior(c *gin.Context) {
 	}
 	c.JSON(http.StatusAccepted, gin.H{"status": "running", "qid": qid})
 }
+
+var labelToLangKey = map[string]string{
+	"C": "c", "C++": "cpp", "C#": "csharp", "Golang": "golang", "Java": "java",
+	"JavaScript": "javascript", "Python3": "python3", "Rust": "rust",
+	"Cangjie": "cangjie", "ArkTS": "arkts",
+}
+
+type transAttempt struct {
+	Attempt    int    `json:"attempt"`
+	Code       string `json:"code"`
+	SourceCode string `json:"source_code"`
+	Status     string `json:"status"`
+	Correct    int    `json:"correct"`
+	Total      int    `json:"total"`
+}
+
+type transTarget struct {
+	Key      string         `json:"key"`
+	Label    string         `json:"label"`
+	Attempts []transAttempt `json:"attempts"`
+}
+
+// GetTransDetail 返回翻译批次某题的源程序、译文与判题结果（详情页并排显示用）。
+func (h *Handler) GetTransDetail(c *gin.Context) {
+	batch := strings.TrimSpace(c.Query("batch"))
+	qidStr := strings.TrimSpace(c.Query("qid"))
+	if batch == "" || strings.ContainsAny(batch, "/\\..") || qidStr == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "参数无效"})
+		return
+	}
+	qid, err := strconv.Atoi(qidStr)
+	if err != nil || qid <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "题目号无效"})
+		return
+	}
+	root := h.repoRoot()
+	statusPath := filepath.Join(root, "local", "results", "batches", batch+".status.json")
+	raw, err := os.ReadFile(statusPath)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "批次不存在"})
+		return
+	}
+	var st struct {
+		Task    string   `json:"task"`
+		Src     string   `json:"src"`
+		Targets []string `json:"targets"`
+	}
+	if err := json.Unmarshal(raw, &st); err != nil || st.Task != "trans" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "不是翻译批次"})
+		return
+	}
+	srcKey, ok := labelToLangKey[st.Src]
+	if !ok {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "批次源语言无效"})
+		return
+	}
+	dir := filepath.Join(root, "local", "results", "trans", batch)
+	if _, err := os.Stat(dir); err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "批次工作目录不存在"})
+		return
+	}
+	out := make([]transTarget, 0, len(st.Targets))
+	for _, label := range st.Targets {
+		key, ok := labelToLangKey[label]
+		if !ok {
+			continue
+		}
+		pattern := filepath.Join(dir, "codes", fmt.Sprintf("%d_%s_%s_*.txt", qid, st.Src, label))
+		files, _ := filepath.Glob(pattern)
+		sort.Strings(files)
+		attempts := make([]transAttempt, 0, len(files))
+		for _, f := range files {
+			base := strings.TrimSuffix(filepath.Base(f), ".txt")
+			parts := strings.Split(base, "_")
+			attempt, _ := strconv.Atoi(parts[len(parts)-1])
+			code, _ := os.ReadFile(f)
+			src, _ := os.ReadFile(filepath.Join(dir, "sources", fmt.Sprintf("%d_%s_%d.txt", qid, st.Src, attempt)))
+			item := transAttempt{Attempt: attempt, Code: string(code), SourceCode: string(src)}
+			resPath := filepath.Join(dir, "results", strconv.Itoa(qid),
+				fmt.Sprintf("%d_%s_%s_%d.json", qid, srcKey, key, attempt))
+			if data, err := os.ReadFile(resPath); err == nil {
+				var r struct {
+					Status  string `json:"ac_status"`
+					Correct int    `json:"total_correct"`
+					Total   int    `json:"total_testcases"`
+				}
+				if json.Unmarshal(data, &r) == nil {
+					item.Status, item.Correct, item.Total = r.Status, r.Correct, r.Total
+				}
+			}
+			attempts = append(attempts, item)
+		}
+		out = append(out, transTarget{Key: key, Label: label, Attempts: attempts})
+	}
+	c.JSON(http.StatusOK, gin.H{"batch": batch, "qid": qid, "src": st.Src, "targets": out})
+}

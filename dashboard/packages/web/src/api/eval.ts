@@ -128,6 +128,19 @@ export function getBehaviorMatrix(batch: string, qid: number, force = false) {
     '/eval/behavior', { params: { batch, qid, force: force ? 1 : undefined }, timeout: 60000 })
 }
 
+/** 翻译批次某题的源程序/译文/判题结果 */
+export function getTransDetail(batch: string, qid: number) {
+  return api.get<{
+    batch: string
+    qid: number
+    src: string
+    targets: { key: string; label: string; attempts: {
+      attempt: number; code: string; source_code: string
+      status: string; correct: number; total: number
+    }[] }[]
+  }>('/eval/trans', { params: { batch, qid }, timeout: 60000 })
+}
+
 export function getBatchMetrics(batch: string) {
   return api.get<BatchMetrics>('/eval/metrics', { params: { batch } })
 }

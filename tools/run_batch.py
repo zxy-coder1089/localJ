@@ -130,12 +130,21 @@ def compute_trans_metrics(model: str, qids: list[int], src_key: str, tgt_keys: l
                 unstable += 1
         if not slots:
             continue
+        # 源程序自己的通过率：和翻译后的对比，才看得出"翻译掉了多少"
+        src_votes = []
+        for q in qids:
+            for k in range(1, samples + 1):
+                status = _gen_result_status(model, q, src_key, k)
+                if status:
+                    src_votes.append(status == "Accepted")
         out["models"][model]["pairs"][f"{src_key}->{tgt}"] = {
             "src": src_key, "tgt": tgt, "slots": slots,
             "pass1": round(pass1 / slots, 4),
             "passN_rate": round(passN / slots, 4),
             "stability": round(stable / slots, 4),
             "instability": round(unstable / slots, 4),
+            "source_pass1": round(sum(src_votes) / len(src_votes), 4) if src_votes else None,
+            "source_slots": len(src_votes),
             "preservation": round(preserved / comparable, 4) if comparable else None,
             "preservation_slots": comparable,
         }
@@ -188,6 +197,11 @@ def run_trans(args, models: list[str], qids: list[int], status, log: Path) -> No
                 if not source:
                     missing.append(f"q{qid}#{k}")
                     continue
+                # 落一份源程序快照，详情页要并排显示源码/译文，且不依赖主库
+                snap = work / "sources" / f"{qid}_{K2L[src_key]}_{k}.txt"
+                snap.parent.mkdir(parents=True, exist_ok=True)
+                if not snap.exists():
+                    snap.write_text(source, encoding="utf-8")
                 for tgt in tgt_keys:
                     records.append({
                         "qid": qid, "src": src_key, "tgt": tgt, "attempt": k,
