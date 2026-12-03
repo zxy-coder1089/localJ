@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { t } from '@/i18n'
 import * as echarts from 'echarts'
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   getBatchMetrics,
@@ -100,6 +100,21 @@ async function recomputeBehavior() {
 
 const COLORS = { pass1: '#8ba0fa', passN: '#67c23a', correct: '#67c23a', wrong: '#f56c6c', unstable: '#e6a23c' }
 
+/** 翻译批次：metrics 里是 {task:'trans', src, targets, models[m].pairs} */
+const isTrans = computed(() => (metrics.value as any)?.task === 'trans')
+
+const transRows = computed(() => {
+  const out: any[] = []
+  const m = metrics.value as any
+  if (!m?.models) return out
+  for (const [model, v] of Object.entries<any>(m.models)) {
+    for (const [pair, row] of Object.entries<any>(v.pairs || {})) {
+      out.push({ model, pair, ...row })
+    }
+  }
+  return out
+})
+
 function rows() {
   if (!metrics.value) return []
   return Object.entries(metrics.value.models).map(([m, v]) => ({ model: m, ...v }))
@@ -189,6 +204,8 @@ function drawLang() {
 }
 
 function drawAll() {
+  // 翻译批次的指标形状不同（按语言对），没有这几张生成图表
+  if (isTrans.value) return
   drawBar()
   drawStack()
   drawLang()
@@ -210,7 +227,8 @@ async function load(batch: string) {
     activeModel.value = first || ''
     await nextTick()
     drawAll()
-    await loadQids(batch)
+    // 翻译批次没有行为矩阵（要看的是"译文保不保持行为"，另有一套指标）
+    if (!isTrans.value) await loadQids(batch)
   } catch (e: any) {
     err.value = e?.response?.data?.error || e?.message || String(e)
   } finally {
@@ -261,6 +279,38 @@ onBeforeUnmount(() => {
     </el-card>
 
     <template v-if="metrics">
+      <el-card v-if="isTrans" shadow="never" style="margin-bottom:14px">
+        <template #header>
+          <b>{{ t('翻译批次') }}</b>
+          <el-tag size="small" style="margin-left:8px">
+            {{ (metrics as any).src }} → {{ ((metrics as any).targets || []).join(' / ') }}
+          </el-tag>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('行为保持率 = 译文与源程序在同一批用例上判定一致的比例') }}
+          </span>
+        </template>
+        <el-table :data="transRows" size="small" border>
+          <el-table-column prop="model" :label="t('模型')" min-width="200" />
+          <el-table-column prop="pair" :label="t('语言对')" min-width="150" />
+          <el-table-column prop="slots" :label="t('槽位')" width="90" />
+          <el-table-column :label="t('pass@1')" width="100">
+            <template #default="{ row }">{{ (row.pass1 * 100).toFixed(1) }}%</template>
+          </el-table-column>
+          <el-table-column :label="t('pass@N')" width="100">
+            <template #default="{ row }">{{ (row.passN_rate * 100).toFixed(1) }}%</template>
+          </el-table-column>
+          <el-table-column :label="t('稳定性')" width="100">
+            <template #default="{ row }">{{ (row.stability * 100).toFixed(1) }}%</template>
+          </el-table-column>
+          <el-table-column :label="t('行为保持率')" width="130">
+            <template #default="{ row }">
+              {{ row.preservation == null ? '—' : (row.preservation * 100).toFixed(1) + '%' }}
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-card>
+
+      <template v-if="!isTrans">
       <el-card shadow="never" style="margin-bottom:14px">
         <template #header><b>{{ t('单次通过 vs 多候选通过') }}</b></template>
         <div ref="barEl" style="height:300px"></div>
@@ -357,6 +407,7 @@ onBeforeUnmount(() => {
           </el-table-column>
         </el-table>
       </el-card>
+      </template>
     </template>
   </div>
 </template>

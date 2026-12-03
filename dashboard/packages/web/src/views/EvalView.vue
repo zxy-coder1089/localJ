@@ -14,6 +14,16 @@ import {
 const router = useRouter()
 
 const LANGS = ['C', 'C++', 'C#', 'Golang', 'Java', 'JavaScript', 'Python3', 'Rust', 'Cangjie', 'ArkTS']
+// 标签 -> 判题器内部 key（run_batch 的 --src-lang 收 key）
+const LANG_KEY: Record<string, string> = {
+  C: 'c', 'C++': 'cpp', 'C#': 'csharp', Golang: 'golang', Java: 'java',
+  JavaScript: 'javascript', Python3: 'python3', Rust: 'rust', Cangjie: 'cangjie', ArkTS: 'arkts',
+}
+
+// 任务类型：gen=代码生成，trans=代码翻译
+const task = ref<'gen' | 'trans'>('gen')
+// 翻译的源语言（单选）
+const srcLang = ref('Python3')
 
 const models = ref<{ id: string; name: string }[]>([])
 const selected = ref<string[]>([])
@@ -53,6 +63,9 @@ const total = computed(() => {
   return Object.values(status.value.models || {}).reduce((n, m) => n + (m.judged || 0), 0)
 })
 
+/** 翻译时目标语言要排除源语言本身 */
+const targetLangs = computed(() => langs.value.filter((l) => l !== srcLang.value))
+
 const generatedTotal = computed(() =>
   Object.values(status.value?.models || {}).reduce((n, m) => n + (m.generated || 0), 0))
 
@@ -64,7 +77,7 @@ const slotTotal = computed(() => {
 
 /** 阶段权重：没有精确计数时至少让进度条动起来 */
 const STAGE_PERCENT: Record<string, number> = {
-  prepare: 4, generate: 20, judge: 55, metrics: 70, behavior: 85, import: 97, done: 100,
+  prepare: 4, generate: 20, translate: 20, judge: 55, metrics: 70, behavior: 85, import: 97, done: 100,
 }
 
 const progress = computed(() => {
@@ -73,11 +86,12 @@ const progress = computed(() => {
   const stage = String(s.stage || '')
   const key = Object.keys(STAGE_PERCENT).find((k) => stage.startsWith(k)) || ''
   const expected = slotTotal.value
-  if (key === 'generate' && expected) {
+  if ((key === 'generate' || key === 'translate') && expected) {
+    const verb = key === 'translate' ? t('翻译') : t('生成')
     return {
       percent: Math.min(20, 4 + (16 * generatedTotal.value) / expected),
-      label: `生成 ${generatedTotal.value}/${expected}`,
-      tip: t('生成阶段：向模型发起请求'),
+      label: `${verb} ${generatedTotal.value}/${expected}`,
+      tip: key === 'translate' ? t('翻译阶段：把源语言代码翻成目标语言') : t('生成阶段：向模型发起请求'),
     }
   }
   if (key === 'judge' && expected) {
@@ -143,11 +157,17 @@ async function start() {
     err.value = t('请至少选择一个模型')
     return
   }
+  if (task.value === 'trans' && !targetLangs.value.length) {
+    err.value = t('代码翻译至少选择一个目标语言（不能只有源语言）')
+    return
+  }
   starting.value = true
   try {
     const res = await startEval({
       models: selected.value,
-      languages: langs.value,
+      task: task.value,
+      src_lang: task.value === 'trans' ? LANG_KEY[srcLang.value] : undefined,
+      languages: task.value === 'trans' ? targetLangs.value : langs.value,
       workers: workers.value,
       limit: limit.value > 0 ? limit.value : undefined,
       samples: samples.value,
@@ -194,14 +214,33 @@ onBeforeUnmount(() => {
     <el-card shadow="never" style="margin-bottom:14px">
       <template #header><b>{{ t('发起一次评测') }}</b></template>
       <el-form label-width="96px">
+        <el-form-item :label="t('任务类型')">
+          <el-radio-group v-model="task">
+            <el-radio-button value="gen">{{ t('代码生成') }}</el-radio-button>
+            <el-radio-button value="trans">{{ t('代码翻译') }}</el-radio-button>
+          </el-radio-group>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ task === 'trans'
+              ? t('源语言代码复用该模型已有的生成结果；译文按目标语言判题')
+              : t('直接为每道题生成代码并判题') }}
+          </span>
+        </el-form-item>
         <el-form-item :label="t('模型')">
           <el-select v-model="selected" multiple filterable :placeholder="t('选择要评测的模型')" style="width:100%">
             <el-option v-for="m in models" :key="m.name" :label="m.name" :value="m.name" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="t('语言')">
-          <el-select v-model="langs" multiple style="width:100%">
+        <el-form-item v-if="task === 'trans'" :label="t('源语言')">
+          <el-select v-model="srcLang" style="width:220px">
             <el-option v-for="l in LANGS" :key="l" :label="l" :value="l" />
+          </el-select>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('源语言代码取自该模型已有的生成结果；缺代码的题会被跳过并在进度里提示') }}
+          </span>
+        </el-form-item>
+        <el-form-item :label="task === 'trans' ? t('目标语言') : t('语言')">
+          <el-select v-model="langs" multiple style="width:100%">
+            <el-option v-for="l in LANGS" :key="l" :label="l" :value="l" :disabled="task === 'trans' && l === srcLang" />
           </el-select>
         </el-form-item>
         <el-form-item :label="t('题量')">

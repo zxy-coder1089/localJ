@@ -41,6 +41,10 @@ type evalStartRequest struct {
 	Behavior int `json:"behavior"`
 	// Qids 指定题号（逗号/空格分隔）。非空时优先于 Limit。
 	Qids string `json:"qids"`
+	// Task gen=代码生成；trans=代码翻译（此时 Languages 是目标语言，SrcLang 是源语言 key）
+	Task string `json:"task"`
+	// SrcLang 翻译的源语言 key（python3/rust/...），仅 task=trans 用
+	SrcLang string `json:"src_lang"`
 }
 
 var batchNameRe = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
@@ -106,10 +110,44 @@ func (h *Handler) StartEval(c *gin.Context) {
 		}
 		batch = name
 	}
+	task := strings.TrimSpace(req.Task)
+	if task != "trans" {
+		task = "gen"
+	}
+	srcLang := strings.TrimSpace(req.SrcLang)
+	if task == "trans" {
+		if srcLang == "" {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "代码翻译必须指定源语言"})
+			return
+		}
+		if len(req.Languages) == 0 {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "代码翻译至少选择一个目标语言"})
+			return
+		}
+	}
 	args := []string{"-u", "-B", "-X", "utf8", "-m", "local.tools.run_batch",
-		"--batch", batch, "--models", strings.Join(models, ",")}
+		"--batch", batch, "--models", strings.Join(models, ","), "--task", task}
+	if task == "trans" {
+		args = append(args, "--src-lang", srcLang)
+	}
 	if len(req.Languages) > 0 {
-		args = append(args, "--languages", strings.Join(req.Languages, ","))
+		langs := req.Languages
+		if task == "trans" {
+			// 目标语言里去掉源语言本身（自翻译没有意义，run_batch 也会剔除，
+			// 但这里先滤一遍，批次名/计数才准确）
+			kept := make([]string, 0, len(langs))
+			for _, l := range langs {
+				if strings.TrimSpace(l) != srcLang {
+					kept = append(kept, l)
+				}
+			}
+			if len(kept) == 0 {
+				c.JSON(http.StatusBadRequest, gin.H{"error": "目标语言不能只有源语言"})
+				return
+			}
+			langs = kept
+		}
+		args = append(args, "--languages", strings.Join(langs, ","))
 	}
 	// 指定题号：直接写成本批的 qids 文件，优先于「题量」。
 	if raw := strings.TrimSpace(req.Qids); raw != "" {

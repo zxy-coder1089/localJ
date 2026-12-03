@@ -24,6 +24,11 @@ export interface EvalStatus {
   /** 行为矩阵：已完成题数 / 总题数 */
   behavior_done?: number
   behavior_total?: number
+  /** 任务类型：gen（默认）或 trans */
+  task?: 'gen' | 'trans'
+  /** 翻译批次：源语言标签与目标语言标签 */
+  src?: string
+  targets?: string[]
 }
 
 export interface EvalBatchSummary {
@@ -53,6 +58,8 @@ export function startEval(payload: {
   samples?: number
   behavior?: number
   qids?: string
+  task?: 'gen' | 'trans'
+  src_lang?: string
 }) {
   return api.post<{ batch: string; models: string[]; log: string }>('/eval/start', payload)
 }
