@@ -100,14 +100,18 @@ def trans_main(args, work: Path) -> None:
     if not probes:
         raise SystemExit(f"q{args.qid} 没有用例")
 
+    # 新布局按模型分目录（codes/<model>/…），旧批次在顶层；两种都要能读
+    src_dir = work / "sources" / model if (work / "sources" / model).is_dir() else work / "sources"
+    code_dir = work / "codes" / model if (work / "codes" / model).is_dir() else work / "codes"
+
     cands: list[tuple[str, str, str, str]] = []   # (id, label, lang_key, code)
     for k in range(1, args.samples + 1):
-        p = work / "sources" / f"{args.qid}_{src_label}_{k}.txt"
+        p = src_dir / f"{args.qid}_{src_label}_{k}.txt"
         if p.exists():
             cands.append((f"src#{k}", f"源({src_label})", src_key, p.read_text(encoding="utf-8")))
     for tgt in status.get("targets", []):
         for k in range(1, args.samples + 1):
-            p = work / "codes" / f"{args.qid}_{src_label}_{tgt}_{k}.txt"
+            p = code_dir / f"{args.qid}_{src_label}_{tgt}_{k}.txt"
             if p.exists():
                 suffix = f"#{k}" if args.samples > 1 else ""
                 cands.append((f"{tgt}{suffix}", f"{tgt}{suffix}",

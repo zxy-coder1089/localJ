@@ -43,8 +43,10 @@ type evalStartRequest struct {
 	Qids string `json:"qids"`
 	// Task gen=代码生成；trans=代码翻译（此时 Languages 是目标语言，SrcLang 是源语言 key）
 	Task string `json:"task"`
-	// SrcLang 翻译的源语言 key（python3/rust/...），仅 task=trans 用
+	// SrcLang 翻译的源语言 key（python3/rust/...），仅 task=trans 用；all=全语言对
 	SrcLang string `json:"src_lang"`
+	// SourceMode 翻译源码来源：existing=复用已有生成结果；generate=缺失时现场生成
+	SourceMode string `json:"source_mode"`
 }
 
 var batchNameRe = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
@@ -120,7 +122,7 @@ func (h *Handler) StartEval(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "代码翻译必须指定源语言"})
 			return
 		}
-		if len(req.Languages) == 0 {
+		if srcLang != "all" && len(req.Languages) == 0 {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "代码翻译至少选择一个目标语言"})
 			return
 		}
@@ -129,10 +131,13 @@ func (h *Handler) StartEval(c *gin.Context) {
 		"--batch", batch, "--models", strings.Join(models, ","), "--task", task}
 	if task == "trans" {
 		args = append(args, "--src-lang", srcLang)
+		if mode := strings.TrimSpace(req.SourceMode); mode == "generate" {
+			args = append(args, "--source-mode", "generate")
+		}
 	}
 	if len(req.Languages) > 0 {
 		langs := req.Languages
-		if task == "trans" {
+		if task == "trans" && srcLang != "all" {
 			// 目标语言里去掉源语言本身（自翻译没有意义，run_batch 也会剔除，
 			// 但这里先滤一遍，批次名/计数才准确）
 			kept := make([]string, 0, len(langs))
@@ -778,6 +783,11 @@ func (h *Handler) GetBehavior(c *gin.Context) {
 	c.JSON(http.StatusAccepted, gin.H{"status": "running", "qid": qid})
 }
 
+func dirExists(path string) bool {
+	info, err := os.Stat(path)
+	return err == nil && info.IsDir()
+}
+
 var labelToLangKey = map[string]string{
 	"C": "c", "C++": "cpp", "C#": "csharp", "Golang": "golang", "Java": "java",
 	"JavaScript": "javascript", "Python3": "python3", "Rust": "rust",
@@ -820,13 +830,26 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 		return
 	}
 	var st struct {
-		Task    string   `json:"task"`
-		Src     string   `json:"src"`
-		Targets []string `json:"targets"`
+		Task    string                     `json:"task"`
+		Src     string                     `json:"src"`
+		Targets []string                   `json:"targets"`
+		Models  map[string]json.RawMessage `json:"models"`
 	}
 	if err := json.Unmarshal(raw, &st); err != nil || st.Task != "trans" {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "不是翻译批次"})
 		return
+	}
+	// 多模型批次按模型分目录；不指定时取状态里的第一个模型
+	model := strings.TrimSpace(c.Query("model"))
+	if model == "" {
+		names := make([]string, 0, len(st.Models))
+		for name := range st.Models {
+			names = append(names, name)
+		}
+		sort.Strings(names)
+		if len(names) > 0 {
+			model = names[0]
+		}
 	}
 	srcKey, ok := labelToLangKey[st.Src]
 	if !ok {
@@ -838,13 +861,32 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "批次工作目录不存在"})
 		return
 	}
+	// 新布局：codes/<model>/、sources/<model>/、results/<model>/<qid>/；旧批次在顶层
+	codeDir := filepath.Join(dir, "codes")
+	if model != "" {
+		if p := filepath.Join(dir, "codes", model); dirExists(p) {
+			codeDir = p
+		}
+	}
+	srcDir := filepath.Join(dir, "sources")
+	if model != "" {
+		if p := filepath.Join(dir, "sources", model); dirExists(p) {
+			srcDir = p
+		}
+	}
+	resRoot := filepath.Join(dir, "results")
+	if model != "" {
+		if p := filepath.Join(dir, "results", model); dirExists(p) {
+			resRoot = p
+		}
+	}
 	out := make([]transTarget, 0, len(st.Targets))
 	for _, label := range st.Targets {
 		key, ok := labelToLangKey[label]
 		if !ok {
 			continue
 		}
-		pattern := filepath.Join(dir, "codes", fmt.Sprintf("%d_%s_%s_*.txt", qid, st.Src, label))
+		pattern := filepath.Join(codeDir, fmt.Sprintf("%d_%s_%s_*.txt", qid, st.Src, label))
 		files, _ := filepath.Glob(pattern)
 		sort.Strings(files)
 		attempts := make([]transAttempt, 0, len(files))
@@ -853,9 +895,9 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 			parts := strings.Split(base, "_")
 			attempt, _ := strconv.Atoi(parts[len(parts)-1])
 			code, _ := os.ReadFile(f)
-			src, _ := os.ReadFile(filepath.Join(dir, "sources", fmt.Sprintf("%d_%s_%d.txt", qid, st.Src, attempt)))
+			src, _ := os.ReadFile(filepath.Join(srcDir, fmt.Sprintf("%d_%s_%d.txt", qid, st.Src, attempt)))
 			item := transAttempt{Attempt: attempt, Code: string(code), SourceCode: string(src)}
-			resPath := filepath.Join(dir, "results", strconv.Itoa(qid),
+			resPath := filepath.Join(resRoot, strconv.Itoa(qid),
 				fmt.Sprintf("%d_%s_%s_%d.json", qid, srcKey, key, attempt))
 			if data, err := os.ReadFile(resPath); err == nil {
 				var r struct {
@@ -871,5 +913,5 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 		}
 		out = append(out, transTarget{Key: key, Label: label, Attempts: attempts})
 	}
-	c.JSON(http.StatusOK, gin.H{"batch": batch, "qid": qid, "src": st.Src, "targets": out})
+	c.JSON(http.StatusOK, gin.H{"batch": batch, "qid": qid, "src": st.Src, "model": model, "targets": out})
 }

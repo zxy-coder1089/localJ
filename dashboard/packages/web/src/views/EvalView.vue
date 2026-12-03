@@ -24,6 +24,10 @@ const LANG_KEY: Record<string, string> = {
 const task = ref<'gen' | 'trans'>('gen')
 // 翻译的源语言（单选）
 const srcLang = ref('Python3')
+// 翻译源码来源：existing=复用已有生成结果；generate=缺失时现场生成
+const sourceMode = ref<'existing' | 'generate'>('existing')
+// 全语言对：每个语言都当一次源语言（10×9=90 对）
+const allPairs = ref(false)
 
 const models = ref<{ id: string; name: string }[]>([])
 const selected = ref<string[]>([])
@@ -157,7 +161,7 @@ async function start() {
     err.value = t('请至少选择一个模型')
     return
   }
-  if (task.value === 'trans' && !targetLangs.value.length) {
+  if (task.value === 'trans' && !allPairs.value && !targetLangs.value.length) {
     err.value = t('代码翻译至少选择一个目标语言（不能只有源语言）')
     return
   }
@@ -166,8 +170,11 @@ async function start() {
     const res = await startEval({
       models: selected.value,
       task: task.value,
-      src_lang: task.value === 'trans' ? LANG_KEY[srcLang.value] : undefined,
-      languages: task.value === 'trans' ? targetLangs.value : langs.value,
+      src_lang: task.value === 'trans'
+        ? (allPairs.value ? 'all' : LANG_KEY[srcLang.value]) : undefined,
+      source_mode: task.value === 'trans' ? sourceMode.value : undefined,
+      languages: task.value === 'trans'
+        ? (allPairs.value ? LANGS : targetLangs.value) : langs.value,
       workers: workers.value,
       limit: limit.value > 0 ? limit.value : undefined,
       samples: samples.value,
@@ -231,14 +238,28 @@ onBeforeUnmount(() => {
           </el-select>
         </el-form-item>
         <el-form-item v-if="task === 'trans'" :label="t('源语言')">
-          <el-select v-model="srcLang" style="width:220px">
+          <el-select v-model="srcLang" style="width:220px" :disabled="allPairs">
             <el-option v-for="l in LANGS" :key="l" :label="l" :value="l" />
           </el-select>
+          <el-checkbox v-model="allPairs" style="margin-left:14px">{{ t('全语言对') }}</el-checkbox>
           <span style="margin-left:10px;color:#888;font-size:12px">
-            {{ t('源语言代码取自该模型已有的生成结果；缺代码的题会被跳过并在进度里提示') }}
+            {{ allPairs
+              ? t('每个语言都当一次源语言，目标为其余全部语言（10×9=90 对）')
+              : t('源语言代码取自该模型已有的生成结果；缺代码的题会被跳过并在进度里提示') }}
           </span>
         </el-form-item>
-        <el-form-item :label="task === 'trans' ? t('目标语言') : t('语言')">
+        <el-form-item v-if="task === 'trans'" :label="t('源代码来源')">
+          <el-radio-group v-model="sourceMode">
+            <el-radio-button value="existing">{{ t('复用已有生成结果') }}</el-radio-button>
+            <el-radio-button value="generate">{{ t('缺失时现场生成') }}</el-radio-button>
+          </el-radio-group>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ sourceMode === 'generate'
+              ? t('源语言没有生成结果的模型也能直接评翻译，代价是多一次生成')
+              : t('只用库里已有的源语言代码，不额外消耗生成额度') }}
+          </span>
+        </el-form-item>
+        <el-form-item v-if="!(task === 'trans' && allPairs)" :label="task === 'trans' ? t('目标语言') : t('语言')">
           <el-select v-model="langs" multiple style="width:100%">
             <el-option v-for="l in LANGS" :key="l" :label="l" :value="l" :disabled="task === 'trans' && l === srcLang" />
           </el-select>

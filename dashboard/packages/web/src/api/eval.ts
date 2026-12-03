@@ -129,16 +129,17 @@ export function getBehaviorMatrix(batch: string, qid: number, force = false) {
 }
 
 /** 翻译批次某题的源程序/译文/判题结果 */
-export function getTransDetail(batch: string, qid: number) {
+export function getTransDetail(batch: string, qid: number, model?: string) {
   return api.get<{
     batch: string
     qid: number
     src: string
+    model?: string
     targets: { key: string; label: string; attempts: {
       attempt: number; code: string; source_code: string
       status: string; correct: number; total: number
     }[] }[]
-  }>('/eval/trans', { params: { batch, qid }, timeout: 60000 })
+  }>('/eval/trans', { params: { batch, qid, model }, timeout: 60000 })
 }
 
 export function getBatchMetrics(batch: string) {

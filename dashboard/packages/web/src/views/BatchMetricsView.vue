@@ -106,6 +106,7 @@ const isTrans = computed(() => (metrics.value as any)?.task === 'trans')
 
 // 翻译详情：某题的源程序 / 译文 / 判题结果
 const transQid = ref<number | null>(null)
+const transModel = ref('')
 const transDetail = ref<any>(null)
 const transLoading = ref(false)
 const activeCell = ref<{ tgt: string; attempt: number } | null>(null)
@@ -115,7 +116,7 @@ async function loadTransDetail(qid: number) {
   transLoading.value = true
   activeCell.value = null
   try {
-    transDetail.value = (await getTransDetail(current.value, qid)).data
+    transDetail.value = (await getTransDetail(current.value, qid, transModel.value || undefined)).data
     const first = transDetail.value?.targets?.[0]?.attempts?.[0]
     if (first) activeCell.value = { tgt: transDetail.value.targets[0].key, attempt: first.attempt }
   } catch (e: any) {
@@ -262,6 +263,7 @@ async function load(batch: string) {
     await loadQids(batch)
     if (isTrans.value && qids.value.length) {
       transQid.value = qids.value[0]
+      transModel.value = Object.keys(metrics.value.models)[0] || ''
       await loadTransDetail(transQid.value)
     }
   } catch (e: any) {
@@ -356,6 +358,10 @@ onBeforeUnmount(() => {
           <el-select v-model="transQid" :placeholder="t('选择题目')" style="width:180px;margin-left:12px"
                      filterable @change="loadTransDetail">
             <el-option v-for="q in qids" :key="q" :label="'q' + q" :value="q" />
+          </el-select>
+          <el-select v-if="Object.keys(metrics.models).length > 1" v-model="transModel"
+                     style="width:220px;margin-left:8px" @change="transQid && loadTransDetail(transQid)">
+            <el-option v-for="m in Object.keys(metrics.models)" :key="m" :label="m" :value="m" />
           </el-select>
           <span style="margin-left:10px;color:#888;font-size:12px">
             {{ t('左边是源程序，右边是译文；点判题结果切换候选') }}

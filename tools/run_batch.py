@@ -151,8 +151,43 @@ def compute_trans_metrics(model: str, qids: list[int], src_key: str, tgt_keys: l
     return out
 
 
-def run_trans(args, models: list[str], qids: list[int], status, log: Path) -> None:
-    from local.common import KEY_TO_LABEL as K2L, load_snippet
+def _ensure_sources(models, src_keys, qids, samples, args, work, qids_file, temperature, status, log):
+    """--source-mode generate：源语言没有生成结果时，先现场生成并判题。"""
+    from local.common import KEY_TO_LABEL as K2L
+
+    recs_all = [json.loads(l) for l in RECORDS.read_text(encoding="utf-8").splitlines() if l.strip()]
+    for model in models:
+        for src_key in src_keys:
+            label = K2L[src_key]
+            todo = [q for q in qids if not load_generated(model, q, label, 1)]
+            if not todo:
+                continue
+            todo_set = set(todo)
+            records = [r for r in recs_all if r["problem_id"] in todo_set and r["target_lang"] == label]
+            if not records:
+                status.set(message=f"{label} 没有生成模板，跳过现场生成")
+                continue
+            status.set(message=f"现场生成 {len(records)} 条 {label} 源代码（{model}）")
+            for k in range(1, samples + 1):
+                status.set(stage=f"gen-source:{model}:{k}/{samples}")
+                rec_file = work / f"source_{model}_{src_key}.s{k}.jsonl"
+                rec_file.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n",
+                                    encoding="utf-8")
+                out = work / f"source_{model}_{src_key}.s{k}.json"
+                run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.gen_pilot",
+                     "--key", args.key, "--model", model, "--workers", str(args.workers),
+                     "--max-tokens", str(args.max_tokens), "--temperature", str(temperature),
+                     "--records", str(rec_file.relative_to(ROOT)), "--out", str(out.relative_to(ROOT))], log)
+                if out.exists():
+                    run([PY, "-B", "-X", "utf8", str(ROOT / "tmp" / "insert_eval500.py"),
+                         model, str(out), "--attempt", str(k)], log)
+                run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_lcb_batch",
+                     "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
+                     "--workers", "3", "--attempt", str(k), "--langs", src_key], log)
+
+
+def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status, log: Path) -> None:
+    from local.common import KEY_TO_LABEL as K2L, LANGS, load_snippet
 
     label_to_key = {v: k for k, v in K2L.items()}
 
@@ -165,86 +200,126 @@ def run_trans(args, models: list[str], qids: list[int], status, log: Path) -> No
             return label_to_key[value]
         raise SystemExit(f"未知语言：{value}")
 
-    src_key = to_key(args.src_lang)
-    tgt_keys = []
+    raw_src = args.src_lang.strip().lower()
+    if raw_src == "all":
+        # 全语言对：每个语言都当一次源语言，目标为其余全部语言
+        src_keys = [label_to_key[label] for label in LANGS]
+    else:
+        src_keys = [to_key(args.src_lang)]
+
+    tgt_all: list[str] = []
     for part in args.languages.split(","):
         if part.strip():
             key = to_key(part)
-            if key != src_key and key not in tgt_keys:
-                tgt_keys.append(key)
-    if not tgt_keys:
+            if key not in tgt_all:
+                tgt_all.append(key)
+    if not tgt_all and len(src_keys) == 1:
         raise SystemExit("目标语言为空")
+    if len(src_keys) > 1:
+        # 全语言对时目标是"除自己以外的全部语言"
+        tgt_all = [label_to_key[label] for label in LANGS]
+
     samples = max(1, args.samples)
     temperature = args.temperature if args.temperature > 0 else (0.7 if samples > 1 else 0.0)
 
     work = ROOT / "local" / "results" / "trans" / args.batch
-    code_root = work / "codes"
-    result_dir = work / "results"
-    code_root.mkdir(parents=True, exist_ok=True)
-    result_dir.mkdir(parents=True, exist_ok=True)
+    work.mkdir(parents=True, exist_ok=True)
 
-    status.set(task="trans", src=K2L[src_key], targets=[K2L[t] for t in tgt_keys],
-               slots_expected=len(qids) * len(tgt_keys) * samples)
+    status.set(task="trans",
+               src=(K2L[src_keys[0]] if len(src_keys) == 1 else "全部"),
+               targets=[K2L[t] for t in tgt_all],
+               slots_expected=len(qids) * len(tgt_all) * samples)
 
-    for model in models:
-        status.model(model, state="translating", samples=samples)
-        missing: list[str] = []
-        for k in range(1, samples + 1):
-            status.set(stage=f"translate:{model}:{k}/{samples}")
-            records = []
-            for qid in qids:
-                source = load_generated(model, qid, K2L[src_key], k)
-                if not source:
-                    missing.append(f"q{qid}#{k}")
+    if args.source_mode == "generate":
+        if not args.key:
+            status.set(state="failed", message="缺少 API key（--key 或 MCIBENCH_API_KEY）")
+            return
+        _ensure_sources(models, src_keys, qids, samples, args, work, qids_file,
+                        temperature, status, log)
+
+    for src_key in src_keys:
+        tgt_keys = [t for t in tgt_all if t != src_key]
+        if not tgt_keys:
+            continue
+        if len(src_keys) > 1:
+            status.set(current_src=K2L[src_key])
+        for model in models:
+            code_root = work / "codes" / model
+            result_root = work / "results" / model
+            source_dir = work / "sources" / model
+            code_root.mkdir(parents=True, exist_ok=True)
+            result_root.mkdir(parents=True, exist_ok=True)
+            source_dir.mkdir(parents=True, exist_ok=True)
+
+            status.model(model, state="translating", samples=samples)
+            missing: list[str] = []
+            for k in range(1, samples + 1):
+                status.set(stage=f"translate:{model}:{k}/{samples}")
+                records = []
+                for qid in qids:
+                    source = load_generated(model, qid, K2L[src_key], k)
+                    if not source:
+                        missing.append(f"q{qid}#{k}")
+                        continue
+                    # 落一份源程序快照，详情页并排显示用（不依赖主库）
+                    snap = source_dir / f"{qid}_{K2L[src_key]}_{k}.txt"
+                    if not snap.exists():
+                        snap.write_text(source, encoding="utf-8")
+                    for tgt in tgt_keys:
+                        records.append({
+                            "qid": qid, "src": src_key, "tgt": tgt, "attempt": k,
+                            "prompt": _trans_prompt(source, load_snippet(qid, tgt),
+                                                    K2L[src_key], K2L[tgt]),
+                        })
+                if not records:
                     continue
-                # 落一份源程序快照，详情页要并排显示源码/译文，且不依赖主库
-                snap = work / "sources" / f"{qid}_{K2L[src_key]}_{k}.txt"
-                snap.parent.mkdir(parents=True, exist_ok=True)
-                if not snap.exists():
-                    snap.write_text(source, encoding="utf-8")
-                for tgt in tgt_keys:
-                    records.append({
-                        "qid": qid, "src": src_key, "tgt": tgt, "attempt": k,
-                        "prompt": _trans_prompt(source, load_snippet(qid, tgt), K2L[src_key], K2L[tgt]),
-                    })
-            if not records:
-                continue
-            if not args.key:
-                status.set(state="failed", message="缺少 API key（--key 或 MCIBENCH_API_KEY）")
-                return
-            rec_file = work / f"{model}.s{k}.jsonl"
-            rec_file.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n",
-                                encoding="utf-8")
-            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.trans_pilot",
-                 "--key", args.key, "--model", model, "--workers", str(args.workers),
-                 "--max-tokens", str(args.max_tokens), "--temperature", str(temperature),
-                 "--records", str(rec_file.relative_to(ROOT)),
-                 "--out-dir", str(code_root.relative_to(ROOT))], log)
-            status.model(model, generated=len(list(code_root.glob("*.txt"))))
+                if not args.key:
+                    status.set(state="failed", message="缺少 API key（--key 或 MCIBENCH_API_KEY）")
+                    return
+                rec_file = work / f"{model}.{src_key}.s{k}.jsonl"
+                rec_file.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n",
+                                    encoding="utf-8")
+                run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.trans_pilot",
+                     "--key", args.key, "--model", model, "--workers", str(args.workers),
+                     "--max-tokens", str(args.max_tokens), "--temperature", str(temperature),
+                     "--records", str(rec_file.relative_to(ROOT)),
+                     "--out-dir", str(code_root.relative_to(ROOT))], log)
+                status.model(model, generated=len(list(code_root.glob("*.txt"))))
 
-        if missing:
-            status.set(message=f"{len(set(missing))} 个槽位缺源代码（该模型未在源语言上生成过），已跳过")
+            if missing and len(src_keys) == 1:
+                status.set(message=f"{len(set(missing))} 个槽位缺源代码（该模型未在源语言上生成过），已跳过")
 
-        status.model(model, state="judging")
-        for k in range(1, samples + 1):
-            status.set(stage=f"judge:{model}:{k}/{samples}")
-            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.judge", "-submit_trans", args.batch,
-                 "--code_root", str(code_root), "--out_dir", str(result_dir),
-                 "-id_list", ",".join(str(q) for q in qids), "--max_workers", "3"], log)
-            done = len(list(result_dir.glob("*/*.json"))) if result_dir.exists() else 0
-            status.model(model, judged=done)
-        status.model(model, state="done")
+            status.model(model, state="judging")
+            for k in range(1, samples + 1):
+                status.set(stage=f"judge:{model}:{k}/{samples}")
+                run([PY, "-u", "-B", "-X", "utf8", "-m", "local.judge", "-submit_trans",
+                     f"{args.batch}_{src_key}",
+                     "--code_root", str(code_root), "--out_dir", str(result_root),
+                     "-id_list", ",".join(str(q) for q in qids), "--max_workers", "3"], log)
+                done = len(list(result_root.glob("*/*.json"))) if result_root.exists() else 0
+                status.model(model, judged=done)
+            status.model(model, state="done")
 
     status.set(stage="metrics", message="计算 pass@k 与行为保持率")
-    metrics = compute_trans_metrics(models[0], qids, src_key, tgt_keys, samples, result_dir)
-    for m in models[1:]:
-        metrics["models"][m] = compute_trans_metrics(m, qids, src_key, tgt_keys, samples, result_dir)["models"][m]
+    metrics = {"task": "trans", "samples": samples,
+               "src": (K2L[src_keys[0]] if len(src_keys) == 1 else "全部"),
+               "targets": [K2L[t] for t in tgt_all], "models": {}}
+    for model in models:
+        pairs = {}
+        for src_key in src_keys:
+            tgt_keys = [t for t in tgt_all if t != src_key]
+            if not tgt_keys:
+                continue
+            sub = compute_trans_metrics(model, qids, src_key, tgt_keys, samples,
+                                        work / "results" / model)
+            pairs.update(sub["models"][model]["pairs"])
+        metrics["models"][model] = {"pairs": pairs}
     metrics_path = BATCH_DIR / f"{args.batch}.metrics.json"
     metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
     status.set(metrics=str(metrics_path))
 
-    # 预算行为矩阵：翻译批次的矩阵 = 源程序 + 各目标语言译文（同一组 probe 比输出）
-    if args.behavior_problems > 0:
+    # 预算行为矩阵（单源语言时才有明确的"源程序"行）
+    if args.behavior_problems > 0 and len(src_keys) == 1:
         behave = qids[: min(args.behavior_problems, len(qids))]
         status.set(stage="behavior", message="计算行为相似性矩阵",
                    behavior_total=len(behave), behavior_done=0)
@@ -405,7 +480,9 @@ def main() -> None:
                     help="预算行为矩阵时每题采样多少个用例")
     ap.add_argument("--task", default="gen", choices=("gen", "trans"),
                     help="gen=代码生成；trans=代码翻译（--languages 此时是目标语言）")
-    ap.add_argument("--src-lang", default="", help="翻译的源语言 key（如 python3）")
+    ap.add_argument("--src-lang", default="", help="翻译的源语言 key（如 python3）；all=全语言对")
+    ap.add_argument("--source-mode", default="existing", choices=("existing", "generate"),
+                    help="翻译源码来源：existing=复用已有生成结果；generate=缺失时现场生成")
     args = ap.parse_args()
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
@@ -436,7 +513,7 @@ def main() -> None:
 
     if args.task == "trans":
         # 翻译批次：源语言代码复用该模型已有的生成结果，译文落 Submit_Trans 布局后由 judge.py 判题
-        run_trans(args, models, qids, status, log)
+        run_trans(args, models, qids, qids_file, status, log)
         return
 
     # 本批要生成的材料
