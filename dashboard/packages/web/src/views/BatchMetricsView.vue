@@ -328,7 +328,12 @@ onBeforeUnmount(() => {
           <el-table-column prop="model" :label="t('模型')" min-width="200" />
           <el-table-column prop="pair" :label="t('语言对')" min-width="150" />
           <el-table-column prop="slots" :label="t('槽位')" width="90" />
-          <el-table-column :label="t('pass@1')" width="100">
+          <el-table-column :label="t('源程序 pass@1')" width="130">
+            <template #default="{ row }">
+              {{ row.source_pass1 == null ? '—' : (row.source_pass1 * 100).toFixed(1) + '%' }}
+            </template>
+          </el-table-column>
+          <el-table-column :label="t('译文 pass@1')" width="120">
             <template #default="{ row }">{{ (row.pass1 * 100).toFixed(1) }}%</template>
           </el-table-column>
           <el-table-column :label="t('pass@N')" width="100">
