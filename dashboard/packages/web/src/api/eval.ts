@@ -35,6 +35,8 @@ export interface EvalBatchSummary {
   batch: string
   state: string
   stage: string
+  /** gen=代码生成；trans=代码翻译 */
+  task?: string
   models: string[]
   database: string
   updated_at: string
@@ -126,6 +128,19 @@ export function listBatchQids(batch: string) {
 export function getBehaviorMatrix(batch: string, qid: number, force = false) {
   return api.get<{ status: 'done' | 'running'; data?: BehaviorMatrix; qid?: number }>(
     '/eval/behavior', { params: { batch, qid, force: force ? 1 : undefined }, timeout: 60000 })
+}
+
+/** 翻译槽位的失败用例明细（按需执行，可能要几十秒） */
+export function getTransCase(batch: string, qid: number, src: string, tgt: string,
+                             attempt: number, model?: string) {
+  return api.get<{
+    qid: number; lang: string; status: string; correct: number; total: number; cases: number
+    compile_error?: string
+    first_fail?: { index: number; status: string; kind: string | null;
+      args: any; expected: any; actual: any } | null
+  }>('/eval/trans/case', {
+    params: { batch, qid, src, tgt, attempt, model }, timeout: 300000,
+  })
 }
 
 /** 翻译批次某题的源程序/译文/判题结果 */

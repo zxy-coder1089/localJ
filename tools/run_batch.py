@@ -366,17 +366,8 @@ def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status,
     db_path = _write_trans_db(args.batch, models, qids, src_keys, tgt_all, samples, work, metrics)
     status.set(metrics=str(metrics_path), **({"database": str(db_path)} if db_path else {}))
 
-    # 预算行为矩阵（单源语言时才有明确的"源程序"行）
-    if args.behavior_problems > 0 and len(src_keys) == 1:
-        behave = qids[: min(args.behavior_problems, len(qids))]
-        status.set(stage="behavior", message="计算行为相似性矩阵",
-                   behavior_total=len(behave), behavior_done=0)
-        for i, q in enumerate(behave, 1):
-            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.behavior_matrix",
-                 "--batch", args.batch, "--qid", str(q), "--samples", str(samples),
-                 "--max-cases", str(args.behavior_cases), "--workers", str(args.workers)], log)
-            status.set(behavior_done=i, message=f"行为矩阵 {i}/{len(behave)}（q{q}）")
-
+    # 翻译批次不预算行为矩阵：翻译评估关心的是"语言对通过率"，
+    # 候选间一致性在这里信息量很低（每对通常只有 1 个候选），别浪费执行时间。
     status.set(stage="done", state="done", message="翻译批次完成")
 
 

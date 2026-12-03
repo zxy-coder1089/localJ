@@ -66,6 +66,7 @@ func Setup(db *gorm.DB, cfg *config.Config, authStore *auth.Store) *gin.Engine {
 		v1.GET("/eval/qids", h.BatchQids)
 		v1.GET("/eval/behavior", h.GetBehavior)
 		v1.GET("/eval/trans", h.GetTransDetail)
+		v1.GET("/eval/trans/case", h.GetTransCase)
 	}
 
 	if cfg.Web.DistPath != "" {

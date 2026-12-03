@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '@/i18n'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   getEvalStatus,
@@ -69,6 +69,14 @@ const total = computed(() => {
 
 /** 翻译时目标语言要排除源语言本身 */
 const targetLangs = computed(() => langs.value.filter((l) => l !== srcLang.value))
+
+// 选中/切换源语言时，直接从目标语言里摘掉它（否则标签上会残留源语言）
+watch([srcLang, task], () => {
+  if (task.value !== 'trans') return
+  if (langs.value.includes(srcLang.value)) {
+    langs.value = langs.value.filter((l) => l !== srcLang.value)
+  }
+})
 
 const generatedTotal = computed(() =>
   Object.values(status.value?.models || {}).reduce((n, m) => n + (m.generated || 0), 0))
@@ -289,7 +297,7 @@ onBeforeUnmount(() => {
             {{ t('pass@k 的 k；行为矩阵需要 ≥2 次采样') }}
           </span>
         </el-form-item>
-        <el-form-item :label="t('行为矩阵')">
+        <el-form-item v-if="task !== 'trans'" :label="t('行为矩阵')">
           <el-input-number v-model="behavior" :min="0" :max="20" style="width:120px" />
           <span style="margin-left:10px;color:#888;font-size:12px">
             {{ t('批次结束时为前 N 题预算行为相似矩阵；0 = 不算') }}
@@ -356,6 +364,13 @@ onBeforeUnmount(() => {
       <template #header><b>{{ t('历史批次') }}</b></template>
       <el-table :data="batches" size="small" border>
         <el-table-column prop="batch" :label="t('批次')" min-width="200" />
+        <el-table-column :label="t('类型')" width="90">
+          <template #default="{ row }">
+            <el-tag size="small" :type="row.task === 'trans' ? 'warning' : 'info'" effect="plain">
+              {{ row.task === 'trans' ? t('翻译') : t('生成') }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column prop="state" :label="t('状态')" width="100" />
         <el-table-column prop="stage" :label="t('阶段')" width="160" />
         <el-table-column :label="t('模型')" min-width="220">

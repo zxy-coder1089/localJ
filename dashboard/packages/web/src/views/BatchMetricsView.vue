@@ -6,6 +6,7 @@ import { useRoute } from 'vue-router'
 import {
   getBatchMetrics,
   getBehaviorMatrix,
+  getTransCase,
   getTransDetail,
   listBatchQids,
   listEvalBatches,
@@ -134,6 +135,74 @@ const transDetail = ref<any>(null)
 const transLoading = ref(false)
 // 语言对选择：key = "<tgt>#<attempt>"，比一排标签更好点
 const activeKey = ref<string>('')
+// 失败用例明细（按需请求，可能要几十秒）
+const caseDetail = ref<any>(null)
+const caseLoading = ref(false)
+const caseError = ref('')
+
+/** 当前槽位（源/目标/候选）的失败明细 */
+async function loadCaseDetail() {
+  const d = transDetail.value
+  const code = activeCode.value
+  if (!d || !code) return
+  caseLoading.value = true
+  caseError.value = ''
+  caseDetail.value = null
+  try {
+    caseDetail.value = (await getTransCase(
+      current.value, d.qid, d.src, code.label, code.attempt, transModel.value || undefined,
+    )).data
+  } catch (e: any) {
+    caseError.value = e?.response?.data?.error || e?.message || String(e)
+  } finally {
+    caseLoading.value = false
+  }
+}
+
+/** 源码/译文行级 diff */
+function lineDiff(a: string, b: string) {
+  const A = a.split('\n')
+  const B = b.split('\n')
+  if (A.length > 1200 || B.length > 1200) return []
+  const n = A.length, m = B.length
+  const dp: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1])
+    }
+  }
+  const out: { type: 'same' | 'add' | 'del'; text: string }[] = []
+  let i = 0, j = 0
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { out.push({ type: 'same', text: A[i] }); i++; j++ }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ type: 'del', text: A[i] }); i++ }
+    else { out.push({ type: 'add', text: B[j] }); j++ }
+  }
+  while (i < n) out.push({ type: 'del', text: A[i++] })
+  while (j < m) out.push({ type: 'add', text: B[j++] })
+  return out
+}
+
+// 切换语言对时清掉上一个槽位的失败明细
+watch(activeKey, () => {
+  caseDetail.value = null
+  caseError.value = ''
+})
+
+const codeDiff = computed(() => {
+  const c = activeCode.value
+  if (!c) return []
+  return lineDiff(c.source_code || '', c.code || '')
+})
+
+const diffStats = computed(() => {
+  let add = 0, del = 0
+  for (const op of codeDiff.value) {
+    if (op.type === 'add') add++
+    else if (op.type === 'del') del++
+  }
+  return { add, del }
+})
 
 async function loadTransDetail(qid: number) {
   if (!current.value || !qid) return
@@ -413,7 +482,8 @@ onBeforeUnmount(() => {
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <b>{{ t('批次指标') }}</b>
         <el-select v-model="current" style="width:320px" @change="load">
-          <el-option v-for="b in batches" :key="b.batch" :label="b.batch" :value="b.batch" />
+          <el-option v-for="b in batches" :key="b.batch"
+                     :label="b.batch + (b.task === 'trans' ? ' （翻译）' : '')" :value="b.batch" />
         </el-select>
         <el-tag v-if="metrics" size="small">{{ metrics.samples }} {{ t('个候选') }}</el-tag>
         <span style="color:#888;font-size:12px">{{ t('只有多候选（samples>1）的批次才有指标') }}</span>
@@ -510,6 +580,10 @@ onBeforeUnmount(() => {
               {{ activeCode.status || t('未判') }}
               <template v-if="activeCode.total">（{{ activeCode.correct }}/{{ activeCode.total }}）</template>
             </el-tag>
+            <el-button v-if="activeCode && activeCode.status && activeCode.status !== 'Accepted'"
+                       size="small" :loading="caseLoading" @click="loadCaseDetail">
+              {{ t('查看失败用例') }}
+            </el-button>
           </div>
 
           <div v-if="activeCode" class="code-grid">
@@ -523,6 +597,47 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <el-empty v-else :description="t('没有可显示的译文')" :image-size="60" />
+
+          <el-alert v-if="caseError" type="error" :title="caseError" :closable="false" show-icon
+                    style="margin-top:12px" />
+          <div v-if="caseDetail" style="margin-top:12px">
+            <el-descriptions :column="1" border size="small">
+              <el-descriptions-item :label="t('判题结果')">
+                {{ caseDetail.status }}（{{ caseDetail.correct }}/{{ caseDetail.total }}）
+              </el-descriptions-item>
+              <el-descriptions-item v-if="caseDetail.compile_error" :label="t('编译错误')">
+                <pre class="code-pane" style="max-height:220px">{{ caseDetail.compile_error }}</pre>
+              </el-descriptions-item>
+              <template v-if="caseDetail.first_fail">
+                <el-descriptions-item :label="t('首个失败用例')">
+                  #{{ caseDetail.first_fail.index }} · {{ caseDetail.first_fail.status }}
+                  <span v-if="caseDetail.first_fail.kind">（{{ caseDetail.first_fail.kind }}）</span>
+                </el-descriptions-item>
+                <el-descriptions-item :label="t('输入')">
+                  <code>{{ JSON.stringify(caseDetail.first_fail.args) }}</code>
+                </el-descriptions-item>
+                <el-descriptions-item :label="t('期望输出')">
+                  <code>{{ JSON.stringify(caseDetail.first_fail.expected) }}</code>
+                </el-descriptions-item>
+                <el-descriptions-item :label="t('实际输出')">
+                  <code>{{ JSON.stringify(caseDetail.first_fail.actual) }}</code>
+                </el-descriptions-item>
+              </template>
+              <el-descriptions-item v-else-if="!caseDetail.compile_error" :label="t('首个失败用例')">
+                {{ t('未定位到（可能是超时或运行错误）') }}
+              </el-descriptions-item>
+            </el-descriptions>
+          </div>
+
+          <details v-if="codeDiff.length" style="margin-top:14px">
+            <summary style="cursor:pointer;color:#409eff;font-size:13px">
+              {{ t('源码 / 译文 diff') }}
+              <span style="color:#67c23a">+{{ diffStats.add }}</span>
+              <span style="color:#f56c6c;margin-left:6px">-{{ diffStats.del }}</span>
+            </summary>
+            <pre class="code-pane" style="max-height:360px"><template v-for="(op, i) in codeDiff" :key="i"><span :class="'diff-' + op.type">{{ op.type === 'add' ? '+ ' : op.type === 'del' ? '- ' : '  ' }}{{ op.text }}
+</span></template></pre>
+          </details>
         </template>
       </el-card>
 
@@ -692,6 +807,9 @@ onBeforeUnmount(() => {
 .pair-bad :deep(.el-select__selected-item) {
   color: #f56c6c;
 }
+.diff-add { background: #eaf7ee; color: #1f7a34; }
+.diff-del { background: #fdeceb; color: #a8322b; }
+.diff-same { color: #666; }
 .code-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

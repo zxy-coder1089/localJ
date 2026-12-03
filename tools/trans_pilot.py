@@ -39,13 +39,29 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-tokens", type=int, default=4096)
     ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--force", action="store_true", help="已有译文也重新翻译")
     args = ap.parse_args()
 
     records = [json.loads(line) for line in
                Path(args.records).read_text(encoding="utf-8").splitlines() if line.strip()]
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    print(f"待翻译 {len(records)} 条 -> {out_dir}", flush=True)
+
+    # 断点续跑：已有的译文文件直接跳过（判题侧本来就按文件存在跳过）
+    def fname(rec: dict) -> str:
+        src_label = KEY_TO_LABEL.get(rec["src"], rec["src"])
+        tgt_label = KEY_TO_LABEL.get(rec["tgt"], rec["tgt"])
+        return f"{rec['qid']}_{src_label}_{tgt_label}_{rec['attempt']}.txt"
+
+    if not args.force:
+        before = len(records)
+        records = [r for r in records if not (out_dir / fname(r)).exists()]
+        print(f"待翻译 {len(records)} 条（已存在 {before - len(records)} 条跳过）-> {out_dir}", flush=True)
+    else:
+        print(f"待翻译 {len(records)} 条 -> {out_dir}", flush=True)
+    if not records:
+        print("全部已存在，无需调用模型")
+        return
 
     results, failed = [], []
     t0 = time.time()
@@ -66,11 +82,7 @@ def main() -> None:
         futs = {pool.submit(work, r): r for r in records}
         for i, fut in enumerate(as_completed(futs), 1):
             rec = futs[fut]
-            # 文件名用语言 label（Python3/Rust），与 judge.parse_code_filename 及历史
-            # Submit_Trans 目录一致；用 key（python3）会被判成 unparseable。
-            src_label = KEY_TO_LABEL.get(rec["src"], rec["src"])
-            tgt_label = KEY_TO_LABEL.get(rec["tgt"], rec["tgt"])
-            name = f"{rec['qid']}_{src_label}_{tgt_label}_{rec['attempt']}.txt"
+            name = fname(rec)
             try:
                 _, code = fut.result()
                 (out_dir / name).write_text(code, encoding="utf-8")

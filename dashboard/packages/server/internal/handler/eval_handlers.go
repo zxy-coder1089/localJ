@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net"
@@ -287,6 +288,7 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 		Database string          `json:"database"`
 		Updated  string          `json:"updated_at"`
 		Failed   int             `json:"failed"`
+		Task     string          `json:"task"`
 		Raw      json.RawMessage `json:"-"`
 	}
 	out := []item{}
@@ -306,6 +308,7 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 				Stage    string                     `json:"stage"`
 				Updated  string                     `json:"updated_at"`
 				Database string                     `json:"database"`
+				Task     string                     `json:"task"`
 				Models   map[string]json.RawMessage `json:"models"`
 			}
 			if json.Unmarshal(data, &v) != nil {
@@ -331,8 +334,13 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 					v.Stage = v.Stage + "（进程已退出）"
 				}
 			}
+			task := v.Task
+			if task == "" {
+				task = "gen"
+			}
 			out = append(out, item{Batch: batch, State: v.State, Stage: v.Stage,
-				Models: names, Database: v.Database, Updated: v.Updated, Failed: failedTotal})
+				Models: names, Database: v.Database, Updated: v.Updated, Failed: failedTotal,
+				Task: task})
 		}
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Updated > out[j].Updated })
@@ -952,4 +960,72 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{"batch": batch, "qid": qid, "src": srcLabel,
 		"sources": sources, "model": model, "targets": out})
+}
+
+// GetTransCase 返回某个译文槽位的失败用例明细（编译错误原文或第一个失败用例的期望/实际）。
+// 按需执行：逐用例重跑需要几十秒，不在批次阶段做，避免 90 对 × 30 用例的开销。
+func (h *Handler) GetTransCase(c *gin.Context) {
+	batch := strings.TrimSpace(c.Query("batch"))
+	qidStr := strings.TrimSpace(c.Query("qid"))
+	src := strings.TrimSpace(c.Query("src"))
+	tgt := strings.TrimSpace(c.Query("tgt"))
+	attemptStr := strings.TrimSpace(c.Query("attempt"))
+	if batch == "" || strings.ContainsAny(batch, "/\\..") || qidStr == "" || src == "" || tgt == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "参数无效"})
+		return
+	}
+	qid, err := strconv.Atoi(qidStr)
+	if err != nil || qid <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "题目号无效"})
+		return
+	}
+	attempt, err := strconv.Atoi(attemptStr)
+	if err != nil || attempt <= 0 {
+		attempt = 1
+	}
+	langKey, ok := labelToLangKey[tgt]
+	if !ok {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "目标语言无效"})
+		return
+	}
+	root := h.repoRoot()
+	dir := filepath.Join(root, "local", "results", "trans", batch)
+	codeDir := filepath.Join(dir, "codes")
+	if model := strings.TrimSpace(c.Query("model")); model != "" {
+		if p := filepath.Join(dir, "codes", model); dirExists(p) {
+			codeDir = p
+		}
+	}
+	codePath := filepath.Join(codeDir, fmt.Sprintf("%d_%s_%s_%d.txt", qid, src, tgt, attempt))
+	if _, err := os.Stat(codePath); err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "译文文件不存在"})
+		return
+	}
+
+	python := "python"
+	if h.cfg != nil && h.cfg.Lab.PythonPath != "" {
+		python = h.cfg.Lab.PythonPath
+	}
+	ctx, cancel := context.WithTimeout(c.Request.Context(), 5*time.Minute)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, python, "-u", "-B", "-X", "utf8", "-m",
+		"local.tools.case_detail", "--qid", strconv.Itoa(qid), "--lang", langKey,
+		"--file", codePath)
+	cmd.Dir = root
+	cmd.Env = append(os.Environ(), "PYTHONPATH="+root)
+	output, runErr := cmd.Output()
+	if runErr != nil {
+		msg := strings.TrimSpace(string(output))
+		if msg == "" {
+			msg = runErr.Error()
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "诊断失败: " + msg[:min(len(msg), 400)]})
+		return
+	}
+	var payload any
+	if err := json.Unmarshal(output, &payload); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "诊断输出无法解析"})
+		return
+	}
+	c.JSON(http.StatusOK, payload)
 }
