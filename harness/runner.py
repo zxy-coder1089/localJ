@@ -11,6 +11,7 @@ Outcome mapping (LeetCode vocabulary, consumed by judge.py):
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import time
@@ -109,6 +110,18 @@ def _looks_like_infra_failure(text: str) -> bool:
 
 
 def _docker_base(workdir: Path) -> list[str]:
+    # Linux 主机上 mkdtemp 是 0700，容器内 --cap-drop ALL 的 root 读不了；
+    # Windows 挂载语义不同，这个调用是空操作。
+    if os.name != "nt":
+        try:
+            os.chmod(workdir, 0o777)
+            for p in Path(workdir).rglob("*"):
+                try:
+                    os.chmod(p, 0o777)
+                except OSError:
+                    pass
+        except OSError:
+            pass
     return ["docker", "run", "--rm", "--network", "none",
             "--memory", f"{DOCKER_MEM_MB}m", "--memory-swap", f"{DOCKER_MEM_MB}m",
             "--cpus", "1", "--pids-limit", "128",

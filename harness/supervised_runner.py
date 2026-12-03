@@ -69,8 +69,31 @@ class StreamReport:
         return b'STOP\n' if stop else None
 
 
+def _world_readable(workdir) -> None:
+    """容器里 --cap-drop ALL 后 root 也无法读 0700 目录（没有 CAP_DAC_OVERRIDE）。
+
+    Windows/Docker Desktop 的挂载语义不同，所以这个问题只在 Linux 主机上暴露：
+    tempfile 建出来的目录是 0700，容器内以 root 读 /input 会被拒。
+    把工作目录与其中文件放开到 0777/0666 即可；判题容器本身是断网 + 资源受限的。
+    """
+    import os
+    if os.name == "nt":
+        return
+    root = Path(workdir)
+    try:
+        os.chmod(root, 0o777)
+    except OSError:
+        pass
+    for p in root.rglob("*"):
+        try:
+            os.chmod(p, 0o777)
+        except OSError:
+            pass
+
+
 def run_supervised(lang, workdir, limit, compile_timeout_s, run_timeout_s, asan=False, output_verifier=None):
     from local.harness import runner
+    _world_readable(workdir)
     script = Path(__file__).with_name('container_supervisor.py').resolve()
     command = ['docker', 'run', '--rm', '-i', '--network', 'none',
                '--memory', f'{runner.DOCKER_MEM_MB}m', '--memory-swap', f'{runner.DOCKER_MEM_MB}m',

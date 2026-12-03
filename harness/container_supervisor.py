@@ -53,14 +53,20 @@ def oom_count():
         return None
 
 
-def measure(command, timeout, stdout_limit, stderr_limit, stream_output=False):
+def measure(command, timeout, stdout_limit, stderr_limit, stream_output=False, drop=True):
+    # dotnet 在 Linux 上首次运行会走 DotnetFirstTimeUseConfigurer → NuGet 迁移，
+    # 需要创建命名 Mutex；在“root 启动后 setuid 降权”的容器里会报
+    # IOException: 'NuGet-Migrations'（Windows 上不出现）。跳过首次运行即可。
     env = dict(os.environ, HOME='/w', DOTNET_CLI_HOME='/w', TMPDIR='/tmp',
+               DOTNET_SKIP_FIRST_TIME_EXPERIENCE='1', DOTNET_NOLOGO='1',
+               DOTNET_CLI_TELEMETRY_OPTOUT='1', NUGET_PACKAGES='/w/.nuget',
                ASAN_OPTIONS='detect_leaks=0:abort_on_error=0')
     started = time.monotonic()
     before_oom = oom_count()
     process = subprocess.Popen(command, cwd='/w', env=env, stdin=subprocess.DEVNULL,
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                               start_new_session=True, preexec_fn=drop_privileges)
+                               start_new_session=True,
+                               preexec_fn=drop_privileges if drop else None)
     selector = selectors.DefaultSelector()
     streams = [process.stdout, process.stderr]
     output = [bytearray(), bytearray()]
@@ -140,9 +146,17 @@ def main():
     config = Path('/w/NuGet.Config')
     config.write_text('<configuration><packageSources><clear /></packageSources></configuration>')
     os.chown(config, UID, UID)
+    # 容器 --cap-drop ALL 时 root 也没有 CAP_DAC_OVERRIDE：C# 编译以 root 跑时
+    # 会被 65534 拥有的 /w 拒写，因此把工作目录放开到 0777。
+    # 注意顺序：chmod 必须在 chown 之前（chown 之后 root 没有 CAP_FOWNER 改不动）。
+    os.chmod('/w', 0o777)
     os.chown('/w', UID, UID)
+    # dotnet 首次运行要在 HOME 下建命名 Mutex，uid 65534 在容器里会失败
+    # （IOException: 'NuGet-Migrations'，Windows 的 Docker Desktop 不暴露）。
+    # 只有 C# 的编译放在 root 下跑；运行阶段仍然降权到 65534。
     compile_result = measure(['/judge_exec.sh', 'compile', lang, '0', asan],
-                             compile_s, stdout_cap, stderr_cap)
+                             compile_s, stdout_cap, stderr_cap,
+                             drop=(lang != 'csharp'))
     report = {'protocol': PROTOCOL, 'compile': compile_result, 'run': None}
     if compile_result['exit_code'] == 0 and compile_result['reason'] is None:
         commands = {'python3': ['python3', 'driver.py'], 'javascript': ['node', 'driver.js'],
