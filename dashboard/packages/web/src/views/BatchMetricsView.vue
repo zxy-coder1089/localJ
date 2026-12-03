@@ -24,6 +24,15 @@ const activeModel = ref('')
 const barEl = ref<HTMLDivElement>()
 const stackEl = ref<HTMLDivElement>()
 const langEl = ref<HTMLDivElement>()
+const heatEl = ref<HTMLDivElement>()
+
+// 判题器内部的 key -> 显示名（翻译语言对热力图用）
+const LANG_LABEL: Record<string, string> = {
+  c: 'C', cpp: 'C++', csharp: 'C#', golang: 'Golang', java: 'Java',
+  javascript: 'JavaScript', python3: 'Python3', rust: 'Rust',
+  cangjie: 'Cangjie', arkts: 'ArkTS',
+}
+const LANG_ORDER = ['C', 'C++', 'C#', 'Golang', 'Java', 'JavaScript', 'Python3', 'Rust', 'Cangjie', 'ArkTS']
 
 
 // 行为相似性：选一道题，看每个模型 5 个候选之间的一致性
@@ -270,16 +279,72 @@ function drawLang() {
   }, true)
 }
 
+/** 翻译批次：源语言 × 目标语言的 pass@1 热力图（对齐原版 dashboard 的风格） */
+function drawHeat() {
+  if (!heatEl.value) return
+  const m = metrics.value as any
+  const model = transModel.value || Object.keys(m?.models || {})[0]
+  const pairs = m?.models?.[model]?.pairs || {}
+  const rows: string[] = []
+  const cols: string[] = []
+  const cell = new Map<string, number>()
+  for (const [key, v] of Object.entries<any>(pairs)) {
+    const s = LANG_LABEL[v.src] || v.src
+    const t = LANG_LABEL[v.tgt] || v.tgt
+    if (!rows.includes(s)) rows.push(s)
+    if (!cols.includes(t)) cols.push(t)
+    cell.set(s + '->' + t, Number(v.pass1))
+  }
+  const order = (list: string[]) => list.sort((a, b) => LANG_ORDER.indexOf(a) - LANG_ORDER.indexOf(b))
+  order(rows); order(cols)
+  const data: any[] = []
+  rows.forEach((s, yi) => cols.forEach((t, xi) => {
+    const v = cell.get(s + '->' + t)
+    data.push({ value: [xi, yi, v == null ? null : v], itemStyle: v == null ? { color: '#f2f3f5' } : undefined })
+  }))
+  const ch = echarts.getInstanceByDom(heatEl.value) || echarts.init(heatEl.value)
+  ch.setOption({
+    tooltip: {
+      formatter: (p: any) => {
+        const v = p.data.value[2]
+        return `${rows[p.data.value[1]]} → ${cols[p.data.value[0]]}<br/>` +
+          (v == null ? '无数据' : 'pass@1 ' + (Number(v) * 100).toFixed(1) + '%')
+      },
+    },
+    grid: { left: 90, right: 30, top: 20, bottom: 70 },
+    xAxis: { type: 'category', data: cols, splitArea: { show: true }, axisLabel: { fontSize: 11 } },
+    yAxis: { type: 'category', data: rows, splitArea: { show: true }, axisLabel: { fontSize: 11 } },
+    visualMap: {
+      min: 0, max: 1, calculable: true, orient: 'horizontal', left: 'center', bottom: 6,
+      inRange: { color: ['#f56c6c', '#fdd49e', '#faf7d0', '#cdebcd', '#67c23a'] },
+      text: ['100%', '0%'], textStyle: { fontSize: 10 },
+    },
+    series: [{
+      type: 'heatmap',
+      data,
+      label: {
+        show: true,
+        formatter: (p: any) => (p.data.value[2] == null ? '—' : (Number(p.data.value[2]) * 100).toFixed(0) + '%'),
+        fontSize: 11,
+      },
+      emphasis: { itemStyle: { shadowBlur: 6, shadowColor: 'rgba(0,0,0,.25)' } },
+    }],
+  }, true)
+}
+
 function drawAll() {
-  // 翻译批次的指标形状不同（按语言对），没有这几张生成图表
-  if (isTrans.value) return
+  // 翻译批次的指标形状不同（按语言对）：画 pass@1 热力图，不画生成那几张图
+  if (isTrans.value) {
+    drawHeat()
+    return
+  }
   drawBar()
   drawStack()
   drawLang()
 }
 
 function onResize() {
-  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
+  ;[barEl, stackEl, langEl, heatEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
 }
 
 async function load(batch: string) {
@@ -292,12 +357,12 @@ async function load(batch: string) {
     metrics.value = (await getBatchMetrics(batch)).data
     const first = Object.keys(metrics.value.models)[0]
     activeModel.value = first || ''
+    if (isTrans.value) transModel.value = first || ''
     await nextTick()
     drawAll()
     await loadQids(batch)
     if (isTrans.value && qids.value.length) {
       transQid.value = qids.value[0]
-      transModel.value = Object.keys(metrics.value.models)[0] || ''
       await loadTransDetail(transQid.value)
     }
   } catch (e: any) {
@@ -386,6 +451,20 @@ onBeforeUnmount(() => {
         </el-table>
       </el-card>
 
+      <el-card v-if="isTrans" shadow="never" style="margin-bottom:14px">
+        <template #header>
+          <b>{{ t('翻译语言对 pass@k') }}</b>
+          <el-select v-if="Object.keys(metrics.models).length > 1" v-model="transModel"
+                     style="width:240px;margin-left:12px" @change="drawHeat">
+            <el-option v-for="m in Object.keys(metrics.models)" :key="m" :label="m" :value="m" />
+          </el-select>
+          <span style="margin-left:10px;color:#888;font-size:12px">
+            {{ t('行=源语言，列=目标语言，格子=该语言对的 pass@1；灰色=没有数据') }}
+          </span>
+        </template>
+        <div ref="heatEl" style="height:440px"></div>
+      </el-card>
+
       <el-card v-if="isTrans" shadow="never" style="margin-bottom:14px" v-loading="transLoading">
         <template #header>
           <b>{{ t('单题对照') }}</b>
@@ -441,7 +520,7 @@ onBeforeUnmount(() => {
         <div ref="stackEl" style="height:280px"></div>
       </el-card>
 
-      <el-card shadow="never" style="margin-bottom:14px">
+      <el-card v-if="!isTrans" shadow="never" style="margin-bottom:14px">
         <template #header>
           <b>{{ t('行为相似性矩阵') }}</b>
           <el-select v-model="qid" :placeholder="t('选择题目')" style="width:180px;margin-left:12px"
