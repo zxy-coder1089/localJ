@@ -66,3 +66,6 @@ docs/½»½ÓÎÄµµ*.md
 docker/vendor/
 
 docs/reviews/**/*.sqlite3
+dashboard/dist-linux/
+tmp/
+tmp_duipai/
