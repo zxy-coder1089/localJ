@@ -31,6 +31,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import re
 import sqlite3
@@ -50,6 +51,10 @@ OUT_DB = DASH / "packages" / "server" / "data" / "local.db"
 ORIG_DB = REPO / "MCIBench-test" / "dashboard" / "packages" / "server" / "data" / "mcibench.db"
 CACHE = REPO / "local" / "results" / "historical_audit" / "judged_cache.jsonl"
 ALL_MODELS = REPO / "local" / "results" / "all_models"
+_BATCH_ROOT = os.environ.get("MCI_BATCH_ROOT")
+if _BATCH_ROOT:
+    ALL_MODELS = Path(_BATCH_ROOT) / "models"
+    SUBMISSION_DB = Path(_BATCH_ROOT) / "candidates.db"
 RESULT_ROOT = REPO / "SFT_Full" / "Submit_Result"
 ACCEPTED = "Accepted"
 
@@ -209,7 +214,7 @@ def inspect_result(payload: dict, *, model: str, qid: int, lang: str, cand: int,
     if environment_error:
         return "unverifiable", environment_error
     try:
-        current = slot_identity(ORIG_DB, qid=qid, model=model, lang=lang,
+        current = slot_identity(SUBMISSION_DB if _BATCH_ROOT else ORIG_DB, qid=qid, model=model, lang=lang,
                                 attempt=cand, config=CURRENT_CONFIG)
     except ImageUnavailable:
         raise
@@ -234,7 +239,7 @@ def load_local_rows_tagged() -> list[dict]:
     **C-102**：增量路径此前**没有**给 `local_origin` 打标签就建索引，
     于是它写回去的来源恒为空串，与全量不一致（实测 N=0 vs 7148）。
     """
-    early = load_local_early()
+    early = [] if _BATCH_ROOT else load_local_early()
     for r in early:
         r.update(local_origin="early", identity_status="unverifiable",
                  identity_reason="legacy result without identity", identity_json="")
@@ -258,6 +263,10 @@ def model_from_run(run: str) -> str:
     base = (f"qwen3-{m.group(1)}.{m.group(2)}b" if m.group(1)
             else f"qwen3-{m.group(3)}b")
     if "sft" in r:
+        # GT_ 前缀是生成+翻译联合 SFT，必须排在 G/T 之前判，否则 "GT_sft_..."
+        # 会被 startswith("g") 误判成 -g-sft（GT 的 run 名同时含 G 和 sft）。
+        if r.startswith("gt"):
+            return base + "-gt-sft"
         # G_ 前缀是代码生成任务的 SFT，T_ 前缀是翻译任务的 SFT。
         return base + ("-g-sft" if r.startswith("g") else "-t-sft")
     return base
@@ -528,7 +537,7 @@ def import_database(args) -> None:
     print(f"  {len(meta)} 题")
 
     print("读取主库 LeetCode 判定（骨架，覆盖全部模型）…")
-    skeleton = load_leetcode_side(ft)
+    skeleton = [] if _BATCH_ROOT else load_leetcode_side(ft)
     print(f"  {len(skeleton)} 槽位，{len({s['model'] for s in skeleton})} 个模型")
 
     print("读取本地判题结果…")
@@ -546,7 +555,7 @@ def import_database(args) -> None:
     print(f"  {len(local_rows)} 条")
 
     print("读取对拍缓存…")
-    cache = load_audit_cache()
+    cache = [] if _BATCH_ROOT else load_audit_cache()
     print(f"  {len(cache)} 槽位")
 
     # 本地判定索引：(task, model, qid, lang, src, tgt, cand) -> 结果
@@ -617,13 +626,14 @@ def import_database(args) -> None:
 
     # 批次库只收本批题目：否则会把同一模型的历史结果（几百题）一起带进来，
     # 页面上的"题目列表"和通过率口径都会和批次对不上。
-    if args.qids:
+    if getattr(args, "qids", ""):
         qset = {int(x) for x in args.qids.replace(" ", ",").split(",") if x.strip().isdigit()}
+        local_rows = [r for r in local_rows if r["qid"] in qset and _allowed(r["model"])]
         before = len(slots)
         slots = {k: v for k, v in slots.items() if v["qid"] in qset}
         print(f"  按题目过滤：{before} -> {len(slots)} 个槽位（{len(qset)} 道题）")
 
-    if args.list_models:
+    if getattr(args, "list_models", False):
         models = sorted({s["model"] for s in slots.values()})
         print(f"纳入模型 {len(models)} 个: {', '.join(models)}")
         print(f"槽位 {len(slots)}")
@@ -644,7 +654,7 @@ def import_database(args) -> None:
         conn.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
 
         all_qids = set(meta) | {s["qid"] for s in slots.values()} | {r["qid"] for r in local_rows}
-        if args.qids:
+        if getattr(args, "qids", ""):
             all_qids &= {s["qid"] for s in slots.values()} or set()
         for q in sorted(all_qids):
             m = meta.get(q, {})

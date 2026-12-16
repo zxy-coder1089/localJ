@@ -1,0 +1,21 @@
+server:
+  port: 8090
+  mode: release
+
+database:
+  path: ./data/local.db
+
+web:
+  dist_path: ./web
+
+lab:
+  enabled: true
+  python_path: /usr/bin/python3
+  workspace_root: .
+  data_path: ./data/lab.sqlite3
+
+auth:
+  enabled: false
+  database_path: ./data/auth.sqlite3
+  session_hours: 8
+  secure_cookie: false

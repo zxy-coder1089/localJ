@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -26,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from local.tools.submission_format import adapt
 from local.common import KEY_TO_LABEL  # noqa: E402
 from local.tools.gen_pilot import clean_code, call  # noqa: E402
 
@@ -85,9 +87,15 @@ def main() -> None:
             name = fname(rec)
             try:
                 _, code = fut.result()
-                (out_dir / name).write_text(code, encoding="utf-8")
+                raw_dir = out_dir.parent.parent / "raw" / out_dir.name
+                if out_dir.parent.name != "codes":
+                    raw_dir = out_dir / "raw"
+                raw_dir.mkdir(parents=True, exist_ok=True)
+                (raw_dir / name).write_text(code, encoding="utf-8")
+                submitted, kind = adapt(rec["qid"], rec["tgt"], code)
+                (out_dir / name).write_text(submitted, encoding="utf-8")
                 results.append({"qid": rec["qid"], "src": rec["src"], "tgt": rec["tgt"],
-                                "attempt": rec["attempt"], "file": name})
+                                "attempt": rec["attempt"], "file": name, "adapter": kind})
             except Exception as exc:  # noqa: BLE001
                 failed.append({"qid": rec["qid"], "src": rec["src"], "tgt": rec["tgt"],
                                "attempt": rec["attempt"], "error": f"{type(exc).__name__}: {exc}"})
@@ -95,10 +103,10 @@ def main() -> None:
                 print(f"  {i}/{len(records)} 用时 {time.time() - t0:.0f}s 失败 {len(failed)}", flush=True)
 
     summary = {"model": args.model, "total": len(records), "ok": len(results), "failed": failed}
-    (out_dir.parent / "gen.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1),
+    (out_dir / (Path(args.records).stem + ".report.json")).write_text(json.dumps(summary, ensure_ascii=False, indent=1),
                                              encoding="utf-8")
     print(f"完成：成功 {len(results)}，失败 {len(failed)}，用时 {time.time() - t0:.0f}s")
-    if not results:
+    if not results and not os.environ.get("MCI_BATCH_ROOT"):
         raise SystemExit("全部翻译失败")
 
 

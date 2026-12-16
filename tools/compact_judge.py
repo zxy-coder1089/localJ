@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("D:/MCIBench-main")
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from local.harness import dataio
 from local.harness.typespec import parse_python_snippet
@@ -157,9 +157,11 @@ def judge(qid: int, code: str, timeout: int = 900) -> dict:
     src = build(qid, code, cases, snippet)
     with tempfile.TemporaryDirectory() as td:
         Path(td, "m.cpp").write_text(src, encoding="utf-8")
-        r = subprocess.run(["docker", "run", "--rm", "--memory", "6g", "-v", f"{td}:/w", IMAGE,
+        r = subprocess.run(["docker", "run", "--rm", "--network", "none", "--pids-limit", "128", "--memory", "6g", "-v", f"{td}:/w", IMAGE,
                             "/bin/sh", "-c", "cd /w && g++ -O1 -std=c++17 -o m m.cpp 2>&1 | head -20 && ./m"],
                            capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace")
+    if r.returncode in (125, 126, 137):
+        raise RuntimeError(f"compact judge infrastructure failure: {r.returncode}")
     out = (r.stdout or "").strip().splitlines()
     if r.returncode != 0:
         return {"status": "CompileOrRunError", "detail": (r.stdout or r.stderr or "")[:300]}

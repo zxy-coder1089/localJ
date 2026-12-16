@@ -1,0 +1,16 @@
+[Unit]
+Description=MCIBench dashboard
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mcibench
+ExecStart=/opt/mcibench/mcibench-server -config /opt/mcibench/config/config.yaml
+Restart=always
+RestartSec=3
+Environment=TZ=Asia/Shanghai
+Environment=MCIBENCH_LAB_TOKEN=%r
+
+[Install]
+WantedBy=multi-user.target

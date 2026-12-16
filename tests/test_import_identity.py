@@ -13,6 +13,7 @@ from local.tests.test_identity_production import IdentityFixture
 class ImportIdentityTest(IdentityFixture, unittest.TestCase):
     def setUp(self):
         super().setUp()
+        self.args.max_cases = importer.CURRENT_CONFIG["max_cases"]
         self.out = self.root / "imported.db"
         skeleton = [dict(model="model", qid=2616, task="gen", source_type="generation",
                          lang="python3", src_lang="", tgt_lang="", cand=i,

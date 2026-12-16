@@ -58,7 +58,7 @@ _C_FUNC_RE = re.compile(
 
 class CParam:
     def __init__(self, ctype: str, name: str):
-        self.ctype = ctype.strip()
+        self.ctype = re.sub(r"\s+\*", "*", ctype.strip())
         self.name = name.strip()
         self.is_ptr = "*" in self.ctype
 
@@ -665,12 +665,42 @@ def render_c_arguments(entry: dict, args: dict[str, Any], qid: int = 0):
                 assert isinstance(val, list), f"qid {qid}: C param {cp.name} needs list, got {val!r}"
                 decls.append(f"    int {cp.name}[] = {{{', '.join(str(int(x)) for x in val)}}};")
                 call_args.append(cp.name)
-            elif cp.ctype == "int**":
+            elif cp.ctype in ("int**", "long long**"):
                 assert isinstance(val, list) and all(isinstance(r, list) for r in val), \
                     f"qid {qid}: C param {cp.name} needs list-of-lists"
+                base = cp.ctype[:-2]
+                payload = dataio.large_integer_matrix(val)
+                if payload is not None:
+                    # Allocate each row separately so ASan still sees row boundaries.
+                    name = cp.name
+                    decls.append(f"""    {base}** {name} = malloc({len(val)} * sizeof(*{name}));
+    if (!{name}) abort();
+    {{
+        char *mci_cursor = {dataio.literal('c', payload)};
+        for (int mci_i = 0; mci_i < {len(val)}; ++mci_i) {{
+            int mci_n = (int)strtol(mci_cursor, &mci_cursor, 10);
+            {name}[mci_i] = malloc((size_t)mci_n * sizeof({base}));
+            if (mci_n && !{name}[mci_i]) abort();
+            for (int mci_j = 0; mci_j < mci_n; ++mci_j)
+                {name}[mci_i][mci_j] = ({base})strtoll(mci_cursor, &mci_cursor, 10);
+        }}
+    }}""")
+                    call_args.append(name)
+                    continue
                 rows = ", ".join(
-                    "(int[]){" + ", ".join(str(int(x)) for x in r) + "}" for r in val)
-                decls.append(f"    int* {cp.name}[] = {{{rows}}};")
+                    f"({base}[]){{" + ", ".join(str(int(x)) for x in r) + "}" for r in val)
+                decls.append(f"    {base}* {cp.name}[] = {{{rows}}};")
+                call_args.append(cp.name)
+            elif cp.ctype == "char***":
+                row_names = []
+                for i, row in enumerate(val):
+                    if not isinstance(row, list) or not all(isinstance(s, str) for s in row):
+                        raise ValueError("expected matrix of strings")
+                    name = f"{cp.name}_r{i}"
+                    items = ", ".join(f'(char[]){{"{_esc(s)}"}}' for s in row) or "NULL"
+                    decls.append(f"    char* {name}[] = {{{items}}};")
+                    row_names.append(name)
+                decls.append(f"    char** {cp.name}[] = {{{', '.join(row_names) or 'NULL'}}};")
                 call_args.append(cp.name)
             elif cp.ctype in ("char*", "const char*"):
                 assert isinstance(val, str), f"qid {qid}: C param {cp.name} needs str"
@@ -681,6 +711,10 @@ def render_c_arguments(entry: dict, args: dict[str, Any], qid: int = 0):
                 decls.append(f"    char* {cp.name} = {cp.name}_buf;")
                 call_args.append(cp.name)
             elif cp.ctype in ("char**", "const char**"):
+                if isinstance(val, list) and all(isinstance(row, list) for row in val):
+                    if not all(isinstance(x, str) and len(x) == 1 for row in val for x in row):
+                        raise ValueError("expected matrix of single characters")
+                    val = ["".join(row) for row in val]
                 assert isinstance(val, list) and all(isinstance(s, str) for s in val), \
                     f"qid {qid}: C param {cp.name} needs list-of-str"
                 for i, s in enumerate(val):

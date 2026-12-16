@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { t } from '@/i18n'
+import ReferenceSummary from '@/components/ReferenceSummary.vue'
 import * as echarts from 'echarts'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   getBatchMetrics,
@@ -44,6 +45,8 @@ const behavior = ref<BehaviorMatrix | null>(null)
 const behaviorState = ref<'idle' | 'running' | 'done' | 'error'>('idle')
 const behaviorMsg = ref('')
 let pollTimer: ReturnType<typeof setTimeout> | undefined
+let revision = 0
+let detailRevision = 0
 
 function langsOf(model: string) {
   const m = behavior.value?.models?.[model] || {}
@@ -51,17 +54,22 @@ function langsOf(model: string) {
 }
 
 async function loadQids(batch: string) {
+  readyQids.value = []
   qids.value = []
   qid.value = null
   behavior.value = null
   behaviorState.value = 'idle'
   try {
+    const request = revision
     const res = await listBatchQids(batch)
-    qids.value = res.data.data || []
+    if (request !== revision) return
+    const verified = metrics.value?.reference_sources
+    qids.value = verified ? [...new Set(verified.map(r => r.qid))] : res.data.data || []
     readyQids.value = res.data.ready || []
     // 有预算好的题就直接打开第一道，点击即看
-    if (readyQids.value.length) {
-      qid.value = readyQids.value[0]
+    const first = readyQids.value[0]
+    if (!isTrans.value && (metrics.value?.samples ?? 0) > 1 && first != null) {
+      qid.value = first
       await fetchBehavior()
     }
   } catch {
@@ -71,8 +79,11 @@ async function loadQids(batch: string) {
 
 async function fetchBehavior(force = false) {
   if (!current.value || !qid.value) return
+  const request = revision
+  const question = qid.value
   try {
-    const res = await getBehaviorMatrix(current.value, qid.value, force)
+    const res = await getBehaviorMatrix(current.value, question, force)
+    if (request !== revision || question !== qid.value) return
     if (res.status === 200 && (res.data as any).status === 'done') {
       behavior.value = (res.data as any).data
       behaviorState.value = 'done'
@@ -81,6 +92,7 @@ async function fetchBehavior(force = false) {
       pollTimer = setTimeout(fetchBehavior, 15000)
     }
   } catch (e: any) {
+    if (request !== revision || question !== qid.value) return
     const st = e?.response?.status
     if (st === 202) {
       behaviorState.value = 'running'
@@ -168,18 +180,18 @@ function lineDiff(a: string, b: string) {
   const dp: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1])
+      dp[i]![j] = A[i] === B[j] ? dp[i + 1]![j + 1]! + 1 : Math.max(dp[i + 1]![j]!, dp[i]![j + 1]!)
     }
   }
   const out: { type: 'same' | 'add' | 'del'; text: string }[] = []
   let i = 0, j = 0
   while (i < n && j < m) {
-    if (A[i] === B[j]) { out.push({ type: 'same', text: A[i] }); i++; j++ }
-    else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ type: 'del', text: A[i] }); i++ }
-    else { out.push({ type: 'add', text: B[j] }); j++ }
+    if (A[i] === B[j]) { out.push({ type: 'same', text: A[i]! }); i++; j++ }
+    else if (dp[i + 1]![j]! >= dp[i]![j + 1]!) { out.push({ type: 'del', text: A[i]! }); i++ }
+    else { out.push({ type: 'add', text: B[j]! }); j++ }
   }
-  while (i < n) out.push({ type: 'del', text: A[i++] })
-  while (j < m) out.push({ type: 'add', text: B[j++] })
+  while (i < n) out.push({ type: 'del', text: A[i++]! })
+  while (j < m) out.push({ type: 'add', text: B[j++]! })
   return out
 }
 
@@ -206,19 +218,26 @@ const diffStats = computed(() => {
 
 async function loadTransDetail(qid: number) {
   if (!current.value || !qid) return
+  const request = ++detailRevision
   transLoading.value = true
   activeKey.value = ''
   try {
-    transDetail.value = (await getTransDetail(current.value, qid, transModel.value || undefined,
+    const known = metrics.value?.reference_sources
+    if (known && !known.some(r => r.qid === qid && r.src === transSrc.value)) transSrc.value = ''
+    err.value = ''
+    const detail = (await getTransDetail(current.value, qid, transModel.value || undefined,
       transSrc.value || undefined)).data
+    if (request !== detailRevision) return
+    transDetail.value = detail
     if (transDetail.value?.src) transSrc.value = transDetail.value.src
     const first = transDetail.value?.targets?.[0]?.attempts?.[0]
     if (first) activeKey.value = `${transDetail.value.targets[0].key}#${first.attempt}`
   } catch (e: any) {
+    if (request !== detailRevision) return
     transDetail.value = null
     err.value = e?.response?.data?.error || e?.message || String(e)
   } finally {
-    transLoading.value = false
+    if (request === detailRevision) transLoading.value = false
   }
 }
 
@@ -252,6 +271,10 @@ const activeCode = computed(() => {
   return att ? { ...att, label: tgt.label, tgtKey: key } : null
 })
 
+const sharedSource = computed(() => metrics.value?.source_mode === 'verified_reference')
+const currentReference = computed(() => metrics.value?.reference_sources?.find(
+  r => r.qid === transDetail.value?.qid && r.src === transDetail.value?.src))
+
 const transRows = computed(() => {
   const out: any[] = []
   const m = metrics.value as any
@@ -277,11 +300,12 @@ function drawBar() {
   const ch = echarts.getInstanceByDom(barEl.value) || echarts.init(barEl.value)
   const data = rows()
   ch.setOption({
+    textStyle: { fontFamily: getComputedStyle(document.body).fontFamily, fontSize: 12 },
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: any) => `${(Number(v) * 100).toFixed(1)}%` },
-    legend: { bottom: 0, textStyle: { fontSize: 11 } },
-    grid: { left: 60, right: 24, top: 24, bottom: 52 },
-    xAxis: { type: 'category', data: data.map((d) => d.model), axisLabel: { fontSize: 10, rotate: 20 } },
-    yAxis: { type: 'value', max: 1, axisLabel: { fontSize: 10, formatter: (v: any) => `${Math.round(v * 100)}%` } },
+    legend: { bottom: 0, textStyle: { fontSize: 12 } },
+    grid: { left: 60, right: 24, top: 24, bottom: 82 },
+    xAxis: { type: 'category', data: data.map((d) => d.model), axisLabel: { fontSize: 12, rotate: 25, width: 145, overflow: 'truncate' } },
+    yAxis: { type: 'value', max: 1, axisLabel: { fontSize: 12, formatter: (v: any) => `${Math.round(v * 100)}%` } },
     series: [
       { name: 'pass@1', type: 'bar', data: data.map((d) => d.pass1), itemStyle: { color: COLORS.pass1, borderRadius: [3, 3, 0, 0] }, barMaxWidth: 40 },
       { name: `pass@${metrics.value?.samples}`, type: 'bar', data: data.map((d) => d.passN_rate), itemStyle: { color: COLORS.passN, borderRadius: [3, 3, 0, 0] }, barMaxWidth: 40 },
@@ -295,11 +319,12 @@ function drawStack() {
   const ch = echarts.getInstanceByDom(stackEl.value) || echarts.init(stackEl.value)
   const data = rows()
   ch.setOption({
+    textStyle: { fontFamily: getComputedStyle(document.body).fontFamily, fontSize: 12 },
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { bottom: 0, textStyle: { fontSize: 11 } },
-    grid: { left: 60, right: 24, top: 24, bottom: 52 },
-    xAxis: { type: 'category', data: data.map((d) => d.model), axisLabel: { fontSize: 10, rotate: 20 } },
-    yAxis: { type: 'value', axisLabel: { fontSize: 10 } },
+    legend: { bottom: 0, textStyle: { fontSize: 12 } },
+    grid: { left: 60, right: 24, top: 24, bottom: 82 },
+    xAxis: { type: 'category', data: data.map((d) => d.model), axisLabel: { fontSize: 12, rotate: 25, width: 145, overflow: 'truncate' } },
+    yAxis: { type: 'value', axisLabel: { fontSize: 12 } },
     series: [
       { name: t('全过'), type: 'bar', stack: 's', data: data.map((d) => d.all_correct), itemStyle: { color: COLORS.correct } },
       { name: t('不稳定'), type: 'bar', stack: 's', data: data.map((d) => d.unstable), itemStyle: { color: COLORS.unstable } },
@@ -316,37 +341,32 @@ function simColor(v: number) {
   return `rgb(${r},${g},108)`
 }
 
-function matrixRows(model: string, lang: string) {
-  const cell = behavior.value?.models?.[model]?.[lang]
-  if (!cell) return []
-  return cell.matrix.map((row, i) => ({ label: cell.labels[i], cells: row }))
-}
-
 /** 选中模型的按语言 pass@1 / pass@N */
 function drawLang() {
   if (!langEl.value) return
   const m = metrics.value?.models[activeModel.value]
   if (!m) return
   const ch = echarts.getInstanceByDom(langEl.value) || echarts.init(langEl.value)
-  const langs = Object.keys(m.per_lang).sort()
+  const langs = Object.entries(m.per_lang || {}).sort(([a], [b]) => a.localeCompare(b))
   ch.setOption({
+    textStyle: { fontFamily: getComputedStyle(document.body).fontFamily, fontSize: 12 },
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: any) => `${(Number(v) * 100).toFixed(1)}%` },
     grid: { left: 60, right: 24, top: 24, bottom: 40 },
-    xAxis: { type: 'category', data: langs, axisLabel: { fontSize: 10 } },
-    yAxis: { type: 'value', max: 1, axisLabel: { fontSize: 10, formatter: (v: any) => `${Math.round(v * 100)}%` } },
-    legend: { bottom: 0, textStyle: { fontSize: 11 } },
+    xAxis: { type: 'category', data: langs.map(([label]) => label), axisLabel: { fontSize: 12 } },
+    yAxis: { type: 'value', max: 1, axisLabel: { fontSize: 12, formatter: (v: any) => `${Math.round(v * 100)}%` } },
+    legend: { bottom: 0, textStyle: { fontSize: 12 } },
     series: [
       {
         name: 'pass@1',
         type: 'bar',
-        data: langs.map((l) => m.per_lang[l].pass1),
+        data: langs.map(([, stats]) => stats.pass1),
         itemStyle: { color: COLORS.pass1, borderRadius: [3, 3, 0, 0] },
         barMaxWidth: 26,
       },
       {
         name: `pass@${metrics.value?.samples}`,
         type: 'bar',
-        data: langs.map((l) => m.per_lang[l].passN_rate),
+        data: langs.map(([, stats]) => stats.passN_rate),
         itemStyle: { color: COLORS.passN, borderRadius: [3, 3, 0, 0] },
         barMaxWidth: 26,
       },
@@ -359,7 +379,7 @@ function drawHeat() {
   if (!heatEl.value) return
   const m = metrics.value as any
   const model = transModel.value || Object.keys(m?.models || {})[0]
-  const pairs = m?.models?.[model]?.pairs || {}
+  const pairs = model ? (m?.models?.[model]?.pairs || {}) : {}
   const rows: string[] = []
   const cols: string[] = []
   const cell = new Map<string, number>()
@@ -379,6 +399,7 @@ function drawHeat() {
   }))
   const ch = echarts.getInstanceByDom(heatEl.value) || echarts.init(heatEl.value)
   ch.setOption({
+    textStyle: { fontFamily: getComputedStyle(document.body).fontFamily, fontSize: 12 },
     tooltip: {
       formatter: (p: any) => {
         const v = p.data.value[2]
@@ -387,12 +408,12 @@ function drawHeat() {
       },
     },
     grid: { left: 90, right: 30, top: 20, bottom: 70 },
-    xAxis: { type: 'category', data: cols, splitArea: { show: true }, axisLabel: { fontSize: 11 } },
-    yAxis: { type: 'category', data: rows, splitArea: { show: true }, axisLabel: { fontSize: 11 } },
+    xAxis: { type: 'category', data: cols, splitArea: { show: true }, axisLabel: { fontSize: 12 } },
+    yAxis: { type: 'category', data: rows, splitArea: { show: true }, axisLabel: { fontSize: 12 } },
     visualMap: {
       min: 0, max: 1, calculable: true, orient: 'horizontal', left: 'center', bottom: 6,
       inRange: { color: ['#f56c6c', '#fdd49e', '#faf7d0', '#cdebcd', '#67c23a'] },
-      text: ['100%', '0%'], textStyle: { fontSize: 10 },
+      text: ['100%', '0%'], textStyle: { fontSize: 12 },
     },
     series: [{
       type: 'heatmap',
@@ -400,7 +421,7 @@ function drawHeat() {
       label: {
         show: true,
         formatter: (p: any) => (p.data.value[2] == null ? '—' : (Number(p.data.value[2]) * 100).toFixed(0) + '%'),
-        fontSize: 11,
+        fontSize: 12,
       },
       emphasis: { itemStyle: { shadowBlur: 6, shadowColor: 'rgba(0,0,0,.25)' } },
     }],
@@ -418,32 +439,55 @@ function drawAll() {
   drawLang()
 }
 
+const charts = [barEl, stackEl, langEl, heatEl]
 function onResize() {
-  ;[barEl, stackEl, langEl, heatEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.resize())
+  for (const el of charts) {
+    if (el.value?.clientWidth) echarts.getInstanceByDom(el.value)?.resize()
+  }
+}
+function releaseCharts() {
+  for (const el of charts) {
+    if (el.value) echarts.getInstanceByDom(el.value)?.dispose()
+  }
 }
 
 async function load(batch: string) {
+  const request = ++revision
+  ++detailRevision
+  if (pollTimer) clearTimeout(pollTimer)
+  releaseCharts()
+  transSrc.value = ''
+  transQid.value = null
+  transDetail.value = null
+  transLoading.value = false
+  activeKey.value = ''
+  behavior.value = null
   err.value = ''
   metrics.value = null
   current.value = batch
   if (!batch) return
   loading.value = true
   try {
-    metrics.value = (await getBatchMetrics(batch)).data
+    const result = (await getBatchMetrics(batch)).data
+    if (request !== revision) return
+    metrics.value = result
     const first = Object.keys(metrics.value.models)[0]
     activeModel.value = first || ''
     if (isTrans.value) transModel.value = first || ''
     await nextTick()
+    if (request !== revision) return
     drawAll()
     await loadQids(batch)
-    if (isTrans.value && qids.value.length) {
-      transQid.value = qids.value[0]
-      await loadTransDetail(transQid.value)
+    if (request !== revision) return
+    const firstQuestion = qids.value[0]
+    if (isTrans.value && firstQuestion != null) {
+      transQid.value = firstQuestion
+      await loadTransDetail(firstQuestion)
     }
   } catch (e: any) {
-    err.value = e?.response?.data?.error || e?.message || String(e)
+    if (request === revision) err.value = e?.response?.data?.error || e?.message || String(e)
   } finally {
-    loading.value = false
+    if (request === revision) loading.value = false
   }
 }
 
@@ -455,22 +499,31 @@ async function pickModel(m: string) {
 
 const route = useRoute()
 
-onMounted(async () => {
-  window.addEventListener('resize', onResize)
+async function refreshBatches() {
+  const request = revision
   try {
-    batches.value = (await listEvalBatches()).data.data
+    const list = (await listEvalBatches()).data.data || []
+    if (request !== revision) return
+    batches.value = list
     // 从「模型评测」点进来时带 ?batch=xxx，直接选中它
-    const q = String(route.query.batch || '')
+    const q = current.value || String(route.query.batch || '')
     const target = batches.value.find((b) => b.batch === q) || batches.value[0]
     if (target) await load(target.batch)
   } catch (e: any) {
     err.value = e?.message || String(e)
   }
-})
+}
 
+onMounted(() => {
+  window.addEventListener('resize', onResize)
+  void refreshBatches()
+})
 onBeforeUnmount(() => {
+  ++revision
+  ++detailRevision
+  if (pollTimer) clearTimeout(pollTimer)
   window.removeEventListener('resize', onResize)
-  ;[barEl, stackEl, langEl].forEach((el) => el.value && echarts.getInstanceByDom(el.value)?.dispose())
+  releaseCharts()
 })
 </script>
 
@@ -480,13 +533,14 @@ onBeforeUnmount(() => {
 
     <el-card shadow="never" style="margin-bottom:14px">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <b>{{ t('批次指标') }}</b>
-        <el-select v-model="current" style="width:320px" @change="load">
+        <label class="batch-title" for="metrics-batch">{{ t('选择批次') }}</label>
+        <el-select id="metrics-batch" v-model="current" style="width:min(320px,100%)" @change="load">
           <el-option v-for="b in batches" :key="b.batch"
-                     :label="b.batch + (b.task === 'trans' ? ' （翻译）' : '')" :value="b.batch" />
+                     :label="b.batch + (b.task === 'trans' ? ' · ' + t('翻译') : '')" :value="b.batch" />
         </el-select>
         <el-tag v-if="metrics" size="small">{{ metrics.samples }} {{ t('个候选') }}</el-tag>
-        <span style="color:#888;font-size:12px">{{ t('只有多候选（samples>1）的批次才有指标') }}</span>
+        <span v-if="metrics && !isTrans" style="color:var(--text-secondary);font-size:var(--font-help)">{{ t('单次采样不展示行为矩阵，多次采样可按题查看。') }}</span>
+        <el-button style="margin-left:auto" :loading="loading" @click="refreshBatches">{{ t('刷新') }}</el-button>
       </div>
     </el-card>
 
@@ -494,21 +548,25 @@ onBeforeUnmount(() => {
       <el-card v-if="isTrans" shadow="never" style="margin-bottom:14px">
         <template #header>
           <b>{{ t('翻译批次') }}</b>
-          <el-tag size="small" style="margin-left:8px">
+          <el-tag size="small" class="translation-targets">
             {{ (metrics as any).src }} → {{ ((metrics as any).targets || []).join(' / ') }}
           </el-tag>
-          <span style="margin-left:10px;color:#888;font-size:12px">
-            {{ t('行为保持率 = 译文与源程序在同一批用例上判定一致的比例') }}
+          <span style="margin-left:10px;color:var(--text-secondary);font-size:var(--font-help)">
+            {{ sharedSource ? t('共用已验证的参考源码') : t('历史批次 · 未统一参考源码') }}
           </span>
-          <span style="margin-left:10px;color:#888;font-size:12px">
+          <span style="margin-left:10px;color:var(--text-secondary);font-size:var(--font-help)">
             · {{ t('共') }} {{ transRows.length }} {{ t('个语言对') }}
           </span>
         </template>
+        <ReferenceSummary v-if="metrics.references" :summary="metrics.references" />
+        <p class="translation-note">{{ sharedSource
+          ? t('译文通过率只统计采样结果完整的题目。跳过的参考源码不计入分母。')
+          : t('判定一致率统计源程序和译文同时通过或同时未通过的比例。') }}</p>
         <el-table :data="transRows" size="small" border max-height="380">
           <el-table-column prop="model" :label="t('模型')" min-width="200" />
           <el-table-column prop="pair" :label="t('语言对')" min-width="150" />
           <el-table-column prop="slots" :label="t('槽位')" width="90" />
-          <el-table-column :label="t('源程序 pass@1')" width="130">
+          <el-table-column v-if="!sharedSource" :label="t('源程序 pass@1')" width="130">
             <template #default="{ row }">
               {{ row.source_pass1 == null ? '—' : (row.source_pass1 * 100).toFixed(1) + '%' }}
             </template>
@@ -522,7 +580,7 @@ onBeforeUnmount(() => {
           <el-table-column :label="t('稳定性')" width="100">
             <template #default="{ row }">{{ (row.stability * 100).toFixed(1) }}%</template>
           </el-table-column>
-          <el-table-column :label="t('行为保持率')" width="130">
+          <el-table-column v-if="!sharedSource" :label="t('判定一致率')" width="130">
             <template #default="{ row }">
               {{ row.preservation == null ? '—' : (row.preservation * 100).toFixed(1) + '%' }}
             </template>
@@ -530,21 +588,21 @@ onBeforeUnmount(() => {
         </el-table>
       </el-card>
 
-      <el-card v-if="isTrans" shadow="never" style="margin-bottom:14px">
+      <el-card v-if="isTrans && transRows.length" shadow="never" style="margin-bottom:14px">
         <template #header>
           <b>{{ t('翻译语言对 pass@k') }}</b>
           <el-select v-if="Object.keys(metrics.models).length > 1" v-model="transModel"
-                     style="width:240px;margin-left:12px" @change="drawHeat">
+                     style="width:240px;margin-left:12px" @change="drawHeat(); transQid && loadTransDetail(transQid)">
             <el-option v-for="m in Object.keys(metrics.models)" :key="m" :label="m" :value="m" />
           </el-select>
-          <span style="margin-left:10px;color:#888;font-size:12px">
+          <span style="margin-left:10px;color:var(--text-secondary);font-size:var(--font-help)">
             {{ t('行=源语言，列=目标语言，格子=该语言对的 pass@1；灰色=没有数据') }}
           </span>
         </template>
         <div ref="heatEl" style="height:440px"></div>
       </el-card>
 
-      <el-card v-if="isTrans" shadow="never" style="margin-bottom:14px" v-loading="transLoading">
+      <el-card v-if="isTrans && transRows.length" shadow="never" style="margin-bottom:14px" v-loading="transLoading">
         <template #header>
           <b>{{ t('单题对照') }}</b>
           <el-select v-model="transQid" :placeholder="t('选择题目')" style="width:180px;margin-left:12px"
@@ -552,23 +610,27 @@ onBeforeUnmount(() => {
             <el-option v-for="q in qids" :key="q" :label="'q' + q" :value="q" />
           </el-select>
           <el-select v-if="Object.keys(metrics.models).length > 1" v-model="transModel"
-                     style="width:220px;margin-left:8px" @change="transQid && loadTransDetail(transQid)">
+                     style="width:220px;margin-left:8px" @change="drawHeat(); transQid && loadTransDetail(transQid)">
             <el-option v-for="m in Object.keys(metrics.models)" :key="m" :label="m" :value="m" />
           </el-select>
-          <span style="margin-left:10px;color:#888;font-size:12px">
+          <span style="margin-left:10px;color:var(--text-secondary);font-size:var(--font-help)">
             {{ t('选择语言对，左右对照源程序与译文') }}
           </span>
         </template>
         <template v-if="transDetail">
+          <p v-if="currentReference" class="translation-note">
+            {{ t('参考源码') }} · {{ currentReference.origin }} · SHA-256
+            <code>{{ currentReference.sha256 }}</code>
+          </p>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
             <template v-if="(transDetail.sources || []).length > 1">
-              <span style="color:#666;font-size:13px">{{ t('源语言') }}</span>
+              <span style="color:var(--text-secondary);font-size:var(--font-body)">{{ t('源语言') }}</span>
               <el-select v-model="transSrc" style="width:150px"
                          @change="transQid && loadTransDetail(transQid)">
                 <el-option v-for="s in transDetail.sources" :key="s" :label="s" :value="s" />
               </el-select>
             </template>
-            <span style="color:#666;font-size:13px">{{ t('语言对') }}</span>
+            <span style="color:var(--text-secondary);font-size:var(--font-body)">{{ t('语言对') }}</span>
             <el-select v-model="activeKey" style="width:360px"
                        :class="activeCode ? (activeCode.status === 'Accepted' ? 'pair-ok' : 'pair-bad') : ''">
               <el-option v-for="o in pairOptions" :key="o.key" :label="o.label" :value="o.key">
@@ -630,7 +692,7 @@ onBeforeUnmount(() => {
           </div>
 
           <details v-if="codeDiff.length" style="margin-top:14px">
-            <summary style="cursor:pointer;color:#409eff;font-size:13px">
+            <summary style="cursor:pointer;color:#409eff;font-size:var(--font-help)">
               {{ t('源码 / 译文 diff') }}
               <span style="color:#67c23a">+{{ diffStats.add }}</span>
               <span style="color:#f56c6c;margin-left:6px">-{{ diffStats.del }}</span>
@@ -651,7 +713,7 @@ onBeforeUnmount(() => {
         <div ref="stackEl" style="height:280px"></div>
       </el-card>
 
-      <el-card v-if="!isTrans" shadow="never" style="margin-bottom:14px">
+      <el-card v-if="!isTrans && (metrics?.samples ?? 0) > 1 && qids.length > 0" shadow="never" style="margin-bottom:14px">
         <template #header>
           <b>{{ t('行为相似性矩阵') }}</b>
           <el-select v-model="qid" :placeholder="t('选择题目')" style="width:180px;margin-left:12px"
@@ -661,17 +723,17 @@ onBeforeUnmount(() => {
           </el-select>
           <el-button size="small" style="margin-left:8px" :loading="behaviorState === 'running'"
                      @click="recomputeBehavior">{{ t('重算') }}</el-button>
-          <span style="margin-left:10px;color:#888;font-size:12px">
+          <span style="margin-left:10px;color:var(--text-secondary);font-size:var(--font-help)">
             {{ isTrans
               ? t('翻译批次：源程序 + 各目标语言译文放在同一张矩阵，1.00 = 输出完全一致')
               : t('Code-MUE：按输出语义 token 比较候选，值 = 5 个 probe 中输出相同的比例') }}
           </span>
         </template>
-        <div v-if="behaviorState === 'running'" style="color:#888;font-size:13px">
+        <div v-if="behaviorState === 'running'" style="color:#888;font-size:var(--font-help)">
           {{ t('正在逐个用例重跑候选，约 5–10 分钟…') }}
         </div>
         <el-alert v-else-if="behaviorState === 'error'" type="error" :title="behaviorMsg" :closable="false" show-icon />
-        <div v-else-if="behaviorState === 'idle'" style="color:#888;font-size:13px">
+        <div v-else-if="behaviorState === 'idle'" style="color:#888;font-size:var(--font-help)">
           <template v-if="qid">
             {{ t('这道题还没有预算矩阵。') }}
             <el-button size="small" type="primary" plain style="margin-left:8px" @click="computeBehavior">
@@ -685,27 +747,28 @@ onBeforeUnmount(() => {
           <div v-for="(langs, model) in behavior.models" :key="model" class="behavior-model">
             <div class="behavior-model-name">{{ model }}</div>
             <div class="behavior-grid">
-              <div v-for="lang in Object.keys(langs)" :key="lang" class="behavior-card">
+              <div v-for="(cell, lang) in langs" :key="lang" class="behavior-card">
                 <div class="behavior-card-title">
                   <b>{{ lang }}</b>
-                  <span v-if="langs[lang].uncertainty != null">
-                    · {{ t('谱熵 U') }}={{ Number(langs[lang].uncertainty).toFixed(2) }}
+                  <span v-if="cell.uncertainty != null">
+                    · {{ t('谱熵 U') }}={{ Number(cell.uncertainty).toFixed(2) }}
                   </span>
-                  <span v-if="langs[lang].mean_pairwise_agreement != null">
-                    · {{ t('平均一致') }}={{ Number(langs[lang].mean_pairwise_agreement).toFixed(2) }}
+                  <span v-if="cell.mean_pairwise_agreement != null">
+                    · {{ t('平均一致') }}={{ Number(cell.mean_pairwise_agreement).toFixed(2) }}
                   </span>
-                  <span v-if="langs[lang].behavior_groups != null">
-                    · {{ t('行为簇') }}={{ langs[lang].behavior_groups }}
+                  <span v-if="cell.behavior_groups != null">
+                    · {{ t('行为簇') }}={{ cell.behavior_groups }}
                   </span>
                 </div>
-                <table class="behavior-table">
+                <div v-if="!cell.matrix?.length" class="matrix-empty">{{ cell.reason || t('暂无可用的行为矩阵') }}</div>
+                <table v-else class="behavior-table">
                   <tr>
                     <td class="behavior-axis"></td>
-                    <td v-for="(l, k) in langs[lang].labels" :key="k" class="behavior-axis">{{ k + 1 }}</td>
+                    <td v-for="(l, k) in cell.labels" :key="k" class="behavior-axis">{{ l }}</td>
                   </tr>
-                  <tr v-for="(row, i) in matrixRows(model, lang)" :key="i">
-                    <td class="behavior-axis">{{ i + 1 }}</td>
-                    <td v-for="(v, j) in row.cells" :key="j" class="behavior-cell"
+                  <tr v-for="(row, i) in cell.matrix" :key="i">
+                    <td class="behavior-axis">{{ cell.labels[i] }}</td>
+                    <td v-for="(v, j) in row" :key="j" class="behavior-cell"
                         :style="{ background: simColor(v), color: v > 0.6 ? '#fff' : '#333' }">
                       {{ Number(v).toFixed(2) }}
                     </td>
@@ -751,6 +814,16 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.translation-targets {margin-left:8px; max-width:100%; height:auto; line-height:1.6; white-space:normal}
+.translation-targets :deep(.el-tag__content) {white-space:normal}
+@media(max-width:720px) {
+  :deep(.el-card__header) {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+  :deep(.el-card__header > *) {margin-left:0 !important; max-width:100%}
+}
+.translation-note { font-size: var(--font-help); color: var(--text-secondary); overflow-wrap: anywhere; margin: 0 0 12px }
+.batch-title { font-size: var(--font-section); font-weight: 600 }
+.matrix-empty { font-size: var(--font-help); color: var(--text-secondary) }
+.code-grid > div { min-width: 0 }
 /* 行为矩阵：卡片式排布，格子之间留足呼吸感 */
 .behavior-model {
   margin-bottom: 34px;
@@ -764,13 +837,13 @@ onBeforeUnmount(() => {
 }
 .behavior-model-name {
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--font-section);
   color: #1f2733;
   margin-bottom: 16px;
 }
 .behavior-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(278px, 100%), 1fr));
   gap: 26px 30px;
 }
 .behavior-card {
@@ -781,13 +854,13 @@ onBeforeUnmount(() => {
 }
 .behavior-card-title {
   color: #8a93a3;
-  font-size: 11px;
+  font-size: var(--font-help);
   line-height: 1.7;
   margin-bottom: 10px;
 }
 .behavior-card-title b {
   color: #2b3444;
-  font-size: 13px;
+  font-size: var(--font-body);
   margin-right: 2px;
 }
 .behavior-table {
@@ -797,7 +870,7 @@ onBeforeUnmount(() => {
 .behavior-axis {
   padding: 2px 4px;
   color: #9aa3b2;
-  font-size: 10px;
+  font-size: var(--font-caption);
   text-align: center;
 }
 /* 选中的语言对也按状态着色（下拉项在 JS 里用行内色） */
@@ -817,7 +890,7 @@ onBeforeUnmount(() => {
 }
 .code-title {
   color: #4a5568;
-  font-size: 12px;
+  font-size: var(--font-help);
   margin-bottom: 6px;
   font-weight: 600;
 }
@@ -827,7 +900,7 @@ onBeforeUnmount(() => {
   background: #f7f9fc;
   border: 1px solid #edf0f5;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--font-help);
   line-height: 1.55;
   max-height: 460px;
   overflow: auto;
@@ -835,8 +908,8 @@ onBeforeUnmount(() => {
   font-family: ui-monospace, Consolas, monospace;
 }
 .behavior-cell {
-  padding: 8px 9px;
-  font-size: 10.5px;
+  padding: 7px 4px;
+  font-size: var(--font-caption);
   text-align: center;
   border-radius: 5px;
   min-width: 36px;

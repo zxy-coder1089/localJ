@@ -26,7 +26,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-ROOT = Path("D:/MCIBench-main")
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from local.common import KEY_TO_LABEL  # noqa: E402
@@ -34,13 +34,25 @@ from local.judge import load_cases  # noqa: E402
 from local.lab import metrics as mue  # noqa: E402
 from local.lab.behavior import observe  # noqa: E402
 
-DB = ROOT / "MCIBench-test/dashboard/packages/server/data/mcibench.db"
 OUT = ROOT / "local/results/behavior"
 LANG_KEY = {label: key for key, label in KEY_TO_LABEL.items()}
 
 
-def load_codes(model: str, qid: int, samples: int) -> dict[tuple[str, int], str]:
-    con = sqlite3.connect("file:" + str(DB) + "?mode=ro", uri=True)
+def load_codes(model: str, qid: int, samples: int, batch: str) -> dict[tuple[str, int], str]:
+    db = ROOT / "local/results/runs" / batch / "candidates.db"
+    if not db.is_file():
+        # Old batches have no private database. Only use their own saved output.
+        rows = {}
+        for k in range(1, samples + 1):
+            path = ROOT / "local/results/batches" / f"{batch}.{model}.s{k}.json"
+            if path.is_file():
+                data = json.loads(path.read_text(encoding="utf-8"))
+                if data.get("model") == model:
+                    for r in data["results"]:
+                        if r["problem_id"] == qid and r.get("code"):
+                            rows[r["target_lang"], k] = r["code"]
+        return rows
+    con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
     rows = con.execute(
         "SELECT language, attempt_num, code FROM gen_codes "
         "WHERE model_name=? AND qid=? AND attempt_num BETWEEN 1 AND ? ORDER BY language, attempt_num",
@@ -191,10 +203,9 @@ def main() -> None:
     want = {x.strip() for x in (args.langs or "").split(",") if x.strip()}
     tasks = []
     for model in models:
-        codes = load_codes(model, args.qid, args.samples)
+        codes = load_codes(model, args.qid, args.samples, args.batch)
         langs_here = {k[0] for k in codes}
         if want:
-            # gen_codes 是全局表：不限语言时会把历史批次的其它语言也重跑一遍。
             # want 里可能同时给 key（arkts）和 label（ArkTS），统一成 label 再比。
             langs_here &= {KEY_TO_LABEL.get(w, w) for w in want}
         for label in sorted(langs_here):
@@ -202,6 +213,8 @@ def main() -> None:
             for a in sorted(k[1] for k in codes if k[0] == label):
                 tasks.append((model, label, key, a, codes[(label, a)]))
 
+    if not tasks:
+        raise SystemExit("No batch-local candidates, keeping existing matrix")
     print(f"q{args.qid}: {len(tasks)} 个候选 × {len(probes)} 个 probe", flush=True)
     vectors: dict[tuple[str, str, int], list[dict]] = {}
     done = 0

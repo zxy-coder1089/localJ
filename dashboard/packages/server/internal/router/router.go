@@ -60,6 +60,7 @@ func Setup(db *gorm.DB, cfg *config.Config, authStore *auth.Store) *gin.Engine {
 		v1.POST("/eval/start", h.StartEval)
 		v1.GET("/eval/status", h.GetEvalStatus)
 		v1.GET("/eval/batches", h.ListEvalBatches)
+		v1.GET("/eval/tested-models", h.ListTestedModels)
 		v1.POST("/eval/serve", h.ServeBatch)
 		v1.GET("/eval/summary", h.GetBatchSummary)
 		v1.GET("/eval/metrics", h.GetBatchMetrics)

@@ -1,0 +1,62 @@
+{
+  "3": {
+    "description_sha256": "d9449e5cc29644ae558214989b9dc6a678de891d22b8b7dca54b976f14c0f077",
+    "reviewed_constraints": "0 <= s.length <= 5 * 104\ns consists of English letters, digits, symbols and spaces."
+  },
+  "7": {
+    "description_sha256": "7285db6d59d0dc638c55f0e80ec060acc87932647885f2452bdd46650e366b90",
+    "reviewed_constraints": "-231 <= x <= 231 - 1"
+  },
+  "12": {
+    "description_sha256": "26ad499c7d2cefcb3f7205dd375d4928e0591242f3a59c34252f45ce23a4554b",
+    "reviewed_constraints": "1 <= num <= 3999"
+  },
+  "20": {
+    "description_sha256": "c5ef0ffa71a27d099e96b1c2d78d1d68e13f7ee497f90fdd3f1c38d4fad5203a",
+    "reviewed_constraints": "1 <= s.length <= 104\ns consists of parentheses only '()[]{}'."
+  },
+  "33": {
+    "description_sha256": "0b3127fe897f76489c1f96c3d615475b9be2bee07c0d2eae1d3e8ac7afb1a212",
+    "reviewed_constraints": "1 <= nums.length <= 5000\n-104 <= nums[i] <= 104\nAll values of nums are unique.\nnums is an ascending array that is possibly rotated.\n-104 <= target <= 104"
+  },
+  "41": {
+    "description_sha256": "68240b2e896b91ba7b4d65cc7d7d854e2895f34f10c5a709e17ccb4120c02acb",
+    "reviewed_constraints": "1 <= nums.length <= 105\n-231 <= nums[i] <= 231 - 1"
+  },
+  "91": {
+    "description_sha256": "5b41f594ff9d1a402c862826f7494b77842f94db40c7939d6f0c84ca5dfb3c09",
+    "reviewed_constraints": "1 <= s.length <= 100\ns contains only digits and may contain leading zero(s)."
+  },
+  "125": {
+    "description_sha256": "708ba658fabd57cf8b0bb1f1eb0806e752e7342aae489aaeb7f5d14ff15439e8",
+    "reviewed_constraints": "1 <= s.length <= 2 * 105\ns consists only of printable ASCII characters."
+  },
+  "128": {
+    "description_sha256": "779834548eacb537c40fa74db26b61b4cc9fb6b5116746baa5c2dbb2c1f8e6e2",
+    "reviewed_constraints": "0 <= nums.length <= 105\n-109 <= nums[i] <= 109"
+  },
+  "172": {
+    "description_sha256": "42e593dcbe60aae616c98059264d1aaa502453fbe4446729d969502a3dac9bbd",
+    "reviewed_constraints": "0 <= n <= 104\n\nFollow up: Could you write a solution that works in logarithmic time complexity?"
+  },
+  "231": {
+    "description_sha256": "e2952315f696f511fe96186d1de69f7e4512a79b287d00de79627f9b70a6e4d1",
+    "reviewed_constraints": "-231 <= n <= 231 - 1\n\nFollow up: Could you solve it without loops/recursion?"
+  },
+  "263": {
+    "description_sha256": "4a1a179b60eb06502b1448a4c81ca77085e08b79a863134a4c794533a5e6ad65",
+    "reviewed_constraints": "-231 <= n <= 231 - 1"
+  },
+  "292": {
+    "description_sha256": "3690749b2e1d8f68d394b07858e5e1002b74661f6b79e9c8b4f6abf594028c0e",
+    "reviewed_constraints": "1 <= n <= 231 - 1"
+  },
+  "509": {
+    "description_sha256": "ac8edfb6db3d356b1a5284f7cd15acb113190c2ef2c3644bff64792938acdd5b",
+    "reviewed_constraints": "0 <= n <= 30"
+  },
+  "1014": {
+    "description_sha256": "ac1bcd522a4eefeae996c7b9022e34df0af54182957d48ffc2da9fb3acab98e8",
+    "reviewed_constraints": "2 <= values.length <= 5 * 104\n1 <= values[i] <= 1000"
+  }
+}

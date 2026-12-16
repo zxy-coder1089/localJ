@@ -8,7 +8,7 @@ import platform
 
 from local.common import (DESCRIPTIONS_DIR, KEY_TO_LABEL, LANGS, REPO_ROOT,
                           load_eval_bank_qids, load_ft_test_qids, load_reference, load_snippet)
-from local.harness.identity import judge_source_closure
+from local.harness.identity import corpus_admission, judge_source_closure
 from local.gen_testcases.extract_examples import extract_from_prompt
 from local.judge import load_cases as benchmark_cases
 from local.lab.behavior import sha
@@ -138,19 +138,29 @@ def protocol_evidence(qid):
     return row if row and row['evidence_level']=='reviewed_protocol_oracles' else None
 
 
+def _batch_ids(records: Path) -> list[int]:
+    # Each problem has multiple language records. Keep the order used by the runner.
+    with records.open(encoding='utf-8-sig') as stream:
+        ids = list(dict.fromkeys(int(json.loads(line)['problem_id']) for line in stream if line.strip()))
+    if not ids or min(ids) < 1:
+        raise ValueError('评测材料缺少有效题号')
+    return ids
+
+
 def catalog():
+    from local.tools.run_batch import RECORDS
     from local.lab.testcase_workflow import read_bundle, DATA_DIR
     from local.lab.input_contracts import QIDS, require
     from local.lab import problem_io
     from local.lab import problem_packages
     from local.lab.problem_packages import DATA_DIR as PACKAGE_DIR
     ft = set(load_ft_test_qids())
-    # 当前评测题库（500 题）与历史 FT100 都走"本地语料"分支；
-    # 前端把 scope='ft100' 视作"可测的本地语料"，这里沿用该值保持兼容。
-    bank = set(load_eval_bank_qids())
-    testable = ft | bank
+    current = RECORDS.is_file()
+    bank_qids = _batch_ids(RECORDS) if current else load_eval_bank_qids()
+    bank = set(bank_qids)
+    testable = bank if current else ft | bank
     closure=dict(judge_source_closure())
-    rows, warning = _extension(_judge_closure=closure)
+    rows, warning = ({}, '') if current else _extension(_judge_closure=closure)
     try:read_context=problem_packages.CatalogReadContext()
     except (OSError,ValueError) as error:
         read_context=None;warning=warning or str(error)
@@ -163,24 +173,27 @@ def catalog():
     problems = []
     generated_qids = {int(p.stem) for p in DATA_DIR.glob('*.json') if p.stem.isdigit()}
     package_qids={int(p.stem) for p in PACKAGE_DIR.glob('*.json') if p.stem.isdigit()}
-    # 目录只保留"可测"的题：当前 500 题库 + 扩展集。之前对 2,944 道题逐个做
-    # 文件校验，首次请求要 18 秒，前端页面因此长时间空白（用户反馈的"卡"）。
     selected = [it for it in metadata if it['qid'] in testable or it['qid'] in rows]
+    if current and {it['qid'] for it in selected} != bank:
+        raise ValueError('题库索引缺少评测题目，请更新 problem_index.json')
     for item in selected:
         qid, title = item['qid'], item['title']
         row = rows.get(qid)
+        admitted = not current or corpus_admission(qid) == 'verified'
         if qid in testable:
-            cases = benchmark_cases(qid) or []
-            scope, level, languages = 'ft100', 'curated_local_corpus', list(LANGS) if cases else []
+            cases = (benchmark_cases(qid) or []) if admitted else []
+            scope = 'ft100' if qid in ft else 'bank'
+            level, languages = ('curated_local_corpus', list(LANGS)) if cases else ('not_ready', [])
         elif row and _fresh(row):
             cases = row['cases']
             scope, level, languages = 'extension', 'official_examples_only', row['languages']
         else:
             cases, scope, level, languages = [], 'pending', 'not_ready', []
         generated=(read_bundle(qid,_base_cases=cases,_judge_closure=closure) if qid in generated_qids else None)
-        if generated:
+        if generated and not current:
             cases, level, languages = generated['cases'], 'independent_oracle_and_references', generated['languages']
-            scope = 'ft100' if qid in testable else 'extension'
+            if qid not in testable:
+                scope = 'extension'
         can_generate, generation_reason = False, '待补经过审查的输入约束与独立答案算法'
         if qid in QIDS:
             try:
@@ -203,8 +216,6 @@ def catalog():
             problems[-1]['correctness_evidence'] = correctness_evidence(qid,cases)
     if read_context is not None:read_context.verify()
     if closure!=dict(judge_source_closure()):raise ValueError('目录读取期间正式判题来源已变化，请重新核验')
-    # scope 仍沿用 'ft100' 保持前端兼容（见上面注释），但"历史"口径应当是
-    # 原始 FT100，而不是 500 题的评测题库。
     counts = {'total': len(problems), 'ready': sum(p['ready'] for p in problems),
               'historical': sum(1 for p in problems if p['qid'] in ft),
               'bank': sum(1 for p in problems if p['qid'] in bank and p['qid'] not in ft),
@@ -215,4 +226,4 @@ def catalog():
     counts['protocol_ready']=sum(p.get('lab_evidence',{}).get('evidence_level')=='reviewed_protocol_oracles' for p in problems)
     counts['independent_package_ready']=sum(bool(p.get('lab_evidence')) and p['lab_evidence']['evidence_level']!='reviewed_protocol_oracles' for p in problems)
     return {'problems': problems, 'languages': [{'key': l, 'label': label} for l,label in problem_io.LANGUAGES.items()],
-            'counts': counts, 'warning': warning}
+            'counts': counts, 'warning': warning, 'bank_qids': bank_qids}

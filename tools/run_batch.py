@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -26,10 +27,17 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from local.tools.batch_inputs import RUNS, stage, verdict, source_index
+from local.tools.submission_format import CONTRACT, generation_prompt
+from local.tools import translation_metrics
+from collections import Counter
+
 PY = sys.executable
 DATA = ROOT / "local" / "dashboard" / "packages" / "server" / "data"
 BATCH_DIR = ROOT / "local" / "results" / "batches"
-RECORDS = ROOT / "SFT" / "data" / "eval_materials" / "generation_eval500.jsonl"
+# 默认评测记录：覆盖全部 1,260 题 × 10 语言的版本（由 local.tools.build_eval_records 生成）
+RECORDS = ROOT / "SFT" / "data" / "eval_materials" / "generation_eval1260.jsonl"
 LANGS = ["C", "C++", "C#", "Golang", "Java", "JavaScript", "Python3", "Rust",
         "Cangjie", "ArkTS"]
 
@@ -51,73 +59,48 @@ MAIN_DB = ROOT / "MCIBench-test" / "dashboard" / "packages" / "server" / "data" 
 
 
 def _trans_prompt(source_code: str, interface: str, src_label: str, tgt_label: str) -> str:
-    """与 SFT 训练数据同一套翻译提示词（SFT/data/loader.build_translation_prompt）。"""
+    """Translation uses the same complete interface as generation."""
     return f"""Task Description:
 - You need to translate the given source programming language program code into the corresponding target programming language according to the given function/class interface.
 - Source programming language: {src_label}
 - Target programming language: {tgt_label}
 - Source programming code: {source_code}
 - The interface must not be modified, and the input/output types must remain consistent.
-- Only the function body/class method implementation should be provided. Do not include main(), test cases, comments, or any explanation.
-- **Critical Requirement:** Output ONLY the code of the function body/class methods.
-  - No explanations, no analysis, no comments (including inline comments).
-  - No test cases, main() function, or any code outside the required function/class methods.
-  - No additional text before, between, or after the code.
-  - Stop immediately after the final line of the solution code.
+- {CONTRACT}
 Function/class interface:
 {interface}
 """
 
 
-def load_generated(model: str, qid: int, label: str, attempt: int) -> str | None:
-    """取该模型此前生成的源代码（gen_codes），翻译的输入只来自这里。"""
-    import sqlite3
-    con = sqlite3.connect("file:" + str(MAIN_DB) + "?mode=ro", uri=True)
-    try:
-        row = con.execute(
-            "SELECT code FROM gen_codes WHERE model_name=? AND qid=? AND language=? AND attempt_num=?",
-            (model, qid, label, attempt)).fetchone()
-    finally:
-        con.close()
-    return row[0] if row and row[0] else None
-
-
-def _gen_result_status(model: str, qid: int, key: str, attempt: int) -> str | None:
-    """源代码自己的判题结论，用于算"行为保持率"。"""
-    p = ROOT / "local" / "results" / "all_models" / model / "results" / str(qid) / f"{qid}_{key}_{attempt}.json"
-    if not p.exists():
-        return None
-    try:
-        return json.loads(p.read_text(encoding="utf-8")).get("ac_status")
-    except Exception:  # noqa: BLE001
-        return None
-
-
 def compute_trans_metrics(model: str, qids: list[int], src_key: str, tgt_keys: list[str],
-                          samples: int, result_dir: Path) -> dict:
-    """按 (源语言, 目标语言) 统计 pass@1 / pass@N / 稳定性 / 行为保持率。"""
+                          samples: int, result_dir: Path, sources=None, behavior=None) -> dict:
+    """Keep legacy verdict agreement separate from observed output agreement."""
     out = {"task": "trans", "samples": samples, "src": src_key,
            "targets": tgt_keys, "models": {model: {"pairs": {}}}}
+    sources = sources or {}
     for tgt in tgt_keys:
+        counts = Counter()
         slots = pass1 = passN = stable = unstable = preserved = comparable = 0
         for q in qids:
             votes = []
+            paired = []
+            evidence = []
             for k in range(1, samples + 1):
                 p = result_dir / str(q) / f"{q}_{src_key}_{tgt}_{k}.json"
-                if not p.exists():
-                    continue
-                try:
-                    status = json.loads(p.read_text(encoding="utf-8")).get("ac_status")
-                except Exception:  # noqa: BLE001
+                status = verdict(p)
+                if not status:
                     continue
                 votes.append(status == "Accepted")
-                src_status = _gen_result_status(model, q, src_key, k)
+                src_status = sources.get((q, src_key, k))
+                evidence.append((src_status, status, (behavior or {}).get((q, src_key, tgt, k))))
                 if src_status:
-                    comparable += 1
-                    if (src_status == "Accepted") == (status == "Accepted"):
-                        preserved += 1
-            if not votes:
+                    paired.append((src_status == "Accepted") == (status == "Accepted"))
+            if len(votes) != samples:
                 continue
+            for pair in evidence:
+                translation_metrics.record(counts, *pair)
+            comparable += len(paired)
+            preserved += sum(paired)
             n, c = len(votes), sum(votes)
             slots += 1
             pass1 += c / n
@@ -134,7 +117,7 @@ def compute_trans_metrics(model: str, qids: list[int], src_key: str, tgt_keys: l
         src_votes = []
         for q in qids:
             for k in range(1, samples + 1):
-                status = _gen_result_status(model, q, src_key, k)
+                status = sources.get((q, src_key, k))
                 if status:
                     src_votes.append(status == "Accepted")
         out["models"][model]["pairs"][f"{src_key}->{tgt}"] = {
@@ -147,43 +130,9 @@ def compute_trans_metrics(model: str, qids: list[int], src_key: str, tgt_keys: l
             "source_slots": len(src_votes),
             "preservation": round(preserved / comparable, 4) if comparable else None,
             "preservation_slots": comparable,
+            **translation_metrics.summarize(counts),
         }
     return out
-
-
-def _ensure_sources(models, src_keys, qids, samples, args, work, qids_file, temperature, status, log):
-    """--source-mode generate：源语言没有生成结果时，先现场生成并判题。"""
-    from local.common import KEY_TO_LABEL as K2L
-
-    recs_all = [json.loads(l) for l in RECORDS.read_text(encoding="utf-8").splitlines() if l.strip()]
-    for model in models:
-        for src_key in src_keys:
-            label = K2L[src_key]
-            todo = [q for q in qids if not load_generated(model, q, label, 1)]
-            if not todo:
-                continue
-            todo_set = set(todo)
-            records = [r for r in recs_all if r["problem_id"] in todo_set and r["target_lang"] == label]
-            if not records:
-                status.set(message=f"{label} 没有生成模板，跳过现场生成")
-                continue
-            status.set(message=f"现场生成 {len(records)} 条 {label} 源代码（{model}）")
-            for k in range(1, samples + 1):
-                status.set(stage=f"gen-source:{model}:{k}/{samples}")
-                rec_file = work / f"source_{model}_{src_key}.s{k}.jsonl"
-                rec_file.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n",
-                                    encoding="utf-8")
-                out = work / f"source_{model}_{src_key}.s{k}.json"
-                run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.gen_pilot",
-                     "--key", args.key, "--model", model, "--workers", str(args.workers),
-                     "--max-tokens", str(args.max_tokens), "--temperature", str(temperature),
-                     "--records", str(rec_file.relative_to(ROOT)), "--out", str(out.relative_to(ROOT))], log)
-                if out.exists():
-                    run([PY, "-B", "-X", "utf8", str(ROOT / "tmp" / "insert_eval500.py"),
-                         model, str(out), "--attempt", str(k)], log)
-                run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_lcb_batch",
-                     "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
-                     "--workers", "3", "--attempt", str(k), "--langs", src_key], log)
 
 
 def _write_trans_db(batch: str, models: list[str], qids: list[int], src_keys: list[str],
@@ -194,7 +143,7 @@ def _write_trans_db(batch: str, models: list[str], qids: list[int], src_keys: li
 
     out = DATA / f"local_{batch}.db"
     if out.exists():
-        out.unlink()
+        raise FileExistsError(out)
     con = sqlite3.connect(str(out))
     try:
         con.execute(
@@ -219,6 +168,8 @@ def _write_trans_db(batch: str, models: list[str], qids: list[int], src_keys: li
                                 d = json.loads(p.read_text(encoding="utf-8"))
                             except Exception:  # noqa: BLE001
                                 continue
+                            if not verdict(p):
+                                continue
                             con.execute(
                                 "INSERT OR REPLACE INTO trans_slots VALUES (?,?,?,?,?,?,?,?)",
                                 (model, q, K2L[src_key], K2L[tgt], k,
@@ -231,10 +182,18 @@ def _write_trans_db(batch: str, models: list[str], qids: list[int], src_keys: li
     print(f"写入 {out}（{rows} 个翻译槽位）", flush=True)
     return out
 
+def translation_slots(qids, src_keys, targets, samples):
+    return len(qids) * sum(t != s for s in src_keys for t in targets) * samples
+
+
 def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status, log: Path) -> None:
     # 注意：不要 import local.common.LANGS（那是 key 列表），本模块顶层的 LANGS
     # 才是标签列表（Python3/Rust/...），这里用标签做全语言对展开。
     from local.common import KEY_TO_LABEL as K2L, load_snippet
+    from local.tools import translation_references as refs
+
+    if args.source_mode != refs.MODE:
+        raise ValueError("Translation requires verified_reference")
 
     label_to_key = {v: k for k, v in K2L.items()}
 
@@ -272,17 +231,30 @@ def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status,
     work = ROOT / "local" / "results" / "trans" / args.batch
     work.mkdir(parents=True, exist_ok=True)
 
-    status.set(task="trans",
+    status.set(task="trans", source_mode=refs.MODE,
                src=(K2L[src_keys[0]] if len(src_keys) == 1 else "全部"),
                targets=[K2L[t] for t in tgt_all],
-               slots_expected=len(qids) * len(tgt_all) * samples)
-
-    if args.source_mode == "generate":
-        if not args.key:
-            status.set(state="failed", message="缺少 API key（--key 或 MCIBENCH_API_KEY）")
-            return
-        _ensure_sources(models, src_keys, qids, samples, args, work, qids_file,
-                        temperature, status, log)
+               slots_expected=translation_slots(qids, src_keys, tgt_all, samples))
+    if not status.data["slots_expected"]:
+        raise ValueError("No distinct source/target pair")
+    if not args.key:
+        raise ValueError("Missing API key")
+    sources, summary, provenance = refs.prepare(work, MAIN_DB, qids, src_keys, status)
+    source_verdicts = {(q, src, k): "Accepted" for q, src in sources for k in range(1, samples + 1)}
+    available = sum(sum(src != t for t in tgt_all) for _, src in sources) * samples
+    status.set(slots_eligible=available)
+    metrics = {"task": "trans", "samples": samples, "source_mode": refs.MODE,
+               "references": summary, "reference_sources": provenance,
+               "src": status.data["src"], "targets": status.data["targets"], "models": {}}
+    metrics_path = BATCH_DIR / f"{args.batch}.metrics.json"
+    if not sources:
+        for model in models:
+            status.model(model, state="failed", missing_source=status.data["slots_expected"])
+            metrics["models"][model] = {"pairs": {}}
+        metrics_path.write_text(json.dumps(metrics, ensure_ascii=False), encoding="utf-8")
+        status.set(state="failed", stage="references", database="", metrics=str(metrics_path),
+                   message="没有通过本地验证的参考源码，未调用翻译模型")
+        return
 
     for src_key in src_keys:
         tgt_keys = [t for t in tgt_all if t != src_key]
@@ -299,19 +271,17 @@ def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status,
             source_dir.mkdir(parents=True, exist_ok=True)
 
             status.model(model, state="translating", samples=samples)
-            missing: list[str] = []
             for k in range(1, samples + 1):
                 status.set(stage=f"translate:{model}:{k}/{samples}")
                 records = []
                 for qid in qids:
-                    source = load_generated(model, qid, K2L[src_key], k)
-                    if not source:
-                        missing.append(f"q{qid}#{k}")
+                    source = sources.get((qid, src_key))
+                    if source is None:
                         continue
                     # 落一份源程序快照，详情页并排显示用（不依赖主库）
                     snap = source_dir / f"{qid}_{K2L[src_key]}_{k}.txt"
                     if not snap.exists():
-                        snap.write_text(source, encoding="utf-8")
+                        snap.write_bytes(source.encode("utf-8"))
                     for tgt in tgt_keys:
                         records.append({
                             "qid": qid, "src": src_key, "tgt": tgt, "attempt": k,
@@ -320,9 +290,6 @@ def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status,
                         })
                 if not records:
                     continue
-                if not args.key:
-                    status.set(state="failed", message="缺少 API key（--key 或 MCIBENCH_API_KEY）")
-                    return
                 rec_file = work / f"{model}.{src_key}.s{k}.jsonl"
                 rec_file.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n",
                                     encoding="utf-8")
@@ -333,24 +300,18 @@ def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status,
                      "--out-dir", str(code_root.relative_to(ROOT))], log)
                 status.model(model, generated=len(list(code_root.glob("*.txt"))))
 
-            if missing and len(src_keys) == 1:
-                status.set(message=f"{len(set(missing))} 个槽位缺源代码（该模型未在源语言上生成过），已跳过")
+    for model in models:
+        code_root, result_root = work / "codes" / model, work / "results" / model
+        status.model(model, state="judging")
+        status.set(stage=f"judge:{model}")
+        done = refs.judge_targets(code_root, result_root, sources, status, model)
+        expected = status.data["slots_expected"]
+        generated = len(list(code_root.glob("*.txt")))
+        status.model(model, generated=generated, judged=done, failed=available-done,
+                     missing_source=expected-available, generation_failed=available-generated,
+                     judge_failed=generated-done, state="done")
 
-            status.model(model, state="judging")
-            for k in range(1, samples + 1):
-                status.set(stage=f"judge:{model}:{k}/{samples}")
-                run([PY, "-u", "-B", "-X", "utf8", "-m", "local.judge", "-submit_trans",
-                     f"{args.batch}_{src_key}",
-                     "--code_root", str(code_root), "--out_dir", str(result_root),
-                     "-id_list", ",".join(str(q) for q in qids), "--max_workers", "3"], log)
-                done = len(list(result_root.glob("*/*.json"))) if result_root.exists() else 0
-                status.model(model, judged=done)
-            status.model(model, state="done")
-
-    status.set(stage="metrics", message="计算 pass@k 与行为保持率")
-    metrics = {"task": "trans", "samples": samples,
-               "src": (K2L[src_keys[0]] if len(src_keys) == 1 else "全部"),
-               "targets": [K2L[t] for t in tgt_all], "models": {}}
+    status.set(stage="metrics", message="计算译文通过率与稳定性")
     for model in models:
         pairs = {}
         for src_key in src_keys:
@@ -358,10 +319,9 @@ def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status,
             if not tgt_keys:
                 continue
             sub = compute_trans_metrics(model, qids, src_key, tgt_keys, samples,
-                                        work / "results" / model)
+                                        work / "results" / model, source_verdicts)
             pairs.update(sub["models"][model]["pairs"])
         metrics["models"][model] = {"pairs": pairs}
-    metrics_path = BATCH_DIR / f"{args.batch}.metrics.json"
     metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
     db_path = _write_trans_db(args.batch, models, qids, src_keys, tgt_all, samples, work, metrics)
     status.set(metrics=str(metrics_path), **({"database": str(db_path)} if db_path else {}))
@@ -371,7 +331,7 @@ def run_trans(args, models: list[str], qids: list[int], qids_file: Path, status,
     status.set(stage="done", state="done", message="翻译批次完成")
 
 
-def compute_metrics(models: list[str], qids: list[int], langs: list[str], samples: int) -> dict:
+def compute_metrics(models: list[str], qids: list[int], langs: list[str], samples: int, *, result_root: Path) -> dict:
     """按批次统计 pass@1 / pass@N / 稳定性，以及模型两两的行为相似度。
 
     pass@1：所有候选的平均通过率（单次生成能过的概率估计）
@@ -382,7 +342,7 @@ def compute_metrics(models: list[str], qids: list[int], langs: list[str], sample
     out = {"samples": samples, "models": {}, "similarity": {"models": [], "matrix": [], "verdict": []}}
     vectors: dict[str, dict[tuple[int, str], float]] = {}
     for model in models:
-        res_dir = ROOT / "local" / "results" / "all_models" / model / "results"
+        res_dir = result_root / model / "results"
         per_lang = {}
         vec: dict[tuple[int, str], float] = {}
         tot_slots = tot_pass = 0
@@ -393,13 +353,10 @@ def compute_metrics(models: list[str], qids: list[int], langs: list[str], sample
                 votes = []
                 for k in range(1, samples + 1):
                     f = res_dir / str(q) / f"{q}_{key}_{k}.json"
-                    if not f.exists():
-                        continue
-                    try:
-                        votes.append(json.loads(f.read_text(encoding="utf-8")).get("ac_status"))
-                    except Exception:  # noqa: BLE001
-                        continue
-                if not votes:
+                    status = verdict(f)
+                    if status:
+                        votes.append(status)
+                if len(votes) != samples:
                     continue
                 n = len(votes)
                 c = sum(1 for v in votes if v == "Accepted")
@@ -441,7 +398,7 @@ def compute_metrics(models: list[str], qids: list[int], langs: list[str], sample
 
     # 行为相似性矩阵：只比较两个模型都有结果的槽位
     names = [m for m in models if m in vectors]
-    matrix, verdict = [], []
+    matrix, agreement = [], []
     for a in names:
         row_s, row_v = [], []
         for b in names:
@@ -455,8 +412,8 @@ def compute_metrics(models: list[str], qids: list[int], langs: list[str], sample
             row_s.append(round(1 - diff, 4))
             row_v.append(round(same / len(common), 4))
         matrix.append(row_s)
-        verdict.append(row_v)
-    out["similarity"] = {"models": names, "matrix": matrix, "verdict": verdict}
+        agreement.append(row_v)
+    out["similarity"] = {"models": names, "matrix": matrix, "verdict": agreement}
     return out
 
 
@@ -483,6 +440,13 @@ class Status:
         tmp.replace(self.path)
 
     def set(self, **kw) -> None:
+        if kw.get("state") == "done":
+            failed = sum(m.get("failed", 0) for m in self.data["models"].values())
+            kw["failed"] = failed
+            if failed:
+                kw["message"] = kw.get("message", "") + f" ({failed} missing or unverified samples)"
+            if not any(m["judged"] for m in self.data["models"].values()):
+                kw["state"] = "failed"
         self.data.update(kw)
         self.write()
 
@@ -493,10 +457,23 @@ class Status:
 
 
 def run(cmd: list[str], log: Path) -> int:
+    safe = ["***" if i and cmd[i-1] == "--key" else val for i, val in enumerate(cmd)]
     with log.open("a", encoding="utf-8") as fh:
-        fh.write(f"\n=== [{now()}] {' '.join(cmd)} ===\n")
+        fh.write(f"\n=== [{now()}] {' '.join(safe)} ===\n")
         fh.flush()
-        return subprocess.call(cmd, cwd=str(ROOT), stdout=fh, stderr=subprocess.STDOUT)
+        rc = subprocess.call(cmd, cwd=str(ROOT), stdout=fh, stderr=subprocess.STDOUT)
+    if rc:
+        module = safe[safe.index("-m") + 1] if "-m" in safe else safe[0]
+        raise RuntimeError(f"{module} failed ({rc}), see {log.name}")
+    return rc
+
+
+def judge_generation(model, attempt, qids_file, log):
+    common = ["--models", model, "--qids-file", str(qids_file), "--attempt", str(attempt)]
+    run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_lcb_batch",
+         *common, "--workers", "3"], log)
+    run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_compact_fallback",
+         *common, "--langs", "c,cpp"], log)
 
 
 def main() -> None:
@@ -520,8 +497,8 @@ def main() -> None:
     ap.add_argument("--task", default="gen", choices=("gen", "trans"),
                     help="gen=代码生成；trans=代码翻译（--languages 此时是目标语言）")
     ap.add_argument("--src-lang", default="", help="翻译的源语言 key（如 python3）；all=全语言对")
-    ap.add_argument("--source-mode", default="existing", choices=("existing", "generate"),
-                    help="翻译源码来源：existing=复用已有生成结果；generate=缺失时现场生成")
+    ap.add_argument("--source-mode", default="verified_reference", choices=("verified_reference",),
+                    help="翻译仅使用本批统一验证通过的参考源码")
     args = ap.parse_args()
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
@@ -535,11 +512,41 @@ def main() -> None:
         for part in s.replace(",", " ").split():
             if part.isdigit():
                 qids.append(int(part))
-    qset = set(qids)
-
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", args.batch) or not models:
+        ap.error("invalid batch or empty models")
+    if any(m in (".", "..") or re.search(r"[/\\:]", m) for m in models):
+        ap.error("invalid model path")
+    if args.skip_generate and args.task == "trans":
+        ap.error("use replay_candidates for stored translations")
+    qids = list(dict.fromkeys(qids))
+    models = list(dict.fromkeys(models))
+    langs = list(dict.fromkeys(langs))
+    if args.task == "gen" and (not langs or set(langs) - set(LANGS)):
+        ap.error("invalid generation languages")
+    root = RUNS / args.batch
+    if any(p.exists() for p in [DATA / f"local_{args.batch}.db", BATCH_DIR / f"{args.batch}.status.json",
+                               BATCH_DIR / f"{args.batch}.metrics.json", ROOT / "local/results/trans" / args.batch]):
+        ap.error("batch already exists, choose a new name")
+    root.mkdir(parents=True, exist_ok=False)
     BATCH_DIR.mkdir(parents=True, exist_ok=True)
     log = BATCH_DIR / f"{args.batch}.log"
     status = Status(args.batch, models)
+    previous = os.environ.get("MCI_BATCH_ROOT")
+    os.environ["MCI_BATCH_ROOT"] = str(root)
+    try:
+        execute(args, status, models, langs, qids, root, log)
+    except (Exception, SystemExit) as exc:
+        status.set(state="failed", message=str(exc)[:300])
+        raise
+    finally:
+        if previous is None:
+            os.environ.pop("MCI_BATCH_ROOT", None)
+        else:
+            os.environ["MCI_BATCH_ROOT"] = previous
+
+
+def execute(args, status, models, langs, qids, root, log):
+    qset = set(qids)
     if not qids:
         raise SystemExit(f"题目清单为空：{args.qids_file}")
     # 注意：不要写回 --qids-file 本身。之前用 <batch>.qids.txt 作输出，
@@ -547,11 +554,11 @@ def main() -> None:
     qids_file = BATCH_DIR / f"{args.batch}.qids.used.txt"
     qids_file.write_text(",".join(str(q) for q in qids), encoding="utf-8")
 
-    status.set(state="running", stage="prepare", qids=sorted(qset),
+    status.set(state="running", stage="prepare", task=args.task, qids=sorted(qset),
                message=f"{len(models)} 个模型 × {len(qset)} 题 × {len(langs)} 语言")
 
     if args.task == "trans":
-        # 翻译批次：源语言代码复用该模型已有的生成结果，译文落 Submit_Trans 布局后由 judge.py 判题
+        # 翻译批次：所有模型和采样共用已验证的参考源码，译文落 Submit_Trans 布局后由 judge.py 判题
         run_trans(args, models, qids, qids_file, status, log)
         return
 
@@ -562,22 +569,41 @@ def main() -> None:
             continue
         r = json.loads(line)
         if r["problem_id"] in qset and r["target_lang"] in langs:
+            r["prompt"] = generation_prompt(r["prompt"])
             recs.append(r)
+    if not recs or len({(r["problem_id"],r["target_lang"]) for r in recs}) != len(recs):
+        raise ValueError("Empty or duplicate generation records")
     records = BATCH_DIR / f"{args.batch}.records.jsonl"
     records.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in recs) + "\n", encoding="utf-8")
     status.set(stage="prepare", message=f"待生成 {len(recs)} 条/模型")
 
     samples = max(1, args.samples)
     # 前端进度条用：期望槽位 = 记录数 × 采样数（每模型）
-    status.set(languages=langs, slots_expected=len(recs) * samples)
+    status.set(languages=langs, slots_expected=len(recs) * samples,
+               missing_templates=len(qids) * len(langs) - len(recs),
+               reuse=bool(args.skip_generate))
     temperature = args.temperature if args.temperature > 0 else (0.7 if samples > 1 else 0.0)
 
     for model in models:
+        existing = None
+        generated = 0
         status.model(model, state="generating", samples=samples)
         for k in range(1, samples + 1):
             status.set(stage=f"generate:{model}:{k}/{samples}")
             out = BATCH_DIR / f"{args.batch}.{model}.s{k}.json"
-            if not args.skip_generate:
+            if args.skip_generate and not out.exists():
+                # Explicit reuse only. Freeze the retrieved texts before judging.
+                if existing is None:
+                    existing = source_index(model, qids, langs, samples, MAIN_DB)
+                selected = []
+                for rec in recs:
+                    q, label = rec["problem_id"], rec["target_lang"]
+                    pair = existing.get((q, label, k))
+                    if pair:
+                        selected.append(dict(problem_id=q, target_lang=label, code=pair[0]))
+                out.write_text(json.dumps(dict(model=model, results=selected, failed=[],
+                                              origin="explicit-reuse")), encoding="utf-8")
+            elif not args.skip_generate:
                 if not args.key:
                     status.set(state="failed", message="缺少 API key（--key 或 MCIBENCH_API_KEY）")
                     return
@@ -585,62 +611,23 @@ def main() -> None:
                      "--model", model, "--workers", str(args.workers), "--max-tokens", str(args.max_tokens),
                      "--temperature", str(temperature),
                      "--records", str(records.relative_to(ROOT)), "--out", str(out.relative_to(ROOT))], log)
-            if out.exists():
-                run([PY, "-B", "-X", "utf8", str(ROOT / "tmp" / "insert_eval500.py"), model, str(out),
-                     "--attempt", str(k)], log)
-                try:
-                    d = json.loads(out.read_text(encoding="utf-8"))
-                    status.model(model, generated=len(d.get("results") or []))
-                except Exception:  # noqa: BLE001
-                    pass
+            generated += stage(root, out, model, k, recs)
+            status.model(model, generated=generated)
 
-        status.model(model, state="judging")
-
-        def count_judged(upto: int) -> int:
-            """只数本批 (qid, 语言, 第 k 次) 对应的结果文件。
-
-            旧实现用 rglob 按 qid 数，会把历史批次同题的结果也算进来
-            （q40 上就多算了 50 条），进度条会瞬间跳过 55%。
-            """
-            n = 0
-            base = ROOT / "local" / "results" / "all_models" / model / "results"
-            for rec in recs:
-                q = rec["problem_id"]
-                label = rec["target_lang"]
-                key = LANG_KEY.get(label, label.lower())
-                d = base / str(q)
-                for kk in range(1, upto + 1):
-                    if (d / f"{q}_{key}_{kk}.json").exists():
-                        n += 1
-            return n
-
+        expected = len(recs) * samples
+        status.model(model, state="judging", generation_failed=expected-generated)
+        judged = 0
         for k in range(1, samples + 1):
             status.set(stage=f"judge:{model}:{k}/{samples}")
-            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_lcb_batch",
-                 "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
-                 "--workers", "3", "--attempt", str(k)], log)
-            run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.judge_compact_fallback",
-                 "--models", model, "--qids-file", str(qids_file.relative_to(ROOT)),
-                 "--langs", "c,cpp"], log)
-            status.model(model, judged=count_judged(k))
-        # 判题失败要显式暴露：Docker 掉线时 judge 会逐条失败但退出码仍是 0，
-        # 批次看起来"完成"其实没有结果。
-        fails = ROOT / "local/results/lcb_judge_failures.csv"
-        if fails.exists():
-            try:
-                rows = fails.read_text(encoding="utf-8-sig").splitlines()[1:]
-                mine = [r for r in rows if r.startswith(model + ",")]
-                if mine:
-                    status.model(model, failed=len(mine))
-                    status.set(message=f"{model} 有 {len(mine)} 条判题失败（多为 Docker 未运行）")
-            except Exception:  # noqa: BLE001
-                pass
-
-        status.model(model, judged=count_judged(samples), state="done")
+            judge_generation(model, k, qids_file, log)
+            base = root / "models" / model / "results"
+            judged += sum(bool(verdict(p)) for p in base.glob(f"*/*_{k}.json"))
+            status.model(model, judged=judged)
+        status.model(model, failed=expected-judged, judge_failed=generated-judged, state="done")
 
     # 计算 pass@k 与稳定性指标（多候选时才有意义）
     status.set(stage="metrics", message="计算 pass@k 与稳定性")
-    metrics = compute_metrics(models, qids, langs, samples)
+    metrics = compute_metrics(models, qids, langs, samples, result_root=root / "models")
     metrics_path = BATCH_DIR / f"{args.batch}.metrics.json"
     metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding="utf-8")
     status.set(metrics=str(metrics_path))
@@ -651,6 +638,8 @@ def main() -> None:
         status.set(stage="behavior", message="计算行为相似性矩阵",
                    behavior_total=len(behave), behavior_done=0)
         for i, q in enumerate(behave, 1):
+            if not any(any((root / "models" / m / "codes").glob(f"{q}_*.txt")) for m in models):
+                continue
             run([PY, "-u", "-B", "-X", "utf8", "-m", "local.tools.behavior_matrix",
                  "--batch", args.batch, "--qid", str(q),
                  "--samples", str(samples), "--max-cases", str(args.behavior_cases),
@@ -666,8 +655,7 @@ def main() -> None:
            "--out", str(out_db), "--only-models", ",".join(models),
            "--qids", ",".join(str(q) for q in qids)]
     rc = run(cmd, log)
-    status.set(state="done" if rc == 0 else "failed", stage="done",
-               message="批次库已生成" if rc == 0 else "批次库导入失败，见日志")
+    status.set(state="done", stage="done", message="批次库已生成")
     print(json.dumps({"batch": args.batch, "database": str(out_db), "rc": rc}, ensure_ascii=False))
 
 

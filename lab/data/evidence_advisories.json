@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "issues": [
+    {
+      "id": "q3374-official-word-revision-20261017",
+      "qid": 3374,
+      "cases_sha256": "ec4d4e31ea3e70de43f2f2732bbfb4cda3c176aeebaabbc8f956da43ae421dfa",
+      "reason_code": "official_word_rules_revised",
+      "report": "local/docs/reviews/20261017-sql-batch8/profile-migration.json"
+    },
+    {
+      "id": "q1693-declared-date-transport-20261017",
+      "qid": 1693,
+      "cases_sha256": "a973e49004210b1846833e7907850be769233d69f0c99cd58b4187db776d4226",
+      "reason_code": "declared_DATE_transport_mismatch",
+      "report": "local/docs/reviews/20261017-sql-batch7/profile-migration.json"
+    },
+    {
+      "id": "q1789-single-department-flag-20261017",
+      "qid": 1789,
+      "cases_sha256": "b80cff4fc362fc182f13fd33e569a7dadb31531a9eb5b51fadcebc32dcce519a",
+      "reason_code": "single_department_N_guarantee_violated",
+      "report": "local/docs/reviews/20261017-sql-batch7/profile-migration.json"
+    },
+    {
+      "id": "q1661-native-float32-rounding-20261017",
+      "qid": 1661,
+      "cases_sha256": "400bebeac024a24beaf99717a9acc2811c196066eaafd99b19843eb4516f5855",
+      "reason_code": "native_float32_input_rounding_mismatch",
+      "report": "local/docs/reviews/20261017-sql-batch6/profile-migration.json"
+    },
+    {
+      "id": "q602-main-guarantee-20261017",
+      "qid": 602,
+      "cases_sha256": "9a70047d0791351c794b1957f1189b886b050bfd5362c366a3f5343a3b09f60e",
+      "reason_code": "main_unique_maximum_violated",
+      "report": "local/docs/reviews/20261017-sql-batch3/602-withdrawal.json"
+    },
+    {
+      "id": "q1211-native-decimal-rounding-20261017",
+      "qid": 1211,
+      "cases_sha256": "530b17e099843a2626b29c0c919cd2c83b98df346f2ac99bd0950ee45e051fa5",
+      "reason_code": "binary_float_oracle_rounding_mismatch",
+      "report": "local/docs/reviews/20261017-sql-batch5/1211-fix/withdrawal.json"
+    },
+    {
+      "id": "q1341-parenthesized-native-select-20261017",
+      "qid": 1341,
+      "language": "mysql",
+      "cases_sha256": "6db6f454c7d86f1345b82a454917cb5b62aa2e053fe286f2e92e4706c51afbb7",
+      "code_sha256": "29b09e021be2e07e82659b72e527dd53ea390fa9063cb9b6cdba172fbc55896d",
+      "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+      "reason_code": "parenthesized_select_rejected",
+      "report": "local/docs/reviews/20261017-sql-batch5/1341-fix/original-source-rejudged.json"
+    }
+  ]
+}

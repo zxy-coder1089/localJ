@@ -26,6 +26,7 @@ r"""对**所有模型**跑本地判题，供仪表盘展示。
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import re
 import sqlite3
@@ -135,6 +136,10 @@ from local.judge import judge_one, parse_code_filename, result_path  # noqa: E40
 
 ORIG_DB = REPO / "MCIBench-test" / "dashboard" / "packages" / "server" / "data" / "mcibench.db"
 OUT_ROOT = REPO / "local" / "results" / "all_models"
+_BATCH_ROOT = os.environ.get("MCI_BATCH_ROOT")
+if _BATCH_ROOT:
+    OUT_ROOT = Path(_BATCH_ROOT) / "models"
+    ORIG_DB = Path(_BATCH_ROOT) / "candidates.db"
 
 # 大模型排前面：先跑信息量大的，仪表盘能更早看出东西。
 MODEL_ORDER = [
@@ -153,6 +158,9 @@ MODEL_ORDER = [
     "qwen3-1.7b-g-sft",
     "qwen3-4b-t-sft",
     "qwen3-1.7b-t-sft",
+    "qwen3-8b-gt-sft",
+    "qwen3-4b-gt-sft",
+    "qwen3-1.7b-gt-sft",
 ]
 
 

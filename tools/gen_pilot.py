@@ -2,11 +2,11 @@
 """调 API 为 56 道题 × 8 语言生成代码（并发）。"""
 from __future__ import annotations
 
-import argparse, json, sys, time, urllib.request
+import argparse, json, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-ROOT = Path("D:/MCIBench-main")
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import re
@@ -22,19 +22,39 @@ def clean_code(text: str) -> str:
     """
     m = re.search(_FENCE + r"[a-zA-Z0-9+#]*[ ]*\n(.*?)" + _FENCE, text or "", re.S)
     body = m.group(1) if m else (text or "")
-    return body.strip() + "\n"
+    import textwrap
+    return textwrap.dedent(body.strip("\r\n")).rstrip() + "\n"
 
 API = "https://www.dmxapi.cn/v1/chat/completions"
 
 
+def _extra_params(model: str) -> dict:
+    """按模型名注入厂商特定参数（例如关闭思维链）。
+
+    通过环境变量 MCIBENCH_MODEL_PARAMS 配置，值是 {"模型名片段": {参数}}。
+    实测：gpt-5 带 reasoning_effort=minimal 从 22.5s/空输出 降到 3.2s/正常输出；
+    qwen3.5-plus 带 enable_thinking=false 从 132s 降到 8.4s。
+    """
+    try:
+        table = json.loads(os.environ.get("MCIBENCH_MODEL_PARAMS", "{}"))
+    except json.JSONDecodeError:
+        return {}
+    for pat, params in table.items():
+        if pat in model and isinstance(params, dict):
+            return params
+    return {}
+
+
 def _post(key: str, model: str, prompt: str, timeout: float, max_tokens: int,
           temperature: float = 0.0) -> dict:
-    body = json.dumps({
+    payload = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": temperature,
         "max_tokens": max_tokens,
-    }).encode("utf-8")
+    }
+    payload.update(_extra_params(model))
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(API, data=body, headers={
         "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -47,12 +67,21 @@ def call(key: str, model: str, prompt: str, timeout: float = 180.0, max_tokens: 
     吃满预算时，content 会是空串，而代码常常完整落在 reasoning_content 里。
     只读 content 会把这类响应存成 1 字节空代码（实测 gpt-5-mini 95 条、
     deepseek 72 条），所以这里先取 content，为空再回退 reasoning_content。"""
-    data = _post(key, model, prompt, timeout, max_tokens, temperature)
-    msg = data["choices"][0]["message"]
-    text = (msg.get("content") or "").strip()
-    if text:
-        return text
-    return (msg.get("reasoning_content") or "").strip()
+    import time as _time
+    last = None
+    for attempt in range(4):
+        try:
+            data = _post(key, model, prompt, timeout, max_tokens, temperature)
+            msg = data["choices"][0]["message"]
+            text = (msg.get("content") or "").strip()
+            if text:
+                return text
+            return (msg.get("reasoning_content") or "").strip()
+        except Exception as exc:  # noqa: BLE001
+            # 上游偶发 400/429/5xx（实测 opus 单次调用约 50% 概率返回 BUSINESS_FAIL）
+            last = exc
+            _time.sleep(1.5 * (attempt + 1))
+    raise last  # type: ignore[misc]
 
 
 def main() -> None:
@@ -76,13 +105,14 @@ def main() -> None:
     def work(rec):
         # 空输出不能当成功：先翻倍 max_tokens 重试一次，仍为空就抛错，
         # 让该槽位进 failed 列表（之前空串被存成 1 字节文件，判题器无法判定）。
+        budget = args.max_tokens
         for _ in range(2):
-            text = call(args.key, args.model, rec["prompt"], max_tokens=args.max_tokens,
+            text = call(args.key, args.model, rec["prompt"], max_tokens=budget,
                         temperature=args.temperature)
             code = clean_code(text)
             if code.strip():
                 return rec, code
-            args.max_tokens = args.max_tokens * 2
+            budget *= 2
         raise ValueError("empty generation after retry")
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:

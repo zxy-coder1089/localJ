@@ -47,6 +47,15 @@ MAX_LITERAL = 48000
 ENCODE_THRESHOLD = 120_000
 
 
+def large_integer_matrix(rows):
+    """Encode just the input rows. Thousands of aggregate AST nodes can exhaust GCC."""
+    if not isinstance(rows, list) or len(rows) < 2048:
+        return None
+    if not all(isinstance(row, list) and all(type(n) is int for n in row) for row in rows):
+        return None
+    return " ".join(str(n) for row in rows for n in (len(row), *row))
+
+
 def _enc_value(v: Any, t: Type, out: list[str]) -> None:
     if isinstance(t, ListT):
         assert isinstance(v, (list, tuple)), f"expected list, got {type(v)}"
@@ -298,6 +307,25 @@ static int[] rdil() { int n = rdi(); int[] a = new int[n]; for (int j = 0; j < n
 static long[] rdll() { int n = rdi(); long[] a = new long[n]; for (int j = 0; j < n; j++) a[j] = rdl(); return a; }
 static String[] rdsl() { int n = rdi(); String[] a = new String[n]; for (int j = 0; j < n; j++) a[j] = rds(); return a; }
 static int[][] rdml() { int n = rdi(); int[][] a = new int[n][]; for (int j = 0; j < n; j++) a[j] = rdil(); return a; }
+static long[][] rdLongRows() {
+    long[][] rows = new long[rdi()][];
+    for (int i = 0; i < rows.length; i++) rows[i] = rdll();
+    return rows;
+}
+static char[][] rdCharRows() {
+    char[][] rows = new char[rdi()][];
+    for (int i = 0; i < rows.length; i++) {
+        rows[i] = new char[rdi()];
+        for (int j = 0; j < rows[i].length; j++) rows[i][j] = rds().charAt(0);
+    }
+    return rows;
+}
+static java.util.List<java.util.List<String>> rdStringRows() {
+    int n = rdi();
+    java.util.List<java.util.List<String>> rows = new java.util.ArrayList<>(n);
+    for (int i = 0; i < n; i++) rows.add(rdListS());
+    return rows;
+}
 static java.util.List<Integer> rdListI() {
     int n = rdi(); java.util.List<Integer> a = new java.util.ArrayList<Integer>(n);
     for (int j = 0; j < n; j++) a.add(rdi()); return a;
@@ -428,6 +456,7 @@ JAVA_READERS = {
     "List<Integer>": "rdListI()", "List<Long>": "rdListL()",
     "List<String>": "rdListS()",
     "List<List<Integer>>": "rdListListI()",
+    "List<List<String>>": "rdStringRows()", "char[][]": "rdCharRows()", "long[][]": "rdLongRows()",
     "int": "rdi()", "long": "rdl()", "double": "rdf()",
     "boolean": "rdb()", "String": "rds()", "char": "(char) rdi()",
     "Integer": "rdi()", "Long": "rdl()",

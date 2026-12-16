@@ -5,7 +5,7 @@ import en from 'element-plus/es/locale/lang/en'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 
 import { useRouter, useRoute } from 'vue-router'
-import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { currentUser, authEnabled, forgetSession } from '@/session'
 import { logout as apiLogout } from '@/api/auth'
 
@@ -18,21 +18,6 @@ async function signOut() {
 const router = useRouter()
 const route = useRoute()
 const isCover = computed(() => route.meta.layout === 'cover')
-
-// 切回标签页 / 窗口重新获得焦点时，把当前视图重新挂载一次（等价于一次软刷新）。
-// 之前用户反馈"页面数据不更新、要经常 F5"，根因是 SPA 只在 onMounted 拉一次数据。
-const refreshKey = ref(0)
-function bumpRefresh() {
-  if (document.visibilityState === 'visible') refreshKey.value += 1
-}
-onMounted(() => {
-  window.addEventListener('focus', bumpRefresh)
-  document.addEventListener('visibilitychange', bumpRefresh)
-})
-onBeforeUnmount(() => {
-  window.removeEventListener('focus', bumpRefresh)
-  document.removeEventListener('visibilitychange', bumpRefresh)
-})
 
 const navItems = computed(() =>
   router.getRoutes()
@@ -56,16 +41,11 @@ const isOpen = (path: string) => expanded.value[path] === true
 const toggle = (path: string) => { expanded.value[path] = !isOpen(path) }
 
 
-const iconMap: Record<string, string> = {
-  Experiment: '🧪',
-  Odometer: '📊',
-  ScaleToOriginal: '⚖️',
-  List: '🧾',
-  Document: '📋',
-  Tools: '🔧',
-  DataAnalysis: '📉',
-  DataBoard: '🗂️',
-  Histogram: '📈',
+const iconPaths: Record<string, string> = {
+  DataLine: 'M4 4h16v16H4z M4 9h16 M8 13l2 2-2 2 M13 17h3',
+  TrendCharts: 'M4 4v16h16 M9 16v-4 M14 16V6 M19 16V9',
+  Reading: 'M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
+  Setting: 'M3 7h3 M10 7h11 M3 17h11 M18 17h3 M6 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M14 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
 }
 </script>
 
@@ -89,12 +69,12 @@ const iconMap: Record<string, string> = {
             class="nav-item"
             :class="{ active: route.path === item.path }"
           >
-            <span class="nav-icon">{{ iconMap[item.icon] || '📄' }}</span>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path :d="iconPaths[item.icon] || iconPaths.DataLine" /></svg>
             <span>{{ item.title }}</span>
           </router-link>
           <div v-else class="nav-group">
             <div class="nav-item" :class="{ active: route.path === item.path }" @click="toggle(item.path)">
-              <span class="nav-icon">{{ iconMap[item.icon] || '📄' }}</span>
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path :d="iconPaths[item.icon] || iconPaths.DataLine" /></svg>
               <span class="nav-label">{{ item.title }}</span>
               <span class="nav-chevron" :class="{ open: isOpen(item.path) }">▸</span>
             </div>
@@ -106,7 +86,7 @@ const iconMap: Record<string, string> = {
                 class="nav-item nav-child"
                 :class="{ active: route.fullPath === child.path }"
               >
-                <span class="nav-icon">{{ iconMap[child.icon] || '·' }}</span>
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path :d="iconPaths[child.icon] || iconPaths.DataLine" /></svg>
                 <span>{{ t(child.title) }}</span>
               </router-link>
             </template>
@@ -114,30 +94,23 @@ const iconMap: Record<string, string> = {
         </template>
       </nav>
       <router-link to="/" class="back-to-cover">{{ t("← 平台介绍") }}</router-link>
-      <div style="padding: 14px 18px; font-size: 11px; line-height: 1.6; opacity: .55;">
-        {{ t("代码生成、行为不确定性与本地判题分析。") }}<br />
-        {{ t("与主仪表盘（:8080）相互独立，可同时运行。") }}
-      </div>
     </aside>
 
     <div class="app-main">
       <header class="app-header">
         <h2>{{ currentTitle }}</h2>
-        <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="header-actions">
           <LanguageToggle />
           <el-tag v-if="authEnabled && currentUser" type="success" size="small" effect="plain">
             {{ currentUser.username }} · {{ currentUser.role }}
           </el-tag>
           <el-button v-if="authEnabled && currentUser" link size="small" @click="signOut">{{ t("退出") }}</el-button>
-          <el-tag type="info" size="small" effect="plain">local-judge:1</el-tag>
         </div>
       </header>
       <div class="app-content">
         <router-view v-slot="{ Component }">
           <transition name="fade" mode="out-in">
-            <!-- key 变化会让视图重新挂载，从而重新拉一次数据。
-                 页面数据不会自己更新，切回标签页时自动刷新，省掉"手动 F5"。 -->
-            <component :is="Component" :key="refreshKey" />
+            <component :is="Component" />
           </transition>
         </router-view>
       </div>
@@ -154,15 +127,21 @@ const iconMap: Record<string, string> = {
 .nav-label { flex: 1; }
 .nav-chevron { font-size: 10px; opacity: .55; transition: transform .15s ease; }
 .nav-chevron.open { transform: rotate(90deg); }
-.nav-child { padding-left: 34px; font-size: 12.5px; font-weight: 400; }
+.nav-child { padding-left: 34px; font-size: var(--font-help); font-weight: 400; }
 .back-to-cover {
   color: var(--sidebar-text);
   padding: 10px 24px;
-  font-size: 13px;
+  font-size: var(--font-body);
   text-decoration: none;
   border-top: 1px solid rgba(255, 255, 255, .08);
 }
 .back-to-cover:hover, .back-to-cover:focus-visible {
   color: white;
+}
+.nav-icon { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.header-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+@media(max-width:1200px) {
+  .back-to-cover { grid-area:back; font-size:var(--font-caption); padding:6px 14px; border:0 }
+  .header-actions :deep(.language-select__label) {display:none}
 }
 </style>

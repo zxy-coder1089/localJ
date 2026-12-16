@@ -44,6 +44,7 @@ template<class T> void emit(int c, int op, const T& v) {
 
 
 def render_cpp_output(sig, entry, inputs, user_code):
+    from local.harness import dataio
     from local.harness.render import PRELUDE, _arg_expr, _cpp_type, _cpp_val, _cpp_decl_type
     parts = [PRELUDE['cpp'], SERIALIZER, user_code, '\nint main() {\n']
     if isinstance(sig, PlainSig):
@@ -54,6 +55,24 @@ def render_cpp_output(sig, entry, inputs, user_code):
             for j, p in enumerate(sig.params):
                 types = entry.get('param_types') or []
                 typ = _cpp_decl_type(types[j]) if j < len(types) else _cpp_type(p.typ)
+                value = case["args"][p.name]
+                if typ.replace(" ", "").replace("std::", "") in (
+                        "vector<vector<int>>", "vector<vector<longlong>>"):
+                    payload = dataio.large_integer_matrix(value)
+                    if payload is not None:
+                        parts.append(f"""{typ} _a{j}({len(value)});
+{{
+    std::istringstream mci_in({dataio.literal('cpp', payload)});
+    for (auto& mci_row : _a{j}) {{
+        size_t mci_n;
+        if (!(mci_in >> mci_n)) return 1;
+        mci_row.resize(mci_n);
+        for (auto& mci_value : mci_row)
+            if (!(mci_in >> mci_value)) return 1;
+    }}
+}}
+""")
+                        continue
                 parts.append(f'{typ} _a{j} = {_arg_expr("cpp", entry, sig, j, case["args"][p.name])};\n')
             args = ', '.join(f'_a{j}' for j in range(len(sig.params)))
             parts.append(f'Solution sol; auto _got = sol.{entry["method_name"]}({args});\n')

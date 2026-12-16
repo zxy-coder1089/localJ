@@ -49,8 +49,14 @@ def render_rust_output(sig, entry, inputs, user_code):
             raise ValueError('Rust argument count mismatch')
         reads = []
         for p, v, typ in zip(params, values, types):
-            reader = ('rd.s().chars().next().expect("character input")' if typ == 'char'
-                      else dataio.RUST_READERS.get(typ))
+            reader = {
+                'char': 'rd.s().chars().next().expect("character input")',
+                '&mut Vec<i32>': '&mut rd.il32()',
+                'Vec<Vec<String>>': '(0..rd.i()).map(|_| rd.sl()).collect::<Vec<_>>()',
+                'Vec<Vec<char>>': ('(0..rd.i()).map(|_| rd.sl().into_iter().map(|s| '
+                                   's.chars().next().expect("character input")).collect::<Vec<_>>())'
+                                   '.collect::<Vec<_>>()'),
+            }.get(typ, dataio.RUST_READERS.get(typ))
             if reader is None:
                 raise UnsupportedProblemError('Rust encoded input unsupported: ' + typ)
             dataio._enc_value(v, p.typ, tokens)

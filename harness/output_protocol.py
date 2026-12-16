@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import json
 import math
 from decimal import Decimal
+from local.harness import answer_rules
 from local.harness.typespec import Int, Float, Bool, Str, ListT, PlainSig, parse_python_snippet
 
 PREFIX = 'MCIBENCH_OUTPUT_V1 '
@@ -96,6 +97,7 @@ class OutputVerifier:
         exec(_eqv_helper('python3', qid), namespace)
         self.equal = namespace['_eqv']
         self.validator = None
+        self.special = qid if qid in answer_rules.SPECIAL else None
         if validators.has_validator(qid):
             exec(validators.helper('python3', qid), namespace)
             self.validator = namespace['_valid']
@@ -136,7 +138,9 @@ class OutputVerifier:
                 self.terminal = OutputVerdict('Wrong Answer', self.completed, case, 'return type mismatch')
                 return self.terminal
             source = self.cases[case]
-            if self.validator is not None and 'ops' not in source:
+            if self.special and 'ops' not in source:
+                accepted = answer_rules.valid(self.special, got, source['args'], expected)
+            elif self.validator is not None and 'ops' not in source:
                 try:
                     accepted = bool(self.validator(got, *(source['args'][p] for p in self.validator_params)))
                 except (TypeError, ValueError, IndexError, KeyError, OverflowError):
@@ -180,6 +184,7 @@ class OutputCollector(OutputVerifier):
         for case in plan:
             case['expected'] = [None] * len(case['ops']) if 'ops' in case else None
         super().__init__(qid, plan, signature=signature)
+        self.special = None
         self.validator = None
         self.equal = lambda got, expected: True
         self.outputs = [[] if 'ops' in case else None for case in plan]

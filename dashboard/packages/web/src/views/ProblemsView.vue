@@ -41,7 +41,7 @@ onMounted(() => load())
 
 <template>
   <div>
-    <el-alert type="info" :closable="false" style="margin-bottom:14px"><template #title>{{ t("这里展示历史基准与 LeetCode 对拍语料。扩展题目请进入") }} <router-link to="/lab">{{ t("生成与质量评测 → 题库") }}</router-link>{{ t("，不计入历史一致率。") }}</template></el-alert>
+    <el-alert type="info" :closable="false" style="margin-bottom:14px"><template #title>{{ t("这里展示历史基准与 LeetCode 对拍语料。扩展题目请进入") }} <router-link to="/question-bank">{{ t("题库管理") }}</router-link>{{ t("，不计入历史一致率。") }}</template></el-alert>
     <el-card shadow="never" style="margin-bottom: 14px;">
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <el-input v-model="q" :placeholder='t("题号或标题")' style="width:220px" clearable
@@ -66,7 +66,7 @@ onMounted(() => load())
       <el-table :data="rows" size="small" border v-loading="loading">
         <el-table-column :label='t("评测")' width="110">
           <template #default="{ row }">
-            <router-link v-if="row.corpus_cases" :to="`/lab?qid=${row.qid}`" style="color:#409eff">{{ t("生成并评测") }}</router-link>
+            <router-link v-if="row.corpus_cases" :to="`/eval?qid=${row.qid}`" style="color:#409eff">{{ t("生成并评测") }}</router-link>
             <span v-else style="opacity:.35">{{ t("暂无语料") }}</span>
           </template>
         </el-table-column>

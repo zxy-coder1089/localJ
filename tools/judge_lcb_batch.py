@@ -45,7 +45,12 @@ def main() -> None:
     ns = argparse.Namespace(max_cases=args.max_cases, run_timeout_s=args.timeout,
                             attempt=args.attempt, qids=",".join(map(str, qids)))
 
-    fail_csv = ROOT / "local/results/lcb_judge_failures.csv"
+    import os
+    if os.environ.get("MCI_BATCH_ROOT"):
+        fail_csv = OUT_ROOT / models[0] / f"judge_s{args.attempt}.csv"
+        fail_csv.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        fail_csv = ROOT / "local/results/lcb_judge_failures.csv"
     done = skipped = failed = 0
     with fail_csv.open("w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh)

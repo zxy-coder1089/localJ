@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "problems": {
+    "3374": {
+      "version": "official-rule-clarification-3374-20261017-v1",
+      "base_description_sha256": "39b113eded762f47a588cdd2c62a10e8ef205c4db7661daa7be1d7648378c697",
+      "old_excerpt": "Write a solution to transform the text in the content_text column by applying the following rules:\n\nConvert the first letter of each word to uppercase and the remaining letters to lowercase\nSpecial handling for words containing special characters:\n\nFor words connected with a hyphen -, both parts should be capitalized (e.g., top-rated → Top-Rated)\n\nAll other formatting and spacing should remain unchanged\n\n",
+      "new_excerpt": "A word is a maximal non-empty sequence of characters that does not contain a space.\n\nWrite a solution to transform the text in the content_text column by applying these rules to each word:\n\nIf the word starts with a character that is not an English letter, leave the entire word unchanged.\nOtherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -, convert the first letter of each part to uppercase and the remaining letters of each part to lowercase. For example, top-rated becomes Top-Rated and FR-ONT-end becomes Fr-Ont-End.\nOtherwise, convert the first letter of the word to uppercase and all remaining English letters to lowercase. Any special characters remain unchanged.\n\nAll other formatting and spacing must remain unchanged.\n\n",
+      "source": {
+        "url": "https://leetcode.com/problems/first-letter-capitalization-ii/",
+        "questionFrontendId": "3374",
+        "internalQuestionId": "3711",
+        "retrieved_at": "2026-10-17T08:31:03.997647+00:00",
+        "official_html_sha256": "4ea25cf08231c12796d626485568acd8809c9032d98158f93def4e772567e9d9",
+        "snapshot_sha256": "bfcbad3f1ead9b927c31db4eb429f03d38084dc4169595efe408b220a127a6d6",
+        "official_excerpts": [
+          "A word is a maximal non-empty sequence of characters that does not contain a space.",
+          "If the word starts with a character that is not an English letter, leave the entire word unchanged.",
+          "Otherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -"
+        ]
+      }
+    },
+    "3451": {
+      "version": "official-rule-clarification-3451-20261017-v1",
+      "base_description_sha256": "9025c3e9c492ec8d62d3032e5ec6bacf18d635ff5dce9aa6920feb2ad6cb0126",
+      "old_excerpt": "Write a solution to find invalid IP addresses. An IPv4 address is invalid if it meets any of these conditions:",
+      "new_excerpt": "Write a solution to find invalid IP addresses. Each octet in an IP address contains between 1 and 3 digits. An IPv4 address is invalid if it meets any of these conditions:",
+      "source": {
+        "url": "https://leetcode.com/problems/find-invalid-ip-addresses/",
+        "questionFrontendId": "3451",
+        "internalQuestionId": "3792",
+        "retrieved_at": "2026-10-17T08:35:21.103640+00:00",
+        "official_html_sha256": "67d3057341b771fd9b117e7010249809e5eeea08cbaa4624599417bbc658dd6a",
+        "snapshot_sha256": "fe377d99afe9f40f19413e0f50539fb3bab9b3d1c09f9905c0aa43a171ca16bd",
+        "official_excerpts": [
+          "Each octet in an IP address contains between 1 and 3 digits."
+        ]
+      }
+    }
+  }
+}

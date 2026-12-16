@@ -8,7 +8,21 @@ export interface EvalBatchModel {
   state?: string
 }
 
-export interface EvalStatus {
+export interface ReferenceSummary {
+  total: number
+  verified: number
+  skipped: { qid: number; src: string; reason: string; detail?: string }[]
+}
+
+interface TranslationInfo {
+  source_mode?: 'verified_reference'
+  references?: ReferenceSummary
+}
+
+export interface EvalStatus extends TranslationInfo {
+  reference_total?: number
+  reference_done?: number
+  slots_eligible?: number
   batch: string
   state: string
   stage: string
@@ -32,6 +46,7 @@ export interface EvalStatus {
 }
 
 export interface EvalBatchSummary {
+  source_mode?: string
   batch: string
   state: string
   stage: string
@@ -62,6 +77,7 @@ export function startEval(payload: {
   qids?: string
   task?: 'gen' | 'trans'
   src_lang?: string
+  source_mode?: 'verified_reference'
 }) {
   return api.post<{ batch: string; models: string[]; log: string }>('/eval/start', payload)
 }
@@ -82,7 +98,8 @@ export function getBatchSummary(batch: string) {
   return api.get<BatchSummary>('/eval/summary', { params: { batch } })
 }
 
-export interface BatchMetrics {
+export interface BatchMetrics extends TranslationInfo {
+  reference_sources?: { qid: number; src: string; origin: string; sha256: string }[]
   samples: number
   similarity?: { models: string[]; matrix: (number | null)[][]; verdict: (number | null)[][] }
   models: Record<string, {

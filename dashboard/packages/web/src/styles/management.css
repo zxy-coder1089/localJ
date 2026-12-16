@@ -1,0 +1,17 @@
+.mobile-list { display:none }
+.mobile-record { border:1px solid #e2e8f0; border-radius:8px; padding:14px; min-width:0 }
+.mobile-record p { font-size:var(--font-body); margin:6px 0 }
+.record-title { display:flex; justify-content:space-between; align-items:flex-start; gap:12px }
+.record-title b { font-size:var(--font-body); overflow-wrap:anywhere }
+.record-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:14px }
+.record-actions :deep(.el-button+.el-button) { margin-left:0 }
+.endpoint { overflow-wrap:anywhere }
+.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+.muted { color:var(--text-secondary); font-size:var(--font-help); line-height:1.6 }
+.management-card { border-radius:12px }
+.management-card :deep(.el-table th.el-table__cell) { background:#f8f9fc }
+.management-card :deep(.el-table td.el-table__cell) { padding:14px 0 }
+@media(max-width:940px) {
+  .desktop-table {display:none}
+  .mobile-list {display:grid;gap:12px}
+}

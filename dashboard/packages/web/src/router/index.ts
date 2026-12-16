@@ -35,16 +35,28 @@ const router = createRouter({
       meta: { title: '批次指标', icon: 'TrendCharts' },
     },
     {
-      path: '/lab',
-      name: 'lab',
+      path: '/question-bank',
+      name: 'question-bank',
       component: () => import('@/views/LabView.vue'),
-      meta: { title: '生成与质量评测', icon: 'Experiment' },
+      meta: { title: '题库管理', icon: 'Reading' },
     },
     {
+      path: '/model-management',
+      name: 'model-management',
+      component: () => import('@/views/ModelManagementView.vue'),
+      meta: { title: '模型管理', icon: 'Setting' },
+    },
+    {
+      path: '/lab',
+      redirect: to => to.query.qid != null
+        ? { path: '/eval', query: { qid: to.query.qid } }
+        : { path: to.query.tab === 'models' ? '/model-management' : '/question-bank', query: {} },
+    },
+    {
+      // 已收藏的旧总览地址直接打开模型评测。
       path: '/dashboard',
-      name: 'dashboard',
-      component: () => import('@/views/DashboardView.vue'),
-      meta: { title: '总览', icon: 'Odometer', hidden: true },
+      alias: '/legacy',
+      redirect: '/eval',
     },
     {
       path: '/agreement',
@@ -81,12 +93,6 @@ const router = createRouter({
       name: 'detail',
       component: () => import('@/views/DetailView.vue'),
       meta: { title: '题目详情', hidden: true },
-    },
-    {
-      // 旧链接（原版可视化）统一回到总览，避免落到欢迎页
-      path: '/legacy',
-      redirect: '/dashboard',
-      meta: { hidden: true },
     },
     {
       path: '/:pathMatch(.*)*',

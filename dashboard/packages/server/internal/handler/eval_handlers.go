@@ -46,7 +46,7 @@ type evalStartRequest struct {
 	Task string `json:"task"`
 	// SrcLang 翻译的源语言 key（python3/rust/...），仅 task=trans 用；all=全语言对
 	SrcLang string `json:"src_lang"`
-	// SourceMode 翻译源码来源：existing=复用已有生成结果；generate=缺失时现场生成
+	// SourceMode 翻译仅允许 verified_reference，空值使用同一默认规则
 	SourceMode string `json:"source_mode"`
 }
 
@@ -131,10 +131,11 @@ func (h *Handler) StartEval(c *gin.Context) {
 	args := []string{"-u", "-B", "-X", "utf8", "-m", "local.tools.run_batch",
 		"--batch", batch, "--models", strings.Join(models, ","), "--task", task}
 	if task == "trans" {
-		args = append(args, "--src-lang", srcLang)
-		if mode := strings.TrimSpace(req.SourceMode); mode == "generate" {
-			args = append(args, "--source-mode", "generate")
+		if mode := strings.TrimSpace(req.SourceMode); mode != "" && mode != "verified_reference" {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "翻译只支持共用已验证的参考源码，请刷新页面"})
+			return
 		}
+		args = append(args, "--src-lang", srcLang, "--source-mode", "verified_reference")
 	}
 	if len(req.Languages) > 0 {
 		langs := req.Languages
@@ -281,15 +282,16 @@ func (h *Handler) GetEvalStatus(c *gin.Context) {
 func (h *Handler) ListEvalBatches(c *gin.Context) {
 	dir := h.batchesDir()
 	type item struct {
-		Batch    string          `json:"batch"`
-		State    string          `json:"state"`
-		Stage    string          `json:"stage"`
-		Models   []string        `json:"models"`
-		Database string          `json:"database"`
-		Updated  string          `json:"updated_at"`
-		Failed   int             `json:"failed"`
-		Task     string          `json:"task"`
-		Raw      json.RawMessage `json:"-"`
+		Batch      string          `json:"batch"`
+		State      string          `json:"state"`
+		Stage      string          `json:"stage"`
+		Models     []string        `json:"models"`
+		Database   string          `json:"database"`
+		Updated    string          `json:"updated_at"`
+		Failed     int             `json:"failed"`
+		Task       string          `json:"task"`
+		SourceMode string          `json:"source_mode,omitempty"`
+		Raw        json.RawMessage `json:"-"`
 	}
 	out := []item{}
 	entries, err := os.ReadDir(dir)
@@ -304,12 +306,13 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 				continue
 			}
 			var v struct {
-				State    string                     `json:"state"`
-				Stage    string                     `json:"stage"`
-				Updated  string                     `json:"updated_at"`
-				Database string                     `json:"database"`
-				Task     string                     `json:"task"`
-				Models   map[string]json.RawMessage `json:"models"`
+				State      string                     `json:"state"`
+				Stage      string                     `json:"stage"`
+				Updated    string                     `json:"updated_at"`
+				Database   string                     `json:"database"`
+				SourceMode string                     `json:"source_mode"`
+				Task       string                     `json:"task"`
+				Models     map[string]json.RawMessage `json:"models"`
 			}
 			if json.Unmarshal(data, &v) != nil {
 				continue
@@ -340,7 +343,7 @@ func (h *Handler) ListEvalBatches(c *gin.Context) {
 			}
 			out = append(out, item{Batch: batch, State: v.State, Stage: v.Stage,
 				Models: names, Database: v.Database, Updated: v.Updated, Failed: failedTotal,
-				Task: task})
+				Task: task, SourceMode: v.SourceMode})
 		}
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Updated > out[j].Updated })
@@ -365,6 +368,7 @@ func itoa(n int) string {
 	}
 	return string(b)
 }
+
 // ServeBatch 为某个批次起一个独立实例（独立端口、独立库），返回可访问地址。
 // 同一批次复用已有实例；空闲超过 idleLimit 的实例会被后台回收。
 func (h *Handler) ServeBatch(c *gin.Context) {
@@ -444,7 +448,6 @@ func (h *Handler) ServeBatch(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"url": fmt.Sprintf("http://127.0.0.1:%d/slots", port),
 		"database": dbPath, "pid": cmd.Process.Pid, "reused": false})
 }
-
 
 // detachedProcAttr 返回平台相关的"脱离父进程"属性（非 Windows 返回 nil）。
 func detachedProcAttr() *syscall.SysProcAttr {
@@ -580,6 +583,7 @@ auth:
 	}
 	return path, nil
 }
+
 // ---- 批次数据：在当前页面里直接读批次库（不起新实例） ----
 
 var (
@@ -651,6 +655,7 @@ func (h *Handler) GetBatchSummary(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{"batch": batch, "total": total, "models": rows, "klass": klass})
 }
+
 // GetBatchMetrics 返回批次的 pass@k / 稳定性指标（由 runner 写出的 metrics.json）。
 func (h *Handler) GetBatchMetrics(c *gin.Context) {
 	batch := strings.TrimSpace(c.Query("batch"))
@@ -671,6 +676,7 @@ func (h *Handler) GetBatchMetrics(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, payload)
 }
+
 // ---- 行为相似性矩阵（按题目，按需重跑） ----
 
 var (

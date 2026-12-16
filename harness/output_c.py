@@ -28,6 +28,11 @@ static void mci_strings(char** a, int n) {
     for (int i=0; i<n; i++) { if (i) putchar(','); mci_string(a[i]); }
     putchar(']');
 }
+static void mci_string_rows(char*** a, int n, const int* sizes) {
+    mci_size(n); if (n && (!a || !sizes)) abort(); putchar('[');
+    for (int i=0; i<n; i++) { if (i) putchar(','); mci_strings(a[i], sizes[i]); }
+    putchar(']');
+}
 static void mci_begin(int c, int op) {
     printf("MCIBENCH_OUTPUT_V1 {\"case\":%d,\"op\":%d,\"value\":", c, op);
 }
@@ -36,7 +41,7 @@ static void mci_end(void) { puts("}"); fflush(stdout); }
 
 
 def _emit(i, op, typ, value='_got', size=None, columns=None):
-    typ = typ.replace('const', '').strip()
+    typ = typ.replace('const', '').strip().replace(' *', '*')
     if typ == 'void':
         stmt = 'fputs("null", stdout);'
     elif typ == 'bool':
@@ -47,6 +52,18 @@ def _emit(i, op, typ, value='_got', size=None, columns=None):
         stmt = f'if (!isfinite({value})) abort(); printf("%.17g", (double){value});'
     elif typ == 'char*':
         stmt = f'mci_string({value});'
+    elif typ == 'char':
+        stmt = f'mci_string((char[]){{{value}, 0}});'
+    elif typ == 'char***' and size is not None and columns is not None:
+        stmt = f'mci_string_rows({value}, {size}, {columns});'
+    elif typ in ('bool*', 'long long*', 'double*') and size is not None:
+        element = {
+            'bool*': f'fputs({value}[_j] ? "true" : "false", stdout);',
+            'long long*': f'printf("%lld", {value}[_j]);',
+            'double*': f'if (!isfinite({value}[_j])) abort(); printf("%.17g", {value}[_j]);',
+        }[typ]
+        stmt = (f"mci_size({size}); if ({size} && !{value}) abort(); putchar('['); "
+                f"for (int _j=0; _j<{size}; _j++) {{ if (_j) putchar(','); {element} }} putchar(']');")
     elif typ in ('int*', 'char**', 'int**') and size is not None:
         if typ == 'int**' and columns is None:
             raise UnsupportedProblemError('C matrix result requires column sizes')
