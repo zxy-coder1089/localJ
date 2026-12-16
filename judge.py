@@ -122,10 +122,14 @@ def _confirm_asan(out: dict, lang: str, driver: str, n_cases: int,
     """Return true only when the sanitizer check completed and accepted."""
     meta = out["_meta"]
     attempts = meta.setdefault("asan_attempts", [])
+    # Sanitizer instrumentation is a separate check after a normal timed pass.
+    # Give that diagnostic its own budget without relaxing the submission limit.
+    diagnostic_timeout = run_timeout_s * 6
+    meta["asan_timeout_s"] = diagnostic_timeout
     for attempt in range(2):
         try:
             checked = run_submission(lang, driver, limit=n_cases, backend=backend,
-                                     run_timeout_s=run_timeout_s, asan=True,
+                                     run_timeout_s=diagnostic_timeout, asan=True,
                                      output_verifier=OutputVerifier(qid, cases))
         except Exception as error:
             attempts.append({"status": "infrastructure_error", "error": str(error)})

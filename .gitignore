@@ -65,3 +65,4 @@ docs/�����ĵ�*.md
 # 判题镜像的离线依赖包（仓颉 SDK / ohos-typescript，约 275 MB）
 docker/vendor/
 
+docs/reviews/**/*.sqlite3
