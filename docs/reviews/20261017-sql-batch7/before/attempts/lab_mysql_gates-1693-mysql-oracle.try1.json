@@ -1,0 +1,72 @@
+{
+  "language": "mysql",
+  "response": {
+    "raw": "```sql\nSELECT\n    date_id,\n    make_name,\n    COUNT(DISTINCT lead_id) AS unique_leads,\n    COUNT(DISTINCT partner_id) AS unique_partners\nFROM DailySales\nGROUP BY date_id, make_name;\n```",
+    "code": "SELECT\n    date_id,\n    make_name,\n    COUNT(DISTINCT lead_id) AS unique_leads,\n    COUNT(DISTINCT partner_id) AS unique_partners\nFROM DailySales\nGROUP BY date_id, make_name;",
+    "raw_sha256": "69871b7567c148679ebe8a6ba61bf5ba0bf59fdd33522d4dc8e48a2066cb3242",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1684,
+      "completion_tokens": 52,
+      "total_tokens": 1736,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 148
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T07:17:51.069490+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "c9ba81c7fa40d39616d572ad02f973d6885283c28c19ce024fa02fe234482bb0",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1684,
+            "completion_tokens": 52,
+            "total_tokens": 1736,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 148
+          },
+          "content_chars": 185,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 766.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 657,
+          "response_sha256": "d821db6c3dd3e69d7d7ccaad5506c5dfdfaff0dcbe8ce0751e7b54d31038eb81",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"b9059655-f728-49b1-a36d-41ae5ef20d51\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221474,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nSELECT\\n    date_id,\\n    make_name,\\n    COUNT(DISTINCT lead_id) AS unique_leads,\\n    COUNT(DISTINCT partner_id) AS unique_partners\\nFROM DailySales\\nGROUP BY date_id, make_name;\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1684,\n    \"completion_tokens\": 52,\n    \"total_tokens\": 1736,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1536\n    },\n    \"prompt_cache_hit_tokens\": 1536,\n    \"prompt_cache_miss_tokens\": 148\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

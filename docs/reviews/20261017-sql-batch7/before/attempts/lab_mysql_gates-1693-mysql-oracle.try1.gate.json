@@ -1,0 +1,122 @@
+{
+  "state": "SUCCESS",
+  "ac_status": "Wrong Answer",
+  "total_testcases": 1,
+  "total_correct": 0,
+  "runtime": "2 ms",
+  "memory": "",
+  "version": "full-corpus-mysql-v1",
+  "cases_sha256": "f418c2f68862c29b00346d5c043918efe4704f14f71f036abec8668c9ce336fc",
+  "correctness_order": "frozen_corpus_order",
+  "_meta": {
+    "runtime_language": "mysql",
+    "execution_environment": {
+      "version": "native-mysql-isolated-v2",
+      "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "mysql_version": "8.0.36",
+      "client": "PyMySQL 1.1.2",
+      "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+      "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+      "network": "none",
+      "transport": "docker_exec_loopback_socketpair",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "collation": "utf8mb4_0900_ai_ci",
+      "query_budget_seconds": 5,
+      "div_precision_increment": 4,
+      "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+      "schema_policy": "statement_type_families_explicit_keys_v1",
+      "limits": [
+        "finite_tests_not_proof",
+        "unspecified_varchar_lengths_and_decimal_precision_inferred",
+        "leetcode_server_configuration_not_verified"
+      ],
+      "verified_isolation": {
+        "network": "none",
+        "read_only_rootfs": true,
+        "user": "999:999",
+        "cap_drop": [
+          "ALL"
+        ],
+        "memory_bytes": 805306368,
+        "nano_cpus": 1000000000,
+        "host_binds": [],
+        "published_ports": {},
+        "mount_types": []
+      }
+    },
+    "driver_version": "native-mysql-isolated-v2",
+    "driver_sha256": "f198195dee428d68901288a42b2b5e55c99ff46369c048fef0467a10fc99ff39",
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": true,
+      "dialect": "mysql",
+      "mutation": false
+    },
+    "error": "host JSON comparison failed",
+    "asan_required": false,
+    "column_metadata": [
+      {
+        "case": 0,
+        "fields": [
+          {
+            "name": "date_id",
+            "mysql_type": 10,
+            "flags": 128,
+            "charset": 63,
+            "length": 10,
+            "scale": 0
+          },
+          {
+            "name": "make_name",
+            "mysql_type": 253,
+            "flags": 0,
+            "charset": 255,
+            "length": 1020,
+            "scale": 0
+          },
+          {
+            "name": "unique_leads",
+            "mysql_type": 8,
+            "flags": 129,
+            "charset": 63,
+            "length": 21,
+            "scale": 0
+          },
+          {
+            "name": "unique_partners",
+            "mysql_type": 8,
+            "flags": 129,
+            "charset": 63,
+            "length": 21,
+            "scale": 0
+          }
+        ]
+      }
+    ],
+    "input_schemas": [
+      {
+        "case": 0,
+        "tables": [
+          {
+            "table": "DailySales",
+            "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+            "column_types": [
+              "DATE",
+              "VARCHAR(255)",
+              "INT",
+              "INT"
+            ],
+            "limits": [
+              "make_name: unspecified text/enum width uses VARCHAR(255)"
+            ],
+            "normalized_date_cells": 10
+          }
+        ]
+      }
+    ],
+    "query_runtime_ms": 1.6106999828480184,
+    "expected_answers_entered_database": false
+  },
+  "outputs": []
+}

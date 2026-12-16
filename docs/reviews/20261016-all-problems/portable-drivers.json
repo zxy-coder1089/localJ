@@ -1,0 +1,250 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "checks": [
+    {
+      "label": "nested JSON roundtrip",
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "24 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c5c650ac3961f21b8d1bd47cdceed52d5d4bc325fe5d1bb16f1e545c40765f64",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "nested JSON roundtrip",
+      "language": "javascript",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "171 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "82dc5424803448242450e866e6e7ea6160caee5a8f3efb71bbd19b37b47ddbf3",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "nested JSON roundtrip",
+      "language": "cpp",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "2 ms",
+        "memory": "10.1 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "10236043c91a629cd1d05599ea638fb83699702f7fd60b86e33225d0e0d77ff8",
+          "asan_required": true,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "cpp",
+          "asan_status": "passed"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "nested JSON roundtrip",
+      "language": "c",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "2 ms",
+        "memory": "10.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "880852413607529894d0dea4d16a8a8aafb048c081e45c2ff9db1b6a58866adc",
+          "asan_required": true,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "c",
+          "asan_status": "passed"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "nested JSON roundtrip",
+      "language": "java",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "39 ms",
+        "memory": "40.2 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "24ab7d7861b859edec54437c4b7cab377a3b62dc96749767fff586cf1b5f2593",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "java"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "nested JSON roundtrip",
+      "language": "csharp",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "76 ms",
+        "memory": "30.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "76a1c91ac4cd012b112d92b4a71265043f05f32ad142a67e6235e48c6303b517",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "csharp"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "nested JSON roundtrip",
+      "language": "golang",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "10.2 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "9c32fc2cfd785297e73c8413f72ac8f70549a800894a9f8923485b9077f4736e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "golang"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "nested JSON roundtrip",
+      "language": "rust",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "10.2 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4f74f0a0fcb32a820477e06e81bc9a0bb4a8ca182d738af8aed231b737809c5d",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "rust"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "large array and string beyond javac constant/method limits",
+      "language": "java",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "130 ms",
+        "memory": "50.0 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "7cf147135cc48c5468e54b140483aa0988dc488d5aa564b9681921f70b4e7f23",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "bcfd202880c744735adc6a33a9fedda0ac5e3c1e567b3e1862a1b05129aa3d9c",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "java"
+        },
+        "outputs": []
+      }
+    }
+  ]
+}

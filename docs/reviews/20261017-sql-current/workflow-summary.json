@@ -1,0 +1,453 @@
+[
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 176,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 14,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 177,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 14,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 178,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 180,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 181,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 182,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 183,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 184,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 185,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "3d37758ec646457cb3925b8a8e53be3d",
+    "qid": 196,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261016-sql-batch1\\retry\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 197,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 262,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 550,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 570,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 577,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 584,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 585,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 586,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "474857b14af84964861012ff8396cea2",
+    "qid": 595,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\1.json"
+  },
+  {
+    "job_id": "ac849284a5c346b48e42a40855860198",
+    "qid": 511,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch2\\resume\\1.json"
+  },
+  {
+    "job_id": "6b85d7062e6848009c1b49b975225214",
+    "qid": 627,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-update\\resume\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 596,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 601,
+    "language": "sqlite",
+    "statuses": [
+      "Runtime Error"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 607,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 608,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 14,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 610,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 619,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 14,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 620,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 626,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "84e5a7abba884093ab799aa43807ca86",
+    "qid": 1045,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\1.json"
+  },
+  {
+    "job_id": "b9095c0135d04723af719158f7cfecfd",
+    "qid": 602,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch3\\602-fix\\final\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1050,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1068,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1070,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1075,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1084,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1141,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1148,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1158,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1164,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  },
+  {
+    "job_id": "31e88349b6d74f838b13df9aec448ab5",
+    "qid": 1174,
+    "language": "sqlite",
+    "statuses": [
+      "Accepted"
+    ],
+    "case_count": 13,
+    "generated_extra_inputs": 12,
+    "evidence": "local\\docs\\reviews\\20261017-sql-batch4\\1.json"
+  }
+]

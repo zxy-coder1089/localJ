@@ -1,0 +1,27 @@
+{
+  "build_id": "7518ad605f0b9ee096054d7e9f4e83d65d3a7a72cbb09c5f7b70dd41002c9b87",
+  "frontend_typecheck": "passed",
+  "production_build": "passed",
+  "go_tests": "passed",
+  "served_build_errors": [],
+  "ui_checks": [
+    "six_features",
+    "three_scenarios",
+    "faq",
+    "cover_dashboard_navigation",
+    "dashboard_refresh",
+    "cover_lab_navigation",
+    "sidebar_return"
+  ],
+  "responsive_widths": [
+    1440,
+    375,
+    320
+  ],
+  "horizontal_overflow": false,
+  "existing_job_count": 6,
+  "comparable_slots": 7148,
+  "false_ac": 70,
+  "false_wa": 43,
+  "exact_agree_rate": 0.9672635702294348
+}

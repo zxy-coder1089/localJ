@@ -1,0 +1,1212 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1661,
+  "binding": {
+    "qid": 1661,
+    "description_sha256": "8c5863027504fd5945acadeca8334dff3b7b9cf578700c476afb5b6ce7dded2b",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "56a374c1140e2b2abed28d024a87c4d4d37143043a156f3856b0ebb6fbd8fc6a",
+    "io_sha256": "005b31eeecb6f4b41ecca4f1f3abc53504fae2f5c91f74763ae8f88e178b1645",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "14585b892b28b059401185df6f7dc73f16d3d8d388748691aac91fdfdf529636",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "6f487b324527129c67540d35d732b55f5b5dcac2f3de3a46675b7baeea2cd3f1"
+  },
+  "descriptor": {
+    "qid": 1661,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Activity": {
+              "columns": [
+                "machine_id",
+                "process_id",
+                "activity_type",
+                "timestamp"
+              ],
+              "rows": [
+                [
+                  0,
+                  0,
+                  "start",
+                  0.712
+                ],
+                [
+                  0,
+                  0,
+                  "end",
+                  1.52
+                ],
+                [
+                  0,
+                  1,
+                  "start",
+                  3.14
+                ],
+                [
+                  0,
+                  1,
+                  "end",
+                  4.12
+                ],
+                [
+                  1,
+                  0,
+                  "start",
+                  0.55
+                ],
+                [
+                  1,
+                  0,
+                  "end",
+                  1.55
+                ],
+                [
+                  1,
+                  1,
+                  "start",
+                  0.43
+                ],
+                [
+                  1,
+                  1,
+                  "end",
+                  1.42
+                ],
+                [
+                  2,
+                  0,
+                  "start",
+                  4.1
+                ],
+                [
+                  2,
+                  0,
+                  "end",
+                  4.512
+                ],
+                [
+                  2,
+                  1,
+                  "start",
+                  2.5
+                ],
+                [
+                  2,
+                  1,
+                  "end",
+                  5.0
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER",
+                "TEXT",
+                "REAL"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "machine_id",
+            "processing_time"
+          ],
+          "rows": [
+            [
+              0,
+              0.894
+            ],
+            [
+              1,
+              0.995
+            ],
+            [
+              2,
+              1.456
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": true,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                0,
+                0,
+                "start",
+                0.712
+              ],
+              [
+                0,
+                0,
+                "end",
+                1.52
+              ],
+              [
+                0,
+                1,
+                "start",
+                3.14
+              ],
+              [
+                0,
+                1,
+                "end",
+                4.12
+              ],
+              [
+                1,
+                0,
+                "start",
+                0.55
+              ],
+              [
+                1,
+                0,
+                "end",
+                1.55
+              ],
+              [
+                1,
+                1,
+                "start",
+                0.43
+              ],
+              [
+                1,
+                1,
+                "end",
+                1.42
+              ],
+              [
+                2,
+                0,
+                "start",
+                4.1
+              ],
+              [
+                2,
+                0,
+                "end",
+                4.512
+              ],
+              [
+                2,
+                1,
+                "start",
+                2.5
+              ],
+              [
+                2,
+                1,
+                "end",
+                5.0
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            0,
+            0.894
+          ],
+          [
+            1,
+            0.995
+          ],
+          [
+            2,
+            1.456
+          ]
+        ]
+      },
+      "origin": "official_example"
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                0,
+                0,
+                "start",
+                0.0
+              ],
+              [
+                0,
+                0,
+                "end",
+                1.0
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                5,
+                0,
+                "start",
+                1.234
+              ],
+              [
+                5,
+                0,
+                "end",
+                1.235
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            5,
+            0.001
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                1,
+                0,
+                "end",
+                10.5
+              ],
+              [
+                1,
+                0,
+                "start",
+                2.5
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            1,
+            8.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                2,
+                0,
+                "start",
+                0.1
+              ],
+              [
+                2,
+                1,
+                "start",
+                0.2
+              ],
+              [
+                2,
+                0,
+                "end",
+                0.3
+              ],
+              [
+                2,
+                1,
+                "end",
+                0.4
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            2,
+            0.2
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                0,
+                0,
+                "start",
+                1.111
+              ],
+              [
+                0,
+                0,
+                "end",
+                2.222
+              ],
+              [
+                1,
+                0,
+                "start",
+                3.333
+              ],
+              [
+                1,
+                0,
+                "end",
+                4.444
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            0,
+            1.111
+          ],
+          [
+            1,
+            1.111
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                3,
+                0,
+                "start",
+                0.0
+              ],
+              [
+                3,
+                0,
+                "end",
+                0.001
+              ],
+              [
+                3,
+                1,
+                "start",
+                0.0
+              ],
+              [
+                3,
+                1,
+                "end",
+                0.002
+              ],
+              [
+                3,
+                2,
+                "start",
+                0.0
+              ],
+              [
+                3,
+                2,
+                "end",
+                0.003
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            3,
+            0.002
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                10,
+                7,
+                "start",
+                100.25
+              ],
+              [
+                10,
+                7,
+                "end",
+                200.75
+              ],
+              [
+                11,
+                3,
+                "start",
+                0.5
+              ],
+              [
+                11,
+                3,
+                "end",
+                0.6
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            10,
+            100.5
+          ],
+          [
+            11,
+            0.1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                0,
+                0,
+                "start",
+                0.1234
+              ],
+              [
+                0,
+                0,
+                "end",
+                0.5678
+              ],
+              [
+                0,
+                1,
+                "start",
+                0.9
+              ],
+              [
+                0,
+                1,
+                "end",
+                1.2345
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            0,
+            0.389
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                1,
+                0,
+                "start",
+                0.0
+              ],
+              [
+                1,
+                0,
+                "end",
+                1.0
+              ],
+              [
+                1,
+                1,
+                "start",
+                0.0
+              ],
+              [
+                1,
+                1,
+                "end",
+                1.0
+              ],
+              [
+                1,
+                2,
+                "start",
+                0.0
+              ],
+              [
+                1,
+                2,
+                "end",
+                1.0
+              ],
+              [
+                1,
+                3,
+                "start",
+                0.0
+              ],
+              [
+                1,
+                3,
+                "end",
+                1.0
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            1,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                0,
+                0,
+                "start",
+                0.0
+              ],
+              [
+                0,
+                0,
+                "end",
+                0.0005
+              ],
+              [
+                1,
+                0,
+                "start",
+                0.0
+              ],
+              [
+                1,
+                0,
+                "end",
+                0.0015
+              ],
+              [
+                2,
+                0,
+                "start",
+                0.0
+              ],
+              [
+                2,
+                0,
+                "end",
+                0.0025
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            0,
+            0.001
+          ],
+          [
+            1,
+            0.002
+          ],
+          [
+            2,
+            0.003
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                100,
+                0,
+                "start",
+                0.0
+              ],
+              [
+                100,
+                0,
+                "end",
+                1000.0
+              ],
+              [
+                100,
+                1,
+                "start",
+                0.0
+              ],
+              [
+                100,
+                1,
+                "end",
+                1000.0
+              ],
+              [
+                101,
+                0,
+                "start",
+                500.0
+              ],
+              [
+                101,
+                0,
+                "end",
+                1500.0
+              ],
+              [
+                101,
+                1,
+                "start",
+                500.0
+              ],
+              [
+                101,
+                1,
+                "end",
+                1500.0
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            100,
+            1000.0
+          ],
+          [
+            101,
+            1000.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Activity": {
+            "columns": [
+              "machine_id",
+              "process_id",
+              "activity_type",
+              "timestamp"
+            ],
+            "rows": [
+              [
+                7,
+                0,
+                "start",
+                2.5
+              ],
+              [
+                7,
+                0,
+                "end",
+                3.75
+              ],
+              [
+                7,
+                1,
+                "start",
+                1.0
+              ],
+              [
+                7,
+                1,
+                "end",
+                1.125
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT",
+              "REAL"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "machine_id",
+          "processing_time"
+        ],
+        "rows": [
+          [
+            7,
+            0.688
+          ]
+        ]
+      }
+    }
+  ],
+  "cases_sha256": "400bebeac024a24beaf99717a9acc2811c196066eaafd99b19843eb4516f5855",
+  "comparison": {
+    "mode": "table",
+    "unordered_rows": true,
+    "dialect": "sqlite",
+    "mutation": false
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    table = data[\"tables\"][\"Activity\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    mi = cols.index(\"machine_id\")\n    pi = cols.index(\"process_id\")\n    ai = cols.index(\"activity_type\")\n    ti = cols.index(\"timestamp\")\n    \n    starts = {}\n    ends = {}\n    machines = set()\n    for r in rows:\n        m = r[mi]\n        p = r[pi]\n        machines.add(m)\n        if r[ai] == \"start\":\n            starts[(m, p)] = r[ti]\n        else:\n            ends[(m, p)] = r[ti]\n    \n    totals = {}\n    counts = {}\n    for key in starts:\n        m, p = key\n        dur = ends[key] - starts[key]\n        totals[m] = totals.get(m, 0.0) + dur\n        counts[m] = counts.get(m, 0) + 1\n    \n    out_rows = []\n    for m in sorted(machines):\n        avg = totals[m] / counts[m]\n        out_rows.append([m, round(avg, 3)])\n    \n    return {\"columns\": [\"machine_id\", \"processing_time\"], \"rows\": out_rows}",
+      "code_sha256": "f8cbbe27287a73f2ca9a647d94cf40e6b3845fe1f89ff20c10a98fe2e9184768",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "26 ms",
+        "memory": "11.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "1b642c7acfa102be47641295276ba1f3f02b8c12e0e4ee614559de6374305cc1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "9fa520b14989d271655ba4ffc807257a9abf028bac45a824e06ffb2e9b486091",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT\n  machine_id,\n  ROUND(AVG(duration), 3) AS processing_time\nFROM (\n  SELECT\n    s.machine_id,\n    s.process_id,\n    e.timestamp - s.timestamp AS duration\n  FROM Activity s\n  JOIN Activity e\n    ON s.machine_id = e.machine_id\n   AND s.process_id = e.process_id\n   AND s.activity_type = 'start'\n   AND e.activity_type = 'end'\n)\nGROUP BY machine_id;",
+      "code_sha256": "c3fb9321599370b1dd1a8639a161e3dbd9d485a52367edd18242b966c0beaf3d",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "20 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "1b642c7acfa102be47641295276ba1f3f02b8c12e0e4ee614559de6374305cc1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "726dafcf77c1ed9a3718865aa9ea0b5d3dc097d205623d162a039b1f9fa3c6a9",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates": [
+    {
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "24 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "400bebeac024a24beaf99717a9acc2811c196066eaafd99b19843eb4516f5855",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "2592188852e8da220ad80644a4b182de1b1eee8f0e7eb2806f37f2af5ad96cd4",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "24 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "400bebeac024a24beaf99717a9acc2811c196066eaafd99b19843eb4516f5855",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "6b0cd4b56f24edf873125bb9950ae7795ac3d536a9304f4a604507e44a9a8735",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates_passed": true,
+  "generated_count": 12,
+  "reference_languages": [
+    "python3",
+    "sqlite"
+  ],
+  "evidence_level": "executed_oracle_agreement",
+  "constraint_evidence": "model_proposed_validator",
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"Activity\"}:\n        return False\n    act = tables[\"Activity\"]\n    if not isinstance(act, dict):\n        return False\n    if set(act.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = act[\"columns\"]\n    rows = act[\"rows\"]\n    types = act[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    expected_cols = [\"machine_id\", \"process_id\", \"activity_type\", \"timestamp\"]\n    if cols != expected_cols:\n        return False\n    expected_types = [\"INTEGER\", \"INTEGER\", \"TEXT\", \"REAL\"]\n    if types != expected_types:\n        return False\n    if not isinstance(rows, list):\n        return False\n\n    seen_pk = set()\n    pairs = {}\n    for r in rows:\n        if not isinstance(r, list) or len(r) != 4:\n            return False\n        mid, pid, atype, ts = r\n        # machine_id, process_id: INTEGER, not bool\n        if isinstance(mid, bool) or not isinstance(mid, int):\n            return False\n        if isinstance(pid, bool) or not isinstance(pid, int):\n            return False\n        # activity_type: TEXT enum\n        if not isinstance(atype, str) or atype not in (\"start\", \"end\"):\n            return False\n        # timestamp: REAL (float or int, not bool)\n        if isinstance(ts, bool) or not isinstance(ts, (int, float)):\n            return False\n        pk = (mid, pid, atype)\n        if pk in seen_pk:\n            return False\n        seen_pk.add(pk)\n        key = (mid, pid)\n        if key not in pairs:\n            pairs[key] = {}\n        pairs[key][atype] = ts\n\n    # each (machine_id, process_id) has start and end, start < end\n    for key, d in pairs.items():\n        if \"start\" not in d or \"end\" not in d:\n            return False\n        if not (d[\"start\"] < d[\"end\"]):\n            return False\n\n    return True",
+    "code_sha256": "52602756d13e4604d6a446e749e8a6a04de8c58a553299d947fa4f477aad4d9d",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "25 ms",
+      "memory": "11.8 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "fbe7848c1d28df69eec696e94fc4e10177a85c2c319c109e6f079cf67250140d",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "c29e1832b2a73d39296f8554031016aaab53e5ce8d7dfdde59009baf1f80c7b9",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "leetcode_alignment": "not_measured",
+  "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors",
+    "model_proposed_constraints_not_manual_review"
+  ],
+  "package_sha256": "a081a05a4511bcfe7af167408c18b9190484801927f9131e7d77e693c131bd2d"
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "qid": 196,
+    "title": "删除重复的电子邮箱",
+    "instructions": [
+      "Write a solution to delete all duplicate emails, keeping only one unique email with the smallest id.",
+      "For SQL users, please note that you are supposed to write a DELETE statement and not a SELECT one.",
+      "For Pandas users, please note that you are supposed to modify Person in place."
+    ]
+  },
+  {
+    "qid": 627,
+    "title": "变更性别",
+    "instructions": [
+      "Write a solution to swap all 'f' and 'm' values (i.e., change all 'f' values to 'm' and vice versa) with a single update statement and no intermediate temporary tables.",
+      "Note that you must write a single update statement, do not write any select statement for this problem."
+    ]
+  }
+]

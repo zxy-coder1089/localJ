@@ -1,0 +1,7 @@
+{
+  "qid": 1211,
+  "cases_sha256": "530b17e099843a2626b29c0c919cd2c83b98df346f2ac99bd0950ee45e051fa5",
+  "package_sha256": "a024c3da6f16728ababc622cc3bc1ede069410941d43c31a853075a59fa1550c",
+  "reason": "binary_float_answer_disagrees_with_native_mysql_decimal_rounding",
+  "original_result_sha256": "1c2001e6f5e98afd4f381a520c6808a89b64a33787cab3c995d8abbb28388e3f"
+}

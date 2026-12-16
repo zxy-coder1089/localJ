@@ -1,0 +1,60 @@
+{
+  "status": "progress_full_goal_not_complete",
+  "build_id": "a2fcbd5fffa0f61bb2c46b58e022fb65708d9efd794b944029657688fd9fe184",
+  "public_counts": {
+    "public_complete": 2926,
+    "model_normalization_required": 17,
+    "public_partial": 1
+  },
+  "catalog_entries": 2944,
+  "lab_regressions": 161,
+  "formal_regressions": 142,
+  "frozen_candidate_replays": 19,
+  "replay_failures": 0,
+  "identity_type_adapter_checks": 10,
+  "identity_type_adapter_failures": 0,
+  "formal_source_closure_unchanged": true,
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "fp": 70,
+    "fn": 43
+  },
+  "legacy_clone": {
+    "original_job_id": "fe263dcfd719409387f11c3bb01bd0dd",
+    "cloned_job_id": "a00d942bee694beca0596bf7d084c382",
+    "original_had_contract": false,
+    "code_unchanged": true,
+    "original_job_unchanged": true,
+    "previous_snapshot_sha256": "e849dfb7b36d6fd5ebda87fbbf0c863d5f862141c832f91b552fd40d7c47faf2",
+    "contract_sha256": "8a9c5b99a8234f99db2edb97a255fdbed0b6b216a2c294fa20efcba2b76df479",
+    "provenance": "recovered_from_frozen_prompt"
+  },
+  "remaining_model_normalization_qids": [
+    2618,
+    2620,
+    2626,
+    2630,
+    2631,
+    2634,
+    2635,
+    2637,
+    2650,
+    2666,
+    2693,
+    2704,
+    2715,
+    2721,
+    2723,
+    2724,
+    2725
+  ],
+  "partial_public_qids": [
+    2629
+  ],
+  "limits": [
+    "public_serialization_does_not_certify_algorithm_or_adapter",
+    "not_all_problem_language_pairs_executed",
+    "higher_order_async_and_generator_protocols_still_need_work",
+    "no_claim_of_leetcode_hidden_test_equivalence"
+  ]
+}

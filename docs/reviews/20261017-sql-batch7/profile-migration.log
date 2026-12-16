@@ -1,0 +1,4 @@
+1693 retained 12 removed 0 resume False PASS
+1789 retained 11 removed 1 resume True PASS
+1873 retained 12 removed 0 resume False PASS
+Reviewed migration gates completed; model-input gaps remain explicit

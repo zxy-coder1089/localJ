@@ -1,0 +1,7 @@
+复判任务: 64801705 state=completed
+   继承答案依据: True（reviewed_sql_controller_and_executed_oracles，参考语言 ['python3', 'sqlite', 'mysql']）
+8 复判完成：state=completed 判定=Wrong Answer（13/14）模型调用=0
+   反例：case=14 actual_source=collected actual={'columns': ['user_id', 'email'], 'rows': [[1, 'A_9@ABC.com'
+9 report(zh) -> 200，6605 字节，探针 {'答案依据': True, '首个失败用例': True}
+9 report(en) -> 200，6927 字节，探针 {'Answer evidence': True, 'First failing case': True}
+10 POST .../resume（失败任务 f76ce235） -> 409（{"error": "q3465 的冻结语料快照缺失；重建语料需要模型调用与累计预算，恢复暂不支持"}）

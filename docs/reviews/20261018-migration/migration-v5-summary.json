@@ -1,0 +1,313 @@
+{
+ "version": "migration-summary-v1",
+ "manifest_sha256": "16df2c9d955ec3d6bbc92cf0984ddab3c49bb0503b912063b5c3fd9ab924cc3f",
+ "model": {
+  "id": "99f2deec8d144833836ca4cd35394438",
+  "name": "DeepSeek Flash · 关闭思考",
+  "model_name": "deepseek-flash"
+ },
+ "problems": 30,
+ "requested_combinations": 240,
+ "tested_combinations": 206,
+ "blocked_combinations": 34,
+ "never_attempted": 0,
+ "job_states": {
+  "completed": 204,
+  "failed": 2
+ },
+ "combinations_with_a_candidate": 206,
+ "combinations_with_an_accepted_candidate": 176,
+ "combinations_all_candidates_rejected": 30,
+ "accepted_combinations_by_language": {
+  "c": 22,
+  "csharp": 20,
+  "python3": 24,
+  "cpp": 24,
+  "java": 23,
+  "javascript": 23,
+  "rust": 19,
+  "golang": 21
+ },
+ "candidate_verdicts": {
+  "Wrong Answer": 67,
+  "Accepted": 334,
+  "Compile Error": 6,
+  "Runtime Error": 2
+ },
+ "combinations_by_bucket": {
+  "function": 190,
+  "tree_linked_list": 16
+ },
+ "rejected_combinations": [
+  {
+   "qid": 928,
+   "language": "python3",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 928,
+   "language": "cpp",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 928,
+   "language": "java",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 928,
+   "language": "javascript",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 928,
+   "language": "golang",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 928,
+   "language": "rust",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 2071,
+   "language": "csharp",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 2071,
+   "language": "golang",
+   "verdicts": [
+    "Compile Error",
+    "Compile Error"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 2938,
+   "language": "csharp",
+   "verdicts": [
+    null
+   ],
+   "state": "failed"
+  },
+  {
+   "qid": 2938,
+   "language": "rust",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 2982,
+   "language": "javascript",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 2982,
+   "language": "rust",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 2999,
+   "language": "c",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3027,
+   "language": "javascript",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3027,
+   "language": "csharp",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3027,
+   "language": "golang",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3068,
+   "language": "rust",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3097,
+   "language": "rust",
+   "verdicts": [
+    "Runtime Error",
+    "Runtime Error"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3111,
+   "language": "csharp",
+   "verdicts": [
+    "Compile Error",
+    "Compile Error"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3305,
+   "language": "java",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3305,
+   "language": "golang",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3306,
+   "language": "python3",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3306,
+   "language": "csharp",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3306,
+   "language": "golang",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3445,
+   "language": "c",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3445,
+   "language": "cpp",
+   "verdicts": [
+    "Compile Error",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3445,
+   "language": "java",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3445,
+   "language": "csharp",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 3445,
+   "language": "rust",
+   "verdicts": [
+    "Wrong Answer",
+    "Wrong Answer"
+   ],
+   "state": "completed"
+  },
+  {
+   "qid": 2612,
+   "language": "rust",
+   "verdicts": [
+    "Wrong Answer",
+    "Compile Error"
+   ],
+   "state": "completed"
+  }
+ ],
+ "average_seconds": 23.2
+}

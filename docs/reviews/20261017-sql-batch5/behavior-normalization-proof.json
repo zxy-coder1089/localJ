@@ -1,0 +1,319 @@
+{
+  "job_id": "6710a2f73ddb483fbcc41e273b7c3693",
+  "behavior_version": "code-mue-table-contract-v2",
+  "target_statuses": [
+    "Accepted",
+    "Accepted"
+  ],
+  "translation_preservation": [
+    1.0,
+    1.0
+  ],
+  "representation_only_differences_normalized": [
+    {
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-1",
+      "probe_index": 0,
+      "source_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "X",
+            0.14,
+            100
+          ]
+        ]
+      },
+      "target_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "X",
+            0.14,
+            100.0
+          ]
+        ]
+      },
+      "same_contract_semantic_key": true
+    },
+    {
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-1",
+      "probe_index": 1,
+      "source_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.01,
+            50
+          ],
+          [
+            "B",
+            0.26,
+            50
+          ],
+          [
+            "C",
+            1.33,
+            0
+          ]
+        ]
+      },
+      "target_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.01,
+            50.0
+          ],
+          [
+            "B",
+            0.26,
+            50.0
+          ],
+          [
+            "C",
+            1.33,
+            0.0
+          ]
+        ]
+      },
+      "same_contract_semantic_key": true
+    },
+    {
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-1",
+      "probe_index": 2,
+      "source_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5,
+            0
+          ]
+        ]
+      },
+      "target_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5.0,
+            0.0
+          ]
+        ]
+      },
+      "same_contract_semantic_key": true
+    },
+    {
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-1",
+      "probe_index": 3,
+      "source_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5,
+            0
+          ]
+        ]
+      },
+      "target_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5.0,
+            0.0
+          ]
+        ]
+      },
+      "same_contract_semantic_key": true
+    },
+    {
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-2",
+      "probe_index": 0,
+      "source_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "X",
+            0.14,
+            100
+          ]
+        ]
+      },
+      "target_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "X",
+            0.14,
+            100.0
+          ]
+        ]
+      },
+      "same_contract_semantic_key": true
+    },
+    {
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-2",
+      "probe_index": 1,
+      "source_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.01,
+            50
+          ],
+          [
+            "B",
+            0.26,
+            50
+          ],
+          [
+            "C",
+            1.33,
+            0
+          ]
+        ]
+      },
+      "target_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.01,
+            50.0
+          ],
+          [
+            "B",
+            0.26,
+            50.0
+          ],
+          [
+            "C",
+            1.33,
+            0.0
+          ]
+        ]
+      },
+      "same_contract_semantic_key": true
+    },
+    {
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-2",
+      "probe_index": 2,
+      "source_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5,
+            0
+          ]
+        ]
+      },
+      "target_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5.0,
+            0.0
+          ]
+        ]
+      },
+      "same_contract_semantic_key": true
+    },
+    {
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-2",
+      "probe_index": 3,
+      "source_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5,
+            0
+          ]
+        ]
+      },
+      "target_value": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5.0,
+            0.0
+          ]
+        ]
+      },
+      "same_contract_semantic_key": true
+    }
+  ],
+  "note": "Observed source/target values are preserved. No expected answers participate in the semantic-key normalization."
+}

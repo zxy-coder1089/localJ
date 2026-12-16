@@ -1,0 +1,42 @@
+{
+  "key": "7dafb30dbbbcd9ed35f6cc7772869e0eb78e593790969eb958051fbbd95e3161",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 16,
+    "total_correct": 16,
+    "runtime": "24 ms",
+    "runtime_percentile": 0.0,
+    "memory": "11.8 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 231,
+      "lang": "python3",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_correctness_brka3nir\\231_Python3_1.txt",
+      "error": "",
+      "asan_required": false,
+      "asan_status": "not_applicable",
+      "output_protocol": 1,
+      "dropped_unrepresentable": 0,
+      "execution_supervisor": 2,
+      "timing": {
+        "runtime_ms": 23.644079000177953,
+        "memory_mb": 11.8125,
+        "wall_ms": 453.09310000084224,
+        "source": "isolated_supervisor",
+        "scope": "complete unfiltered lab replay; excludes compilation and ASan"
+      },
+      "numeric_recheck": {
+        "version": "lab-int32-min-recheck-v1",
+        "source_sha256": "c38be490e628ed2d9ebbcb6306abd1551bb4014606bac23c0d25a12d94b4377f",
+        "legacy_dropped": 1
+      }
+    },
+    "version": "full-corpus-executed-v2",
+    "cases_sha256": "08a79e4c97b134990eac04b2be9e589faf64c78da4676f345858de63d975e58b",
+    "correctness_order": "frozen_corpus_order"
+  },
+  "result_sha256": "ec057a4595dd2d039b16482183b8c03090743ea448d54d151c4da3cdbc47376c"
+}

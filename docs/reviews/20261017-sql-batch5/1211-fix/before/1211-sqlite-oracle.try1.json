@@ -1,0 +1,72 @@
+{
+  "language": "sqlite",
+  "response": {
+    "raw": "SELECT\n  query_name,\n  ROUND(AVG(CAST(rating AS REAL) / position), 2) AS quality,\n  ROUND(100.0 * SUM(CASE WHEN rating < 3 THEN 1 ELSE 0 END) / COUNT(*), 2) AS poor_query_percentage\nFROM Queries\nGROUP BY query_name;",
+    "code": "SELECT\n  query_name,\n  ROUND(AVG(CAST(rating AS REAL) / position), 2) AS quality,\n  ROUND(100.0 * SUM(CASE WHEN rating < 3 THEN 1 ELSE 0 END) / COUNT(*), 2) AS poor_query_percentage\nFROM Queries\nGROUP BY query_name;",
+    "raw_sha256": "db185f098608f00e886bece8b5e098240fd9a7be3e480c1febb26f1959fcd377",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1195,
+      "completion_tokens": 73,
+      "total_tokens": 1268,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 939
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T01:59:01.355919+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "89d9bb602c876a761c94fbd1b2ca802ea43bc185229b1262ed2288366953f056",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1195,
+            "completion_tokens": 73,
+            "total_tokens": 1268,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 939
+          },
+          "content_chars": 215,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 656.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 682,
+          "response_sha256": "3ba7bcd206ee3fca2deed5503de10d93d9c553eef3932d8e7353a742b0834d61",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"27004fae-beb3-4519-902b-da17180c3aa5\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792202345,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT\\n  query_name,\\n  ROUND(AVG(CAST(rating AS REAL) / position), 2) AS quality,\\n  ROUND(100.0 * SUM(CASE WHEN rating < 3 THEN 1 ELSE 0 END) / COUNT(*), 2) AS poor_query_percentage\\nFROM Queries\\nGROUP BY query_name;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1195,\n    \"completion_tokens\": 73,\n    \"total_tokens\": 1268,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 939\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

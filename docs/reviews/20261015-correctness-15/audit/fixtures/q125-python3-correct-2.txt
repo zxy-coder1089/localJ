@@ -1,0 +1,8 @@
+from typing import List
+
+class Solution:
+    def isPalindrome(self, s: str):
+        return self._evaluate(s)
+    def _evaluate(self, s: str):
+        text = ''.join(ch.lower() for ch in s if ch.isascii() and ch.isalnum())
+        return text == text[::-1]

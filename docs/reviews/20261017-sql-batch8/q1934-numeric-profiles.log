@@ -1,0 +1,6 @@
+mysql_avg_boolean Collected exact agreements [True, True, True, True, True, True]
+mysql_count_div4 Collected exact agreements [True, True, True, True, True, True]
+mysql_decimal_div30 Collected exact agreements [True, True, True, True, True, True]
+sqlite_double_div Collected exact agreements [True, True, False, True, True, True]
+saved_python3 Collected exact agreements [False, True, False, True, True, True]
+saved_sqlite Collected exact agreements [True, True, False, True, True, True]

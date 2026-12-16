@@ -1,0 +1,72 @@
+{
+  "language": "sqlite",
+  "response": {
+    "raw": "SELECT\n  machine_id,\n  ROUND(AVG(duration), 3) AS processing_time\nFROM (\n  SELECT\n    s.machine_id,\n    s.process_id,\n    e.timestamp - s.timestamp AS duration\n  FROM Activity s\n  JOIN Activity e\n    ON s.machine_id = e.machine_id\n   AND s.process_id = e.process_id\n   AND s.activity_type = 'start'\n   AND e.activity_type = 'end'\n)\nGROUP BY machine_id;",
+    "code": "SELECT\n  machine_id,\n  ROUND(AVG(duration), 3) AS processing_time\nFROM (\n  SELECT\n    s.machine_id,\n    s.process_id,\n    e.timestamp - s.timestamp AS duration\n  FROM Activity s\n  JOIN Activity e\n    ON s.machine_id = e.machine_id\n   AND s.process_id = e.process_id\n   AND s.activity_type = 'start'\n   AND e.activity_type = 'end'\n)\nGROUP BY machine_id;",
+    "raw_sha256": "c3fb9321599370b1dd1a8639a161e3dbd9d485a52367edd18242b966c0beaf3d",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1618,
+      "completion_tokens": 104,
+      "total_tokens": 1722,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1362
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T03:11:11.238601+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "cd92333412761fff418a63eee40f6b24e21f479357f80e10bf11593fea017991",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1618,
+            "completion_tokens": 104,
+            "total_tokens": 1722,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 1362
+          },
+          "content_chars": 352,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1203.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 831,
+          "response_sha256": "b7cd2cad954d803dabcb7982e4b854dc52d948acf387cf9e6a43f158c5f30d9b",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"84516c69-a9fb-49fa-8f8c-f743d3095c17\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792206675,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT\\n  machine_id,\\n  ROUND(AVG(duration), 3) AS processing_time\\nFROM (\\n  SELECT\\n    s.machine_id,\\n    s.process_id,\\n    e.timestamp - s.timestamp AS duration\\n  FROM Activity s\\n  JOIN Activity e\\n    ON s.machine_id = e.machine_id\\n   AND s.process_id = e.process_id\\n   AND s.activity_type = 'start'\\n   AND e.activity_type = 'end'\\n)\\nGROUP BY machine_id;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1618,\n    \"completion_tokens\": 104,\n    \"total_tokens\": 1722,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 1362\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

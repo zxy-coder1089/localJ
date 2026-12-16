@@ -1,0 +1,12 @@
+from typing import List
+
+class Solution:
+    def longestConsecutive(self, nums: List[int]):
+        ordered = sorted(nums)
+        best = streak = 0
+        previous = None
+        for v in ordered:
+            streak = streak + 1 if previous is not None and v == previous + 1 else 1
+            best = max(best, streak)
+            previous = v
+        return best

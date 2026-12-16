@@ -1,0 +1,595 @@
+{
+  "id": "10f5976119f44fa38cda91e45adb7c3b",
+  "title": "全题库流程验收 · hidden-api",
+  "state": "failed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      278
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 1,
+    "probe_count": 2,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 278,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "python3",
+        "interface": "leetcode_method",
+        "candidates": [
+          {
+            "id": "278-99f2deec8d144833836ca4cd35394438-python3-1",
+            "index": 1,
+            "code": "class Solution:\n    def firstBadVersion(self, n: int) -> int:\n        left, right = 1, n\n        while left < right:\n            mid = left + (right - left) // 2\n            if isBadVersion(mid):\n                right = mid\n            else:\n                left = mid + 1\n        return left",
+            "raw": "```python\nclass Solution:\n    def firstBadVersion(self, n: int) -> int:\n        left, right = 1, n\n        while left < right:\n            mid = left + (right - left) // 2\n            if isBadVersion(mid):\n                right = mid\n            else:\n                left = mid + 1\n        return left\n```",
+            "code_sha256": "349e45adc98f258b64dbeb2a59e55c6e8446b418e44165e2793eaffef89f920f",
+            "outcomes": [],
+            "verdict": null,
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-16T03:33:21.252864+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "a319b66feeea69660aa3143d753acac72b1bbbaf6e041efc127f172bafaccfb8",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 341,
+                    "completion_tokens": 79,
+                    "total_tokens": 420,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    },
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 341
+                  },
+                  "content_chars": 306,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 750.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 773,
+                  "response_sha256": "54745226896a3f58e44da7d6e05e4d1dbd4c9756af11370b5e707eb878668496",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"119cfba5-7316-4791-b63b-304695bf57dd\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792121604,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\nclass Solution:\\n    def firstBadVersion(self, n: int) -> int:\\n        left, right = 1, n\\n        while left < right:\\n            mid = left + (right - left) // 2\\n            if isBadVersion(mid):\\n                right = mid\\n            else:\\n                left = mid + 1\\n        return left\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 341,\n    \"completion_tokens\": 79,\n    \"total_tokens\": 420,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 341\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "d6158f2d37907730788ec4ecc5a1067e184e2b0fe0c07c50f562af95a9c5773b",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 341,
+              "completion_tokens": 79,
+              "total_tokens": 420,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 341
+            },
+            "prompt_sha256": "a319b66feeea69660aa3143d753acac72b1bbbaf6e041efc127f172bafaccfb8",
+            "timing": {
+              "generation_ms": 783.3057000025292,
+              "probe_ms": 0.0,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 0.0,
+              "full_corpus_ms": 0.0
+            }
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": null,
+          "reason": "至少需要两个候选",
+          "sample_count": 1
+        },
+        "validation_count": 0,
+        "corpus_count": 0,
+        "probe_count": 0,
+        "correctness_evidence": {
+          "state": "not_audited",
+          "profile_version": "full-corpus-json-v1",
+          "case_count": 0,
+          "cases_sha256": ""
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "preparing",
+          "notice": "正在准备独立本地判题证据。"
+        },
+        "prompt": "Implement the programming problem below.\nTarget language: Python3. Return only complete solution code matching the original target interface below. Do not add a main function or JSON solve wrapper. The platform supplies the standard task types and execution adapter. Preserve required algorithmic complexity.\nTarget interface:\n# The isBadVersion API is already defined for you.\n# def isBadVersion(version: int) -> bool:\n\nclass Solution:\n    def firstBadVersion(self, n: int) -> int:\n        \nProblem:\nYou are a product manager and currently leading a team to develop a new product. Unfortunately, the latest version of your product fails the quality check. Since each version is developed based on the previous version, all the versions after a bad version are also bad.\nSuppose you have n versions [1, 2, ..., n] and you want to find out the first bad one, which causes all the following ones to be bad.\nYou are given an API bool isBadVersion(version) which returns whether version is bad. Implement a function to find the first bad version. You should minimize the number of calls to the API.\n\nExample 1:\n\nInput: n = 5, bad = 4\nOutput: 4\nExplanation:\ncall isBadVersion(3) -> false\ncall isBadVersion(5) -> true\ncall isBadVersion(4) -> true\nThen 4 is the first bad version.\n\nExample 2:\n\nInput: n = 1, bad = 1\nOutput: 1\n\nConstraints:\n\n1 <= bad <= n <= 231 - 1",
+        "judging_state": "incomplete",
+        "judging_error": "原生接口参考门禁未通过，代码已保留",
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "incomplete",
+          "candidate_id": null,
+          "candidate_index": null,
+          "eligible_count": 0,
+          "rejected": [],
+          "behavior_center_id": null,
+          "same_as_behavior_center": null,
+          "validation_count": 0,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "候选组的生成或行为评测尚不完整，暂不建议选码。",
+          "provenance": "derived_from_saved_evidence"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [],
+    "inputs": [
+      {
+        "qid": 278,
+        "full_corpus": [
+          {
+            "args": {
+              "n": 5,
+              "bad": 4
+            },
+            "expected": 4,
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "n": 1,
+              "bad": 1
+            },
+            "expected": 1,
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "n": 2,
+              "bad": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 1
+          },
+          {
+            "args": {
+              "n": 2,
+              "bad": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 2
+          },
+          {
+            "args": {
+              "n": 3,
+              "bad": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 2
+          },
+          {
+            "args": {
+              "n": 4,
+              "bad": 3
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 3
+          },
+          {
+            "args": {
+              "n": 7,
+              "bad": 5
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 5
+          },
+          {
+            "args": {
+              "n": 8,
+              "bad": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 1
+          },
+          {
+            "args": {
+              "n": 9,
+              "bad": 9
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 9
+          },
+          {
+            "args": {
+              "n": 10,
+              "bad": 6
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 6
+          },
+          {
+            "args": {
+              "n": 16,
+              "bad": 11
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 11
+          },
+          {
+            "args": {
+              "n": 100,
+              "bad": 50
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 50
+          },
+          {
+            "args": {
+              "n": 1000000,
+              "bad": 999999
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 999999
+          },
+          {
+            "args": {
+              "n": 2147483647,
+              "bad": 1073741824
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 1073741824
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "n": 1000000,
+              "bad": 999999
+            }
+          },
+          {
+            "args": {
+              "n": 16,
+              "bad": 11
+            }
+          }
+        ],
+        "probe_sha256": "4019eac1fa8bae50400da8752de447de7fc33c625e1c66f3af7a4fe883cf82f4",
+        "validation": [
+          {
+            "args": {
+              "n": 100,
+              "bad": 50
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 50
+          },
+          {
+            "args": {
+              "n": 5,
+              "bad": 4
+            },
+            "expected": 4,
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "n": 10,
+              "bad": 6
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 6
+          },
+          {
+            "args": {
+              "n": 8,
+              "bad": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 1
+          },
+          {
+            "args": {
+              "n": 3,
+              "bad": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 2
+          },
+          {
+            "args": {
+              "n": 1,
+              "bad": 1
+            },
+            "expected": 1,
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "n": 2147483647,
+              "bad": 1073741824
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 1073741824
+          },
+          {
+            "args": {
+              "n": 4,
+              "bad": 3
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 3
+          },
+          {
+            "args": {
+              "n": 2,
+              "bad": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 2
+          },
+          {
+            "args": {
+              "n": 9,
+              "bad": 9
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 9
+          },
+          {
+            "args": {
+              "n": 2,
+              "bad": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 1
+          },
+          {
+            "args": {
+              "n": 7,
+              "bad": 5
+            },
+            "origin": "model_input_independent_execution",
+            "expected": 5
+          }
+        ],
+        "validation_count": 12,
+        "validation_sha256": "bec6006b639a04f7b75f1f3d4e492dd3d744a5816fda50363be1b21d3df9de3e",
+        "package_sha256": "461efb4d5eecb11839aff9b658b3c8ab6ad56e6e49ce44011ff45d260261101b",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [
+      {
+        "phase": "native_adapter",
+        "context": {
+          "qid": 278,
+          "language": "python3"
+        },
+        "code": "execution_incomplete",
+        "message": "原生接口参考门禁未通过，代码已保留",
+        "suggestion": "已有代码和断点保留；核对失败阶段后可复制任务重试。",
+        "retryable": false,
+        "attempt_count": 0
+      }
+    ],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 783.3057000025292,
+        "probe_ms": 0.0,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 0.0,
+        "full_corpus_ms": 0.0
+      },
+      "wall_ms": 21263.702000003832
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 12,
+      "events": [
+        {
+          "qid": 278,
+          "stage": "independent_oracle_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 278,
+          "stage": "independent_oracle_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 278,
+          "stage": "input_contract_gate"
+        },
+        {
+          "qid": 278,
+          "stage": "requesting_test_inputs",
+          "round": 1,
+          "generated_count": 0,
+          "target": 12
+        },
+        {
+          "qid": 278,
+          "stage": "reference_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 278,
+          "stage": "reference_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 278,
+          "stage": "published_generated_tests",
+          "generated_count": 12
+        },
+        {
+          "qid": 278,
+          "stage": "native_reference_generation",
+          "language": "python3"
+        },
+        {
+          "qid": 278,
+          "stage": "native_reference_generation",
+          "language": "python3"
+        }
+      ],
+      "questions": [
+        {
+          "qid": 278,
+          "state": "verified",
+          "generated_count": 12,
+          "evidence_level": "executed_oracle_agreement",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          278
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 1,
+        "probe_count": 2,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 12
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "63617aa8dd9d542ab0ea8b3e7b0c99a93d6b05d12d71595acabad2f388c231fe",
+      "package_builder_sha256": "91985d09911aa1358f197ef6621e28cb2583a02d7c1d297a44ca3bbec920ddc1",
+      "driver_sha256": "8da38fe027810670936f897040b49787d66ac9da9fe4aaf98303ce799cbf6738",
+      "checker_sha256": "dbb5b2163bfd526eca7234c1528314be4077805695ce487d05bddb835514345c",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    },
+    "failure": {
+      "phase": "native_adapter",
+      "context": {
+        "qid": 278,
+        "language": "python3"
+      },
+      "code": "execution_incomplete",
+      "message": "原生接口参考门禁未通过，代码已保留",
+      "suggestion": "已有代码和断点保留；核对失败阶段后可复制任务重试。",
+      "retryable": false,
+      "attempt_count": 0
+    }
+  },
+  "progress": 50,
+  "stage": "部分流程未完成，已保留生成代码与证据",
+  "error": "原生接口参考门禁未通过，代码已保留",
+  "created_at": "2026-10-16T03:31:18+00:00",
+  "updated_at": "2026-10-16T03:33:42+00:00"
+}

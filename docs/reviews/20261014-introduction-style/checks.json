@@ -1,0 +1,18 @@
+{
+  "build_id": "1c73877ef8b8f33e181999e90e0e8a831935ec507fa60db4585e4f7fec809b7e",
+  "served_build_errors": [],
+  "frontend_build": "passed",
+  "typecheck": "passed",
+  "go_tests": "passed",
+  "viewport_widths": [
+    1440,
+    375,
+    320
+  ],
+  "horizontal_overflow": false,
+  "shared_font": true,
+  "shared_button_color": "rgb(64,158,255)",
+  "card_radius": "12px",
+  "navigation": "passed",
+  "scenarios": "passed"
+}

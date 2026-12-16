@@ -1,0 +1,30 @@
+{"cold_profiled_seconds": 10.508064499998, "before_cold_profiled_seconds": 6.282, "counts": {"total": 2944, "ready": 200, "historical": 100, "extension": 100, "generated_ready": 15, "can_generate_tests": 15, "can_generate": 2944, "protocol_ready": 20, "independent_package_ready": 72}, "scope": "one_profiled_local_read_not_a_latency_SLA"}
+         3322471 function calls (3318321 primitive calls) in 10.501 seconds
+
+   Ordered by: cumulative time
+   List reduced from 923 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.133    0.133   10.503   10.503 D:\MCIBench-main\local\lab\catalog.py:138(catalog)
+    24452    0.108    0.000    3.668    0.000 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:886(is_file)
+    24938    0.048    0.000    3.617    0.000 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:835(stat)
+    25315    2.303    0.000    3.601    0.000 {built-in method nt.stat}
+       17    0.141    0.008    3.256    0.192 D:\MCIBench-main\local\harness\identity.py:50(judge_source_closure)
+       15    0.001    0.000    2.780    0.185 D:\MCIBench-main\local\lab\correctness_audit.py:173(evidence)
+       15    0.001    0.000    2.738    0.183 D:\MCIBench-main\local\lab\correctness_audit.py:156(receipt)
+       15    0.002    0.000    2.714    0.181 D:\MCIBench-main\local\lab\correctness_audit.py:18(binding)
+       15    0.001    0.000    2.623    0.175 D:\MCIBench-main\local\lab\audited_judging.py:13(profile)
+     3151    0.025    0.000    2.143    0.001 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1022(read_text)
+     2944    0.023    0.000    1.760    0.001 D:\MCIBench-main\local\lab\problem_io.py:24(languages)
+     2944    0.056    0.000    1.737    0.001 D:\MCIBench-main\local\lab\problem_io.py:15(kind)
+      106    0.006    0.000    1.539    0.015 D:\MCIBench-main\local\lab\catalog.py:117(lab_package_evidence)
+    28516    0.045    0.000    1.470    0.000 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:447(__fspath__)
+      100    0.001    0.000    1.464    0.015 D:\MCIBench-main\local\judge.py:87(load_cases)
+      100    0.012    0.000    1.440    0.014 D:\MCIBench-main\local\common.py:70(load_json)
+    29005    0.194    0.000    1.426    0.000 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:437(__str__)
+     1319    0.008    0.000    1.266    0.001 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py:299(loads)
+     1319    0.008    0.000    1.255    0.001 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:333(decode)
+     1472    1.235    0.001    1.235    0.001 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:344(raw_decode)
+
+
+

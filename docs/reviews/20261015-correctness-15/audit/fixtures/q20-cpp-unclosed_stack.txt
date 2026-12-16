@@ -1,0 +1,10 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Solution { public:
+bool isValid(string s) {
+string stack; map<char,char> pairs={{')','('},{']','['},{'}','{'}};
+for(char ch:s){if(ch=='('||ch=='['||ch=='{')stack+=ch;
+ else {if(stack.empty()||stack.back()!=pairs[ch])return false;stack.pop_back();}}
+return true;
+}
+};

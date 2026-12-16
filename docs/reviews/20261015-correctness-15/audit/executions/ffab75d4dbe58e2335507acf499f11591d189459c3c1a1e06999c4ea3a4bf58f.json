@@ -1,0 +1,37 @@
+{
+  "key": "ffab75d4dbe58e2335507acf499f11591d189459c3c1a1e06999c4ea3a4bf58f",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Wrong Answer",
+    "total_testcases": 1,
+    "total_correct": 0,
+    "runtime": "24 ms",
+    "runtime_percentile": 0.0,
+    "memory": "11.3 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 128,
+      "lang": "python3",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_correctness_cww52kht\\128_Python3_1.txt",
+      "error": "host output comparison failed\n",
+      "asan_required": false,
+      "asan_status": "not_applicable",
+      "output_protocol": 1,
+      "dropped_unrepresentable": 0,
+      "execution_supervisor": 2,
+      "timing": {
+        "runtime_ms": 23.522588000105316,
+        "memory_mb": 11.28125,
+        "wall_ms": 483.76570000255015,
+        "source": "isolated_supervisor",
+        "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+      }
+    },
+    "version": "full-corpus-executed-v2",
+    "cases_sha256": "21e556704ff5fd38ca898aa17bb8dd1b209929d5f0004736b7f494f93263b195",
+    "correctness_order": "frozen_corpus_order"
+  },
+  "result_sha256": "bb2f62d9d8e601e63cb12b2f7a79b994063b891acab5ee5911d9e5217511a81d"
+}

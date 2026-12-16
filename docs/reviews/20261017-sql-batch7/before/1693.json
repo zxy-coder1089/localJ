@@ -1,0 +1,1418 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1693,
+  "binding": {
+    "qid": 1693,
+    "description_sha256": "b3f16eaff15560cf8ab852335b620b5e99828f9fab29f0a1d198dcc675bd49bc",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "092782f905cadddc1162bdf40e46890170f1d094b37f30677173826d005b900e",
+    "io_sha256": "b56d0cfab74bccef99f133df97a7eb7e895cc50a6a6d477e2fbe7b070218231b",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "64902ea5959d308e3c6bfc954ccf4207b807d4381c8325cf4f92399ef801fc3b",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "d79d872fadbd7dc449a38122755012e80cc24624c58339faeb279ccc5719cc82"
+  },
+  "descriptor": {
+    "qid": 1693,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "DailySales": {
+              "columns": [
+                "date_id",
+                "make_name",
+                "lead_id",
+                "partner_id"
+              ],
+              "rows": [
+                [
+                  "2020-12-8",
+                  "toyota",
+                  0,
+                  1
+                ],
+                [
+                  "2020-12-8",
+                  "toyota",
+                  1,
+                  0
+                ],
+                [
+                  "2020-12-8",
+                  "toyota",
+                  1,
+                  2
+                ],
+                [
+                  "2020-12-7",
+                  "toyota",
+                  0,
+                  2
+                ],
+                [
+                  "2020-12-7",
+                  "toyota",
+                  0,
+                  1
+                ],
+                [
+                  "2020-12-8",
+                  "honda",
+                  1,
+                  2
+                ],
+                [
+                  "2020-12-8",
+                  "honda",
+                  2,
+                  1
+                ],
+                [
+                  "2020-12-7",
+                  "honda",
+                  0,
+                  1
+                ],
+                [
+                  "2020-12-7",
+                  "honda",
+                  1,
+                  2
+                ],
+                [
+                  "2020-12-7",
+                  "honda",
+                  2,
+                  1
+                ]
+              ],
+              "types": [
+                "TEXT",
+                "TEXT",
+                "INTEGER",
+                "INTEGER"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "date_id",
+            "make_name",
+            "unique_leads",
+            "unique_partners"
+          ],
+          "rows": [
+            [
+              "2020-12-8",
+              "toyota",
+              2,
+              3
+            ],
+            [
+              "2020-12-7",
+              "toyota",
+              1,
+              2
+            ],
+            [
+              "2020-12-8",
+              "honda",
+              2,
+              2
+            ],
+            [
+              "2020-12-7",
+              "honda",
+              3,
+              2
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": true,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2020-12-8",
+                "toyota",
+                0,
+                1
+              ],
+              [
+                "2020-12-8",
+                "toyota",
+                1,
+                0
+              ],
+              [
+                "2020-12-8",
+                "toyota",
+                1,
+                2
+              ],
+              [
+                "2020-12-7",
+                "toyota",
+                0,
+                2
+              ],
+              [
+                "2020-12-7",
+                "toyota",
+                0,
+                1
+              ],
+              [
+                "2020-12-8",
+                "honda",
+                1,
+                2
+              ],
+              [
+                "2020-12-8",
+                "honda",
+                2,
+                1
+              ],
+              [
+                "2020-12-7",
+                "honda",
+                0,
+                1
+              ],
+              [
+                "2020-12-7",
+                "honda",
+                1,
+                2
+              ],
+              [
+                "2020-12-7",
+                "honda",
+                2,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2020-12-8",
+            "toyota",
+            2,
+            3
+          ],
+          [
+            "2020-12-7",
+            "toyota",
+            1,
+            2
+          ],
+          [
+            "2020-12-8",
+            "honda",
+            2,
+            2
+          ],
+          [
+            "2020-12-7",
+            "honda",
+            3,
+            2
+          ]
+        ]
+      },
+      "origin": "official_example"
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                0,
+                0
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                0,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                0,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                0,
+                0
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                1,
+                2
+              ],
+              [
+                "2021-01-02",
+                "a",
+                1,
+                2
+              ],
+              [
+                "2021-01-01",
+                "b",
+                1,
+                2
+              ],
+              [
+                "2021-01-02",
+                "b",
+                1,
+                2
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            1,
+            1
+          ],
+          [
+            "2021-01-02",
+            "a",
+            1,
+            1
+          ],
+          [
+            "2021-01-01",
+            "b",
+            1,
+            1
+          ],
+          [
+            "2021-01-02",
+            "b",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                1,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                2
+              ],
+              [
+                "2021-01-01",
+                "a",
+                2,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                2,
+                2
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                0,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                2,
+                2
+              ],
+              [
+                "2021-01-01",
+                "a",
+                3,
+                3
+              ],
+              [
+                "2021-01-01",
+                "a",
+                4,
+                4
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            5,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                1,
+                2
+              ],
+              [
+                "2021-01-01",
+                "a",
+                2,
+                3
+              ],
+              [
+                "2021-01-01",
+                "a",
+                3,
+                4
+              ],
+              [
+                "2021-01-02",
+                "a",
+                1,
+                2
+              ],
+              [
+                "2021-01-02",
+                "a",
+                2,
+                3
+              ],
+              [
+                "2021-01-02",
+                "a",
+                3,
+                4
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            3,
+            3
+          ],
+          [
+            "2021-01-02",
+            "a",
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                5,
+                5
+              ],
+              [
+                "2021-01-01",
+                "b",
+                5,
+                5
+              ],
+              [
+                "2021-01-01",
+                "c",
+                5,
+                5
+              ],
+              [
+                "2021-01-02",
+                "a",
+                5,
+                5
+              ],
+              [
+                "2021-01-02",
+                "b",
+                5,
+                5
+              ],
+              [
+                "2021-01-02",
+                "c",
+                5,
+                5
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            1,
+            1
+          ],
+          [
+            "2021-01-01",
+            "b",
+            1,
+            1
+          ],
+          [
+            "2021-01-01",
+            "c",
+            1,
+            1
+          ],
+          [
+            "2021-01-02",
+            "a",
+            1,
+            1
+          ],
+          [
+            "2021-01-02",
+            "b",
+            1,
+            1
+          ],
+          [
+            "2021-01-02",
+            "c",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                0,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                0,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                0
+              ],
+              [
+                "2021-01-02",
+                "a",
+                0,
+                1
+              ],
+              [
+                "2021-01-02",
+                "a",
+                1,
+                0
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            2,
+            2
+          ],
+          [
+            "2021-01-02",
+            "a",
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                0,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                0,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                0,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "z",
+                9,
+                9
+              ],
+              [
+                "2021-01-01",
+                "z",
+                9,
+                8
+              ],
+              [
+                "2021-01-01",
+                "z",
+                8,
+                9
+              ],
+              [
+                "2021-01-01",
+                "z",
+                8,
+                8
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "z",
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                1,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                2,
+                2
+              ],
+              [
+                "2021-01-02",
+                "a",
+                1,
+                1
+              ],
+              [
+                "2021-01-02",
+                "a",
+                2,
+                2
+              ],
+              [
+                "2021-01-03",
+                "a",
+                1,
+                1
+              ],
+              [
+                "2021-01-03",
+                "a",
+                2,
+                2
+              ],
+              [
+                "2021-01-03",
+                "a",
+                3,
+                3
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            2,
+            2
+          ],
+          [
+            "2021-01-02",
+            "a",
+            2,
+            2
+          ],
+          [
+            "2021-01-03",
+            "a",
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2021-01-01",
+                "a",
+                0,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                0,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                0,
+                2
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                1,
+                2
+              ],
+              [
+                "2021-01-01",
+                "a",
+                2,
+                0
+              ],
+              [
+                "2021-01-01",
+                "a",
+                2,
+                1
+              ],
+              [
+                "2021-01-01",
+                "a",
+                2,
+                2
+              ],
+              [
+                "2021-01-02",
+                "b",
+                0,
+                0
+              ],
+              [
+                "2021-01-02",
+                "b",
+                0,
+                1
+              ],
+              [
+                "2021-01-02",
+                "b",
+                0,
+                2
+              ],
+              [
+                "2021-01-02",
+                "b",
+                1,
+                0
+              ],
+              [
+                "2021-01-02",
+                "b",
+                1,
+                1
+              ],
+              [
+                "2021-01-02",
+                "b",
+                1,
+                2
+              ],
+              [
+                "2021-01-02",
+                "b",
+                2,
+                0
+              ],
+              [
+                "2021-01-02",
+                "b",
+                2,
+                1
+              ],
+              [
+                "2021-01-02",
+                "b",
+                2,
+                2
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2021-01-01",
+            "a",
+            3,
+            3
+          ],
+          [
+            "2021-01-02",
+            "b",
+            3,
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "cases_sha256": "a973e49004210b1846833e7907850be769233d69f0c99cd58b4187db776d4226",
+  "comparison": {
+    "mode": "table",
+    "unordered_rows": true,
+    "dialect": "sqlite",
+    "mutation": false
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    table = data[\"tables\"][\"DailySales\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    di = cols.index(\"date_id\")\n    mi = cols.index(\"make_name\")\n    li = cols.index(\"lead_id\")\n    pi = cols.index(\"partner_id\")\n    groups = {}\n    order = []\n    for r in rows:\n        key = (r[di], r[mi])\n        if key not in groups:\n            groups[key] = [set(), set()]\n            order.append(key)\n        groups[key][0].add(r[li])\n        groups[key][1].add(r[pi])\n    out_rows = []\n    for key in order:\n        out_rows.append([key[0], key[1], len(groups[key][0]), len(groups[key][1])])\n    return {\n        \"columns\": [\"date_id\", \"make_name\", \"unique_leads\", \"unique_partners\"],\n        \"rows\": out_rows,\n    }",
+      "code_sha256": "36bf192aec043cca105dc383367b73916f23dd191402251f600aa70812418fe7",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "32 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f418c2f68862c29b00346d5c043918efe4704f14f71f036abec8668c9ce336fc",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ee95b74b9205a34ff9fb94d7db5dd95e727e86b0c5e92340c0c23f160cf540d4",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT date_id,\n       make_name,\n       COUNT(DISTINCT lead_id) AS unique_leads,\n       COUNT(DISTINCT partner_id) AS unique_partners\nFROM DailySales\nGROUP BY date_id, make_name;",
+      "code_sha256": "9ac4f450b97b9eff98c33a122a081ef62e34100cc89a9ebea2625dceefc3f10d",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "25 ms",
+        "memory": "12.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f418c2f68862c29b00346d5c043918efe4704f14f71f036abec8668c9ce336fc",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "e6335294fa0affd770fcfe1236b692ea13477ec445247d3a0c33f792bbae1417",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates": [
+    {
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "33 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "a973e49004210b1846833e7907850be769233d69f0c99cd58b4187db776d4226",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "69b9685cfea1139e89295b5acc87b3a5fb20056c4c2ed9ef85d5ff5d9a4d8b1e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "31 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "a973e49004210b1846833e7907850be769233d69f0c99cd58b4187db776d4226",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "7ee755c6d8e12cba61bac2a29bd683e1492d977896a2c2286430b04aafa70cb6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates_passed": true,
+  "generated_count": 12,
+  "reference_languages": [
+    "python3",
+    "sqlite"
+  ],
+  "evidence_level": "executed_oracle_agreement",
+  "constraint_evidence": "model_proposed_validator",
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"DailySales\"}:\n        return False\n    t = tables[\"DailySales\"]\n    if not isinstance(t, dict):\n        return False\n    if set(t.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = t[\"columns\"]\n    rows = t[\"rows\"]\n    types = t[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    expected_cols = [\"date_id\", \"make_name\", \"lead_id\", \"partner_id\"]\n    if cols != expected_cols:\n        return False\n    expected_types = [\"TEXT\", \"TEXT\", \"INTEGER\", \"INTEGER\"]\n    if types != expected_types:\n        return False\n    for row in rows:\n        if not isinstance(row, list) or len(row) != 4:\n            return False\n        date_id, make_name, lead_id, partner_id = row\n        # date_id: TEXT (date) - must be string\n        if not isinstance(date_id, str):\n            return False\n        # make_name: varchar, lowercase English letters only\n        if not isinstance(make_name, str):\n            return False\n        if len(make_name) == 0:\n            return False\n        for ch in make_name:\n            if ch < 'a' or ch > 'z':\n                return False\n        # lead_id, partner_id: INTEGER, not bool\n        for v in (lead_id, partner_id):\n            if isinstance(v, bool):\n                return False\n            if not isinstance(v, int):\n                return False\n    return True",
+    "code_sha256": "2064afb205a90c163c477923a569b50d8f1cfab0e0b1d06e83dc087455bca7f5",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "26 ms",
+      "memory": "11.9 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "a5dbf5ec20daa2b079e78687b818a23755878e0e904602004ee58d0186b22851",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "2e70c8a449e45611553a623669c6ce3a7b90ba48f3e8e860d38d5f8e8cc9f0c0",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "leetcode_alignment": "not_measured",
+  "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors",
+    "model_proposed_constraints_not_manual_review"
+  ],
+  "package_sha256": "8dafc24d95f0709f1eba680fd4924a129dafc7d18202061eaf21211601ccd231"
+}

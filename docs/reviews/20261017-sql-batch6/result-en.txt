@@ -1,0 +1,183 @@
+SQL 第六批修复验收：公开拼写、邮箱规则与数值精度
+◎
+中文
+Failed
+Export JSON
+87%
+
+Some stages are incomplete; generated code and evidence retained
+
+Phase timing: preparation 0.0s · model calls 3.8s · probes 23.4s · independent validation 34.2s · sandbox concurrency 1
+
+原生 MySQL 参考程序未通过完整独立语料，候选保留但不签发判定
+
+已有代码和断点保留；核对失败阶段后可复制任务重试。
+
+Failure phase:mysql_reference_gate · execution_incomplete · q1484 / / SQL (MySQL 8.0) / candidate —
+
+Uncertainty compares candidate behavior only. New tasks check all local inputs, including probes and validation, while retaining separate validation results. Neither metric is a LeetCode verdict.
+Build supplementary tests
+
+Target per problem: 12 supplementary inputs · Verification complete
+
+The model generates inputs only. Independent algorithms compute answers, and reference solutions must pass before publication. Invalid inputs, conflicting answers, truncated responses and gate failures are rejected. Agreement with LeetCode hidden tests remains unverified.
+
+q1484：12 supplementary inputs verified
+
+q1517：12 supplementary inputs verified
+
+q1633：12 supplementary inputs verified
+
+q1661：12 supplementary inputs verified
+
+Latest stage:Test construction
+
+q1484 · DeepSeek Flash · 关闭思考 · SQL (MySQL 8.0)
+Not audited in this iteration
+Grading profile: full-corpus-json-v1 · 0 test inputs · SHA
+
+Detection rate describes reviewed faulty programs, not correctness probability. Local validation does not guarantee LeetCode acceptance or establish selection-policy accuracy.
+
+Behavior comparison follows the output contract for table headings and numeric representations; source compilation failures and actual result differences remain observable. code-mue-table-contract-v2
+
+原生 MySQL 参考程序未通过完整独立语料，候选保留但不签发判定
+Behavioral uncertainty U
+Pending
+0 concentrated · 1 dispersed
+Local validation pass rate
+Pending
+0 test inputs
+Pairwise behavior agreement
+Pending
+Compared on shared probes only
+Generated candidates
+1 / 1
+4 probe inputs
+
+At least two candidates required
+
+Insufficient selection evidence
+
+At least two candidates are needed to compare behavioral centers. A single candidate still has its own judging result.
+
+Advice uses local validation results, so these inputs cannot independently verify selection quality. LeetCode acceptance is not guaranteed.This advice is derived from saved historical evidence; the original evaluation is unchanged.
+
+Candidate 1
+Full-corpus execution incomplete
+q1517 · DeepSeek Flash · 关闭思考 · SQL (MySQL 8.0)
+Not audited in this iteration
+Grading profile: full-corpus-mysql-v1 · 14 test inputs · SHA 5205f83f7237
+
+Detection rate describes reviewed faulty programs, not correctness probability. Local validation does not guarantee LeetCode acceptance or establish selection-policy accuracy.
+
+Behavior comparison follows the output contract for table headings and numeric representations; source compilation failures and actual result differences remain observable. code-mue-table-contract-v2
+
+Native SQL execution evidence
+
+Answer evidence：Reviewed SQL controller cross-checked with executed answer programs · Constraint evidence：Recorded problem rules and gates
+
+The SQL controller currently verifies up to 2000 input rows; larger inputs remain unverified.Email prefixes use the specified ASCII characters, domains are case-sensitive, and trailing whitespace or line breaks are rejected.
+
+Behavioral uncertainty U
+Pending
+0 concentrated · 1 dispersed
+All local tests pass rate
+0.0%
+14 test inputs
+Pairwise behavior agreement
+Pending
+Compared on shared probes only
+Generated candidates
+1 / 1
+4 probe inputs
+
+At least two candidates required
+
+Insufficient selection evidence
+
+At least two candidates are needed to compare behavioral centers. A single candidate still has its own judging result.
+
+Advice uses local validation results, so these inputs cannot independently verify selection quality. LeetCode acceptance is not guaranteed.
+
+Coverage first · requested 4 / actual 4 probe inputs · 10 validation inputs · covered 11/11 observable input features (not complete test coverage)
+
+Candidate 1
+Wrong Answer
+q1633 · DeepSeek Flash · 关闭思考 · SQL (MySQL 8.0)
+Not audited in this iteration
+Grading profile: full-corpus-mysql-v1 · 26 test inputs · SHA 8efac0e8bd62
+
+Detection rate describes reviewed faulty programs, not correctness probability. Local validation does not guarantee LeetCode acceptance or establish selection-policy accuracy.
+
+Behavior comparison follows the output contract for table headings and numeric representations; source compilation failures and actual result differences remain observable. code-mue-table-contract-v2
+
+Native SQL execution evidence
+
+Answer evidence：Reviewed SQL controller cross-checked with executed answer programs · Constraint evidence：Recorded problem rules and gates
+
+Reviewed scope: up to 2,000 users and 20,000 registrations. Percentages use the recorded native decimal precision and half-up rounding profile.
+
+Behavioral uncertainty U
+Pending
+0 concentrated · 1 dispersed
+All local tests pass rate
+100.0%
+26 test inputs
+Pairwise behavior agreement
+Pending
+Compared on shared probes only
+Generated candidates
+1 / 1
+4 probe inputs
+
+At least two candidates required
+
+Insufficient selection evidence
+
+At least two candidates are needed to compare behavioral centers. A single candidate still has its own judging result.
+
+Advice uses local validation results, so these inputs cannot independently verify selection quality. LeetCode acceptance is not guaranteed.
+
+Coverage first · requested 4 / actual 4 probe inputs · 22 validation inputs · covered 29/30 observable input features (not complete test coverage)
+
+Candidate 1
+Accepted
+q1661 · DeepSeek Flash · 关闭思考 · SQL (MySQL 8.0)
+Not audited in this iteration
+Grading profile: full-corpus-mysql-v1 · 51 test inputs · SHA ddadafe0eca6
+
+Detection rate describes reviewed faulty programs, not correctness probability. Local validation does not guarantee LeetCode acceptance or establish selection-policy accuracy.
+
+Behavior comparison follows the output contract for table headings and numeric representations; source compilation failures and actual result differences remain observable. code-mue-table-contract-v2
+
+Native SQL execution evidence
+
+Answer evidence：Reviewed SQL controller cross-checked with executed answer programs · Constraint evidence：Recorded problem rules and gates
+
+Reviewed scope: up to 2,000 events, with timestamps converted to native FLOAT precision. Only inputs with proved stable accumulation are covered; other legal numeric ranges remain unverified.
+
+Behavioral uncertainty U
+Pending
+0 concentrated · 1 dispersed
+All local tests pass rate
+100.0%
+51 test inputs
+Pairwise behavior agreement
+Pending
+Compared on shared probes only
+Generated candidates
+1 / 1
+4 probe inputs
+
+At least two candidates required
+
+Insufficient selection evidence
+
+At least two candidates are needed to compare behavioral centers. A single candidate still has its own judging result.
+
+Advice uses local validation results, so these inputs cannot independently verify selection quality. LeetCode acceptance is not guaranteed.
+
+Coverage first · requested 4 / actual 4 probe inputs · 47 validation inputs · covered 13/15 observable input features (not complete test coverage)
+
+Candidate 1
+Accepted

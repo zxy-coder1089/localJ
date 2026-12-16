@@ -1,0 +1,3270 @@
+{
+ "version": "answer-evidence-set-v1",
+ "built_at": "2026-10-18T06:03:18+00:00",
+ "manifest_sha256": "7242205b64925429bfe1e3ee420c4f19c4dfef1619c2c0736dbb0b8aec257719",
+ "gates_file": "gates-all-languages.json",
+ "problems": {
+  "8": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "8/字符串转换整数 (atoi)(English) [string-to-integer-atoi].txt",
+   "cases_sha256": "5a9c0fa9a6e2e32ef965568e2f858e57c9bd01f291b6e05d54ff24aa1892c88b",
+   "case_count": 5,
+   "reference_languages": [
+    "cpp",
+    "java",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 5,
+     "total": 5,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "8c4290f8b92ac8b1253a581eee95b36bad4aecdd52af30573373616692d00613",
+     "snippet_sha256": "7aadd983983fe8df43bb778176732200ebddff2e5c9fb6c998c789fa81b8c0a5",
+     "cases_sha256": "5a9c0fa9a6e2e32ef965568e2f858e57c9bd01f291b6e05d54ff24aa1892c88b",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 5,
+     "total": 5,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "e4de0dcdf5bc06d7da345521243b1afcfb2812cc26bebad66de8bc8a334999f9",
+     "snippet_sha256": "a8d1226876e6c9d826fc294fd72725e6e12727177c07c7c970cbe5f1d3cfbb03",
+     "cases_sha256": "5a9c0fa9a6e2e32ef965568e2f858e57c9bd01f291b6e05d54ff24aa1892c88b",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 5,
+     "total": 5,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "c465fe79cd2728b36f88097683ba1ee86b6edf74327a34e911893ca66548ed8e",
+     "snippet_sha256": "7c546a73a5f7f465f302b4012dad020cf3e99ad466626f72d7cb77befe2dfc57",
+     "cases_sha256": "5a9c0fa9a6e2e32ef965568e2f858e57c9bd01f291b6e05d54ff24aa1892c88b",
+     "error": ""
+    }
+   }
+  },
+  "165": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "165/比较版本号(English) [compare-version-numbers].txt",
+   "cases_sha256": "aef2f9cff891f76524957a221cbfe6d033494a946f56488d3d3d81f754031667",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f33899035eae6b352566c8e0fd1053b1d7dde1b4b7c52a621a276d39b813c4ef",
+     "snippet_sha256": "eb56f655349b51d9ad8c944b0ffcb99618630eab0bf7b25b50d4ef797064680d",
+     "cases_sha256": "aef2f9cff891f76524957a221cbfe6d033494a946f56488d3d3d81f754031667",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "88a83ec931321107c2d46d529974f9395d5d9f203295eb24d594ce34d7649cb9",
+     "snippet_sha256": "3d559e16861d83aea58487da6a53d635cadeb9298820f52a6a2e3c366f7682c6",
+     "cases_sha256": "aef2f9cff891f76524957a221cbfe6d033494a946f56488d3d3d81f754031667",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a7857ae6029585145dfab754954f76b6a8f47203606a81dcf2abb8c86c7740fb",
+     "snippet_sha256": "4e5f2d004f8a333457acf920fce029015dd29961ee20790d7fe8a2e3ed2d796e",
+     "cases_sha256": "aef2f9cff891f76524957a221cbfe6d033494a946f56488d3d3d81f754031667",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a3c24b53cfb6a66b45ba617fd3268ade98b4a8b3da64598d0e5c8dd0b8814974",
+     "snippet_sha256": "4217f9966687ad1b9978d2293df184fdbf191d9cb3211487d0e6a6141872c4bc",
+     "cases_sha256": "aef2f9cff891f76524957a221cbfe6d033494a946f56488d3d3d81f754031667",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "3c6d0383fca2f8c7b2e512530c809487138fc0afeeeeb8b5ad8397720a101b26",
+     "snippet_sha256": "f8a447757c7f2bb41abeeedf3854a41983faee331e00da260b61d890fb1374b0",
+     "cases_sha256": "aef2f9cff891f76524957a221cbfe6d033494a946f56488d3d3d81f754031667",
+     "error": ""
+    }
+   }
+  },
+  "171": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "171/Excel 表列序号(English) [excel-sheet-column-number].txt",
+   "cases_sha256": "aea4a8f9e45af793d1da5d9d10c25260c07a8339a3313cf47a66c572d57daf1d",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "53d4104c2cb61b9984608a4d44f824bc46be98bb558019d6e3c5e26489692c00",
+     "snippet_sha256": "a731ea52f9a50facf30b0869fb4b43bd0e7624369d2014f54784b4bd9310127b",
+     "cases_sha256": "aea4a8f9e45af793d1da5d9d10c25260c07a8339a3313cf47a66c572d57daf1d",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "ec7c5590f590a4ce79055d659c0758435a5c949f10f98882c990cfc575bd2f6e",
+     "snippet_sha256": "f3226ac8399ea3a889a24ed576c25db13ba9b50f1f8770ca8aee9a2b651d02a4",
+     "cases_sha256": "aea4a8f9e45af793d1da5d9d10c25260c07a8339a3313cf47a66c572d57daf1d",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f304f05a6ce133e5666225cfcded120a3d77e7cbc341630c5a0b65d8fe353ea5",
+     "snippet_sha256": "ecb3dab7c7f2de1b5729ac6aa04a0e1be3dd80fe7c9ab79797743df45b970c55",
+     "cases_sha256": "aea4a8f9e45af793d1da5d9d10c25260c07a8339a3313cf47a66c572d57daf1d",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "e00a30b21e3da1e6e50d62465f6aef816537323da73fd6fbd79ec9a414cf3d6b",
+     "snippet_sha256": "95bff151ed3a51bc7ed436a2f0127e1fbae1c3f0b5bcc00a51421eada74a2f98",
+     "cases_sha256": "aea4a8f9e45af793d1da5d9d10c25260c07a8339a3313cf47a66c572d57daf1d",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "3dd864c0e7a7486a8e21b6d5d9370a855aa955f425e913a562a1e0b29688a3a7",
+     "snippet_sha256": "27d9e37da1b9d0605d9e4db0533e1fcf33c085863c740d713a106b627ccd4785",
+     "cases_sha256": "aea4a8f9e45af793d1da5d9d10c25260c07a8339a3313cf47a66c572d57daf1d",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "1e9e455fd0f8e8164e247b18078c1517a8932758ffb31da0ce3d6a94cb091dc3",
+     "snippet_sha256": "d9dcf77a94d99b795dfd676e79c155610e5513c73786d1f278cb05c2aaeb52b8",
+     "cases_sha256": "aea4a8f9e45af793d1da5d9d10c25260c07a8339a3313cf47a66c572d57daf1d",
+     "error": ""
+    }
+   }
+  },
+  "209": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "209/长度最小的子数组(English) [minimum-size-subarray-sum].txt",
+   "cases_sha256": "9dc0c1f75edbb6d7de48dbf36286a542bcf311f49b8a510ee1dbb356301abff7",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "java",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "8d10171ddd022c3031fd3c368298cf1d1b80bc5e6c26e723a468d2048140feea",
+     "snippet_sha256": "46eae3fde7dd4cb524da89ae84fba9a600f036281d106e00664fda1e5997bdcb",
+     "cases_sha256": "9dc0c1f75edbb6d7de48dbf36286a542bcf311f49b8a510ee1dbb356301abff7",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "3e8b790440d8281288cbd136b432a9e39f737f761fdac9cf664fb4ef86f3af04",
+     "snippet_sha256": "510005f7014caec02b65082a3979721ebbf2ea1479366d61db402113aa51f95e",
+     "cases_sha256": "9dc0c1f75edbb6d7de48dbf36286a542bcf311f49b8a510ee1dbb356301abff7",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "2bc21a2166d136fd9d97f8828961b4ede6619d14e3a6b959ffd507bc6d6c35e3",
+     "snippet_sha256": "61ad9c38792bb6ac9af15f0a5d25e8be43a7e28e7900350e5e0af774695c6850",
+     "cases_sha256": "9dc0c1f75edbb6d7de48dbf36286a542bcf311f49b8a510ee1dbb356301abff7",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6b9cfc71d68196ef0bb459cf2e9616f4d541243402fa18e182128332dcae715a",
+     "snippet_sha256": "2915077e15f8b8dad94734527770a047bbd80616aa6abfce1c604a72c04648bb",
+     "cases_sha256": "9dc0c1f75edbb6d7de48dbf36286a542bcf311f49b8a510ee1dbb356301abff7",
+     "error": ""
+    }
+   }
+  },
+  "219": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "219/存在重复元素 II(English) [contains-duplicate-ii].txt",
+   "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "0affcf0a46aeac1595e63ee01a50552259093efa2dc553d0ff183000720a7968",
+     "snippet_sha256": "56223a12b4995fb98fb52bfd32bbf2f6da4b4c52a6e32ed1c39ec6bfb2fbf406",
+     "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "98b2b40335c9dae26fb448e226172be63c56a4666d626095e2bb8c216aa1048f",
+     "snippet_sha256": "1699aff2db2a1ab8aeb91fb70a86bc13879b9cd431dcd0f8149a286f9d77a3ea",
+     "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "7a8d33390415ed0bcb437a5fa7a1ddf8a729088fb6d7ebdeffdf4905b508f70b",
+     "snippet_sha256": "9fefe49af1259fa6b67414c94b5e5a71a0a1cac6c427bc02c3ec9c7b955cf296",
+     "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "718dd45c8abd3605d07ff80ee58bc2a4fa35ae5397a1efcc5dce767f9be41de5",
+     "snippet_sha256": "6b2aab33452bee499641d960f8c469485aed07295ee02cafb131dccdd4a899f7",
+     "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "76f486a9a819a9b9f2f49110cbcbe3a8455cbb1f2835f793181fa33a929b2c53",
+     "snippet_sha256": "418aa1747218a1a37373cad77645e7834eafae00d3b1442ea0dd65906ba7c81d",
+     "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "e0e380536e2862ef068dee3e826aa72b39875e15138aa13ea4c0377f31444dad",
+     "snippet_sha256": "1cfd824539362fdf9192ad0b73e503a789fd38e7638498d467023c3f026e668b",
+     "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+     "error": ""
+    },
+    "rust": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "49b30ee9c5844a9653a002b85749fc4dbf80d432317477a6b3d2d6b088d3c261",
+     "snippet_sha256": "b3b28c62a27924f4b7dd3c6dd0a87af54d0700362428df63ca4ff8a1bd2fd203",
+     "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+     "error": ""
+    }
+   }
+  },
+  "268": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "268/丢失的数字(English) [missing-number].txt",
+   "cases_sha256": "0e422632f72d72825b05533423a842877ba1e90ee73191b3220e9c6fad60ea59",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "e4a2c2c7df67da7198c163aebcbedde0bd75e5e20233feef15b6cbb3f1cb3eba",
+     "snippet_sha256": "db1b2b79576f954ff441380a4f7ed07c6a366b727e3cbaf6239e60f635e3c6cd",
+     "cases_sha256": "0e422632f72d72825b05533423a842877ba1e90ee73191b3220e9c6fad60ea59",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "c91c4ddb68cb08b75cd27e23ffbcfb1cb6be812675dbd19d76babceab56973e1",
+     "snippet_sha256": "dbba42d02a6224808e36fa7341573695cc5f141781c2ec1299bdb3ec431998e3",
+     "cases_sha256": "0e422632f72d72825b05533423a842877ba1e90ee73191b3220e9c6fad60ea59",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "64539f3660c807de3bee3034837760dde62a3d8deff4728cf8ca5edb086acaf1",
+     "snippet_sha256": "55ae061b947ed1fbfb627ba625b41d979f644eca7886c34ed7692fb0e199b7c3",
+     "cases_sha256": "0e422632f72d72825b05533423a842877ba1e90ee73191b3220e9c6fad60ea59",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "96386c62c75ba4c4e6272d38ebf6f0614b6f5b84de8195a14f89ded6020bdf06",
+     "snippet_sha256": "553fa13221f01182141d54c652f8794b6c1fcf9e3c9fa8891c8ad6782ed67e88",
+     "cases_sha256": "0e422632f72d72825b05533423a842877ba1e90ee73191b3220e9c6fad60ea59",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "da284bf0e8a6e850924a80d6b761fb0646f971659a36c6afc23024bce02d437e",
+     "snippet_sha256": "d3569b63abc467ac62400aed96a91d0062d9dd390a384528aabdd0b0db82f290",
+     "cases_sha256": "0e422632f72d72825b05533423a842877ba1e90ee73191b3220e9c6fad60ea59",
+     "error": ""
+    }
+   }
+  },
+  "300": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "300/最长递增子序列(English) [longest-increasing-subsequence].txt",
+   "cases_sha256": "a4442ffa5ce46501cbc3af5ca36a074f32d3b60354e87dabd3e01526b7eb8125",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "java",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f448469362df6bbb0137d76658b112e87481cb730d4d4947ade423766c3f6c29",
+     "snippet_sha256": "9ba9e348064f1d2761a8ba4b1f669ef61bf08553cb6ded9a8a0bb8332e7c2195",
+     "cases_sha256": "a4442ffa5ce46501cbc3af5ca36a074f32d3b60354e87dabd3e01526b7eb8125",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "fc4523ce368aa7fe959f8e3b0946f991304ddb6a92c3bb52b9d86bbcbfd2e45d",
+     "snippet_sha256": "39f03942e7a819e1776b4c60e2813cd1336de61917f56e47cfdb9bc3159580e6",
+     "cases_sha256": "a4442ffa5ce46501cbc3af5ca36a074f32d3b60354e87dabd3e01526b7eb8125",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6385bf014b0c6bca747071e07a43533b6c46a8d4f6b4f70bd43521563dc6ba1e",
+     "snippet_sha256": "b6750132ab62fa73d07fb6f646c5704c69f0000d540ae17b41ff4eaa8b58740b",
+     "cases_sha256": "a4442ffa5ce46501cbc3af5ca36a074f32d3b60354e87dabd3e01526b7eb8125",
+     "error": ""
+    }
+   }
+  },
+  "318": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "318/最大单词长度乘积(English) [maximum-product-of-word-lengths].txt",
+   "cases_sha256": "c0ea47534c330bbb0c2f6010b027358c88561cbc77c8e5d2a6b16ebf81e7477f",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "b25ef64b7d9e8b1f8775e7c8674f071ebee0199d88cda7cfef1b36a9c38ba140",
+     "snippet_sha256": "fc840204cbd9a733dd38b446e3c98b6c0af4167ae7b37254e725afa37d25b0a6",
+     "cases_sha256": "c0ea47534c330bbb0c2f6010b027358c88561cbc77c8e5d2a6b16ebf81e7477f",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "ff46a42290973134f7f7a81a25c7c7c5f81039014ada2ff954798fd839619b63",
+     "snippet_sha256": "0fcdd9989f7afd01a8d4d7f6f8f679f6e162d9d396faa2b1df4d856c2167335d",
+     "cases_sha256": "c0ea47534c330bbb0c2f6010b027358c88561cbc77c8e5d2a6b16ebf81e7477f",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "cf88662b45395a98b5c0a7f45ac4989a445cb79a315408ea95171ddac89605b0",
+     "snippet_sha256": "93586562231683d7108091c7146a41e47e5ea52c16b267f71e40b672fc362650",
+     "cases_sha256": "c0ea47534c330bbb0c2f6010b027358c88561cbc77c8e5d2a6b16ebf81e7477f",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "80539c78f57c03fe2c19d67c1883662621b41ddc54311da1dfe7e779e3ba89d1",
+     "snippet_sha256": "f2915d71f1f4a9d95f0f13088b3e20330905ca0479613c918e05ad5891987810",
+     "cases_sha256": "c0ea47534c330bbb0c2f6010b027358c88561cbc77c8e5d2a6b16ebf81e7477f",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4505fada2c89e2efb8e0f30d07e83eba4137381e8660c5280bef6419dba126f3",
+     "snippet_sha256": "00ea616a83957d19383d2d2a9120d32a813fb67899e1f45bccc4eef784fcfab7",
+     "cases_sha256": "c0ea47534c330bbb0c2f6010b027358c88561cbc77c8e5d2a6b16ebf81e7477f",
+     "error": ""
+    }
+   }
+  },
+  "322": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "322/零钱兑换(English) [coin-change].txt",
+   "cases_sha256": "bdc1391abc467714bdfaea55f652bcd2ea483f38a72893a10f8c46632b24e860",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "java",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "158f13c84791a14e0c282a0852b8e81e3d174de88a9594af56cdd8eef8d43298",
+     "snippet_sha256": "9bb94be20a7c2b55335c4d32fb46fd5d780bcbbebe71d684d883583dc62e49bd",
+     "cases_sha256": "bdc1391abc467714bdfaea55f652bcd2ea483f38a72893a10f8c46632b24e860",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4404ff56e4dafe403faa7fd5df262b8d2e9b96f69e94ef65e7d41d524f309a92",
+     "snippet_sha256": "e674a1fed2b80c989ffeaa869c690a714a67cd9668b5885f74f7eec0554971b3",
+     "cases_sha256": "bdc1391abc467714bdfaea55f652bcd2ea483f38a72893a10f8c46632b24e860",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "321e987b3567fd318b44b77b49414b010062645f43802f93014e465f90d36805",
+     "snippet_sha256": "9b6c64ce9d37b336ab91710da35923253ab613c32f1473436b5a3a46b562b0b3",
+     "cases_sha256": "bdc1391abc467714bdfaea55f652bcd2ea483f38a72893a10f8c46632b24e860",
+     "error": ""
+    }
+   }
+  },
+  "330": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "330/按要求补齐数组(English) [patching-array].txt",
+   "cases_sha256": "dca37acd7346dd8b9e6558f5ea43379ea338f1cfa17f593d7245d99dcf5536fe",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f462839689243c70891a56b536d6a7e48e9f90f1d50c4de645c0aff1c5e6c497",
+     "snippet_sha256": "a5757e9b83a198d81a957a76735665155b0052de1ff3569188b22660d3feb78c",
+     "cases_sha256": "dca37acd7346dd8b9e6558f5ea43379ea338f1cfa17f593d7245d99dcf5536fe",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "eb829fc57ca79841db39a293e46273f5f4e6ad38dccc7576d38b91d29d2aaa60",
+     "snippet_sha256": "f43641d1a7c007490b2e597f0a0168f730331129d2e67427cd865e0db05b4946",
+     "cases_sha256": "dca37acd7346dd8b9e6558f5ea43379ea338f1cfa17f593d7245d99dcf5536fe",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4e153f029ba892b257fb46b41bc0d1d4aaa004423a8df859f7ebc016f7693f84",
+     "snippet_sha256": "948326de1792192048c7b98cf892e3344ab92a1ade0f26157506993df70f64cd",
+     "cases_sha256": "dca37acd7346dd8b9e6558f5ea43379ea338f1cfa17f593d7245d99dcf5536fe",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "600a6aaecaf8ec66e0545f204ba31d5ca728b84a2bcca7309f6768b4d2a7606a",
+     "snippet_sha256": "6f19b417ae09069983c14614d61dfc265ad633f29df565d9ba17031cb8703c71",
+     "cases_sha256": "dca37acd7346dd8b9e6558f5ea43379ea338f1cfa17f593d7245d99dcf5536fe",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "c1f2a71ff16652bbaafbae3be14128d4013bd7772199900e222150e2d2e051fa",
+     "snippet_sha256": "79823820bf33ba86cf4e584fc57abcac760030f2431070cc9aa547d2fa9eb115",
+     "cases_sha256": "dca37acd7346dd8b9e6558f5ea43379ea338f1cfa17f593d7245d99dcf5536fe",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "1c9489beeaae38fb8e97874524097960c80f0bd83d64d2d42977abbf5c0052a2",
+     "snippet_sha256": "d209166875d5d58e09ba0fb702a20119292177fafa0b3879d142ae058b659398",
+     "cases_sha256": "dca37acd7346dd8b9e6558f5ea43379ea338f1cfa17f593d7245d99dcf5536fe",
+     "error": ""
+    }
+   }
+  },
+  "335": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "335/路径交叉(English) [self-crossing].txt",
+   "cases_sha256": "109b44548d8aaf5d197a5bf7564ab34600f2101ffcd53e8273bad7b56d561c16",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "35d50415635a3b05575f1485181f14c58360d97617aacf598985a3921f6e8476",
+     "snippet_sha256": "d1a6b0a2815aae963280870e2e7b79f8cf1a2d355d90aa21249a6f59eac93778",
+     "cases_sha256": "109b44548d8aaf5d197a5bf7564ab34600f2101ffcd53e8273bad7b56d561c16",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "7e3ed28bd9f3ef7b49b316189442e92631079d9d9cafa4faf8335e38fa7aafa7",
+     "snippet_sha256": "612f1ce95981525c521a7e286539a0c8871dcced5d5f8f687ab58e821f335fc2",
+     "cases_sha256": "109b44548d8aaf5d197a5bf7564ab34600f2101ffcd53e8273bad7b56d561c16",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a59bccf6b8fabd5aba30cda2620124869c9dc6cb62de30ba702cbb2b0c82ded4",
+     "snippet_sha256": "04e7121174cb059e2fe5635465ab6bb2e661971f57e09d9e80b2f7462f14ea5a",
+     "cases_sha256": "109b44548d8aaf5d197a5bf7564ab34600f2101ffcd53e8273bad7b56d561c16",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "5b7bd8d9de19a012ddb320e6821dc01558a4e87a3ab2c0463712d161df1be576",
+     "snippet_sha256": "3b2cfc23c00e9f49dc7ef1e12dc1d84a08ca12e2fac7bf73be93d3b4f6a5ab99",
+     "cases_sha256": "109b44548d8aaf5d197a5bf7564ab34600f2101ffcd53e8273bad7b56d561c16",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6396abe664da92df6fe438df465509bfe64d9c9fe2a1324e827afdb9544b399f",
+     "snippet_sha256": "2437dae1aea8644eafacbb5f2a9d00cc1d746a72122c30d2e599cbcfce7649d5",
+     "cases_sha256": "109b44548d8aaf5d197a5bf7564ab34600f2101ffcd53e8273bad7b56d561c16",
+     "error": ""
+    }
+   }
+  },
+  "452": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "452/用最少数量的箭引爆气球(English) [minimum-number-of-arrows-to-burst-balloons].txt",
+   "cases_sha256": "55e8397fefe24c95a0ea37982bbcaf988bd10567e82c66019447ca01f1f45c53",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "golang",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "0130213fd98c0e1e4a7860ac531cfa69c861e54548350946e747703f0afb0d7c",
+     "snippet_sha256": "b8f81bd443dc286823c3bba60bbc9da71848f3241fe5e584565d1256429231f9",
+     "cases_sha256": "55e8397fefe24c95a0ea37982bbcaf988bd10567e82c66019447ca01f1f45c53",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "2bd32fdde4e064632b7cee22f5c2bd3264fd8d4a1419239edbf170e41997d2eb",
+     "snippet_sha256": "e7a645074701fcc5a4802ed8f9cdf1d2231578d62ed49c3a06e849376cb77fa2",
+     "cases_sha256": "55e8397fefe24c95a0ea37982bbcaf988bd10567e82c66019447ca01f1f45c53",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "842af60e9112467928205fd9d916ccd9eabd5fbe92063495ecbd6e50c4442349",
+     "snippet_sha256": "c85ea9406cefe59cabe6f8ee625ad78d29bc53e10f2bc19736a563b714315fcf",
+     "cases_sha256": "55e8397fefe24c95a0ea37982bbcaf988bd10567e82c66019447ca01f1f45c53",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f298290d236ec20d8e88921ee283304c95b496571f9f2a9a1312296ddf90ceff",
+     "snippet_sha256": "3578b75c2735fe795076144f3e38f53abea314b061efa9cff4e7d91a5b8fba13",
+     "cases_sha256": "55e8397fefe24c95a0ea37982bbcaf988bd10567e82c66019447ca01f1f45c53",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "1463a76e9b3cb27508728c611e2e949da1bd1bd8bab8a95f48bf049a6e8b15bd",
+     "snippet_sha256": "33c79b9a0b6a37dbd1b84812de5f678aa3041b6c7f3d218573f6d5bf1fe81e7c",
+     "cases_sha256": "55e8397fefe24c95a0ea37982bbcaf988bd10567e82c66019447ca01f1f45c53",
+     "error": ""
+    },
+    "golang": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "50d74e0f2e142297aa29ce5bfc2f790749cfbadec67d4b16fa852c19d33900af",
+     "snippet_sha256": "2afdc371cc13094e1891ebd072782822917894cc37519432f2bd67d5ab21bd0e",
+     "cases_sha256": "55e8397fefe24c95a0ea37982bbcaf988bd10567e82c66019447ca01f1f45c53",
+     "error": ""
+    }
+   }
+  },
+  "457": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "457/环形数组是否存在循环(English) [circular-array-loop].txt",
+   "cases_sha256": "d98505f4939d4b0a557c79ce6da98f71f863c7bdfdb99d2adf63826742fff5f5",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "02f32a39f63876dfdfcdc91244cf814b92b740415b9fb4c51e714ce48d9bde90",
+     "snippet_sha256": "4dad57fe2401de9f402b9694847a966a59db294b987ccca44354c601669dd0d0",
+     "cases_sha256": "d98505f4939d4b0a557c79ce6da98f71f863c7bdfdb99d2adf63826742fff5f5",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "1b3f79725ca1f88eb067fe1a8c8621fb2da98d38889ee259eb08a035ec3fc2fc",
+     "snippet_sha256": "2443fb210625f0c9fbba5b72faa40ded6b3f0028115b79bc11922da37c06990d",
+     "cases_sha256": "d98505f4939d4b0a557c79ce6da98f71f863c7bdfdb99d2adf63826742fff5f5",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "bdcf725f4234f02bc7d6583c68fe24fc78a0f4da6dc062a902a88851e452c79a",
+     "snippet_sha256": "12707db740a0d97e1f59af22d998c20849a1ba03186733fb6c89db6277b1c431",
+     "cases_sha256": "d98505f4939d4b0a557c79ce6da98f71f863c7bdfdb99d2adf63826742fff5f5",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "b61a17f986492153c190fefb22746a5e514553bd55bd01e7fee23b6092318a84",
+     "snippet_sha256": "12fe457d5f40856a9766da53e05e67f8a501f4b80151d2ac3593d47027514ef4",
+     "cases_sha256": "d98505f4939d4b0a557c79ce6da98f71f863c7bdfdb99d2adf63826742fff5f5",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f10f2efa27ba18374f12b69e8b185b7452e582d8803bd370b44065d9fa16dabd",
+     "snippet_sha256": "3b2b72f6e686291811c76c58efa3d18569139219013487e7488dee13a2f353d9",
+     "cases_sha256": "d98505f4939d4b0a557c79ce6da98f71f863c7bdfdb99d2adf63826742fff5f5",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "1b3a00b1053ff195a4f6faff36fd7a92ccfab7d5b5ce2a57bd7bddc5d18924dc",
+     "snippet_sha256": "d88beee7aa320e35564f04ae5b36efab8e49a703fc0bf580a72f3aef26c3c495",
+     "cases_sha256": "d98505f4939d4b0a557c79ce6da98f71f863c7bdfdb99d2adf63826742fff5f5",
+     "error": ""
+    }
+   }
+  },
+  "464": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "464/我能赢吗(English) [can-i-win].txt",
+   "cases_sha256": "3f9faae2802ac3a810ccabc8132309223995ecf1657ae3e92265198ded80643e",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "151555a8be42c262896626fc3dea398c0efa52fcd0de7e5902a73fdea37e649e",
+     "snippet_sha256": "b074aebb68d16d21d87fce9432b4f26e4bac7efec13d915e62ae23ded68eb1dc",
+     "cases_sha256": "3f9faae2802ac3a810ccabc8132309223995ecf1657ae3e92265198ded80643e",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "399c3c7fdecf8167bfea234ed3ce3fd2446d3f70bb21f693c7b5bb2a3bb53729",
+     "snippet_sha256": "3a241169c31f751f9c8aced4da1acf8cc30a1973da83a0932bdcfc330422c0e7",
+     "cases_sha256": "3f9faae2802ac3a810ccabc8132309223995ecf1657ae3e92265198ded80643e",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "ced2ffee117ef1c9f4bb0d36debce548d5f8575ff7cfda5559db2e9a51cdcbfd",
+     "snippet_sha256": "ee763a467ed7b11ddfbad41b0651b488422b82e1147e58f069e7d93096046eca",
+     "cases_sha256": "3f9faae2802ac3a810ccabc8132309223995ecf1657ae3e92265198ded80643e",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4804693e048a98691f6ed9ef818883bc72eb4b1079d25c389e271cb7bd2477f5",
+     "snippet_sha256": "a6739c8fc38fe2a93e292eb6cbf89a03970a6b512d248f504001898e2afbfef2",
+     "cases_sha256": "3f9faae2802ac3a810ccabc8132309223995ecf1657ae3e92265198ded80643e",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4ebe6f754e3bc6676ed387ebffd6cd46533860dc5d8201c7c58cf3b5767aca3c",
+     "snippet_sha256": "2840ff0552c0b868956f44f3c2dd4e124e67bbde46c140d6d8df01bf2c21239f",
+     "cases_sha256": "3f9faae2802ac3a810ccabc8132309223995ecf1657ae3e92265198ded80643e",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "b1daf204cd24b6bf1019056ffc445d0e08b94090f1415476afd5ae4135e5b755",
+     "snippet_sha256": "2401de0df195a3b1d87a8ecf5a57be767318e78226a6f1a071fc8850021e219f",
+     "cases_sha256": "3f9faae2802ac3a810ccabc8132309223995ecf1657ae3e92265198ded80643e",
+     "error": ""
+    }
+   }
+  },
+  "517": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "517/超级洗衣机(English) [super-washing-machines].txt",
+   "cases_sha256": "e1d754e2c13e1475e1512b79fc110b3f3e1b2bd0696a7661feaf6010a7163cf4",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "e8591ebc3dc683e72147d60d99a114e22fdd29c59dec97adb1a18a7993bf2f7d",
+     "snippet_sha256": "216dbe7aaea20388596106d79a8b714c96a4e7c7ac4fb9d8a9bafcf647b40fa9",
+     "cases_sha256": "e1d754e2c13e1475e1512b79fc110b3f3e1b2bd0696a7661feaf6010a7163cf4",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "496a19091b645996924575c076d481da7c255bdd21e00f44c8aff8d10f44000d",
+     "snippet_sha256": "c62f271de35bd276bfeb3233a6656ff0764a0a3eb995c87380743a06918d5814",
+     "cases_sha256": "e1d754e2c13e1475e1512b79fc110b3f3e1b2bd0696a7661feaf6010a7163cf4",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f7c25b436e56893c362f22be43cb3b163de25d0730d4679fce81ad9d252964ce",
+     "snippet_sha256": "83e0efd3286894d1c8216a9f3b304e4d8f67ea7986a48071af0570f5c76c4a82",
+     "cases_sha256": "e1d754e2c13e1475e1512b79fc110b3f3e1b2bd0696a7661feaf6010a7163cf4",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "06648639d06424b41a78088e8a3278c09077da7003ad5f5708b79eac740df229",
+     "snippet_sha256": "469a42551f0f4825ff95dd41f778057522ade4612719d459587a4162ea68bda7",
+     "cases_sha256": "e1d754e2c13e1475e1512b79fc110b3f3e1b2bd0696a7661feaf6010a7163cf4",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "3e1bb1e05ae47b41eca2f642f6db1f8f3ba3715868c63c5e4a2d823b757a1328",
+     "snippet_sha256": "473f9286f40907aaf4ec199e02ba0e5e8f30604cb509182cb6086df4dce955a9",
+     "cases_sha256": "e1d754e2c13e1475e1512b79fc110b3f3e1b2bd0696a7661feaf6010a7163cf4",
+     "error": ""
+    }
+   }
+  },
+  "552": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "552/学生出勤记录 II(English) [student-attendance-record-ii].txt",
+   "cases_sha256": "3567e795923bf0d7e405cd2160486767f9759a1539f755c5b00eed65895fae06",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "b32987f10be2f579df85b960eccb16543bf37c47495bfde68d545523b1f61ae5",
+     "snippet_sha256": "5e786a04cab40d020b8f0a4aeb90d9d4dd204317899ba8f4ec8179e6908325e8",
+     "cases_sha256": "3567e795923bf0d7e405cd2160486767f9759a1539f755c5b00eed65895fae06",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "cb58c4e04763a4b7e2902d27a22c66e897d72afeaf1336103d3c207a6f88612d",
+     "snippet_sha256": "14166ccd9e6fe84f9221df3a3c73b9a4a107f15b87eb96114d073e07a4bb62f4",
+     "cases_sha256": "3567e795923bf0d7e405cd2160486767f9759a1539f755c5b00eed65895fae06",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a60e4ef7112c9047f623e20a501a63230821e1d3b688b92294f370539821786c",
+     "snippet_sha256": "657f77813cd92a87d05770a7f724819ca5683e2ddf0361d48d3970882f74c70e",
+     "cases_sha256": "3567e795923bf0d7e405cd2160486767f9759a1539f755c5b00eed65895fae06",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a9bc7e35b7d92409caefed1a54d6375b532cbd330ca1929848fe9175aa418ece",
+     "snippet_sha256": "0a9904a7132dd1cd1da2bf6d17db90755f4d109cb7e0da0198746b472078d479",
+     "cases_sha256": "3567e795923bf0d7e405cd2160486767f9759a1539f755c5b00eed65895fae06",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4699d30f29a66f3704ff9b1f0319d35af2ce5b087b3bf7bb85ec25a2bdd2bb18",
+     "snippet_sha256": "e35e7d01a4055e2c80807e17f5ce55d3b896158163d2becf81de86bd52069e5e",
+     "cases_sha256": "3567e795923bf0d7e405cd2160486767f9759a1539f755c5b00eed65895fae06",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4ba1c248335bf36143d54621621a8bcc7bc9f5423eb4b8190a9c982593af2405",
+     "snippet_sha256": "a8006c043496caf6298e0ca75df4d2c44c2faa630339dee73a7f9c4e5c138f7c",
+     "cases_sha256": "3567e795923bf0d7e405cd2160486767f9759a1539f755c5b00eed65895fae06",
+     "error": ""
+    }
+   }
+  },
+  "594": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "594/最长和谐子序列(English) [longest-harmonious-subsequence].txt",
+   "cases_sha256": "7b1a324c8fe03e8e0d8f1f00ef89e9cdd882a41947223269b5444b4f87420d37",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "7d16d5531a87b400e650bbf28e25429dccd81093a74b38be0bdc47208f467c0d",
+     "snippet_sha256": "4efc04c737c982ec06cf8affe64491e204be4b6cdfd146de76657ba5d898941b",
+     "cases_sha256": "7b1a324c8fe03e8e0d8f1f00ef89e9cdd882a41947223269b5444b4f87420d37",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4223ed611d7e14417e8e09b600d7d0c6ae15a4013a7f442039df37a37835e023",
+     "snippet_sha256": "2051adb0e84c8f65309d805ee59653ac681a6f7bd1b2f454483c8df0ac7fcd61",
+     "cases_sha256": "7b1a324c8fe03e8e0d8f1f00ef89e9cdd882a41947223269b5444b4f87420d37",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "20f51e656039b61c9102c8afefe69f92629de977ba80c789ae7ba4d30f4443de",
+     "snippet_sha256": "b8685dbe0197b057c0e8b7e360602c419c9afd48aec3a463f959cf1aa1c5af20",
+     "cases_sha256": "7b1a324c8fe03e8e0d8f1f00ef89e9cdd882a41947223269b5444b4f87420d37",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "1eaadba0ac9fb264d2b243cb31a4a449be4696dfb6684249fe3e4c48c1280b8a",
+     "snippet_sha256": "2b440180a7a8d1d5a78910e9fda370ed299265623b78ad098afe2cb2b95f5aeb",
+     "cases_sha256": "7b1a324c8fe03e8e0d8f1f00ef89e9cdd882a41947223269b5444b4f87420d37",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4a9f09228eeaaa0ef6b4da5bae3b6ddb88795017595e74e1ffa1a7086b8c7bed",
+     "snippet_sha256": "2adf5c216d267b51f45f101e375381124702384c798c882b28913f7f73189efd",
+     "cases_sha256": "7b1a324c8fe03e8e0d8f1f00ef89e9cdd882a41947223269b5444b4f87420d37",
+     "error": ""
+    }
+   }
+  },
+  "600": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "600/不含连续1的非负整数(English) [non-negative-integers-without-consecutive-ones].txt",
+   "cases_sha256": "682a9943112010a53f360f4588ba0d73c4238de0a79c1748494ca9064e8a4738",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "fc94022dcdbcfdf2dfcec24f37f85b71eebd6a51e005fcba615e80106702e7f9",
+     "snippet_sha256": "089ea9bb07d2dfa7139fe01d6323f1000b2946239b4b80a36796078531f3a376",
+     "cases_sha256": "682a9943112010a53f360f4588ba0d73c4238de0a79c1748494ca9064e8a4738",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "adc8054bc20f55872e0f4d5720eaf2c747b17069179b1b347c42cf7142a79648",
+     "snippet_sha256": "bbcc13bafbc666a0d03648182ea96039a6c80aaed86f2c80b76369cb8a4c2caf",
+     "cases_sha256": "682a9943112010a53f360f4588ba0d73c4238de0a79c1748494ca9064e8a4738",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "490731f3418e7d4c7af7c35e3faad54308f26269742396142744b3c5fca7a607",
+     "snippet_sha256": "dbecf37966093002018d0aef179b199de8a52d7580e6ada4925819cd8982e600",
+     "cases_sha256": "682a9943112010a53f360f4588ba0d73c4238de0a79c1748494ca9064e8a4738",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "07153583a7ba1bae6ad69999477f237c75a8e4cf8947d83a689aabebfcf74079",
+     "snippet_sha256": "550028c170cc5148014dac6cf8eb4a3d5d00b2c4452529ab0f6fa22b50a507fb",
+     "cases_sha256": "682a9943112010a53f360f4588ba0d73c4238de0a79c1748494ca9064e8a4738",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "60df6dab23ee8066a5bc5f0d099c4ccbabd9aa55f4209399ff3c43ab305b573b",
+     "snippet_sha256": "0f7015231245c5a8573499720ff7636bdcfcc84b2016d37aeeabf47ee1781c0a",
+     "cases_sha256": "682a9943112010a53f360f4588ba0d73c4238de0a79c1748494ca9064e8a4738",
+     "error": ""
+    }
+   }
+  },
+  "709": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "709/转换成小写字母(English) [to-lower-case].txt",
+   "cases_sha256": "75be43193b72d047682d1ca5120855ef14e5d776ee734af05f8309643949f030",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "1828926d30d2a8f7114f2f18a248f2f1e216c815c494bd18336fa2782a19056a",
+     "snippet_sha256": "697dc865826b356c08b6fc6f62d77a1ed355572bbc496241eb8593ba23a73a89",
+     "cases_sha256": "75be43193b72d047682d1ca5120855ef14e5d776ee734af05f8309643949f030",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "2631a72ba0c926624765da9cc23588f6ec225c4f81b94583a6e24d5cc51c9c9d",
+     "snippet_sha256": "9feb88d70570748fc04365317a3dfda9dea7a6a71c8ca144f5b331994b6ebdb5",
+     "cases_sha256": "75be43193b72d047682d1ca5120855ef14e5d776ee734af05f8309643949f030",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "b0f0a7bff28ef8e2f619a61ff2c84b2eabfbda7c4b923d50bda3493650ee2c45",
+     "snippet_sha256": "e0135ed63390e3acee7c3296e5d2afe108c4b79cfb1662ef3d52c77a0e841681",
+     "cases_sha256": "75be43193b72d047682d1ca5120855ef14e5d776ee734af05f8309643949f030",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "70358c69d33b6002e9660004d4ba32ebcc696081e5801f8eac2572d8ec2d597d",
+     "snippet_sha256": "ead56adb7ca84425d79a302a82d5f60d18a3990b7945c323676c371a80425c89",
+     "cases_sha256": "75be43193b72d047682d1ca5120855ef14e5d776ee734af05f8309643949f030",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "764a3888e781d171f7e812f2422991dc3310239bd1623f88683286b3eeb34bac",
+     "snippet_sha256": "2cc0d1adaf764e47cebd01526782a12d3ae918610994d5fe12f814e3d3bd2208",
+     "cases_sha256": "75be43193b72d047682d1ca5120855ef14e5d776ee734af05f8309643949f030",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "b70b874d29777dd2d126014f6eecd767c44ef6e647390681075ae511749e926d",
+     "snippet_sha256": "a63491ca60e3abd44f631ad570e8950432ec14350efb47156fb3ca5ab226f1d8",
+     "cases_sha256": "75be43193b72d047682d1ca5120855ef14e5d776ee734af05f8309643949f030",
+     "error": ""
+    }
+   }
+  },
+  "719": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "719/找出第 K 小的数对距离(English) [find-k-th-smallest-pair-distance].txt",
+   "cases_sha256": "cf470325db86f1f60713ddeee7536a2f97d9fd446ef57722c75092332bbbcbe6",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "9c08ae2664d6e9c7dfbf2d0d34c7a722589e9c56dce0ed8cfadb528fec71012d",
+     "snippet_sha256": "f9961b784bb93db38c77dfdbcae7e97a219478b8c02b52d8b8fcbe3b834db13b",
+     "cases_sha256": "cf470325db86f1f60713ddeee7536a2f97d9fd446ef57722c75092332bbbcbe6",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "9ae8f9477481f54c36e51ee08ec994574f1c3f3134b969a2739dfc725c934bbf",
+     "snippet_sha256": "513cd14b354e3f494566bf12b94c03085a0771a0dea611c8b37570ae462775b4",
+     "cases_sha256": "cf470325db86f1f60713ddeee7536a2f97d9fd446ef57722c75092332bbbcbe6",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "254558e5c0fa8edf13ea890ed87fc56125ff0588ffbceea4e947d9e61bfee109",
+     "snippet_sha256": "347099789c43933fd9c6d1f3313d487767a867652fbf56bf956686bfcb0ad0c4",
+     "cases_sha256": "cf470325db86f1f60713ddeee7536a2f97d9fd446ef57722c75092332bbbcbe6",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6096661042c62da0124a995c516b1c085db5942898a3d5ac9e31447c2f10220c",
+     "snippet_sha256": "2c54214df1a897ea05481a653c49b36ff63d03f93b5fea49982221127c8de4c9",
+     "cases_sha256": "cf470325db86f1f60713ddeee7536a2f97d9fd446ef57722c75092332bbbcbe6",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "2f6937728c35c455837f107a8b7056beb38c03ac80f55dfb14a567936b0f51e5",
+     "snippet_sha256": "c7ec0766144f1a5bf4d141368f599972401669fbd35cf093a6e1a9429add0049",
+     "cases_sha256": "cf470325db86f1f60713ddeee7536a2f97d9fd446ef57722c75092332bbbcbe6",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "5f34a5ab200a73436ace7277116cafac1be9c5b2b6a587d6251b74db89b42cb1",
+     "snippet_sha256": "d28c5ff50eb5d9840c0596521d91d62352d3a4cd71e807bf58ba6ff259f751f2",
+     "cases_sha256": "cf470325db86f1f60713ddeee7536a2f97d9fd446ef57722c75092332bbbcbe6",
+     "error": ""
+    }
+   }
+  },
+  "743": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "743/网络延迟时间(English) [network-delay-time].txt",
+   "cases_sha256": "6da4198c971245023eb7bfd8c185e3846681f9310ce3e9cebeed0515f64f7683",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "971a6adecabf5e7525afa13a474d68a2e32d4ba0d7190c2f591bb532de0e0d14",
+     "snippet_sha256": "89ac5112aa70d674bb3777cdf0b5bd800b21ac8b1b80bc9358711b48e88a9f67",
+     "cases_sha256": "6da4198c971245023eb7bfd8c185e3846681f9310ce3e9cebeed0515f64f7683",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "8e208da01adbfc10ab78b75059854152b6c57304623d032096d9ccd949978ce0",
+     "snippet_sha256": "64271f9aa21da5da987d5a578e8a1482e6cae841435dfa34fdc64c8e50ac1522",
+     "cases_sha256": "6da4198c971245023eb7bfd8c185e3846681f9310ce3e9cebeed0515f64f7683",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "41dadac1c5efa76465c156af6d7f6cfc68d07e687866092c8432800adceefe8d",
+     "snippet_sha256": "965453a3e28f7843d91b4568b78a8aefb9f0dd5a7f335928d5306d7f7fdfd600",
+     "cases_sha256": "6da4198c971245023eb7bfd8c185e3846681f9310ce3e9cebeed0515f64f7683",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6b8b913d35b1257cf91c7e527c8b6da77f0afb20d6d76b54caaf07817f504e96",
+     "snippet_sha256": "53d745e275e849bd52690ebc75d01f431a979a3b4c4b55d1790b5835d90b2a4f",
+     "cases_sha256": "6da4198c971245023eb7bfd8c185e3846681f9310ce3e9cebeed0515f64f7683",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "3b7ed83bb8d484fe72ac175235a4183f377a2fbf65ffcc5e29736c7b8899f654",
+     "snippet_sha256": "c9970d613818168c73b87afaeb669521cb64e7e99192e0c9b9fbef5db6a23a1d",
+     "cases_sha256": "6da4198c971245023eb7bfd8c185e3846681f9310ce3e9cebeed0515f64f7683",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "07bbde1f2457a1150812f8c3fc74bd39e13228973dbaeb480026b1aa8f765880",
+     "snippet_sha256": "e00edf8dd9f5d174ee1442023b325c369a602e9dd47c224aeb599df9c5904379",
+     "cases_sha256": "6da4198c971245023eb7bfd8c185e3846681f9310ce3e9cebeed0515f64f7683",
+     "error": ""
+    }
+   }
+  },
+  "757": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "757/设置交集大小至少为2(English) [set-intersection-size-at-least-two].txt",
+   "cases_sha256": "427f5236acdd2b88caa132a8d7f31e53e360c86dc8c63abb5d0bce4635c20839",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "c4b257e2f002b95d1390cf02e5d251a33112c8f2051c5a5dca2ca0d64b8c467f",
+     "snippet_sha256": "323a56dd6ed29e0633eb9c76b5fde3a50958e91b4626c1a66d300df10044c674",
+     "cases_sha256": "427f5236acdd2b88caa132a8d7f31e53e360c86dc8c63abb5d0bce4635c20839",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6166e7d157641fddb3e04d95aa254bd4617ed1a899fc2ccad9ff0cf5d3affd45",
+     "snippet_sha256": "c1d5e6846d539751ade970925cd64a82bf6b1396c095119aa89bcdc74aef5bea",
+     "cases_sha256": "427f5236acdd2b88caa132a8d7f31e53e360c86dc8c63abb5d0bce4635c20839",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "0fbcbdc4c52e6e18f933b1ae0036f071fc1a535291e20648167a20de99b21c9c",
+     "snippet_sha256": "561fde44406a7b4ed92237a2116a6b9584cb9b71d47e60a239a584d757c745e4",
+     "cases_sha256": "427f5236acdd2b88caa132a8d7f31e53e360c86dc8c63abb5d0bce4635c20839",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "4ed79c1709ed269bff55208e1106e40318cc06d359546ce3ad985f0715ac36bb",
+     "snippet_sha256": "0301150107741dce6e2fca9351f46dd3de869914ee3c629b275fe55e9ec33f0d",
+     "cases_sha256": "427f5236acdd2b88caa132a8d7f31e53e360c86dc8c63abb5d0bce4635c20839",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "196390de9a4b83d5737c5774effb651f981f1eb7532b9c1772199d0107d4f803",
+     "snippet_sha256": "b023d1bdd82ed0eb5ea52d27b003dd8f472d8eaf3e4252f8f9b2d527fb0059a1",
+     "cases_sha256": "427f5236acdd2b88caa132a8d7f31e53e360c86dc8c63abb5d0bce4635c20839",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "355815029c6ba7d22d38d4b3187a09d7d1a0dacf17fc94d417e429f8ae81b973",
+     "snippet_sha256": "c37c59f81e6019769d4c37b6f2605a1059b10a52b41fb7795906b4649024e0aa",
+     "cases_sha256": "427f5236acdd2b88caa132a8d7f31e53e360c86dc8c63abb5d0bce4635c20839",
+     "error": ""
+    }
+   }
+  },
+  "787": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "787/K 站中转内最便宜的航班(English) [cheapest-flights-within-k-stops].txt",
+   "cases_sha256": "f16dea8416545abf4b18855222b44cae36421fd87017c6a5bd455834e0c19970",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6b7fddbffb6b7381f1af904908299857c133d515d6cae8b25e71dd463799b0d8",
+     "snippet_sha256": "f730aa3a15680a0067639bf465d2ccf897adb72d373e17d08fe0a3d6aa2396a1",
+     "cases_sha256": "f16dea8416545abf4b18855222b44cae36421fd87017c6a5bd455834e0c19970",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a82d1b15a4754bcc9be02d8b01967f9ab34d88a3a25ed652b8b6d99de9bd338a",
+     "snippet_sha256": "7fdc3dba1e8bb51967bf50e136a3ace9fcd97e811002f8934038ee02ff62b668",
+     "cases_sha256": "f16dea8416545abf4b18855222b44cae36421fd87017c6a5bd455834e0c19970",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6b9db098288e739b8adceadb19a4305dd10a41f23ccf9e47362bd29520a167e9",
+     "snippet_sha256": "9ae57b9aef15ddd9d1f10c5e6d14bf4cea2c0ee1be9e0bd35731a0b4599decf0",
+     "cases_sha256": "f16dea8416545abf4b18855222b44cae36421fd87017c6a5bd455834e0c19970",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "3d43796c6beaf301c43716eb3b80105c1507f76d2e673d61efe8ca47d5972792",
+     "snippet_sha256": "8ad6a38fe201adf9887d80620f15579583f5eff311bc06f552dc7e3729bf8f34",
+     "cases_sha256": "f16dea8416545abf4b18855222b44cae36421fd87017c6a5bd455834e0c19970",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "2545b1f4539fb20c06b05bf6aa91971922c3f16f2ca4228683c30e53b8b5436e",
+     "snippet_sha256": "78353787bd33f5dcb234f2e72333ccfaf5302b940f92f1a7aa76cbb9c416a1bf",
+     "cases_sha256": "f16dea8416545abf4b18855222b44cae36421fd87017c6a5bd455834e0c19970",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "c22f5690c1ed8ee935293a5ef82e6b5979a3ad5b6737a9f047add4c98704d386",
+     "snippet_sha256": "fd1e093a664f4c296d66969b55b180cf70e20b08303cce48bfca1a71883a7c4f",
+     "cases_sha256": "f16dea8416545abf4b18855222b44cae36421fd87017c6a5bd455834e0c19970",
+     "error": ""
+    }
+   }
+  },
+  "793": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "793/阶乘函数后 K 个零(English) [preimage-size-of-factorial-zeroes-function].txt",
+   "cases_sha256": "52c0bd6ceb1d79a42b251a0860e5855ce58cebf2f0ca46c48d07e4ace3625eaa",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f495a70bf829dab4ac4821a0583eb1618f7263fdbe0aa49c2818d5524ee6074d",
+     "snippet_sha256": "5eb5511a9f8c72b8d4d5660cb4e93d2d794505c505cffeae935d6ceac5e20ec7",
+     "cases_sha256": "52c0bd6ceb1d79a42b251a0860e5855ce58cebf2f0ca46c48d07e4ace3625eaa",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "d1c2a377bed010006bbc8bb2d4001cec82de999096b4dd24d3b0a702580f79ae",
+     "snippet_sha256": "4d671a3a68f8589d4a47271fedf488d7227ce47d01376cb716f4c7cb61f84fe1",
+     "cases_sha256": "52c0bd6ceb1d79a42b251a0860e5855ce58cebf2f0ca46c48d07e4ace3625eaa",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "3da5546b609f9d8950f28d88b0a6ff7a30daeedad8027acc45a10b6ecfde56a1",
+     "snippet_sha256": "6ff2afbdd98ceb26d66f2bd947bfe046356460128ed522a4cc571c16cf34a689",
+     "cases_sha256": "52c0bd6ceb1d79a42b251a0860e5855ce58cebf2f0ca46c48d07e4ace3625eaa",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "e834ed39efb99f37fa1ff85268355dcb655f253732e14b720b9abb28411943f4",
+     "snippet_sha256": "5e86bd7c50122517a06d1cdb33495b6cd4a9c9ae5b40db67da8c1dc643a1056f",
+     "cases_sha256": "52c0bd6ceb1d79a42b251a0860e5855ce58cebf2f0ca46c48d07e4ace3625eaa",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "627ff2335cc76e4ac0b728feff0faf27b0198cc7e2ce93bb5544d1cfec4890e0",
+     "snippet_sha256": "5b9744a4662c4a893381e3f55632d41b5cbfba0190ae0789c54ed7343726b3f0",
+     "cases_sha256": "52c0bd6ceb1d79a42b251a0860e5855ce58cebf2f0ca46c48d07e4ace3625eaa",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "8a712c892b45e366ca4de406276ff24a01970b73205b3fdaecdb626526799f02",
+     "snippet_sha256": "a35ff9d58d16b3e26576544759c0e1733a56d1cc5cf02a1d8c8a2d5a6b950ab1",
+     "cases_sha256": "52c0bd6ceb1d79a42b251a0860e5855ce58cebf2f0ca46c48d07e4ace3625eaa",
+     "error": ""
+    }
+   }
+  },
+  "810": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "810/黑板异或游戏(English) [chalkboard-xor-game].txt",
+   "cases_sha256": "6614839617f5608e715d0cc9856be88ed70da5b54f2793b5199c944b173bd978",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a3b62e59d748615324b42b79ea27d1a23846ad3bdcbb61441c1cc1456bac1656",
+     "snippet_sha256": "690177d09adef5c86eb401174775d5a943410be479d48ffdf15fade24d4b6897",
+     "cases_sha256": "6614839617f5608e715d0cc9856be88ed70da5b54f2793b5199c944b173bd978",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "33737dbfbb7df197d709801818f4dd46d83641d3942d965f11c1a6f84c741cda",
+     "snippet_sha256": "cef64e5869f1333045394a96d17db3ccc804b73ee0aa12ecba99e521a99dace9",
+     "cases_sha256": "6614839617f5608e715d0cc9856be88ed70da5b54f2793b5199c944b173bd978",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "bd7e0fbd770d5292f1a2802f92200f30ce684086aafe3d0084ec8f4d27e99842",
+     "snippet_sha256": "685841683537aae9cde85861a19fe437214f973358aa4169449daa5a07a537c4",
+     "cases_sha256": "6614839617f5608e715d0cc9856be88ed70da5b54f2793b5199c944b173bd978",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a01f3b80ac2f88cfcd2701f0cb35b57bab0885456c7b5387ef6f0082f65b0386",
+     "snippet_sha256": "d307d9e74b2b3dc8ec4737ea965189034b852a3508985c6afb2ecf1a88866eb5",
+     "cases_sha256": "6614839617f5608e715d0cc9856be88ed70da5b54f2793b5199c944b173bd978",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f3343d73e2084948167a1c7426faf67f8df763ecdd75402ddf2c0fb55579d6e8",
+     "snippet_sha256": "0a6e745ed9e1aa52a85b4136ed6c244e32dc8cfa503eac599f991f0f953bd066",
+     "cases_sha256": "6614839617f5608e715d0cc9856be88ed70da5b54f2793b5199c944b173bd978",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "a58efef99c4aabcc9d50abba1d1634f8c7e33526b4a84c980552bd1d54908c96",
+     "snippet_sha256": "07d6a166a9ae0da1e9ef87a14a8fcf79c605c011111da560b6cb44ca031bf308",
+     "cases_sha256": "6614839617f5608e715d0cc9856be88ed70da5b54f2793b5199c944b173bd978",
+     "error": ""
+    }
+   }
+  },
+  "825": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "825/适龄的朋友(English) [friends-of-appropriate-ages].txt",
+   "cases_sha256": "9d7a8abf7022dff42ad23e775771f0c2a039456899855278bf65887230a33e1e",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "bece9eb3a25ca8620ac9762992d734aaa8d236bbd5e057da1eb59ac644fd9d28",
+     "snippet_sha256": "b8954b4e1f8807ff1a40d76b297b45feb96b69b4378fff653708144b47512976",
+     "cases_sha256": "9d7a8abf7022dff42ad23e775771f0c2a039456899855278bf65887230a33e1e",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "ce543db40f7ad90a1d5fbdea450ce462f5fde12a7e8d671ff39c0a251765947e",
+     "snippet_sha256": "a482d87834a59a49df1649d0aa89ab103bed22ebcd6b330c8b29a3673d4908dd",
+     "cases_sha256": "9d7a8abf7022dff42ad23e775771f0c2a039456899855278bf65887230a33e1e",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "43286ed85cabed3c3ecf68a4015d5ec332066043039d47540e825a419b5f44f3",
+     "snippet_sha256": "e01d1df22b455b2a932c8093db04951b2d7cfba163277e185c039feba68322bb",
+     "cases_sha256": "9d7a8abf7022dff42ad23e775771f0c2a039456899855278bf65887230a33e1e",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "63344d81a704b63b8d6fa6a792ea761ddfc1d3e9b6464b88a5d20030c7261135",
+     "snippet_sha256": "f063882cfe6f3daa3a50bd4cf0d5612fa773e498a4fe52358ecc2097cb349e85",
+     "cases_sha256": "9d7a8abf7022dff42ad23e775771f0c2a039456899855278bf65887230a33e1e",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "25cf61c68516186fd8fdcd76534fcbd034a2a04b6ace9fa7acf06672f1cc5e49",
+     "snippet_sha256": "dd8836f685888f34d088bceeac5b02166fea3dab62f08165b2e4a42c76d0559c",
+     "cases_sha256": "9d7a8abf7022dff42ad23e775771f0c2a039456899855278bf65887230a33e1e",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "1410682cd0d4bcfeb061ab7613f90dbdc8c309d15af6a6dcb81908ff16a13106",
+     "snippet_sha256": "bb6a86b9592f241111ba68596fdca4d17c164e8a8a78f8e1e6af59f5b0cdb809",
+     "cases_sha256": "9d7a8abf7022dff42ad23e775771f0c2a039456899855278bf65887230a33e1e",
+     "error": ""
+    }
+   }
+  },
+  "844": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "844/比较含退格的字符串(English) [backspace-string-compare].txt",
+   "cases_sha256": "b3c170a16ac0acb06f29bd71d0389380143cf0d23652353012f740c37201ad4e",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "golang",
+    "java",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "0af9c4202c2f54f6d33a278319bd489298660d119cc9a174fbe72c5019c3831c",
+     "snippet_sha256": "96442c7adba5ce166da498587ecf6b680aa4c1bbb750e2a06a94ff477966fac9",
+     "cases_sha256": "b3c170a16ac0acb06f29bd71d0389380143cf0d23652353012f740c37201ad4e",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "91ebbd7e670e4bb2a127d6216acf24a59b1dbb5928ba042fd7b89ff8078a435f",
+     "snippet_sha256": "5b4b8b32922de8e5e6ad6c0c67bce26e0501a670ce2df8f590b9f8793c4ca451",
+     "cases_sha256": "b3c170a16ac0acb06f29bd71d0389380143cf0d23652353012f740c37201ad4e",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f1f2cdf36fd935ea5376ae76922cea79f9ead2c94c1fb8003f663e84b0df4e06",
+     "snippet_sha256": "7442ce4dc8e57212d247874ac1f9854e2084bf0b2fc3731a74a2bab081b6db1f",
+     "cases_sha256": "b3c170a16ac0acb06f29bd71d0389380143cf0d23652353012f740c37201ad4e",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "6326b073ccc5b8b2e94f51db50161e5bc0d7ad2c7e630100b70d09d35082c5d2",
+     "snippet_sha256": "a14190c49e014460a0b41203140ded4ad7c4b071be152d8742e103be53fea76c",
+     "cases_sha256": "b3c170a16ac0acb06f29bd71d0389380143cf0d23652353012f740c37201ad4e",
+     "error": ""
+    },
+    "golang": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "2717355e16a1ea57be491425e76d0b9dc95aa63c1e585b8ae278c406c277322a",
+     "snippet_sha256": "1890bb88a09cc853bae4c336af24845f3e5954a293b27dc7996bab756df896b1",
+     "cases_sha256": "b3c170a16ac0acb06f29bd71d0389380143cf0d23652353012f740c37201ad4e",
+     "error": ""
+    }
+   }
+  },
+  "852": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "852/山脉数组的峰顶索引(English) [peak-index-in-a-mountain-array].txt",
+   "cases_sha256": "bb10635524d8abdd480104e909d93c18e0441d3fa91f5c0a3312c1a43cdb6756",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "86a87cd6be0e4ff9d42ed5d96a7829640ef1be68b8da3931205d33868580da9f",
+     "snippet_sha256": "1e9c971bbd7e98968f5f84144851e6f1cc1f7da03465a31cacd0d1e903d215c9",
+     "cases_sha256": "bb10635524d8abdd480104e909d93c18e0441d3fa91f5c0a3312c1a43cdb6756",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "fb768334829610229bd9e89e1ea30728c38fa26db56445134ad143af1594d88b",
+     "snippet_sha256": "d1b24c42b89d3f7085192bb7381470f7fd0e9026a240df5c31cc05ae79f3f0cc",
+     "cases_sha256": "bb10635524d8abdd480104e909d93c18e0441d3fa91f5c0a3312c1a43cdb6756",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "7cbed4652b57c0da6880255827f14ba537537ccb2cd0778f429fd83fd5c68dcd",
+     "snippet_sha256": "5579f41610e8d35065a7be779e281474c46ad62f65a62157ea916e751fabeb09",
+     "cases_sha256": "bb10635524d8abdd480104e909d93c18e0441d3fa91f5c0a3312c1a43cdb6756",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "9391e1b2dfa38d272de3856dc789db97bc2af6d1add6f66d4fef3da0e07f6d8d",
+     "snippet_sha256": "dabdb5ec11f120f710ac7732b1323d6926f38286206296635b287f396e4eb640",
+     "cases_sha256": "bb10635524d8abdd480104e909d93c18e0441d3fa91f5c0a3312c1a43cdb6756",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f6fc1d43dc048360576ceefd1e8a7a82207c0f6647b9ec3c899ca893426efcb4",
+     "snippet_sha256": "7d5727202736819f5c5018ea6a512d68190b257e4ae7b0dbde14559ea2d53906",
+     "cases_sha256": "bb10635524d8abdd480104e909d93c18e0441d3fa91f5c0a3312c1a43cdb6756",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "c7b1164b92bb0477bb063eefa68087cd50bd08eccd2704211ad9bc74deef5729",
+     "snippet_sha256": "33bfb7378db25c9e04ab72973eb946e8239619d76ef953f63737e3ae059d2bb5",
+     "cases_sha256": "bb10635524d8abdd480104e909d93c18e0441d3fa91f5c0a3312c1a43cdb6756",
+     "error": ""
+    }
+   }
+  },
+  "859": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "859/亲密字符串(English) [buddy-strings].txt",
+   "cases_sha256": "7d194e2b230bae9db121ff60ef7fff40c30b956bf6df19e86a5a1dc8cc3102ff",
+   "case_count": 3,
+   "reference_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "9c101d49f318645b290b0666174db047df0a7a46a5844a45c66b4794672bdb15",
+     "snippet_sha256": "a99ca2813f3fa98997971c6a4b127d0aa46716e8225857541c79964d82686777",
+     "cases_sha256": "7d194e2b230bae9db121ff60ef7fff40c30b956bf6df19e86a5a1dc8cc3102ff",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f60c4dd4272a5a302ebd68cd5947d6e2c6339b2a07d022d41811535cf30a6375",
+     "snippet_sha256": "6c6f99900e95a05af835d68218ac22a6e4c1bcbc8f15ef69cbbfa61dda9614c2",
+     "cases_sha256": "7d194e2b230bae9db121ff60ef7fff40c30b956bf6df19e86a5a1dc8cc3102ff",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "b7a90a220fda31c5d2d34ce1deb32c3b2de1df4aa7fe701a29e022962e601c95",
+     "snippet_sha256": "d373977de75a6289e3e25cd926f991ac293c7f99719d502761c3287c7ad132e8",
+     "cases_sha256": "7d194e2b230bae9db121ff60ef7fff40c30b956bf6df19e86a5a1dc8cc3102ff",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "8a1ee83804ca8b48ac0ea84fac8a71a6871697672ba0ddd8ea7ca0489d69d6f5",
+     "snippet_sha256": "f6f90a3befe534f2c0225c2a85a15f75d86a26acf007edb21cafd02b63b88ef2",
+     "cases_sha256": "7d194e2b230bae9db121ff60ef7fff40c30b956bf6df19e86a5a1dc8cc3102ff",
+     "error": ""
+    },
+    "csharp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "f8636271bfa2e663ad1f978af70b1703f479060b56bed710f92c10562264153e",
+     "snippet_sha256": "f2610ac403d3779ecdab95642c479063fc1cc69eee3ed33caa0f33f58467320d",
+     "cases_sha256": "7d194e2b230bae9db121ff60ef7fff40c30b956bf6df19e86a5a1dc8cc3102ff",
+     "error": ""
+    }
+   }
+  },
+  "862": {
+   "version": "answer-evidence-v1",
+   "evidence_level": "official_examples_only",
+   "answer_source": "862/和至少为 K 的最短子数组(English) [shortest-subarray-with-sum-at-least-k].txt",
+   "cases_sha256": "749b73c856abda8cd3d76b97fd695725c6713783156d48ebc0e0bf56a495e729",
+   "case_count": 3,
+   "reference_languages": [
+    "c",
+    "cpp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ],
+   "language_gates": {
+    "python3": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "03aaa649ef8aa129bf2c90eb241efb0595060c843b86606d1fc4cd3da5e3642c",
+     "snippet_sha256": "fec47583a16cc7493f77265bca1472218509f52fc2631fdefb14fe9579f5f1da",
+     "cases_sha256": "749b73c856abda8cd3d76b97fd695725c6713783156d48ebc0e0bf56a495e729",
+     "error": ""
+    },
+    "c": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "236aed7c99130bb17ed4b76547c2c07c6c9feb73012559465bba4206550f6bf9",
+     "snippet_sha256": "4a52b0d5957d315092c260ad04424916d01b03f73830350a3e4f46b3c64ac726",
+     "cases_sha256": "749b73c856abda8cd3d76b97fd695725c6713783156d48ebc0e0bf56a495e729",
+     "error": ""
+    },
+    "cpp": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "936f5b01e0d2e29682548608de0f987949da9c0bc5dbefb058f7cb3b7efbac9e",
+     "snippet_sha256": "8abde05a2301dfdad60070b5c147345e13043a90c9822348b566e368764e73ea",
+     "cases_sha256": "749b73c856abda8cd3d76b97fd695725c6713783156d48ebc0e0bf56a495e729",
+     "error": ""
+    },
+    "java": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "66632a8450ca5efa201fa445640ee91643db4bd44707b826da57d8cf22c1a1db",
+     "snippet_sha256": "668682f1032f60c6fcb5990afcdf49c1fa3f863f3f7ffa1500a97d788e8b46d4",
+     "cases_sha256": "749b73c856abda8cd3d76b97fd695725c6713783156d48ebc0e0bf56a495e729",
+     "error": ""
+    },
+    "javascript": {
+     "interface": "leetcode_method",
+     "gate": "Accepted",
+     "state": "SUCCESS",
+     "correct": 3,
+     "total": 3,
+     "dropped_unrepresentable": 0,
+     "reference_sha256": "72de61da63e4d2c68bc4b828565ef76262595c9faf9434c15487f2b940863eac",
+     "snippet_sha256": "c0fbaec2bb168edf1e9bd56deb1136a2401526e1175b262ae22a292674f89936",
+     "cases_sha256": "749b73c856abda8cd3d76b97fd695725c6713783156d48ebc0e0bf56a495e729",
+     "error": ""
+    }
+   }
+  }
+ },
+ "summary": {
+  "8": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "5a9c0fa9a6e2e32ef965568e2f858e57c9bd01f291b6e05d54ff24aa1892c88b",
+   "case_count": 5,
+   "answer_source": "8/字符串转换整数 (atoi)(English) [string-to-integer-atoi].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "java",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "csharp",
+    "golang",
+    "javascript",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "165": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "aef2f9cff891f76524957a221cbfe6d033494a946f56488d3d3d81f754031667",
+   "case_count": 3,
+   "answer_source": "165/比较版本号(English) [compare-version-numbers].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "171": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "aea4a8f9e45af793d1da5d9d10c25260c07a8339a3313cf47a66c572d57daf1d",
+   "case_count": 3,
+   "answer_source": "171/Excel 表列序号(English) [excel-sheet-column-number].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "209": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "9dc0c1f75edbb6d7de48dbf36286a542bcf311f49b8a510ee1dbb356301abff7",
+   "case_count": 3,
+   "answer_source": "209/长度最小的子数组(English) [minimum-size-subarray-sum].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "java",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "csharp",
+    "golang",
+    "javascript",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "219": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "f7875c405e27003ade85b852928159f0954b82fdcc7c36afbf8164d1ba3ccef2",
+   "case_count": 3,
+   "answer_source": "219/存在重复元素 II(English) [contains-duplicate-ii].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "268": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "0e422632f72d72825b05533423a842877ba1e90ee73191b3220e9c6fad60ea59",
+   "case_count": 3,
+   "answer_source": "268/丢失的数字(English) [missing-number].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "300": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "a4442ffa5ce46501cbc3af5ca36a074f32d3b60354e87dabd3e01526b7eb8125",
+   "case_count": 3,
+   "answer_source": "300/最长递增子序列(English) [longest-increasing-subsequence].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "java",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "csharp",
+    "golang",
+    "javascript",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "318": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "c0ea47534c330bbb0c2f6010b027358c88561cbc77c8e5d2a6b16ebf81e7477f",
+   "case_count": 3,
+   "answer_source": "318/最大单词长度乘积(English) [maximum-product-of-word-lengths].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "322": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "bdc1391abc467714bdfaea55f652bcd2ea483f38a72893a10f8c46632b24e860",
+   "case_count": 3,
+   "answer_source": "322/零钱兑换(English) [coin-change].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "java",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "csharp",
+    "golang",
+    "javascript",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "330": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "dca37acd7346dd8b9e6558f5ea43379ea338f1cfa17f593d7245d99dcf5536fe",
+   "case_count": 3,
+   "answer_source": "330/按要求补齐数组(English) [patching-array].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "335": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "109b44548d8aaf5d197a5bf7564ab34600f2101ffcd53e8273bad7b56d561c16",
+   "case_count": 3,
+   "answer_source": "335/路径交叉(English) [self-crossing].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "452": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "55e8397fefe24c95a0ea37982bbcaf988bd10567e82c66019447ca01f1f45c53",
+   "case_count": 3,
+   "answer_source": "452/用最少数量的箭引爆气球(English) [minimum-number-of-arrows-to-burst-balloons].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "golang",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "csharp",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "457": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "d98505f4939d4b0a557c79ce6da98f71f863c7bdfdb99d2adf63826742fff5f5",
+   "case_count": 3,
+   "answer_source": "457/环形数组是否存在循环(English) [circular-array-loop].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "464": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "3f9faae2802ac3a810ccabc8132309223995ecf1657ae3e92265198ded80643e",
+   "case_count": 3,
+   "answer_source": "464/我能赢吗(English) [can-i-win].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "517": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "e1d754e2c13e1475e1512b79fc110b3f3e1b2bd0696a7661feaf6010a7163cf4",
+   "case_count": 3,
+   "answer_source": "517/超级洗衣机(English) [super-washing-machines].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "552": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "3567e795923bf0d7e405cd2160486767f9759a1539f755c5b00eed65895fae06",
+   "case_count": 3,
+   "answer_source": "552/学生出勤记录 II(English) [student-attendance-record-ii].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "594": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "7b1a324c8fe03e8e0d8f1f00ef89e9cdd882a41947223269b5444b4f87420d37",
+   "case_count": 3,
+   "answer_source": "594/最长和谐子序列(English) [longest-harmonious-subsequence].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "600": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "682a9943112010a53f360f4588ba0d73c4238de0a79c1748494ca9064e8a4738",
+   "case_count": 3,
+   "answer_source": "600/不含连续1的非负整数(English) [non-negative-integers-without-consecutive-ones].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "709": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "75be43193b72d047682d1ca5120855ef14e5d776ee734af05f8309643949f030",
+   "case_count": 3,
+   "answer_source": "709/转换成小写字母(English) [to-lower-case].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "719": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "cf470325db86f1f60713ddeee7536a2f97d9fd446ef57722c75092332bbbcbe6",
+   "case_count": 3,
+   "answer_source": "719/找出第 K 小的数对距离(English) [find-k-th-smallest-pair-distance].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "743": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "6da4198c971245023eb7bfd8c185e3846681f9310ce3e9cebeed0515f64f7683",
+   "case_count": 3,
+   "answer_source": "743/网络延迟时间(English) [network-delay-time].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "757": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "427f5236acdd2b88caa132a8d7f31e53e360c86dc8c63abb5d0bce4635c20839",
+   "case_count": 3,
+   "answer_source": "757/设置交集大小至少为2(English) [set-intersection-size-at-least-two].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "787": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "f16dea8416545abf4b18855222b44cae36421fd87017c6a5bd455834e0c19970",
+   "case_count": 3,
+   "answer_source": "787/K 站中转内最便宜的航班(English) [cheapest-flights-within-k-stops].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "793": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "52c0bd6ceb1d79a42b251a0860e5855ce58cebf2f0ca46c48d07e4ace3625eaa",
+   "case_count": 3,
+   "answer_source": "793/阶乘函数后 K 个零(English) [preimage-size-of-factorial-zeroes-function].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "810": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "6614839617f5608e715d0cc9856be88ed70da5b54f2793b5199c944b173bd978",
+   "case_count": 3,
+   "answer_source": "810/黑板异或游戏(English) [chalkboard-xor-game].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "825": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "9d7a8abf7022dff42ad23e775771f0c2a039456899855278bf65887230a33e1e",
+   "case_count": 3,
+   "answer_source": "825/适龄的朋友(English) [friends-of-appropriate-ages].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "844": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "b3c170a16ac0acb06f29bd71d0389380143cf0d23652353012f740c37201ad4e",
+   "case_count": 3,
+   "answer_source": "844/比较含退格的字符串(English) [backspace-string-compare].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "golang",
+    "java",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "csharp",
+    "javascript",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "852": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "bb10635524d8abdd480104e909d93c18e0441d3fa91f5c0a3312c1a43cdb6756",
+   "case_count": 3,
+   "answer_source": "852/山脉数组的峰顶索引(English) [peak-index-in-a-mountain-array].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "859": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "7d194e2b230bae9db121ff60ef7fff40c30b956bf6df19e86a5a1dc8cc3102ff",
+   "case_count": 3,
+   "answer_source": "859/亲密字符串(English) [buddy-strings].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "cpp",
+    "csharp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "c",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  },
+  "862": {
+   "version": "answer-evidence-v1",
+   "cases_sha256": "749b73c856abda8cd3d76b97fd695725c6713783156d48ebc0e0bf56a495e729",
+   "case_count": 3,
+   "answer_source": "862/和至少为 K 的最短子数组(English) [shortest-subarray-with-sum-at-least-k].txt",
+   "evidence_level": "official_examples_only",
+   "passing_languages": [
+    "c",
+    "cpp",
+    "java",
+    "javascript",
+    "python3"
+   ],
+   "failing_languages": [],
+   "no_reference_languages": [
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors"
+   ]
+  }
+ },
+ "passing_by_language": {
+  "cpp": 30,
+  "java": 30,
+  "python3": 30,
+  "csharp": 23,
+  "javascript": 25,
+  "c": 19,
+  "rust": 1,
+  "golang": 2
+ }
+}

@@ -1,0 +1,1433 @@
+{
+  "id": "50fabec2b11e4f75a5dcb18fa735af2d",
+  "title": "全题库流程验收 · cycle-entry",
+  "state": "completed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      142
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 1,
+    "probe_count": 2,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 142,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "python3",
+        "interface": "leetcode_method",
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 142,
+          "description_sha256": "9f3813a1047af2b8455549128d7a8fcdcd653045e13a11288a49695f34d5402a",
+          "descriptor": {
+            "qid": 142,
+            "kind": "algorithm",
+            "official": [
+              {
+                "args": {
+                  "head": [
+                    3,
+                    2,
+                    0,
+                    -4
+                  ],
+                  "pos": 1
+                },
+                "expected": {
+                  "node_index": 1
+                },
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "head": [
+                    1,
+                    2
+                  ],
+                  "pos": 0
+                },
+                "expected": {
+                  "node_index": 0
+                },
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "head": [
+                    1
+                  ],
+                  "pos": -1
+                },
+                "expected": {
+                  "node_index": null
+                },
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "ordered"
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\npos constructs the input cycle, but is NOT a native method argument. Return {\"node_index\": index_or_null}, determined by identity of the returned original node, never its value. A fresh node with the same value is incorrect.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "7ecd76255785b59b6368e51b605a37810993044262262ab15df4fcf085fee83d"
+        },
+        "candidates": [
+          {
+            "id": "142-99f2deec8d144833836ca4cd35394438-python3-1",
+            "index": 1,
+            "code": "class Solution:\n    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                slow = head\n                while slow is not fast:\n                    slow = slow.next\n                    fast = fast.next\n                return slow\n        return None",
+            "raw": "```python\nclass Solution:\n    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                slow = head\n                while slow is not fast:\n                    slow = slow.next\n                    fast = fast.next\n                return slow\n        return None\n```",
+            "code_sha256": "ccce173f1e66c40387bd0a911afed8f31d8c76533c37f2b0490f61ae41177cdb",
+            "outcomes": [
+              {
+                "kind": "value",
+                "value": {
+                  "node_index": 0
+                },
+                "semantic_key": "{\"node_index\":0}",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": {
+                  "node_index": null
+                },
+                "semantic_key": "{\"node_index\":null}",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 13,
+              "total_correct": 13,
+              "runtime": "23 ms",
+              "memory": "11.7 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "0d25b138350786c84be50c0a0f2c1418fe6e6851813f4802a5966ec918e39bd0",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-16T04:36:35.223913+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "278d434cc721342e7c2e17e56426ce322925172df7d77bad21fd54ffe3211852",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 496,
+                    "completion_tokens": 89,
+                    "total_tokens": 585,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 256
+                    },
+                    "prompt_cache_hit_tokens": 256,
+                    "prompt_cache_miss_tokens": 240
+                  },
+                  "content_chars": 447,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 1000.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 921,
+                  "response_sha256": "27e8ca586fa70f06684ba852581c2b09035f53c425dab9216f65fff03e0836e5",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"ec5134a0-73f5-43aa-ad6c-9ddb1e7e7062\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792125398,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\nclass Solution:\\n    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:\\n        slow = fast = head\\n        while fast and fast.next:\\n            slow = slow.next\\n            fast = fast.next.next\\n            if slow is fast:\\n                slow = head\\n                while slow is not fast:\\n                    slow = slow.next\\n                    fast = fast.next\\n                return slow\\n        return None\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 496,\n    \"completion_tokens\": 89,\n    \"total_tokens\": 585,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 240\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "9823c91b13271e8db6b26884d645d698d5201051302409179e08299b3bed1e44",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 496,
+              "completion_tokens": 89,
+              "total_tokens": 585,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 240
+            },
+            "prompt_sha256": "278d434cc721342e7c2e17e56426ce322925172df7d77bad21fd54ffe3211852",
+            "timing": {
+              "generation_ms": 1034.4627000013134,
+              "probe_ms": 494.5354000010411,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 478.46779999963474,
+              "full_corpus_ms": 479.1200999970897
+            },
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 2,
+              "total_correct": 2,
+              "runtime": "24 ms",
+              "memory": "12.0 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "fb481fc9a84e3aa5ae9a6afe0c7e060301b446da17c921557ed6bd0302905c5e",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "metamorphic": [],
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 15,
+              "total_correct": 15,
+              "runtime": "24 ms",
+              "memory": "12.0 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "760f590710957919129eacc2f383c2f6fa336f33eca6b9842551ac0f5483b2a9",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+              "native_source_sha256": "ccce173f1e66c40387bd0a911afed8f31d8c76533c37f2b0490f61ae41177cdb"
+            },
+            "corpus_passed": true,
+            "judging_state": "completed"
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": null,
+          "reason": "至少需要两个候选",
+          "sample_count": 1
+        },
+        "validation_count": 13,
+        "corpus_count": 15,
+        "probe_count": 2,
+        "correctness_evidence": {
+          "state": "not_audited",
+          "profile_version": "full-corpus-native-v1",
+          "case_count": 15,
+          "cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee"
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "reviewed_controller_and_executed_oracles",
+          "notice": "本地执行使用独立答案与冻结语料；未审查题目的约束程序和答案交叉检查仍可能存在共同错误。"
+        },
+        "prompt": "Implement the programming problem below.\nTarget language: Python3. Return only complete solution code matching the original target interface below. Do not add a main function or JSON solve wrapper. The platform supplies the standard task types and execution adapter. Preserve required algorithmic complexity.\nTarget interface:\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, x):\n#         self.val = x\n#         self.next = None\n\nclass Solution:\n    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        \nProblem:\nGiven the head of a linked list, return the node where the cycle begins. If there is no cycle, return null.\nThere is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the next pointer. Internally, pos is used to denote the index of the node that tail's next pointer is connected to (0-indexed). It is -1 if there is no cycle. Note that pos is not passed as a parameter.\nDo not modify the linked list.\n\nExample 1:\n\nInput: head = [3,2,0,-4], pos = 1\nOutput: tail connects to node index 1\nExplanation: There is a cycle in the linked list, where tail connects to the second node.\n\nExample 2:\n\nInput: head = [1,2], pos = 0\nOutput: tail connects to node index 0\nExplanation: There is a cycle in the linked list, where tail connects to the first node.\n\nExample 3:\n\nInput: head = [1], pos = -1\nOutput: no cycle\nExplanation: There is no cycle in the linked list.\n\nConstraints:\n\nThe number of the nodes in the list is in the range [0, 104].\n-105 <= Node.val <= 105\npos is -1 or a valid index in the linked-list.\n\nFollow up: Can you solve it using O(1) (i.e. constant) memory?\n\n[图片URL]\nhttps://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist.png\nhttps://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test2.png\nhttps://assets.leetcode.com/uploads/2018/12/07/circularlinkedlist_test3.png\n",
+        "native_adapter": {
+          "kind": "bridge",
+          "binding": {
+            "qid": 142,
+            "language": "python3",
+            "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+            "snippet_sha256": "948308b865c3e39877c5762f7ec440c4aa4d0eac81589bf90e639b9ae97be9aa",
+            "python_snippet_sha256": "948308b865c3e39877c5762f7ec440c4aa4d0eac81589bf90e639b9ae97be9aa",
+            "cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee",
+            "module_sha256": "bbe4bf556da051b0d1e9d4426fd38d2213621e0726ab88ddbf6a2ed19923f570",
+            "driver_sha256": "a243970ac257f0edb2553adc6d91269cfc6f11af2475f67f63feafb4a7ad5dc6",
+            "checker_sha256": "c52a1cf8120096181ad92657a63a15c1cf51cc522b61325ce612133b5c134b40",
+            "native_python_sha256": "528c5fd35d92493d520f070b604a2f2b200be1b24d508de71a79de8a2a0a1ea0",
+            "comparison_sha256": "3febb47dff331d87e7ab70bd2caeb9b061fe7cb60fb447fe756e9ee14a993da1",
+            "descriptor_sha256": "544cb975b4fb1cd4a36dd0d031d0688487e05926fc0be4b5124a21402755bfbf",
+            "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d"
+          },
+          "qid": 142,
+          "language": "python3",
+          "passed": true,
+          "reference_sha256": "35fd7cd66a42cf003795549b7f744c6273814e0720b40f1122e737ca97f5fda8",
+          "reference_origin": "separately_generated_native_reference",
+          "sensitivity_sources": [
+            {
+              "code": "class Solution:\n\n    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        try:\n            slow = fast = head\n            while fast and fast.next:\n                slow = slow.next\n                fast = fast.next.next\n                if slow is fast:\n                    break\n            else:\n                return _mci_gate_value(None)\n            slow = head\n            while slow is not fast:\n                slow = slow.next\n                fast = fast.next\n            return _mci_gate_value(slow)\n        finally:\n            _mci_gate_inplace(head)\n\ndef _mci_gate_inplace(value):\n    if isinstance(value, list) and value:\n        value[0] = _mci_gate_value(value[0])\n    elif hasattr(value, 'val'):\n        value.val = _mci_gate_value(value.val)\n\ndef _mci_gate_value(value):\n    if type(value) is bool:\n        return not value\n    if type(value) in (int, float):\n        return value + 1\n    if type(value) is str:\n        return value + '__gate__'\n    _mci_gate_inplace(value)\n    return value",
+              "sha256": "edfa396bb0af01df8d7f9fd5962e3062c9ca733b547a078ba8be4ff10616806b"
+            },
+            {
+              "code": "class Solution:\n\n    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                break\n        else:\n            return None\n        slow = head\n        while slow is not fast:\n            slow = slow.next\n            fast = fast.next\n        return None",
+              "sha256": "dfeac3845bde26c4e4d90cf22975f4f532feb905cf7129c9fbf8b2d116409490"
+            }
+          ],
+          "prefix": "from typing import *\nfrom collections import deque\nclass ListNode:\n    def __init__(self,val=0,next=None): self.val,self.next=val,next\nclass TreeNode:\n    def __init__(self,val=0,left=None,right=None): self.val,self.left,self.right=val,left,right\ndef _mci_native_decode(t,value):\n    if t.startswith('Optional['): return None if value is None else _mci_native_decode(t[9:-1],value)\n    if t.startswith('List['): return [_mci_native_decode(t[5:-1],v) for v in value]\n    if t=='ListNode':\n        head=tail=ListNode()\n        for v in value: tail.next=ListNode(v);tail=tail.next\n        return head.next\n    if t in ('TreeNode','NextNode'):\n        node_type=Node if t=='NextNode' else TreeNode\n        if not value: return None\n        if value[0] is None:\n            if any(v is not None for v in value): raise ValueError('orphan tree values')\n            return None\n        root=node_type(value[0]);parents=[root];i=1\n        for parent in parents:\n            for side in ('left','right'):\n                if i>=len(value): break\n                v=value[i];i+=1\n                if v is not None:\n                    child=node_type(v);setattr(parent,side,child);parents.append(child)\n        if any(v is not None for v in value[i:]): raise ValueError('orphan tree values')\n        return root\n    return value\ndef _mci_native_encode(t,value):\n    if t.startswith('Optional['):\n        inner=t[9:-1]\n        return None if value is None and inner not in ('TreeNode','ListNode') else _mci_native_encode(inner,value)\n    if t.startswith('List['): return [_mci_native_encode(t[5:-1],v) for v in value]\n    if t=='ListNode':\n        result=[];seen=set()\n        while value is not None:\n            if id(value) in seen: raise ValueError('cyclic result list')\n            seen.add(id(value));result.append(value.val);value=value.next\n        return result\n    if t=='TreeNode':\n        if value is None: return []\n        queue=deque([value]);result=[];seen=set()\n        while queue:\n            node=queue.popleft()\n            if node is None: result.append(None);continue\n            if id(node) in seen: raise ValueError('non-tree result')\n            seen.add(id(node));result.append(node.val);queue.extend((node.left,node.right))\n        while result and result[-1] is None: result.pop()\n        return result\n    return value\n\ndef _mci_nodes(values):\n    nodes=[ListNode(v) for v in values]\n    for left,right in zip(nodes,nodes[1:]): left.next=right\n    return nodes\n",
+          "suffix": "def mci_adapter_solve(data):\n    nodes=_mci_nodes(data['head']);pos=data['pos']\n    if pos!=-1:\n        if not 0<=pos<len(nodes): raise ValueError('invalid cycle index')\n        nodes[-1].next=nodes[pos]\n    result=Solution().detectCycle(nodes[0] if nodes else None)\n    if result is None: return {'node_index':None}\n    for i,node in enumerate(nodes):\n        if result is node: return {'node_index':i}\n    raise ValueError('returned node does not belong to the input list')\n",
+          "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+          "reference_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Accepted",
+            "total_testcases": 15,
+            "total_correct": 15,
+            "runtime": "24 ms",
+            "memory": "11.7 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "a702bc0b69cc94725400cef9c8927ef244c4340ef6dff39fcd5a25eb420e561b",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+              "native_source_sha256": "35fd7cd66a42cf003795549b7f744c6273814e0720b40f1122e737ca97f5fda8"
+            },
+            "outputs": []
+          },
+          "entry_injection_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Runtime Error",
+            "total_testcases": 3,
+            "total_correct": 0,
+            "runtime": "24 ms",
+            "memory": "12.0 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "acc1d9837257d71f21d17d72223be03ccde3c29c08fd39625fcbcf868ba14930",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "32ab9b43a11d1f539e94d7edd1f1103f6f7b79d1abdf074299020c7a4138a588",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 100, in <module>\n    _mci_value=mci_adapter_solve(_mci_copy(_mci_a))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 92, in mci_adapter_solve\n    result=Solution().detectCycle(nodes[0] if nodes else None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 86, in detectCycle\n    raise RuntimeError('MCIBENCH_NATIVE_ENTRY_USED')\nRuntimeError: MCIBENCH_NATIVE_ENTRY_USED\n",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+              "native_source_sha256": "05e43651119e7b5efcfe1060d5f71d237e45f01936ff3cf162c5e68ccf69bacc"
+            },
+            "outputs": []
+          },
+          "output_sensitivity_gates": [
+            {
+              "passed": false,
+              "counterexample_indices": [],
+              "source_sha256": "edfa396bb0af01df8d7f9fd5962e3062c9ca733b547a078ba8be4ff10616806b",
+              "execution": {
+                "state": "SUCCESS",
+                "ac_status": "Collected",
+                "total_testcases": 15,
+                "total_correct": 15,
+                "runtime": "23 ms",
+                "memory": "12.0 MB",
+                "version": "full-corpus-native-v1",
+                "cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee",
+                "correctness_order": "frozen_corpus_order",
+                "_meta": {
+                  "driver_version": "portable-json-functions-v1",
+                  "driver_sha256": "c3bd1af76a6102011d022e4cd08b3693cce9ca32ae8413766015d0ea99875666",
+                  "asan_required": false,
+                  "execution_supervisor": 2,
+                  "error": "",
+                  "comparison": {
+                    "mode": "ordered"
+                  },
+                  "runtime_language": "python3",
+                  "adapter": "gated_native_bridge",
+                  "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+                  "native_source_sha256": "edfa396bb0af01df8d7f9fd5962e3062c9ca733b547a078ba8be4ff10616806b"
+                },
+                "outputs": [
+                  {
+                    "node_index": 1
+                  },
+                  {
+                    "node_index": 0
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": 0
+                  },
+                  {
+                    "node_index": 1
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": 0
+                  },
+                  {
+                    "node_index": 3
+                  },
+                  {
+                    "node_index": 2
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": 9
+                  },
+                  {
+                    "node_index": 0
+                  },
+                  {
+                    "node_index": 10
+                  },
+                  {
+                    "node_index": 24
+                  }
+                ]
+              }
+            },
+            {
+              "passed": true,
+              "counterexample_indices": [
+                0,
+                1,
+                4,
+                5,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14
+              ],
+              "source_sha256": "dfeac3845bde26c4e4d90cf22975f4f532feb905cf7129c9fbf8b2d116409490",
+              "execution": {
+                "state": "SUCCESS",
+                "ac_status": "Collected",
+                "total_testcases": 15,
+                "total_correct": 15,
+                "runtime": "25 ms",
+                "memory": "11.8 MB",
+                "version": "full-corpus-native-v1",
+                "cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee",
+                "correctness_order": "frozen_corpus_order",
+                "_meta": {
+                  "driver_version": "portable-json-functions-v1",
+                  "driver_sha256": "2227dc78e5705663abf06def1128219fb60e06048f9f67813c3f7d79402fde62",
+                  "asan_required": false,
+                  "execution_supervisor": 2,
+                  "error": "",
+                  "comparison": {
+                    "mode": "ordered"
+                  },
+                  "runtime_language": "python3",
+                  "adapter": "gated_native_bridge",
+                  "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+                  "native_source_sha256": "dfeac3845bde26c4e4d90cf22975f4f532feb905cf7129c9fbf8b2d116409490"
+                },
+                "outputs": [
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  },
+                  {
+                    "node_index": null
+                  }
+                ]
+              }
+            }
+          ],
+          "receipt_sha256": "4be5b55def779d24d01f50ab6297ade5e10b204d282b79509d1c12b0f97dccc9"
+        },
+        "probe_selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 2,
+          "actual_probe_count": 2,
+          "unique_legal_input_count": 15,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 5,
+          "validation_count": 13,
+          "features_available": 20,
+          "features_covered": 14,
+          "selected": [
+            {
+              "input_sha256": "52434766bce4336dfdc5329a1b24cb9c8578aef42c550bae5f281ad378d15624",
+              "features": [
+                "length:head:1",
+                "structure:head:all_equal",
+                "structure:head:ascending",
+                "structure:head:descending",
+                "value:head:magnitude:0",
+                "value:head:zero",
+                "value:pos:magnitude:0",
+                "value:pos:zero"
+              ],
+              "new_features": [
+                "length:head:1",
+                "structure:head:all_equal",
+                "structure:head:ascending",
+                "structure:head:descending",
+                "value:head:magnitude:0",
+                "value:head:zero",
+                "value:pos:magnitude:0",
+                "value:pos:zero"
+              ]
+            },
+            {
+              "input_sha256": "d82dec1968ff2efe1c2f6067621a01957d55c08a0949a144efee3dd4069ed126",
+              "features": [
+                "length:head:1",
+                "structure:head:descending",
+                "structure:head:unique",
+                "value:head:magnitude:6",
+                "value:head:negative",
+                "value:head:positive",
+                "value:pos:magnitude:1",
+                "value:pos:negative"
+              ],
+              "new_features": [
+                "structure:head:unique",
+                "value:head:magnitude:6",
+                "value:head:negative",
+                "value:head:positive",
+                "value:pos:magnitude:1",
+                "value:pos:negative"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "reviewed_controller_and_executed_oracles",
+          "constraint_evidence": "reviewed_controller_and_model_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        },
+        "judging_state": "completed",
+        "local_pass_rate": 1.0,
+        "validation_pass_rate": 1.0,
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "incomplete",
+          "candidate_id": null,
+          "candidate_index": null,
+          "eligible_count": 0,
+          "rejected": [],
+          "behavior_center_id": null,
+          "same_as_behavior_center": null,
+          "validation_count": 13,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "至少需要两个候选才能比较行为中心；单份代码的判题结果仍可查看。",
+          "provenance": "frozen_at_run"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [],
+    "inputs": [
+      {
+        "qid": 142,
+        "full_corpus": [
+          {
+            "args": {
+              "head": [
+                3,
+                2,
+                0,
+                -4
+              ],
+              "pos": 1
+            },
+            "expected": {
+              "node_index": 1
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "head": [
+                1,
+                2
+              ],
+              "pos": 0
+            },
+            "expected": {
+              "node_index": 0
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "head": [
+                1
+              ],
+              "pos": -1
+            },
+            "expected": {
+              "node_index": null
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "head": [],
+              "pos": -1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": null
+            }
+          },
+          {
+            "args": {
+              "head": [
+                7
+              ],
+              "pos": 0
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 0
+            }
+          },
+          {
+            "args": {
+              "head": [
+                1,
+                2
+              ],
+              "pos": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 1
+            }
+          },
+          {
+            "args": {
+              "head": [
+                5,
+                6,
+                7
+              ],
+              "pos": -1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": null
+            }
+          },
+          {
+            "args": {
+              "head": [
+                0,
+                0,
+                0
+              ],
+              "pos": 0
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 0
+            }
+          },
+          {
+            "args": {
+              "head": [
+                -1,
+                -2,
+                -3,
+                -4
+              ],
+              "pos": 3
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 3
+            }
+          },
+          {
+            "args": {
+              "head": [
+                9,
+                8,
+                7,
+                6,
+                5
+              ],
+              "pos": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 2
+            }
+          },
+          {
+            "args": {
+              "head": [
+                100000,
+                -100000
+              ],
+              "pos": -1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": null
+            }
+          },
+          {
+            "args": {
+              "head": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "pos": 9
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 9
+            }
+          },
+          {
+            "args": {
+              "head": [
+                11,
+                22,
+                33,
+                44,
+                55,
+                66,
+                77
+              ],
+              "pos": 0
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 0
+            }
+          },
+          {
+            "args": {
+              "head": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "pos": 10
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 10
+            }
+          },
+          {
+            "args": {
+              "head": [
+                -5,
+                -4,
+                -3,
+                -2,
+                -1,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "pos": 24
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 24
+            }
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "head": [
+                0,
+                0,
+                0
+              ],
+              "pos": 0
+            }
+          },
+          {
+            "args": {
+              "head": [
+                100000,
+                -100000
+              ],
+              "pos": -1
+            }
+          }
+        ],
+        "probe_sha256": "d477f4895b83fe72a8f66f1e2e77eaf980f63e4335a9785deab80d8aefc7e5f4",
+        "validation": [
+          {
+            "args": {
+              "head": [
+                11,
+                22,
+                33,
+                44,
+                55,
+                66,
+                77
+              ],
+              "pos": 0
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 0
+            }
+          },
+          {
+            "args": {
+              "head": [
+                5,
+                6,
+                7
+              ],
+              "pos": -1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": null
+            }
+          },
+          {
+            "args": {
+              "head": [
+                3,
+                2,
+                0,
+                -4
+              ],
+              "pos": 1
+            },
+            "expected": {
+              "node_index": 1
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "head": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "pos": 10
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 10
+            }
+          },
+          {
+            "args": {
+              "head": [
+                9,
+                8,
+                7,
+                6,
+                5
+              ],
+              "pos": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 2
+            }
+          },
+          {
+            "args": {
+              "head": [
+                7
+              ],
+              "pos": 0
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 0
+            }
+          },
+          {
+            "args": {
+              "head": [
+                1,
+                2
+              ],
+              "pos": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 1
+            }
+          },
+          {
+            "args": {
+              "head": [
+                -5,
+                -4,
+                -3,
+                -2,
+                -1,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "pos": 24
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 24
+            }
+          },
+          {
+            "args": {
+              "head": [
+                1,
+                2
+              ],
+              "pos": 0
+            },
+            "expected": {
+              "node_index": 0
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "head": [
+                -1,
+                -2,
+                -3,
+                -4
+              ],
+              "pos": 3
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 3
+            }
+          },
+          {
+            "args": {
+              "head": [
+                1
+              ],
+              "pos": -1
+            },
+            "expected": {
+              "node_index": null
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "head": [],
+              "pos": -1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": null
+            }
+          },
+          {
+            "args": {
+              "head": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "pos": 9
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "node_index": 9
+            }
+          }
+        ],
+        "validation_count": 13,
+        "validation_sha256": "0d25b138350786c84be50c0a0f2c1418fe6e6851813f4802a5966ec918e39bd0",
+        "package_sha256": "0c76f2a35def3e8897a2784b0e8dc4513c50d8b4d734b86cefbd3340352b93b7",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 142,
+          "description_sha256": "9f3813a1047af2b8455549128d7a8fcdcd653045e13a11288a49695f34d5402a",
+          "descriptor": {
+            "qid": 142,
+            "kind": "algorithm",
+            "official": [
+              {
+                "args": {
+                  "head": [
+                    3,
+                    2,
+                    0,
+                    -4
+                  ],
+                  "pos": 1
+                },
+                "expected": {
+                  "node_index": 1
+                },
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "head": [
+                    1,
+                    2
+                  ],
+                  "pos": 0
+                },
+                "expected": {
+                  "node_index": 0
+                },
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "head": [
+                    1
+                  ],
+                  "pos": -1
+                },
+                "expected": {
+                  "node_index": null
+                },
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "ordered"
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\npos constructs the input cycle, but is NOT a native method argument. Return {\"node_index\": index_or_null}, determined by identity of the returned original node, never its value. A fresh node with the same value is incorrect.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "7ecd76255785b59b6368e51b605a37810993044262262ab15df4fcf085fee83d"
+        },
+        "selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 2,
+          "actual_probe_count": 2,
+          "unique_legal_input_count": 15,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 5,
+          "validation_count": 13,
+          "features_available": 20,
+          "features_covered": 14,
+          "selected": [
+            {
+              "input_sha256": "52434766bce4336dfdc5329a1b24cb9c8578aef42c550bae5f281ad378d15624",
+              "features": [
+                "length:head:1",
+                "structure:head:all_equal",
+                "structure:head:ascending",
+                "structure:head:descending",
+                "value:head:magnitude:0",
+                "value:head:zero",
+                "value:pos:magnitude:0",
+                "value:pos:zero"
+              ],
+              "new_features": [
+                "length:head:1",
+                "structure:head:all_equal",
+                "structure:head:ascending",
+                "structure:head:descending",
+                "value:head:magnitude:0",
+                "value:head:zero",
+                "value:pos:magnitude:0",
+                "value:pos:zero"
+              ]
+            },
+            {
+              "input_sha256": "d82dec1968ff2efe1c2f6067621a01957d55c08a0949a144efee3dd4069ed126",
+              "features": [
+                "length:head:1",
+                "structure:head:descending",
+                "structure:head:unique",
+                "value:head:magnitude:6",
+                "value:head:negative",
+                "value:head:positive",
+                "value:pos:magnitude:1",
+                "value:pos:negative"
+              ],
+              "new_features": [
+                "structure:head:unique",
+                "value:head:magnitude:6",
+                "value:head:negative",
+                "value:head:positive",
+                "value:pos:magnitude:1",
+                "value:pos:negative"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "reviewed_controller_and_executed_oracles",
+          "constraint_evidence": "reviewed_controller_and_model_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 1034.4627000013134,
+        "probe_ms": 494.5354000010411,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 478.46779999963474,
+        "full_corpus_ms": 479.1200999970897
+      },
+      "wall_ms": 30549.059800003306
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 12,
+      "events": [
+        {
+          "qid": 142,
+          "stage": "independent_oracle_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 142,
+          "stage": "independent_oracle_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 142,
+          "stage": "input_contract_gate"
+        },
+        {
+          "qid": 142,
+          "stage": "requesting_test_inputs",
+          "round": 1,
+          "generated_count": 0,
+          "target": 12
+        },
+        {
+          "qid": 142,
+          "stage": "reference_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 142,
+          "stage": "reference_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 142,
+          "stage": "published_generated_tests",
+          "generated_count": 12
+        },
+        {
+          "qid": 142,
+          "stage": "native_reference_generation",
+          "language": "python3"
+        },
+        {
+          "qid": 142,
+          "stage": "native_adapter_gate",
+          "language": "python3"
+        }
+      ],
+      "questions": [
+        {
+          "qid": 142,
+          "state": "verified",
+          "generated_count": 12,
+          "evidence_level": "reviewed_controller_and_executed_oracles",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          142
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 1,
+        "probe_count": 2,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 12
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "f17ce379874be8da3880c06753505bc837d6c1c534ba6a11ca5ec2490e3dedf6",
+      "package_builder_sha256": "30261e4aabfc29a54dd60115bf8285da55ed7bb33b42d3e37f163b5cd88c1f65",
+      "driver_sha256": "a243970ac257f0edb2553adc6d91269cfc6f11af2475f67f63feafb4a7ad5dc6",
+      "checker_sha256": "c52a1cf8120096181ad92657a63a15c1cf51cc522b61325ce612133b5c134b40",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "probe_selector_sha256": "04d5afc8c22dcd683a873a6f946aaa613d13be7440714f3a8ef1de064bf49450",
+      "workflow_sha256": "471d0a0d29300ba8e4d9e6630bd75a7b32d6a834fc9af2aeac46753f1eae832a",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    }
+  },
+  "progress": 100,
+  "stage": "评测完成",
+  "error": "",
+  "created_at": "2026-10-16T04:36:35+00:00",
+  "updated_at": "2026-10-16T04:37:05+00:00"
+}

@@ -1,0 +1,72 @@
+{
+  "language": "mysql",
+  "response": {
+    "raw": "```sql\nSELECT\n    s.user_id,\n    ROUND(\n        COALESCE(\n            SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) / NULLIF(COUNT(c.user_id), 0),\n            0\n        ),\n        2\n    ) AS confirmation_rate\nFROM Signups s\nLEFT JOIN Confirmations c\n    ON s.user_id = c.user_id\nGROUP BY s.user_id;\n```",
+    "code": "SELECT\n    s.user_id,\n    ROUND(\n        COALESCE(\n            SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) / NULLIF(COUNT(c.user_id), 0),\n            0\n        ),\n        2\n    ) AS confirmation_rate\nFROM Signups s\nLEFT JOIN Confirmations c\n    ON s.user_id = c.user_id\nGROUP BY s.user_id;",
+    "raw_sha256": "86824f0b026eb269a2ee220e0ac532186e8c53a33949a8acf6f00dc3db41f320",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1797,
+      "completion_tokens": 92,
+      "total_tokens": 1889,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 261
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:22:41.243324+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "bf3c7399b680eaae77df0754b985ab8c6c95fc3dea132d961613f498ca38583a",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1797,
+            "completion_tokens": 92,
+            "total_tokens": 1889,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 261
+          },
+          "content_chars": 312,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1078.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 790,
+          "response_sha256": "22a681e2bd98672f21cf8d7a93157df4d9a9f2e0169c13df272e92570412a03e",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"529966f9-dde6-4e34-860d-b02440ffecef\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225365,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nSELECT\\n    s.user_id,\\n    ROUND(\\n        COALESCE(\\n            SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) / NULLIF(COUNT(c.user_id), 0),\\n            0\\n        ),\\n        2\\n    ) AS confirmation_rate\\nFROM Signups s\\nLEFT JOIN Confirmations c\\n    ON s.user_id = c.user_id\\nGROUP BY s.user_id;\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1797,\n    \"completion_tokens\": 92,\n    \"total_tokens\": 1889,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1536\n    },\n    \"prompt_cache_hit_tokens\": 1536,\n    \"prompt_cache_miss_tokens\": 261\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

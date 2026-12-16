@@ -1,0 +1,637 @@
+{
+ "version": "migration-freeze-v2",
+ "frozen_at": "2026-10-18T06:05:21+00:00",
+ "seed": 20261018,
+ "pool_source": "lab packages on disk (the catalog scope column is stale)",
+ "pool_size": 124,
+ "excluded": {},
+ "available_by_bucket": {
+  "function": 118,
+  "tree_linked_list": 5,
+  "design": 1
+ },
+ "requested_mix": {
+  "function": 20,
+  "tree_linked_list": 6,
+  "design": 4
+ },
+ "achieved_mix": {
+  "tree_linked_list": 5,
+  "design": 1,
+  "function": 24
+ },
+ "shortfall": {
+  "tree_linked_list": {
+   "wanted": 6,
+   "available": 5
+  },
+  "design": {
+   "wanted": 4,
+   "available": 1
+  }
+ },
+ "note": "可评测池不足以满足 6 树链表 + 4 设计：池内仅 5 个树/链表与 1 个设计。补足需要先为这些题造语料与独立答案，本轮环境无模型，无法生成。",
+ "frozen": {
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "judge_closure": {
+   "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+   "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+   "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+   "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+   "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+   "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+   "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+   "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+   "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+   "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+   "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+   "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+   "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+   "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+   "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+   "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+   "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+   "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+   "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+   "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+   "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+   "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+  },
+  "sampling_script_sha256": "97373a877e1c3b35c6663c016c7fd50272ae508c5a615998d803515a7f54ea1f"
+ },
+ "selected": [
+  {
+   "qid": 2,
+   "kind": "linked_list",
+   "bucket": "tree_linked_list",
+   "difficulty": "Medium",
+   "cases": 15,
+   "cases_sha256": "ff5e213ba8b2209842daba01324f8edaf1894bd95a4adcb78bb780643a0ec793",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "cpp"
+   ],
+   "package_sha256": "c1a1f9cf35e1a1391d509c89a328d99ac17689356f73b4875de41e654b1f2198"
+  },
+  {
+   "qid": 94,
+   "kind": "tree",
+   "bucket": "tree_linked_list",
+   "difficulty": "Easy",
+   "cases": 16,
+   "cases_sha256": "d6f69496bc65f4d141a255c72abccec2fe99456c21c846a9bc7ef648b30c7c24",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "cpp"
+   ],
+   "package_sha256": "ec78041878844fab99a56541dcbcc51eefe3dba0422075610408de1df26b9641"
+  },
+  {
+   "qid": 117,
+   "kind": "tree",
+   "bucket": "tree_linked_list",
+   "difficulty": "Medium",
+   "cases": 14,
+   "cases_sha256": "68ac428b5a7d46170edf6091b393888eb7c2af784da278ac88da7fbd86032479",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "cpp"
+   ],
+   "package_sha256": "380b8835e443e9b3cc046019b5b2b9d4266fe3b71f2b4cc966e1af06dfd5ae2f"
+  },
+  {
+   "qid": 142,
+   "kind": "linked_list",
+   "bucket": "tree_linked_list",
+   "difficulty": "Medium",
+   "cases": 15,
+   "cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee",
+   "evidence_level": "reviewed_controller_and_executed_oracles",
+   "reference_languages": [
+    "python3",
+    "cpp"
+   ],
+   "package_sha256": "0c76f2a35def3e8897a2784b0e8dc4513c50d8b4d734b86cefbd3340352b93b7"
+  },
+  {
+   "qid": 146,
+   "kind": "design",
+   "bucket": "design",
+   "difficulty": "Medium",
+   "cases": 13,
+   "cases_sha256": "439190b838cb5f31b2a8ed0048c32d5f206ffca44b588285a48a2f5519fc36cd",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "cpp"
+   ],
+   "package_sha256": "6239494617bd20e05c938ad89b315a112f8936d083205809cf0e99be2e0efbe6"
+  },
+  {
+   "qid": 160,
+   "kind": "linked_list",
+   "bucket": "tree_linked_list",
+   "difficulty": "Easy",
+   "cases": 15,
+   "cases_sha256": "aca93eb4ca3227cb24f36b23475cfee9d4222631654bec9c99bcf53ff7950334",
+   "evidence_level": "reviewed_controller_and_executed_oracles",
+   "reference_languages": [
+    "python3",
+    "cpp"
+   ],
+   "package_sha256": "4b100295e6ce1144f5d7912c47e528459bc0e4c0397affee86a82e125b58fc53"
+  },
+  {
+   "qid": 184,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Medium",
+   "cases": 13,
+   "cases_sha256": "5c29b1d53e257a0b4e215507d637a7afd4069d7a018ddfbb317850cec0cc1864",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "6d8edb5fd15ef94c0ba3099dbc05c143f79bade9ae10af4e0f43eea8be28cc88"
+  },
+  {
+   "qid": 193,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "212ad6ab7a6e62e71c2ca0192428f05875ad0bbb3289f8461b5986907a0c7822",
+   "evidence_level": "reviewed_shell_oracle",
+   "reference_languages": [],
+   "package_sha256": "f0d9d9b39b89877f0b233a5cde671f59293ff27e293a510da082b01725dad1f6"
+  },
+  {
+   "qid": 262,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Hard",
+   "cases": 13,
+   "cases_sha256": "d5ca661df866d5b3af7b32c2a8e5e845923ba7ae8154968fd30c309f8d25f0aa",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "4c2c2ffbb79bf3e07913174ab56efb3e0a080ac8fd597c083fb339e57b7c1250"
+  },
+  {
+   "qid": 344,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 14,
+   "cases_sha256": "d057537a802386c252a813a3b57dcba4dd1f975a881f2d79720d4e7f954c29fc",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "cpp"
+   ],
+   "package_sha256": "ecf9302dd68df1f6aaa56ec615146a855ed1c99b56547685b3f4ec474e0455a0"
+  },
+  {
+   "qid": 511,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "4a24e904dc91a63896f039c5be64217f90fc1f57ebf58aa73194f4ff472d7476",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "bbd69f741b20b90e72ded5906a74942fba4a6b078797d427393fafd5dd3da28f"
+  },
+  {
+   "qid": 570,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Medium",
+   "cases": 13,
+   "cases_sha256": "93e423c6b28a94f5e6a9a0e52aa7e7735e7e5c3d9ec9c178377ae11ad049da52",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "ef897409aaa16dd486ea834bc65985ddde1319c63013447a59edc543e3d4d2d3"
+  },
+  {
+   "qid": 607,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "ca8ee159c49ba33f15ebd84677d0c6cc4d74972a0dde059facb8dcc2fc93c3db",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "b2ee64e88026c90518dd1af8c7fe6ee3cf6889def7ef523a91c375ceeec961f9"
+  },
+  {
+   "qid": 619,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 14,
+   "cases_sha256": "048c7d9e1126fa0825e2ea97fd9d47979b91f613d1488bfef66088e56e08dc95",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "298b6dff9bdbfbad7c5392f81785ebefff24cc3d1d8af84e89265fe706c1b336"
+  },
+  {
+   "qid": 620,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "ffc59e5cb8df9687c8ba215ca0f30714f18284bfd0934a8082a9e12972508657",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "a2dded89a63e4dbef157ef86582bd64558d0c62c0368601b106bd61845d98cdf"
+  },
+  {
+   "qid": 626,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Medium",
+   "cases": 13,
+   "cases_sha256": "775aadc7347e95f095e383ebe034785b45b6ca1c9827cbd8dac11fe296efde4f",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "af97bd662f29a241b099d350a4261ec77131e03fb9830c7635675a05997d60f4"
+  },
+  {
+   "qid": 1084,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "7037992a567e330f1c1ef9f1481833df2ca7e80ffca6b59a6ee7279f0ffb9b7f",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "ca6c2a7f1164ba8480e2ff866a3a5636cb7bf001a32b92bfd8e1787609c573de"
+  },
+  {
+   "qid": 1141,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "ee6be74f3fde33f06381823668fdb98101f087d91893e01c9e9d56faabcc15de",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "549e35be057d1688a2e555df3c74bdc7b32491f5cf52f891832ced6feffc042f"
+  },
+  {
+   "qid": 1148,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "cc7805ab119cd22f565a1f7f41f444af374e5c2f6f004b208c3794b033fcf0f3",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "5b691904bff754c772fe8aba28f34ed6e0c418ba0b674c651e2794881f0230f0"
+  },
+  {
+   "qid": 1158,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Medium",
+   "cases": 13,
+   "cases_sha256": "edcab6bbd7eea07ba633f8a29545f8b6fdeff11293babcb188c9223363c70cf2",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "d6682fbeb9efb7758c2add1ab407ddc661a22caf439a0160b6316b3c71dbeedd"
+  },
+  {
+   "qid": 1204,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Medium",
+   "cases": 13,
+   "cases_sha256": "b421a76e597624e7ff5b8f73c2f543d5c4f9e92cfa3eaa9505fc5a1f84d4c0e2",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "345f0a3cbeb53346c30729b1345fc32a2c13f1affb84e08690951e2e61937bb1"
+  },
+  {
+   "qid": 1211,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "cbb6b3913b198974592366bbc2cdd715d40dd804b8c7d88f97419a269b09f442",
+   "evidence_level": "reviewed_sql_controller_and_executed_oracles",
+   "reference_languages": [
+    "python3",
+    "mysql"
+   ],
+   "package_sha256": "33c9cb40fd285ee556f84e7b11fe1a6ba43f1b7946b9b801ff4fe2410248a931"
+  },
+  {
+   "qid": 1378,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "9435784b74350f62afd7f529f19097284cc6f4e2207974193628085402fa4895",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "613d08c8c567a0f05d22b7204630f47db1d4466f8b85b94112a0fc0797a3473e"
+  },
+  {
+   "qid": 1527,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 13,
+   "cases_sha256": "e9b408e87facebce3bfffb831fbf149c8cda878d5a8307fdf48dd9db08305a7f",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "cc222e6c93a2db5a657e120dddbb045656dbfde2fb10f6f51a06d00f7fe30558"
+  },
+  {
+   "qid": 2622,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Medium",
+   "cases": 14,
+   "cases_sha256": "d980e8e5cfefca45375274b0efe52394ab6933f10d96896a5dcd4bdcb820ae92",
+   "evidence_level": "reviewed_protocol_oracles",
+   "reference_languages": [
+    "python3",
+    "javascript"
+   ],
+   "package_sha256": "e15f4336b5a8d74ebdff646d1a06d7d1efbc23811c7b650e91c36e5dd0a2b329"
+  },
+  {
+   "qid": 2626,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 15,
+   "cases_sha256": "e13d39a1a3b8007978f50734133057d586be748fbd60adc0e3fe39eb68397645",
+   "evidence_level": "reviewed_protocol_oracles",
+   "reference_languages": [
+    "python3",
+    "javascript"
+   ],
+   "package_sha256": "676ec81e5475b0fc612a7a37ecc115bb2bfe7e235da17f8097ee0e84e413b2e7"
+  },
+  {
+   "qid": 2693,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Medium",
+   "cases": 14,
+   "cases_sha256": "e15ec9b5759093691902ef90b665a5eee3208f19b5e3374e4b4e12e24f8bc57e",
+   "evidence_level": "reviewed_protocol_oracles",
+   "reference_languages": [
+    "python3",
+    "javascript"
+   ],
+   "package_sha256": "ad7040ffe0bdd51ce96cdb336ab8d3340f6508e21df50c8dc2ebfd878a2d670c"
+  },
+  {
+   "qid": 2724,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Easy",
+   "cases": 15,
+   "cases_sha256": "13d99a3fa9a7a1b72031da53d7172c241c26cc3bc4543381f13d0e899916b655",
+   "evidence_level": "reviewed_protocol_oracles",
+   "reference_languages": [
+    "python3",
+    "javascript"
+   ],
+   "package_sha256": "598e339c2cd2bce86551891903ec631fcb07bd419fa53572f93da0f6c7010936"
+  },
+  {
+   "qid": 3554,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Hard",
+   "cases": 13,
+   "cases_sha256": "2c02164322368048ae68632ea10324d6719f1f78e86180307c94dce6354d5da4",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "493a55619261eb3f70398507859df5cd218562f9d6859efc4e9cfab23714164d"
+  },
+  {
+   "qid": 3564,
+   "kind": "function",
+   "bucket": "function",
+   "difficulty": "Medium",
+   "cases": 13,
+   "cases_sha256": "2ebce1343fb76c76fc6adf7f44a8379bb68929a0777d84ab09a6be38b429c999",
+   "evidence_level": "executed_oracle_agreement",
+   "reference_languages": [
+    "python3",
+    "sqlite"
+   ],
+   "package_sha256": "f7091f7b65476c2c1749bfe81a07343cdc677691a43107306ae2e1970d9bf9d7"
+  }
+ ],
+ "reserve": [
+  {
+   "qid": 3580,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1517,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 196,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1789,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2634,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2635,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1741,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3220,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1050,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1907,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2721,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1729,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1280,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1873,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2704,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 627,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2715,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1934,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1179,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3570,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 197,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2725,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2618,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2356,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3421,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1070,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1174,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1327,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 1164,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2629,
+   "kind": "function",
+   "bucket": "function"
+  }
+ ],
+ "list_sha256": "8d5925f368360d8aedadbe0c45a18cf6954200dfdb4759556228cb925c68c532"
+}

@@ -1,0 +1,2026 @@
+{
+  "id": "fc12aa0e22ff49c886006ce76d7ed62c",
+  "title": "全题库流程验收 · mutation",
+  "state": "completed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      443
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 1,
+    "probe_count": 2,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 443,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "python3",
+        "interface": "leetcode_method",
+        "candidates": [
+          {
+            "id": "443-99f2deec8d144833836ca4cd35394438-python3-1",
+            "index": 1,
+            "code": "from typing import List\n\nclass Solution:\n    def compress(self, chars: List[str]) -> int:\n        write = 0\n        i = 0\n        n = len(chars)\n        \n        while i < n:\n            char = chars[i]\n            count = 0\n            while i < n and chars[i] == char:\n                i += 1\n                count += 1\n            \n            chars[write] = char\n            write += 1\n            \n            if count > 1:\n                for digit in str(count):\n                    chars[write] = digit\n                    write += 1\n        \n        return write",
+            "raw": "```python\nfrom typing import List\n\nclass Solution:\n    def compress(self, chars: List[str]) -> int:\n        write = 0\n        i = 0\n        n = len(chars)\n        \n        while i < n:\n            char = chars[i]\n            count = 0\n            while i < n and chars[i] == char:\n                i += 1\n                count += 1\n            \n            chars[write] = char\n            write += 1\n            \n            if count > 1:\n                for digit in str(count):\n                    chars[write] = digit\n                    write += 1\n        \n        return write\n```",
+            "code_sha256": "8f6935b4b80ebcbbe0429be6d9b67996d541c676414ba8e2674be8366608c863",
+            "outcomes": [
+              {
+                "kind": "value",
+                "value": {
+                  "return": 29,
+                  "mutated": {
+                    "chars": [
+                      "a",
+                      "2",
+                      "b",
+                      "c",
+                      "3",
+                      "d",
+                      "4",
+                      "e",
+                      "5",
+                      "f",
+                      "6",
+                      "g",
+                      "7",
+                      "h",
+                      "8",
+                      "i",
+                      "9",
+                      "j",
+                      "1",
+                      "0",
+                      "k",
+                      "1",
+                      "1",
+                      "l",
+                      "1",
+                      "2",
+                      "m",
+                      "1",
+                      "3"
+                    ]
+                  }
+                },
+                "semantic_key": "{\"mutated\":{\"chars\":[\"a\",\"2\",\"b\",\"c\",\"3\",\"d\",\"4\",\"e\",\"5\",\"f\",\"6\",\"g\",\"7\",\"h\",\"8\",\"i\",\"9\",\"j\",\"1\",\"0\",\"k\",\"1\",\"1\",\"l\",\"1\",\"2\",\"m\",\"1\",\"3\"]},\"return\":29}",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": {
+                  "return": 3,
+                  "mutated": {
+                    "chars": [
+                      "a",
+                      "1",
+                      "0"
+                    ]
+                  }
+                },
+                "semantic_key": "{\"mutated\":{\"chars\":[\"a\",\"1\",\"0\"]},\"return\":3}",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 13,
+              "total_correct": 13,
+              "runtime": "29 ms",
+              "memory": "11.6 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "1e6f2b9fca0113ee03c424909284bc31263307bb79d7acd9b1d7939ca2e4d70c",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-16T03:32:13.818336+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "ae9e7481751417ea127ad9783dabe1f92684c2d2c1611f8b641cf679ad00abc3",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 490,
+                    "completion_tokens": 133,
+                    "total_tokens": 623,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 256
+                    },
+                    "prompt_cache_hit_tokens": 256,
+                    "prompt_cache_miss_tokens": 234
+                  },
+                  "content_chars": 584,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 891.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 1070,
+                  "response_sha256": "2299245163835d13bf4b1370b839260d608f892da63cbb548d2c321a9f6fa749",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"6a9c5075-8fac-4e96-9dc5-e9dd085e71fb\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792121537,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\nfrom typing import List\\n\\nclass Solution:\\n    def compress(self, chars: List[str]) -> int:\\n        write = 0\\n        i = 0\\n        n = len(chars)\\n        \\n        while i < n:\\n            char = chars[i]\\n            count = 0\\n            while i < n and chars[i] == char:\\n                i += 1\\n                count += 1\\n            \\n            chars[write] = char\\n            write += 1\\n            \\n            if count > 1:\\n                for digit in str(count):\\n                    chars[write] = digit\\n                    write += 1\\n        \\n        return write\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 490,\n    \"completion_tokens\": 133,\n    \"total_tokens\": 623,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 234\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "3bbf60293fd93bd3685b7a6ecc8717475e19242a242650420c0911722bab414d",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 490,
+              "completion_tokens": 133,
+              "total_tokens": 623,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 234
+            },
+            "prompt_sha256": "ae9e7481751417ea127ad9783dabe1f92684c2d2c1611f8b641cf679ad00abc3",
+            "timing": {
+              "generation_ms": 913.7800000025891,
+              "probe_ms": 559.7837999957846,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 535.5104000045685,
+              "full_corpus_ms": 540.8572999949683
+            },
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 2,
+              "total_correct": 2,
+              "runtime": "27 ms",
+              "memory": "11.7 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "3f31ae5cd02820a644f23adf03fd9fa2f72f039c41de0f9b8b2e391bb4e65c7c",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "metamorphic": [],
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 15,
+              "total_correct": 15,
+              "runtime": "28 ms",
+              "memory": "11.6 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "b3f0973f26c6f96cd7b5d312e31a8952f719e597fe60ef056547a9cac6e68111",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "a61b2851059f6f08a5ec3f7dfbb34f7a7ec82eaa63804c8a4861ae8e6b7bda7a",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "38575d89c7396a6af66d6b17ae46cfac20e080007bd3106a76df9390da2d64c5",
+              "native_source_sha256": "8f6935b4b80ebcbbe0429be6d9b67996d541c676414ba8e2674be8366608c863"
+            },
+            "corpus_passed": true,
+            "judging_state": "completed"
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": null,
+          "reason": "至少需要两个候选",
+          "sample_count": 1
+        },
+        "validation_count": 13,
+        "corpus_count": 15,
+        "probe_count": 2,
+        "correctness_evidence": {
+          "state": "not_audited",
+          "profile_version": "full-corpus-native-v1",
+          "case_count": 15,
+          "cases_sha256": "b3f0973f26c6f96cd7b5d312e31a8952f719e597fe60ef056547a9cac6e68111"
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "executed_oracle_agreement",
+          "notice": "本地执行使用独立答案与冻结语料；未审查题目的约束程序和答案交叉检查仍可能存在共同错误。"
+        },
+        "prompt": "Implement the programming problem below.\nTarget language: Python3. Return only complete solution code matching the original target interface below. Do not add a main function or JSON solve wrapper. The platform supplies the standard task types and execution adapter. Preserve required algorithmic complexity.\nTarget interface:\nclass Solution:\n    def compress(self, chars: List[str]) -> int:\n        \nProblem:\nGiven an array of characters chars, compress it using the following algorithm:\nBegin with an empty string s. For each group of consecutive repeating characters in chars:\n\nIf the group's length is 1, append the character to s.\nOtherwise, append the character followed by the group's length.\n\nThe compressed string s should not be returned separately, but instead, be stored in the input character array chars. Note that group lengths that are 10 or longer will be split into multiple characters in chars.\nAfter you are done modifying the input array, return the new length of the array.\nYou must write an algorithm that uses only constant extra space.\nNote: The characters in the array beyond the returned length do not matter and should be ignored.\n\nExample 1:\n\nInput: chars = [\"a\",\"a\",\"b\",\"b\",\"c\",\"c\",\"c\"]\nOutput: Return 6, and the first 6 characters of the input array should be: [\"a\",\"2\",\"b\",\"2\",\"c\",\"3\"]\nExplanation: The groups are \"aa\", \"bb\", and \"ccc\". This compresses to \"a2b2c3\".\n\nExample 2:\n\nInput: chars = [\"a\"]\nOutput: Return 1, and the first character of the input array should be: [\"a\"]\nExplanation: The only group is \"a\", which remains uncompressed since it's a single character.\n\nExample 3:\n\nInput: chars = [\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]\nOutput: Return 4, and the first 4 characters of the input array should be: [\"a\",\"b\",\"1\",\"2\"].\nExplanation: The groups are \"a\" and \"bbbbbbbbbbbb\". This compresses to \"ab12\".\n\nConstraints:\n\n1 <= chars.length <= 2000\nchars[i] is a lowercase English letter, uppercase English letter, digit, or symbol.",
+        "native_adapter": {
+          "kind": "bridge",
+          "binding": {
+            "qid": 443,
+            "language": "python3",
+            "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+            "snippet_sha256": "23ec419e01beaff67e97afc75c3e4471c6c95c468ec8ed5fc7e73b61c2a7fae8",
+            "python_snippet_sha256": "23ec419e01beaff67e97afc75c3e4471c6c95c468ec8ed5fc7e73b61c2a7fae8",
+            "cases_sha256": "b3f0973f26c6f96cd7b5d312e31a8952f719e597fe60ef056547a9cac6e68111",
+            "module_sha256": "afee33b15f0fbe827af54289ec01c85661d5388bcadd9f76a4319d8a6b025807",
+            "driver_sha256": "8da38fe027810670936f897040b49787d66ac9da9fe4aaf98303ce799cbf6738",
+            "checker_sha256": "dbb5b2163bfd526eca7234c1528314be4077805695ce487d05bddb835514345c",
+            "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d"
+          },
+          "qid": 443,
+          "language": "python3",
+          "passed": true,
+          "reference_sha256": "2bb3e6cddaafd562c33f9ab79aeb4b2195a1919239c86cab4904e5409a317a93",
+          "reference_origin": "repository_reference",
+          "sensitivity_sources": [
+            {
+              "code": "class Solution:\n\n    def compress(self, chars: List[str]) -> int:\n        try:\n\n            def reverse(left: int, right: int) -> None:\n                while left < right:\n                    chars[left], chars[right] = (chars[right], chars[left])\n                    left += 1\n                    right -= 1\n            n = len(chars)\n            write = left = 0\n            for read in range(n):\n                if read == n - 1 or chars[read] != chars[read + 1]:\n                    chars[write] = chars[read]\n                    write += 1\n                    num = read - left + 1\n                    if num > 1:\n                        anchor = write\n                        while num > 0:\n                            chars[write] = str(num % 10)\n                            write += 1\n                            num //= 10\n                        reverse(anchor, write - 1)\n                    left = read + 1\n            return _mci_gate_value(write)\n        finally:\n            _mci_gate_inplace(chars)\n\ndef _mci_gate_inplace(value):\n    if isinstance(value, list) and value:\n        value[0] = _mci_gate_value(value[0])\n    elif hasattr(value, 'val'):\n        value.val = _mci_gate_value(value.val)\n\ndef _mci_gate_value(value):\n    if type(value) is bool:\n        return not value\n    if type(value) in (int, float):\n        return value + 1\n    if type(value) is str:\n        return value + '__gate__'\n    _mci_gate_inplace(value)\n    return value",
+              "sha256": "38beebb1a1c9efabe72944cda83049057707df9a9085a78c16b66bc0fba64e00"
+            }
+          ],
+          "prefix": "from typing import List\n",
+          "suffix": "\ndef mci_adapter_solve(data):\n    chars = data['chars']\n    sol = Solution()\n    ret = sol.compress(chars)\n    return {'return': ret, 'mutated': {'chars': chars[:ret]}}\n",
+          "adapter_sha256": "38575d89c7396a6af66d6b17ae46cfac20e080007bd3106a76df9390da2d64c5",
+          "reference_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Accepted",
+            "total_testcases": 15,
+            "total_correct": 15,
+            "runtime": "24 ms",
+            "memory": "11.7 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "b3f0973f26c6f96cd7b5d312e31a8952f719e597fe60ef056547a9cac6e68111",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "bc7b49af27cda1c4346208ff8fcb4455974110d769a34815b81dd67d978a9ce8",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "38575d89c7396a6af66d6b17ae46cfac20e080007bd3106a76df9390da2d64c5",
+              "native_source_sha256": "2bb3e6cddaafd562c33f9ab79aeb4b2195a1919239c86cab4904e5409a317a93"
+            },
+            "outputs": []
+          },
+          "entry_injection_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Runtime Error",
+            "total_testcases": 3,
+            "total_correct": 0,
+            "runtime": "26 ms",
+            "memory": "11.6 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "dcb5192368c145d85cbb0c88f62c462f65ff267632ddcd287405364b2c4e4234",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "3b53722369c7d7ce81018ccb6bdda2aa7044131b5f4b4541b9ad2cdd5e917790",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 41, in <module>\n    _mci_value=mci_adapter_solve(_mci_copy(_mci_a))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 36, in mci_adapter_solve\n    ret = sol.compress(chars)\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 31, in compress\n    raise RuntimeError('MCIBENCH_NATIVE_ENTRY_USED')\nRuntimeError: MCIBENCH_NATIVE_ENTRY_USED\n",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "38575d89c7396a6af66d6b17ae46cfac20e080007bd3106a76df9390da2d64c5",
+              "native_source_sha256": "35be7e7ee3b991f827fc59aeb13e585b450847f155e7c54e94612a7d85604bc7"
+            },
+            "outputs": []
+          },
+          "output_sensitivity_gates": [
+            {
+              "passed": true,
+              "counterexample_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              "source_sha256": "38beebb1a1c9efabe72944cda83049057707df9a9085a78c16b66bc0fba64e00",
+              "execution": {
+                "state": "SUCCESS",
+                "ac_status": "Collected",
+                "total_testcases": 15,
+                "total_correct": 15,
+                "runtime": "33 ms",
+                "memory": "11.6 MB",
+                "version": "full-corpus-native-v1",
+                "cases_sha256": "b3f0973f26c6f96cd7b5d312e31a8952f719e597fe60ef056547a9cac6e68111",
+                "correctness_order": "frozen_corpus_order",
+                "_meta": {
+                  "driver_version": "portable-json-functions-v1",
+                  "driver_sha256": "8190719cdaee3d96bf08bc3a21d80f9d830f6a568f9040fa5c09f3c9e75e3db1",
+                  "asan_required": false,
+                  "execution_supervisor": 2,
+                  "error": "",
+                  "comparison": {
+                    "mode": "ordered"
+                  },
+                  "runtime_language": "python3",
+                  "adapter": "gated_native_bridge",
+                  "adapter_sha256": "38575d89c7396a6af66d6b17ae46cfac20e080007bd3106a76df9390da2d64c5",
+                  "native_source_sha256": "38beebb1a1c9efabe72944cda83049057707df9a9085a78c16b66bc0fba64e00"
+                },
+                "outputs": [
+                  {
+                    "return": 7,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "2",
+                        "b",
+                        "2",
+                        "c",
+                        "3",
+                        "c"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 2,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 5,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "b",
+                        "1",
+                        "2",
+                        "b"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 3,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "b"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 3,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "2"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 7,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "b",
+                        "c",
+                        "a",
+                        "b",
+                        "c"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 4,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "1",
+                        "0",
+                        "a"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 4,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "1",
+                        "1",
+                        "a"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 4,
+                    "mutated": {
+                      "chars": [
+                        "1__gate__",
+                        "1",
+                        "2",
+                        "1"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 7,
+                    "mutated": {
+                      "chars": [
+                        "A__gate__",
+                        "3",
+                        "B",
+                        "2",
+                        "C",
+                        "4",
+                        "C"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 6,
+                    "mutated": {
+                      "chars": [
+                        "!__gate__",
+                        "2",
+                        "@",
+                        "3",
+                        "#",
+                        "#"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 8,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "b",
+                        "2",
+                        "a",
+                        "3",
+                        "b",
+                        "4",
+                        "b"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 5,
+                    "mutated": {
+                      "chars": [
+                        "z__gate__",
+                        "1",
+                        "1",
+                        "4",
+                        "z"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 30,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "2",
+                        "b",
+                        "c",
+                        "3",
+                        "d",
+                        "4",
+                        "e",
+                        "5",
+                        "f",
+                        "6",
+                        "g",
+                        "7",
+                        "h",
+                        "8",
+                        "i",
+                        "9",
+                        "j",
+                        "1",
+                        "0",
+                        "k",
+                        "1",
+                        "1",
+                        "l",
+                        "1",
+                        "2",
+                        "m",
+                        "1",
+                        "3",
+                        "h"
+                      ]
+                    }
+                  },
+                  {
+                    "return": 21,
+                    "mutated": {
+                      "chars": [
+                        "a__gate__",
+                        "b",
+                        "a",
+                        "b",
+                        "a",
+                        "b",
+                        "a",
+                        "b",
+                        "a",
+                        "b",
+                        "a",
+                        "b",
+                        "a",
+                        "b",
+                        "a",
+                        "b",
+                        "a",
+                        "b",
+                        "a",
+                        "b"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "receipt_sha256": "a1bc459281837a78fa7e49a4ee8c337dbb78777adb98e14d28bca38b5b76e14e"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        },
+        "judging_state": "completed",
+        "local_pass_rate": 1.0,
+        "validation_pass_rate": 1.0,
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "incomplete",
+          "candidate_id": null,
+          "candidate_index": null,
+          "eligible_count": 0,
+          "rejected": [],
+          "behavior_center_id": null,
+          "same_as_behavior_center": null,
+          "validation_count": 13,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "候选组的生成或行为评测尚不完整，暂不建议选码。",
+          "provenance": "frozen_at_run"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [],
+    "inputs": [
+      {
+        "qid": 443,
+        "full_corpus": [
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c",
+                "c"
+              ]
+            },
+            "expected": {
+              "return": 6,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "2",
+                  "b",
+                  "2",
+                  "c",
+                  "3"
+                ]
+              }
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "chars": [
+                "a"
+              ]
+            },
+            "expected": {
+              "return": 1,
+              "mutated": {
+                "chars": [
+                  "a"
+                ]
+              }
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b"
+              ]
+            },
+            "expected": {
+              "return": 4,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b",
+                  "1",
+                  "2"
+                ]
+              }
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 2,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 2,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "2"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 6,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b",
+                  "c",
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 3,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "1",
+                  "0"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 3,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "1",
+                  "1"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 3,
+              "mutated": {
+                "chars": [
+                  "1",
+                  "1",
+                  "2"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "A",
+                "A",
+                "A",
+                "B",
+                "B",
+                "C",
+                "C",
+                "C",
+                "C"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 6,
+              "mutated": {
+                "chars": [
+                  "A",
+                  "3",
+                  "B",
+                  "2",
+                  "C",
+                  "4"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "!",
+                "!",
+                "@",
+                "@",
+                "@",
+                "#"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 5,
+              "mutated": {
+                "chars": [
+                  "!",
+                  "2",
+                  "@",
+                  "3",
+                  "#"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b",
+                "b",
+                "a",
+                "a",
+                "a",
+                "b",
+                "b",
+                "b",
+                "b"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 7,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b",
+                  "2",
+                  "a",
+                  "3",
+                  "b",
+                  "4"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 4,
+              "mutated": {
+                "chars": [
+                  "z",
+                  "1",
+                  "1",
+                  "4"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a",
+                "b",
+                "c",
+                "c",
+                "c",
+                "d",
+                "d",
+                "d",
+                "d",
+                "e",
+                "e",
+                "e",
+                "e",
+                "e",
+                "f",
+                "f",
+                "f",
+                "f",
+                "f",
+                "f",
+                "g",
+                "g",
+                "g",
+                "g",
+                "g",
+                "g",
+                "g",
+                "h",
+                "h",
+                "h",
+                "h",
+                "h",
+                "h",
+                "h",
+                "h",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 29,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "2",
+                  "b",
+                  "c",
+                  "3",
+                  "d",
+                  "4",
+                  "e",
+                  "5",
+                  "f",
+                  "6",
+                  "g",
+                  "7",
+                  "h",
+                  "8",
+                  "i",
+                  "9",
+                  "j",
+                  "1",
+                  "0",
+                  "k",
+                  "1",
+                  "1",
+                  "l",
+                  "1",
+                  "2",
+                  "m",
+                  "1",
+                  "3"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 20,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a",
+                "b",
+                "c",
+                "c",
+                "c",
+                "d",
+                "d",
+                "d",
+                "d",
+                "e",
+                "e",
+                "e",
+                "e",
+                "e",
+                "f",
+                "f",
+                "f",
+                "f",
+                "f",
+                "f",
+                "g",
+                "g",
+                "g",
+                "g",
+                "g",
+                "g",
+                "g",
+                "h",
+                "h",
+                "h",
+                "h",
+                "h",
+                "h",
+                "h",
+                "h",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "i",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "j",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "k",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "l",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m",
+                "m"
+              ]
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a"
+              ]
+            }
+          }
+        ],
+        "probe_sha256": "0678ab3ebe4c0b3d4476daede3e394f0d01b2370016bde5665e62e0af1dae06b",
+        "validation": [
+          {
+            "args": {
+              "chars": [
+                "A",
+                "A",
+                "A",
+                "B",
+                "B",
+                "C",
+                "C",
+                "C",
+                "C"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 6,
+              "mutated": {
+                "chars": [
+                  "A",
+                  "3",
+                  "B",
+                  "2",
+                  "C",
+                  "4"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c",
+                "c"
+              ]
+            },
+            "expected": {
+              "return": 6,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "2",
+                  "b",
+                  "2",
+                  "c",
+                  "3"
+                ]
+              }
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 6,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b",
+                  "c",
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z",
+                "z"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 4,
+              "mutated": {
+                "chars": [
+                  "z",
+                  "1",
+                  "1",
+                  "4"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 2,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "2"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 2,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a",
+                "a"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 3,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "1",
+                  "1"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "!",
+                "!",
+                "@",
+                "@",
+                "@",
+                "#"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 5,
+              "mutated": {
+                "chars": [
+                  "!",
+                  "2",
+                  "@",
+                  "3",
+                  "#"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 3,
+              "mutated": {
+                "chars": [
+                  "1",
+                  "1",
+                  "2"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b",
+                "b"
+              ]
+            },
+            "expected": {
+              "return": 4,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b",
+                  "1",
+                  "2"
+                ]
+              }
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 20,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "args": {
+              "chars": [
+                "a"
+              ]
+            },
+            "expected": {
+              "return": 1,
+              "mutated": {
+                "chars": [
+                  "a"
+                ]
+              }
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "chars": [
+                "a",
+                "b",
+                "b",
+                "a",
+                "a",
+                "a",
+                "b",
+                "b",
+                "b",
+                "b"
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "return": 7,
+              "mutated": {
+                "chars": [
+                  "a",
+                  "b",
+                  "2",
+                  "a",
+                  "3",
+                  "b",
+                  "4"
+                ]
+              }
+            }
+          }
+        ],
+        "validation_count": 13,
+        "validation_sha256": "1e6f2b9fca0113ee03c424909284bc31263307bb79d7acd9b1d7939ca2e4d70c",
+        "package_sha256": "0444844aebc9474fdb48f18bc6f5097953dc9d732df50893e0ba462dd581062d",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 913.7800000025891,
+        "probe_ms": 559.7837999957846,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 535.5104000045685,
+        "full_corpus_ms": 540.8572999949683
+      },
+      "wall_ms": 36089.221400005044
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 12,
+      "events": [
+        {
+          "qid": 443,
+          "stage": "independent_oracle_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 443,
+          "stage": "independent_oracle_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 443,
+          "stage": "input_contract_gate"
+        },
+        {
+          "qid": 443,
+          "stage": "requesting_test_inputs",
+          "round": 1,
+          "generated_count": 0,
+          "target": 12
+        },
+        {
+          "qid": 443,
+          "stage": "reference_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 443,
+          "stage": "reference_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 443,
+          "stage": "published_generated_tests",
+          "generated_count": 12
+        },
+        {
+          "qid": 443,
+          "stage": "native_adapter_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 443,
+          "stage": "native_adapter_gate",
+          "language": "python3"
+        }
+      ],
+      "questions": [
+        {
+          "qid": 443,
+          "state": "verified",
+          "generated_count": 12,
+          "evidence_level": "executed_oracle_agreement",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          443
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 1,
+        "probe_count": 2,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 12
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "63617aa8dd9d542ab0ea8b3e7b0c99a93d6b05d12d71595acabad2f388c231fe",
+      "package_builder_sha256": "91985d09911aa1358f197ef6621e28cb2583a02d7c1d297a44ca3bbec920ddc1",
+      "driver_sha256": "8da38fe027810670936f897040b49787d66ac9da9fe4aaf98303ce799cbf6738",
+      "checker_sha256": "dbb5b2163bfd526eca7234c1528314be4077805695ce487d05bddb835514345c",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    }
+  },
+  "progress": 100,
+  "stage": "评测完成",
+  "error": "",
+  "created_at": "2026-10-16T03:31:18+00:00",
+  "updated_at": "2026-10-16T03:32:49+00:00"
+}

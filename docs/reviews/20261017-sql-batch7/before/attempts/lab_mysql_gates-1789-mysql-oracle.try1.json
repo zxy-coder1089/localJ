@@ -1,0 +1,72 @@
+{
+  "language": "mysql",
+  "response": {
+    "raw": "```sql\nSELECT employee_id, department_id\nFROM Employee\nWHERE primary_flag = 'Y'\n   OR employee_id IN (\n       SELECT employee_id\n       FROM Employee\n       GROUP BY employee_id\n       HAVING COUNT(*) = 1\n   )\n```",
+    "code": "SELECT employee_id, department_id\nFROM Employee\nWHERE primary_flag = 'Y'\n   OR employee_id IN (\n       SELECT employee_id\n       FROM Employee\n       GROUP BY employee_id\n       HAVING COUNT(*) = 1\n   )",
+    "raw_sha256": "5b74f559f97dd6ebb84464b7a6d7998ada7624d5b076e1d44b9dbc13a00f01a5",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1302,
+      "completion_tokens": 54,
+      "total_tokens": 1356,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 150
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T07:23:38.362403+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "87f501ce0c107cc856ba6398cb33cc61c89f79216a3302568da69700b288840e",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1302,
+            "completion_tokens": 54,
+            "total_tokens": 1356,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 150
+          },
+          "content_chars": 213,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1078.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 687,
+          "response_sha256": "f88330934f1865a053a34078e409e241792179dca96961200345fcd59dbd0c09",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"d7688e3e-6807-4d38-926b-668b5ef95ce9\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221822,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nSELECT employee_id, department_id\\nFROM Employee\\nWHERE primary_flag = 'Y'\\n   OR employee_id IN (\\n       SELECT employee_id\\n       FROM Employee\\n       GROUP BY employee_id\\n       HAVING COUNT(*) = 1\\n   )\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1302,\n    \"completion_tokens\": 54,\n    \"total_tokens\": 1356,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1152\n    },\n    \"prompt_cache_hit_tokens\": 1152,\n    \"prompt_cache_miss_tokens\": 150\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

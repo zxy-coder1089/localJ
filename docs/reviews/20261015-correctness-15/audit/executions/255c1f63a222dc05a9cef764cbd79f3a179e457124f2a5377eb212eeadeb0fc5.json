@@ -1,0 +1,52 @@
+{
+  "key": "255c1f63a222dc05a9cef764cbd79f3a179e457124f2a5377eb212eeadeb0fc5",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 16,
+    "total_correct": 16,
+    "runtime": "2 ms",
+    "runtime_percentile": 0.0,
+    "memory": "10.1 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 231,
+      "lang": "cpp",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_correctness_4u3_lrv2\\231_C++_1.txt",
+      "error": "",
+      "asan_required": true,
+      "asan_status": "passed",
+      "output_protocol": 1,
+      "dropped_unrepresentable": 0,
+      "execution_supervisor": 2,
+      "timing": {
+        "runtime_ms": 2.06037100008416,
+        "memory_mb": 10.08203125,
+        "wall_ms": 890.0140999994619,
+        "source": "isolated_supervisor",
+        "scope": "complete unfiltered lab replay; excludes compilation and ASan"
+      },
+      "asan_attempts": [
+        {
+          "status": "Accepted",
+          "supervisor_protocol": 2
+        },
+        {
+          "status": "Accepted",
+          "supervisor_protocol": 2
+        }
+      ],
+      "numeric_recheck": {
+        "version": "lab-int32-min-recheck-v1",
+        "source_sha256": "c38be490e628ed2d9ebbcb6306abd1551bb4014606bac23c0d25a12d94b4377f",
+        "legacy_dropped": 1
+      }
+    },
+    "version": "full-corpus-executed-v2",
+    "cases_sha256": "08a79e4c97b134990eac04b2be9e589faf64c78da4676f345858de63d975e58b",
+    "correctness_order": "frozen_corpus_order"
+  },
+  "result_sha256": "73875c2390e8f181f5be2d9563e28303a2f5a77ad9f7754dcb529f7547745ab4"
+}

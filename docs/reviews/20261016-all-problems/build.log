@@ -1,0 +1,51 @@
+
+> mcibench-frontend@0.0.0 build
+> run-p type-check "build-only {@}" --
+
+
+> mcibench-frontend@0.0.0 type-check
+> vue-tsc --build
+
+
+> mcibench-frontend@0.0.0 build-only
+> vite build
+
+vite v7.3.5 building client environment for production...
+transforming...
+✓ 2131 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                0.73 kB │ gzip:   0.45 kB
+dist/assets/DashboardView-DRztwy2H.css         0.19 kB │ gzip:   0.15 kB
+dist/assets/ModelStatsView-DuHLJzB_.css        0.19 kB │ gzip:   0.15 kB
+dist/assets/DetailView-CmBJGvpN.css            0.19 kB │ gzip:   0.15 kB
+dist/assets/LabView-uQf0vL03.css               5.11 kB │ gzip:   1.36 kB
+dist/assets/IntroductionView-5u9ogd2H.css     18.17 kB │ gzip:   3.30 kB
+dist/assets/index-BO3QIAM6.css               358.04 kB │ gzip:  49.22 kB
+dist/assets/index-CqYQya3L.js                  0.92 kB │ gzip:   0.58 kB
+dist/assets/FixesView-Dw3Spwzr.js              2.48 kB │ gzip:   1.45 kB
+dist/assets/ModelStatsView-DTOPMMD2.js         3.49 kB │ gzip:   1.49 kB
+dist/assets/ProblemsView-BYxC48j8.js           5.40 kB │ gzip:   2.26 kB
+dist/assets/SlotsView-D2f4Znz6.js              5.60 kB │ gzip:   2.17 kB
+dist/assets/AgreementView-HFxuaCpS.js          5.94 kB │ gzip:   2.07 kB
+dist/assets/DetailView-riJQUKak.js             6.56 kB │ gzip:   2.52 kB
+dist/assets/IntroductionView-BfKxuHPQ.js      21.01 kB │ gzip:   7.64 kB
+dist/assets/index-CQpTFWAF.js                 43.88 kB │ gzip:  17.16 kB
+dist/assets/LabView-BNkvl-sA.js               62.62 kB │ gzip:  18.43 kB
+dist/assets/DashboardView-6Ny-hXNU.js      1,134.14 kB │ gzip: 375.88 kB
+dist/assets/index-BUp4fED3.js              1,309.04 kB │ gzip: 439.15 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 8.52s
+?   	github.com/m1inato/mcibench-board/cmd/server	[no test files]
+?   	github.com/m1inato/mcibench-board/internal/config	[no test files]
+ok  	github.com/m1inato/mcibench-board/internal/handler	(cached)
+ok  	github.com/m1inato/mcibench-board/internal/lab	(cached)
+?   	github.com/m1inato/mcibench-board/internal/middleware	[no test files]
+?   	github.com/m1inato/mcibench-board/internal/model	[no test files]
+?   	github.com/m1inato/mcibench-board/internal/router	[no test files]
+?   	github.com/m1inato/mcibench-board/internal/store	[no test files]
+Dashboard build: 1cc18b305716ddc40ef8e71effb756de378bd441e35f56ed48b8c73dd72956bc

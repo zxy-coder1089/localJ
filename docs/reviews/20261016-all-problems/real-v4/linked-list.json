@@ -1,0 +1,2423 @@
+{
+  "id": "9c8ea0f2affe4ef2bb86b49524a2b5fb",
+  "title": "全题库流程验收 · linked-list",
+  "state": "completed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      2
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 1,
+    "probe_count": 2,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 2,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "python3",
+        "interface": "leetcode_method",
+        "candidates": [
+          {
+            "id": "2-99f2deec8d144833836ca4cd35394438-python3-1",
+            "index": 1,
+            "code": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = ListNode(0)\n        cur = dummy\n        carry = 0\n\n        while l1 or l2 or carry:\n            x = l1.val if l1 else 0\n            y = l2.val if l2 else 0\n\n            total = x + y + carry\n            carry = total // 10\n            cur.next = ListNode(total % 10)\n            cur = cur.next\n\n            if l1:\n                l1 = l1.next\n            if l2:\n                l2 = l2.next\n\n        return dummy.next",
+            "raw": "```python\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = ListNode(0)\n        cur = dummy\n        carry = 0\n\n        while l1 or l2 or carry:\n            x = l1.val if l1 else 0\n            y = l2.val if l2 else 0\n\n            total = x + y + carry\n            carry = total // 10\n            cur.next = ListNode(total % 10)\n            cur = cur.next\n\n            if l1:\n                l1 = l1.next\n            if l2:\n                l2 = l2.next\n\n        return dummy.next\n```",
+            "code_sha256": "49101fabae8fab0989d8d1c014b87125c2cb8311a6ea0c4a8d4e206d4cc802e5",
+            "outcomes": [
+              {
+                "kind": "value",
+                "value": [
+                  0,
+                  1,
+                  1,
+                  8
+                ],
+                "semantic_key": "[0,1,1,8]",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": [
+                  0,
+                  1
+                ],
+                "semantic_key": "[0,1]",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 13,
+              "total_correct": 13,
+              "runtime": "24 ms",
+              "memory": "11.9 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "ae24e92e87d879d2d3439a1900aa5a654760ce157c45e6e3f5f42eeb79d91089",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-16T03:36:24.365088+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "3377a26fb0b586263342a3e1a7c6a6ea0aa89df73ccfaf9a932870bddc426d9d",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 403,
+                    "completion_tokens": 191,
+                    "total_tokens": 594,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 256
+                    },
+                    "prompt_cache_hit_tokens": 256,
+                    "prompt_cache_miss_tokens": 147
+                  },
+                  "content_chars": 714,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 1375.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 1203,
+                  "response_sha256": "453db82cedf84dda07e5349ee3bd0e3dec835bb4e59de6be8d4a575a30f26c64",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"0907f6af-4d19-4d17-a1f8-164b459d5912\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792121787,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\n# Definition for singly-linked list.\\n# class ListNode:\\n#     def __init__(self, val=0, next=None):\\n#         self.val = val\\n#         self.next = next\\n\\nclass Solution:\\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\\n        dummy = ListNode(0)\\n        cur = dummy\\n        carry = 0\\n\\n        while l1 or l2 or carry:\\n            x = l1.val if l1 else 0\\n            y = l2.val if l2 else 0\\n\\n            total = x + y + carry\\n            carry = total // 10\\n            cur.next = ListNode(total % 10)\\n            cur = cur.next\\n\\n            if l1:\\n                l1 = l1.next\\n            if l2:\\n                l2 = l2.next\\n\\n        return dummy.next\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 403,\n    \"completion_tokens\": 191,\n    \"total_tokens\": 594,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 147\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "edd3cc097f6dabf2701ed8dbf90ae6db099bd5131423e0046e87dbc5f6e6eabc",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 403,
+              "completion_tokens": 191,
+              "total_tokens": 594,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 147
+            },
+            "prompt_sha256": "3377a26fb0b586263342a3e1a7c6a6ea0aa89df73ccfaf9a932870bddc426d9d",
+            "timing": {
+              "generation_ms": 1403.5506000000169,
+              "probe_ms": 495.7132999988971,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 494.6314000044367,
+              "full_corpus_ms": 475.96660000272095
+            },
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 2,
+              "total_correct": 2,
+              "runtime": "26 ms",
+              "memory": "11.7 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "b69344b6fe770bcca821b411b114d72981f7a1bc1c0f3066ca84cb9b41c9c66a",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "metamorphic": [],
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 15,
+              "total_correct": 15,
+              "runtime": "24 ms",
+              "memory": "11.7 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "ff5e213ba8b2209842daba01324f8edaf1894bd95a4adcb78bb780643a0ec793",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "5fd27aba4d7cb65da340b65500d82ab5458ad44d619f4c5e174915dc8fb25931",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "739c8cd5b075674c7fe9a7b93be2f3a3a4a6cfcee3857afbcfe473c0ef6e6fa3",
+              "native_source_sha256": "49101fabae8fab0989d8d1c014b87125c2cb8311a6ea0c4a8d4e206d4cc802e5"
+            },
+            "corpus_passed": true,
+            "judging_state": "completed"
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": null,
+          "reason": "至少需要两个候选",
+          "sample_count": 1
+        },
+        "validation_count": 13,
+        "corpus_count": 15,
+        "probe_count": 2,
+        "correctness_evidence": {
+          "state": "not_audited",
+          "profile_version": "full-corpus-native-v1",
+          "case_count": 15,
+          "cases_sha256": "ff5e213ba8b2209842daba01324f8edaf1894bd95a4adcb78bb780643a0ec793"
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "executed_oracle_agreement",
+          "notice": "本地执行使用独立答案与冻结语料；未审查题目的约束程序和答案交叉检查仍可能存在共同错误。"
+        },
+        "prompt": "Implement the programming problem below.\nTarget language: Python3. Return only complete solution code matching the original target interface below. Do not add a main function or JSON solve wrapper. The platform supplies the standard task types and execution adapter. Preserve required algorithmic complexity.\nTarget interface:\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        \nProblem:\nYou are given two non-empty linked lists representing two non-negative integers. The digits are stored in reverse order, and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.\nYou may assume the two numbers do not contain any leading zero, except the number 0 itself.\n\nExample 1:\n\nInput: l1 = [2,4,3], l2 = [5,6,4]\nOutput: [7,0,8]\nExplanation: 342 + 465 = 807.\n\nExample 2:\n\nInput: l1 = [0], l2 = [0]\nOutput: [0]\n\nExample 3:\n\nInput: l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]\nOutput: [8,9,9,9,0,0,0,1]\n\nConstraints:\n\nThe number of nodes in each linked list is in the range [1, 100].\n0 <= Node.val <= 9\nIt is guaranteed that the list represents a number that does not have leading zeros.\n\n[图片URL]\nhttps://assets.leetcode.com/uploads/2020/10/02/addtwonumber1.jpg\n",
+        "native_adapter": {
+          "kind": "bridge",
+          "binding": {
+            "qid": 2,
+            "language": "python3",
+            "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+            "snippet_sha256": "3f836483908561e64e845427ae5e96ab0d143929555b49c29961076253c91213",
+            "python_snippet_sha256": "3f836483908561e64e845427ae5e96ab0d143929555b49c29961076253c91213",
+            "cases_sha256": "ff5e213ba8b2209842daba01324f8edaf1894bd95a4adcb78bb780643a0ec793",
+            "module_sha256": "75f7430fb2fc043a54579d3893c3c32cf969fa039a695987cc5097dd06c236e4",
+            "driver_sha256": "8da38fe027810670936f897040b49787d66ac9da9fe4aaf98303ce799cbf6738",
+            "checker_sha256": "dbb5b2163bfd526eca7234c1528314be4077805695ce487d05bddb835514345c",
+            "native_python_sha256": "bd1ba2d2abd8688df4ee3e6b5670cf56cfbea9e123f0ca3dce0fd1a855f6bf00",
+            "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d"
+          },
+          "qid": 2,
+          "language": "python3",
+          "passed": true,
+          "reference_sha256": "33a068115a839032357c0c12f27eb0f1815670a3e86debe7a7c5f64901328733",
+          "reference_origin": "separately_generated_native_reference",
+          "sensitivity_sources": [
+            {
+              "code": "class Solution:\n\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        try:\n            dummy = ListNode(0)\n            curr = dummy\n            carry = 0\n            while l1 or l2 or carry:\n                x = l1.val if l1 else 0\n                y = l2.val if l2 else 0\n                total = x + y + carry\n                carry = total // 10\n                curr.next = ListNode(total % 10)\n                curr = curr.next\n                if l1:\n                    l1 = l1.next\n                if l2:\n                    l2 = l2.next\n            return _mci_gate_value(dummy.next)\n        finally:\n            _mci_gate_inplace(l1)\n            _mci_gate_inplace(l2)\n\ndef _mci_gate_inplace(value):\n    if isinstance(value, list) and value:\n        value[0] = _mci_gate_value(value[0])\n    elif hasattr(value, 'val'):\n        value.val = _mci_gate_value(value.val)\n\ndef _mci_gate_value(value):\n    if type(value) is bool:\n        return not value\n    if type(value) in (int, float):\n        return value + 1\n    if type(value) is str:\n        return value + '__gate__'\n    _mci_gate_inplace(value)\n    return value",
+              "sha256": "4aa36c44bbcb50b2b6eccae7c93c66b3916701524fe78fe75273def501064116"
+            }
+          ],
+          "prefix": "from typing import *\nfrom collections import deque\nclass ListNode:\n    def __init__(self,val=0,next=None): self.val,self.next=val,next\nclass TreeNode:\n    def __init__(self,val=0,left=None,right=None): self.val,self.left,self.right=val,left,right\ndef _mci_native_decode(t,value):\n    if t.startswith('Optional['): return None if value is None else _mci_native_decode(t[9:-1],value)\n    if t.startswith('List['): return [_mci_native_decode(t[5:-1],v) for v in value]\n    if t=='ListNode':\n        head=tail=ListNode()\n        for v in value: tail.next=ListNode(v);tail=tail.next\n        return head.next\n    if t=='TreeNode':\n        if not value: return None\n        if value[0] is None:\n            if any(v is not None for v in value): raise ValueError('orphan tree values')\n            return None\n        root=TreeNode(value[0]);parents=[root];i=1\n        for parent in parents:\n            for side in ('left','right'):\n                if i>=len(value): break\n                v=value[i];i+=1\n                if v is not None:\n                    child=TreeNode(v);setattr(parent,side,child);parents.append(child)\n        if any(v is not None for v in value[i:]): raise ValueError('orphan tree values')\n        return root\n    return value\ndef _mci_native_encode(t,value):\n    if t.startswith('Optional['):\n        inner=t[9:-1]\n        return None if value is None and inner not in ('TreeNode','ListNode') else _mci_native_encode(inner,value)\n    if t.startswith('List['): return [_mci_native_encode(t[5:-1],v) for v in value]\n    if t=='ListNode':\n        result=[];seen=set()\n        while value is not None:\n            if id(value) in seen: raise ValueError('cyclic result list')\n            seen.add(id(value));result.append(value.val);value=value.next\n        return result\n    if t=='TreeNode':\n        if value is None: return []\n        queue=deque([value]);result=[];seen=set()\n        while queue:\n            node=queue.popleft()\n            if node is None: result.append(None);continue\n            if id(node) in seen: raise ValueError('non-tree result')\n            seen.add(id(node));result.append(node.val);queue.extend((node.left,node.right))\n        while result and result[-1] is None: result.pop()\n        return result\n    return value\n",
+          "suffix": "def mci_adapter_solve(data):\n    _arg0=_mci_native_decode('Optional[ListNode]',data['l1'])\n    _arg1=_mci_native_decode('Optional[ListNode]',data['l2'])\n    _result=Solution().addTwoNumbers(_arg0,_arg1)\n    return _mci_native_encode('Optional[ListNode]',_result)\n",
+          "adapter_sha256": "739c8cd5b075674c7fe9a7b93be2f3a3a4a6cfcee3857afbcfe473c0ef6e6fa3",
+          "reference_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Accepted",
+            "total_testcases": 15,
+            "total_correct": 15,
+            "runtime": "25 ms",
+            "memory": "11.7 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "ff5e213ba8b2209842daba01324f8edaf1894bd95a4adcb78bb780643a0ec793",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "1367e9d47a3566febeb120c72582fd94c08c3177971a1e9bf6e2a69f0f0b2127",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "739c8cd5b075674c7fe9a7b93be2f3a3a4a6cfcee3857afbcfe473c0ef6e6fa3",
+              "native_source_sha256": "33a068115a839032357c0c12f27eb0f1815670a3e86debe7a7c5f64901328733"
+            },
+            "outputs": []
+          },
+          "entry_injection_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Runtime Error",
+            "total_testcases": 3,
+            "total_correct": 0,
+            "runtime": "24 ms",
+            "memory": "11.7 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "8d0e288f7e7a6e5a872ef6f61d2ed14c4fb1cd9a8cc03b3d8ff0210cd3961b08",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "402df22bbaf7e94c733e09185a3d90e78ca08b62274f0c9479e1b802c9e120de",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 89, in <module>\n    _mci_value=mci_adapter_solve(_mci_copy(_mci_a))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 84, in mci_adapter_solve\n    _result=Solution().addTwoNumbers(_arg0,_arg1)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 80, in addTwoNumbers\n    raise RuntimeError('MCIBENCH_NATIVE_ENTRY_USED')\nRuntimeError: MCIBENCH_NATIVE_ENTRY_USED\n",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "739c8cd5b075674c7fe9a7b93be2f3a3a4a6cfcee3857afbcfe473c0ef6e6fa3",
+              "native_source_sha256": "7217a625c5c9580c44604d2ef8a8573ff842df7fa17df9488ec1cdce5a72fedf"
+            },
+            "outputs": []
+          },
+          "output_sensitivity_gates": [
+            {
+              "passed": true,
+              "counterexample_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              "source_sha256": "4aa36c44bbcb50b2b6eccae7c93c66b3916701524fe78fe75273def501064116",
+              "execution": {
+                "state": "SUCCESS",
+                "ac_status": "Collected",
+                "total_testcases": 15,
+                "total_correct": 15,
+                "runtime": "24 ms",
+                "memory": "11.9 MB",
+                "version": "full-corpus-native-v1",
+                "cases_sha256": "ff5e213ba8b2209842daba01324f8edaf1894bd95a4adcb78bb780643a0ec793",
+                "correctness_order": "frozen_corpus_order",
+                "_meta": {
+                  "driver_version": "portable-json-functions-v1",
+                  "driver_sha256": "88676fa8fb791c19182e873c3325259897ac53ae7d9be7d8f1465b82d1fa3926",
+                  "asan_required": false,
+                  "execution_supervisor": 2,
+                  "error": "",
+                  "comparison": {
+                    "mode": "ordered"
+                  },
+                  "runtime_language": "python3",
+                  "adapter": "gated_native_bridge",
+                  "adapter_sha256": "739c8cd5b075674c7fe9a7b93be2f3a3a4a6cfcee3857afbcfe473c0ef6e6fa3",
+                  "native_source_sha256": "4aa36c44bbcb50b2b6eccae7c93c66b3916701524fe78fe75273def501064116"
+                },
+                "outputs": [
+                  [
+                    8,
+                    0,
+                    8
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    9,
+                    9,
+                    9,
+                    9,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    3,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    9,
+                    7,
+                    9
+                  ],
+                  [
+                    1,
+                    1,
+                    1,
+                    8
+                  ],
+                  [
+                    7,
+                    9,
+                    6,
+                    8
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              }
+            }
+          ],
+          "receipt_sha256": "972496edbfbf938018bbac0e31442eb05d42f15c61d27c3b36bf1e43bffd6404"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        },
+        "judging_state": "completed",
+        "local_pass_rate": 1.0,
+        "validation_pass_rate": 1.0,
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "incomplete",
+          "candidate_id": null,
+          "candidate_index": null,
+          "eligible_count": 0,
+          "rejected": [],
+          "behavior_center_id": null,
+          "same_as_behavior_center": null,
+          "validation_count": 13,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "候选组的生成或行为评测尚不完整，暂不建议选码。",
+          "provenance": "frozen_at_run"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [],
+    "inputs": [
+      {
+        "qid": 2,
+        "full_corpus": [
+          {
+            "args": {
+              "l1": [
+                2,
+                4,
+                3
+              ],
+              "l2": [
+                5,
+                6,
+                4
+              ]
+            },
+            "expected": [
+              7,
+              0,
+              8
+            ],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "l1": [
+                0
+              ],
+              "l2": [
+                0
+              ]
+            },
+            "expected": [
+              0
+            ],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "l1": [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "l2": [
+                9,
+                9,
+                9,
+                9
+              ]
+            },
+            "expected": [
+              8,
+              9,
+              9,
+              9,
+              0,
+              0,
+              0,
+              1
+            ],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "l1": [
+                1
+              ],
+              "l2": [
+                9
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                5
+              ],
+              "l2": [
+                5
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                0,
+                1
+              ],
+              "l2": [
+                0,
+                2
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              3
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "l2": [
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "l2": [
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "l2": [
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                4,
+                7,
+                2
+              ],
+              "l2": [
+                8,
+                1,
+                5,
+                9
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              2,
+              9,
+              7,
+              9
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                3,
+                3,
+                3
+              ],
+              "l2": [
+                7,
+                7,
+                7,
+                7
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              1,
+              1,
+              8
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                2,
+                0,
+                5,
+                8
+              ],
+              "l2": [
+                4,
+                9,
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              6,
+              9,
+              6,
+              8
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                1
+              ],
+              "l2": [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "l2": [
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                0,
+                0,
+                1
+              ],
+              "l2": [
+                0,
+                0,
+                9
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "l1": [
+                3,
+                3,
+                3
+              ],
+              "l2": [
+                7,
+                7,
+                7,
+                7
+              ]
+            }
+          },
+          {
+            "args": {
+              "l1": [
+                5
+              ],
+              "l2": [
+                5
+              ]
+            }
+          }
+        ],
+        "probe_sha256": "e69a48bb070f31a90adbe55bf9068880c85526ae8a07a161f8b2412f57accf46",
+        "validation": [
+          {
+            "args": {
+              "l1": [
+                4,
+                7,
+                2
+              ],
+              "l2": [
+                8,
+                1,
+                5,
+                9
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              2,
+              9,
+              7,
+              9
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                1
+              ],
+              "l2": [
+                9
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                0,
+                0,
+                1
+              ],
+              "l2": [
+                0,
+                0,
+                9
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "l2": [
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "l2": [
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                2,
+                4,
+                3
+              ],
+              "l2": [
+                5,
+                6,
+                4
+              ]
+            },
+            "expected": [
+              7,
+              0,
+              8
+            ],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "l1": [
+                0,
+                1
+              ],
+              "l2": [
+                0,
+                2
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              3
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "l2": [
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "l2": [
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                1
+              ],
+              "l2": [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "args": {
+              "l1": [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              "l2": [
+                9,
+                9,
+                9,
+                9
+              ]
+            },
+            "expected": [
+              8,
+              9,
+              9,
+              9,
+              0,
+              0,
+              0,
+              1
+            ],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "l1": [
+                0
+              ],
+              "l2": [
+                0
+              ]
+            },
+            "expected": [
+              0
+            ],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "l1": [
+                2,
+                0,
+                5,
+                8
+              ],
+              "l2": [
+                4,
+                9,
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              6,
+              9,
+              6,
+              8
+            ]
+          }
+        ],
+        "validation_count": 13,
+        "validation_sha256": "ae24e92e87d879d2d3439a1900aa5a654760ce157c45e6e3f5f42eeb79d91089",
+        "package_sha256": "c1a1f9cf35e1a1391d509c89a328d99ac17689356f73b4875de41e654b1f2198",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 1403.5506000000169,
+        "probe_ms": 495.7132999988971,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 494.6314000044367,
+        "full_corpus_ms": 475.96660000272095
+      },
+      "wall_ms": 35914.16439999739
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 12,
+      "events": [
+        {
+          "qid": 2,
+          "stage": "independent_oracle_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 2,
+          "stage": "independent_oracle_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 2,
+          "stage": "input_contract_gate"
+        },
+        {
+          "qid": 2,
+          "stage": "requesting_test_inputs",
+          "round": 1,
+          "generated_count": 0,
+          "target": 12
+        },
+        {
+          "qid": 2,
+          "stage": "requesting_test_inputs",
+          "round": 2,
+          "generated_count": 10,
+          "target": 12
+        },
+        {
+          "qid": 2,
+          "stage": "requesting_test_inputs",
+          "round": 3,
+          "generated_count": 11,
+          "target": 12
+        },
+        {
+          "qid": 2,
+          "stage": "reference_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 2,
+          "stage": "reference_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 2,
+          "stage": "published_generated_tests",
+          "generated_count": 12
+        },
+        {
+          "qid": 2,
+          "stage": "native_reference_generation",
+          "language": "python3"
+        },
+        {
+          "qid": 2,
+          "stage": "native_adapter_gate",
+          "language": "python3"
+        }
+      ],
+      "questions": [
+        {
+          "qid": 2,
+          "state": "verified",
+          "generated_count": 12,
+          "evidence_level": "executed_oracle_agreement",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          2
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 1,
+        "probe_count": 2,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 12
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "63617aa8dd9d542ab0ea8b3e7b0c99a93d6b05d12d71595acabad2f388c231fe",
+      "package_builder_sha256": "15c824b40f6aaf62cd0392cf40e92398183a5f0c94649f42df46803ac1b7f1b8",
+      "driver_sha256": "8da38fe027810670936f897040b49787d66ac9da9fe4aaf98303ce799cbf6738",
+      "checker_sha256": "dbb5b2163bfd526eca7234c1528314be4077805695ce487d05bddb835514345c",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    }
+  },
+  "progress": 100,
+  "stage": "评测完成",
+  "error": "",
+  "created_at": "2026-10-16T03:36:24+00:00",
+  "updated_at": "2026-10-16T03:37:00+00:00"
+}

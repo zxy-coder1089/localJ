@@ -1,0 +1,285 @@
+{
+  "version": "llm-input-oracle-reference-workflow-v1",
+  "qid": 20,
+  "created_at": "2026-10-15T14:49:47.466125+00:00",
+  "languages": [
+    "python3",
+    "cpp"
+  ],
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "binding": {
+    "description_sha256": "c5ef0ffa71a27d099e96b1c2d78d1d68e13f7ee497f90fdd3f1c38d4fad5203a",
+    "contracts_sha256": "b9e87b5b385a4875ddad65e4527a558da9a9dad80ac0d24b28ea0baf356c5b58",
+    "judge_closure": {
+      "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+      "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+      "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+      "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+      "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+      "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+      "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+      "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+      "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+      "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+      "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+      "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+      "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+      "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+      "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+      "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+      "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+      "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+      "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+      "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+      "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+      "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+    },
+    "host_python": "3.12.14",
+    "snippets_sha256": {
+      "python3": "29de4976b6feb8854d2cd39067b3f8b1fa9210b49e44d328d1b795b00f74c0d1",
+      "c": "e54d6e04f10c0f2223326ae2d3f87de520e4995f48e7f1cf688076505e88b43e",
+      "cpp": "be9dd1cf6d168e8b51e2cdd45ce9cf0544a25f858845b31ffd1a440163be39d2",
+      "csharp": "bc52ce7e617e9ce0aef42780723b001a1979e7795d4bfe978c2a0eb38e75cca0",
+      "java": "acdae391d0962626384a2019d17c44154f8bb37fa8db6320c14806445f819f1a",
+      "javascript": "ab53c7570048ea7a82e4925ec2ebd3edf2369124d68064b0e748dc2a10a43367",
+      "golang": "fafe9dc4aa195deb817c41948d39b5e3cbdba33ae6b1cb62e389d0ac113a00f8",
+      "rust": "ed309451762ff205a22b892bea95699e7d3a12eab999ba65cdea78dd7f536ae3"
+    },
+    "references_sha256": {
+      "python3": "87b2db6f70daa272420f4b87a1c2e3fbb6c3b6f7e76a3a4e4e14af72d8e25be1",
+      "cpp": "d7bf2b9291a3cc3e159f3084bec12e026d74b0e558b2cc80e06109c1e799c765"
+    },
+    "base_sha256": "be8ff9fc17d9754fd5ac963bf3cd0dd2db348b01ce2263d61461bd04c172c231"
+  },
+  "gates": [
+    {
+      "language": "python3",
+      "state": "SUCCESS",
+      "status": "Accepted",
+      "total": 17,
+      "correct": 17,
+      "dropped": 0,
+      "detail": ""
+    },
+    {
+      "language": "cpp",
+      "state": "SUCCESS",
+      "status": "Accepted",
+      "total": 17,
+      "correct": 17,
+      "dropped": 0,
+      "detail": ""
+    }
+  ],
+  "cases": [
+    {
+      "args": {
+        "s": "()"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "()[]{}"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "(]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "([])"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "([)]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "(())"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "((()))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "(((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "(((())))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "((((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "((((()))))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "(((((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "(((((())))))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "((((((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "((((((()))))))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "(((((((]"
+      },
+      "expected": false
+    }
+  ],
+  "cases_sha256": "dd410df9ce05681ba4bcf97ea8b6d9c7bb8bbb075136df667958f8bcd9581aea",
+  "generated_cases": [
+    {
+      "args": {
+        "s": "(())"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "((()))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "(((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "(((())))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "((((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "((((()))))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "(((((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "(((((())))))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "((((((]"
+      },
+      "expected": false
+    },
+    {
+      "args": {
+        "s": "((((((()))))))"
+      },
+      "expected": true
+    },
+    {
+      "args": {
+        "s": "(((((((]"
+      },
+      "expected": false
+    }
+  ],
+  "generated_sha256": "94772851467af12e757dc5094ced71abe22fa56ff35fe0000322c9b4e3e182c5",
+  "model": {
+    "id": "fixture-only",
+    "name": "reviewed deterministic proposals (no API call)",
+    "model_name": "fixture",
+    "api_url": "http://localhost:1"
+  },
+  "attempt_file": "attempts\\20-9d759d5a742f4017b6db1b93f64f782d.json",
+  "independent_oracle": "reviewed-input-and-oracle-v1",
+  "llm_provided_expected": false,
+  "leetcode_alignment": "not_measured",
+  "workflow_sha256": "95d287cf30ae62d7464736f9b3a8636b70ae0fabac9b505b3c44843ee42f2239",
+  "numeric_checker_sha256": "c38be490e628ed2d9ebbcb6306abd1551bb4014606bac23c0d25a12d94b4377f",
+  "requested_target": 12,
+  "effective_target": 12,
+  "finite_domain_exhaustive": false,
+  "parent_cases_sha256": null,
+  "generation_history": [
+    {
+      "model": {
+        "id": "fixture-only",
+        "name": "reviewed deterministic proposals (no API call)",
+        "model_name": "fixture",
+        "api_url": "http://localhost:1"
+      },
+      "attempt_file": "attempts\\20-9d759d5a742f4017b6db1b93f64f782d.json",
+      "generated_sha256": "94772851467af12e757dc5094ced71abe22fa56ff35fe0000322c9b4e3e182c5"
+    }
+  ]
+}

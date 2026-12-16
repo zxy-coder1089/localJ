@@ -1,0 +1,1 @@
+{"status": "progress_full_goal_not_complete", "sql_counts": {"packages": 72, "model_generated_inputs": 864, "reviewed_added_inputs": 53, "inputs_including_public": 994}, "runtime_pairs": 116, "frozen_replays": 11, "formal_25_and_historical_7148_70_43_unchanged": true, "active_lab_jobs": []}

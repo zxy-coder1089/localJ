@@ -1,0 +1,2238 @@
+{
+  "id": "824f9ac362604dc996bfb37ad9960875",
+  "title": "原生 MySQL 翻译入口验收 · generate · q177",
+  "state": "failed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      177
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "task": "trans",
+    "source_language": "mysql",
+    "num_candidates": 1,
+    "probe_count": 4,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12,
+    "source_mode": "generate"
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 177,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "python3",
+        "interface": "portable-json-functions-v1",
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 177,
+          "description_sha256": "0ef76b2b1c6489f0de688fafd2339af6edd1643e2dece5a1f4f3f6000b5b5ad8",
+          "descriptor": {
+            "qid": 177,
+            "kind": "database",
+            "official": [
+              {
+                "args": {
+                  "tables": {
+                    "Employee": {
+                      "columns": [
+                        "id",
+                        "salary"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          100
+                        ],
+                        [
+                          2,
+                          200
+                        ],
+                        [
+                          3,
+                          300
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "INTEGER"
+                      ]
+                    }
+                  },
+                  "n": 2
+                },
+                "expected": {
+                  "columns": [
+                    "getNthHighestSalary"
+                  ],
+                  "rows": [
+                    [
+                      200
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "tables": {
+                    "Employee": {
+                      "columns": [
+                        "id",
+                        "salary"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          100
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "INTEGER"
+                      ]
+                    }
+                  },
+                  "n": 2
+                },
+                "expected": {
+                  "columns": [
+                    "getNthHighestSalary"
+                  ],
+                  "rows": [
+                    [
+                      null
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "table",
+              "unordered_rows": false,
+              "dialect": "sqlite",
+              "mutation": false,
+              "scalar_function_return": true
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "b36977f0891b1cfe1e0ad1d609e707353551439472206506dc7b4e7d15141e12"
+        },
+        "candidates": [
+          {
+            "id": "177-99f2deec8d144833836ca4cd35394438-python3-1",
+            "index": 1,
+            "code": "def solve(data: dict):\n    tables = data.get(\"tables\", {})\n    emp = tables.get(\"Employee\", {})\n    cols = emp.get(\"columns\", [])\n    rows = emp.get(\"rows\", [])\n    n = data.get(\"n\")\n    si = cols.index(\"salary\") if \"salary\" in cols else -1\n    salaries = []\n    if si >= 0:\n        for r in rows:\n            v = r[si]\n            if v is not None:\n                salaries.append(v)\n    distinct = sorted(set(salaries), reverse=True)\n    if n is None or n < 1 or n > len(distinct):\n        val = None\n    else:\n        val = distinct[n - 1]\n    return {\"columns\": [\"getNthHighestSalary\"], \"rows\": [[val]]}",
+            "raw": "```python\ndef solve(data: dict):\n    tables = data.get(\"tables\", {})\n    emp = tables.get(\"Employee\", {})\n    cols = emp.get(\"columns\", [])\n    rows = emp.get(\"rows\", [])\n    n = data.get(\"n\")\n    si = cols.index(\"salary\") if \"salary\" in cols else -1\n    salaries = []\n    if si >= 0:\n        for r in rows:\n            v = r[si]\n            if v is not None:\n                salaries.append(v)\n    distinct = sorted(set(salaries), reverse=True)\n    if n is None or n < 1 or n > len(distinct):\n        val = None\n    else:\n        val = distinct[n - 1]\n    return {\"columns\": [\"getNthHighestSalary\"], \"rows\": [[val]]}\n```",
+            "code_sha256": "0095954358a612905698814164a183483012635de3fbf8c175c9acfc8c427ed1",
+            "outcomes": [],
+            "verdict": null,
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-17T01:38:51.140874+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "fcf75cfc3d1ca7bcd6b348628c08b0cf19de1cbf947cfe3d4ade17108ccc271d",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 970,
+                    "completion_tokens": 178,
+                    "total_tokens": 1148,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 256
+                    },
+                    "prompt_cache_hit_tokens": 256,
+                    "prompt_cache_miss_tokens": 714
+                  },
+                  "content_chars": 621,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 1078.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 1123,
+                  "response_sha256": "2d8cd1b2d1f6919ce9611e275fc6419ee7d85187facf6e79df5e214b98656161",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"09afc02b-cf26-4fbf-9e60-fb32a40ebf73\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792201134,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    tables = data.get(\\\"tables\\\", {})\\n    emp = tables.get(\\\"Employee\\\", {})\\n    cols = emp.get(\\\"columns\\\", [])\\n    rows = emp.get(\\\"rows\\\", [])\\n    n = data.get(\\\"n\\\")\\n    si = cols.index(\\\"salary\\\") if \\\"salary\\\" in cols else -1\\n    salaries = []\\n    if si >= 0:\\n        for r in rows:\\n            v = r[si]\\n            if v is not None:\\n                salaries.append(v)\\n    distinct = sorted(set(salaries), reverse=True)\\n    if n is None or n < 1 or n > len(distinct):\\n        val = None\\n    else:\\n        val = distinct[n - 1]\\n    return {\\\"columns\\\": [\\\"getNthHighestSalary\\\"], \\\"rows\\\": [[val]]}\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 970,\n    \"completion_tokens\": 178,\n    \"total_tokens\": 1148,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 714\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "1fc907cae085cc58e733b2fbed025cb0aa3c8b31711d175a076ff21bcd3acf07",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 970,
+              "completion_tokens": 178,
+              "total_tokens": 1148,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 714
+            },
+            "prompt_sha256": "fcf75cfc3d1ca7bcd6b348628c08b0cf19de1cbf947cfe3d4ade17108ccc271d",
+            "timing": {
+              "generation_ms": 1087.2184000036214,
+              "probe_ms": 0.0,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 0.0,
+              "full_corpus_ms": 0.0
+            }
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": null,
+          "reason": "至少需要两个候选",
+          "sample_count": 1
+        },
+        "validation_count": 0,
+        "corpus_count": 0,
+        "probe_count": 0,
+        "correctness_evidence": {
+          "state": "not_audited",
+          "profile_version": "full-corpus-json-v1",
+          "case_count": 0,
+          "cases_sha256": ""
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "preparing",
+          "notice": "正在准备独立本地判题证据。"
+        },
+        "source_language": "mysql",
+        "source_code": "CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT\nBEGIN\n  DECLARE result INT;\n  SELECT salary INTO result\n  FROM (\n    SELECT DISTINCT salary,\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM Employee\n  ) ranked\n  WHERE rnk = N;\n  RETURN result;\nEND",
+        "source_sha256": "b8f6c0ba126ae2dd4e4ec491c5b06ab1da3afc155af5d86752c7f4f3dca77e17",
+        "source_snapshot": {
+          "job_id": "824f9ac362604dc996bfb37ad9960875",
+          "job_title": "原生 MySQL 翻译入口验收 · generate · q177",
+          "candidate_id": "177-99f2deec8d144833836ca4cd35394438-mysql-source",
+          "candidate_index": 1,
+          "qid": 177,
+          "language": "mysql",
+          "model_id": "99f2deec8d144833836ca4cd35394438",
+          "model_name": "DeepSeek Flash · 关闭思考",
+          "code": "CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT\nBEGIN\n  DECLARE result INT;\n  SELECT salary INTO result\n  FROM (\n    SELECT DISTINCT salary,\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM Employee\n  ) ranked\n  WHERE rnk = N;\n  RETURN result;\nEND",
+          "code_sha256": "b8f6c0ba126ae2dd4e4ec491c5b06ab1da3afc155af5d86752c7f4f3dca77e17",
+          "origin": "saved_candidate",
+          "interface": "mysql",
+          "input_contract": {
+            "version": "source-io-contract-v1",
+            "qid": 177,
+            "description_sha256": "0ef76b2b1c6489f0de688fafd2339af6edd1643e2dece5a1f4f3f6000b5b5ad8",
+            "descriptor": {
+              "qid": 177,
+              "kind": "database",
+              "official": [
+                {
+                  "args": {
+                    "tables": {
+                      "Employee": {
+                        "columns": [
+                          "id",
+                          "salary"
+                        ],
+                        "rows": [
+                          [
+                            1,
+                            100
+                          ],
+                          [
+                            2,
+                            200
+                          ],
+                          [
+                            3,
+                            300
+                          ]
+                        ],
+                        "types": [
+                          "INTEGER",
+                          "INTEGER"
+                        ]
+                      }
+                    },
+                    "n": 2
+                  },
+                  "expected": {
+                    "columns": [
+                      "getNthHighestSalary"
+                    ],
+                    "rows": [
+                      [
+                        200
+                      ]
+                    ]
+                  },
+                  "origin": "official_example"
+                },
+                {
+                  "args": {
+                    "tables": {
+                      "Employee": {
+                        "columns": [
+                          "id",
+                          "salary"
+                        ],
+                        "rows": [
+                          [
+                            1,
+                            100
+                          ]
+                        ],
+                        "types": [
+                          "INTEGER",
+                          "INTEGER"
+                        ]
+                      }
+                    },
+                    "n": 2
+                  },
+                  "expected": {
+                    "columns": [
+                      "getNthHighestSalary"
+                    ],
+                    "rows": [
+                      [
+                        null
+                      ]
+                    ]
+                  },
+                  "origin": "official_example"
+                }
+              ],
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "sqlite",
+                "mutation": false,
+                "scalar_function_return": true
+              },
+              "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+              "warnings": []
+            },
+            "provenance": "frozen_at_generation",
+            "sha256": "b36977f0891b1cfe1e0ad1d609e707353551439472206506dc7b4e7d15141e12"
+          },
+          "snapshot_sha256": "11eec27b89a7f61353d490c0c2a977695691c71e693f29eef646fcc9e74bcde9"
+        },
+        "prompt": "Translate the supplied generated source program to the target language. Preserve its algorithm and behavior; do not silently repair it or replace it with a reference solution.\nUse the MAIN task input/output contract and all its guarantees. Follow-up questions do not expand the legal input domain or change the required answer. This does not authorize repairing a source program during translation.\nTarget language: Python3.\nImplement def solve(data: dict): returning a JSON value. Standard Python libraries are available. No main or input/output code.\nThis platform uses a standalone JSON function interface, including for linked lists, trees and design classes. Use the serialization convention below rather than an implicit LeetCode runner. Preserve required algorithmic complexity.\nInput data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.\nPublic serialized examples:\n[{\"args\": {\"tables\": {\"Employee\": {\"columns\": [\"id\", \"salary\"], \"rows\": [[1, 100], [2, 200], [3, 300]], \"types\": [\"INTEGER\", \"INTEGER\"]}}, \"n\": 2}, \"expected\": {\"columns\": [\"getNthHighestSalary\"], \"rows\": [[200]]}, \"origin\": \"official_example\"}, {\"args\": {\"tables\": {\"Employee\": {\"columns\": [\"id\", \"salary\"], \"rows\": [[1, 100]], \"types\": [\"INTEGER\", \"INTEGER\"]}}, \"n\": 2}, \"expected\": {\"columns\": [\"getNthHighestSalary\"], \"rows\": [[null]]}, \"origin\": \"official_example\"}]\nProblem:\nTable: Employee\n\n+-------------+------+\n| Column Name | Type |\n+-------------+------+\n| id          | int  |\n| salary      | int  |\n+-------------+------+\nid is the primary key (column with unique values) for this table.\nEach row of this table contains information about the salary of an employee.\n\nWrite a solution to find the nth highest distinct salary from the Employee table. If there are less than n distinct salaries, return null.\nThe result format is in the following example.\n\nExample 1:\n\nInput: \nEmployee table:\n+----+--------+\n| id | salary |\n+----+--------+\n| 1  | 100    |\n| 2  | 200    |\n| 3  | 300    |\n+----+--------+\nn = 2\nOutput: \n+------------------------+\n| getNthHighestSalary(2) |\n+------------------------+\n| 200                    |\n+------------------------+\n\nExample 2:\n\nInput: \nEmployee table:\n+----+--------+\n| id | salary |\n+----+--------+\n| 1  | 100    |\n+----+--------+\nn = 2\nOutput: \n+------------------------+\n| getNthHighestSalary(2) |\n+------------------------+\n| null                   |\n+------------------------+\nSource language: SQL (MySQL 8.0)\nSource interface: mysql\nSource code:\nCREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT\nBEGIN\n  DECLARE result INT;\n  SELECT salary INTO result\n  FROM (\n    SELECT DISTINCT salary,\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM Employee\n  ) ranked\n  WHERE rnk = N;\n  RETURN result;\nEND",
+        "judging_state": "incomplete",
+        "judging_error": "MySQL infrastructure: Error response from daemon: No such image: mysql@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964\n",
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "incomplete",
+          "candidate_id": null,
+          "candidate_index": null,
+          "eligible_count": 0,
+          "rejected": [],
+          "behavior_center_id": null,
+          "same_as_behavior_center": null,
+          "validation_count": 0,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "至少需要两个候选才能比较行为中心；单份代码的判题结果仍可查看。",
+          "provenance": "derived_from_saved_evidence"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [
+      {
+        "qid": 177,
+        "language": "mysql",
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "interface": "mysql",
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 177,
+          "description_sha256": "0ef76b2b1c6489f0de688fafd2339af6edd1643e2dece5a1f4f3f6000b5b5ad8",
+          "descriptor": {
+            "qid": 177,
+            "kind": "database",
+            "official": [
+              {
+                "args": {
+                  "tables": {
+                    "Employee": {
+                      "columns": [
+                        "id",
+                        "salary"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          100
+                        ],
+                        [
+                          2,
+                          200
+                        ],
+                        [
+                          3,
+                          300
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "INTEGER"
+                      ]
+                    }
+                  },
+                  "n": 2
+                },
+                "expected": {
+                  "columns": [
+                    "getNthHighestSalary"
+                  ],
+                  "rows": [
+                    [
+                      200
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "tables": {
+                    "Employee": {
+                      "columns": [
+                        "id",
+                        "salary"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          100
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "INTEGER"
+                      ]
+                    }
+                  },
+                  "n": 2
+                },
+                "expected": {
+                  "columns": [
+                    "getNthHighestSalary"
+                  ],
+                  "rows": [
+                    [
+                      null
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "table",
+              "unordered_rows": false,
+              "dialect": "sqlite",
+              "mutation": false,
+              "scalar_function_return": true
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "b36977f0891b1cfe1e0ad1d609e707353551439472206506dc7b4e7d15141e12"
+        },
+        "candidate": {
+          "id": "177-99f2deec8d144833836ca4cd35394438-mysql-source",
+          "index": 1,
+          "code": "CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT\nBEGIN\n  DECLARE result INT;\n  SELECT salary INTO result\n  FROM (\n    SELECT DISTINCT salary,\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM Employee\n  ) ranked\n  WHERE rnk = N;\n  RETURN result;\nEND",
+          "raw": "```sql\nCREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT\nBEGIN\n  DECLARE result INT;\n  SELECT salary INTO result\n  FROM (\n    SELECT DISTINCT salary,\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM Employee\n  ) ranked\n  WHERE rnk = N;\n  RETURN result;\nEND\n```",
+          "code_sha256": "b8f6c0ba126ae2dd4e4ec491c5b06ab1da3afc155af5d86752c7f4f3dca77e17",
+          "outcomes": [],
+          "verdict": null,
+          "generation_state": "succeeded",
+          "generation": {
+            "version": "generation-diagnostics-v2",
+            "attempts": [
+              {
+                "attempt": 1,
+                "purpose": "solution",
+                "started_at": "2026-10-17T01:38:50.159240+00:00",
+                "request": {
+                  "endpoint": "https://api.deepseek.com/chat/completions",
+                  "model": "deepseek-flash",
+                  "temperature": 0.7,
+                  "max_tokens": 8192,
+                  "enable_thinking": false,
+                  "prompt_sha256": "5997087c6bcf5385aa7b21b07c0b5e0bbfd354cb433a75eada6822eac523a04c",
+                  "thinking_control": {
+                    "thinking": {
+                      "type": "disabled"
+                    }
+                  }
+                },
+                "http_status": 200,
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 927,
+                  "completion_tokens": 81,
+                  "total_tokens": 1008,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  },
+                  "prompt_cache_hit_tokens": 0,
+                  "prompt_cache_miss_tokens": 927
+                },
+                "content_chars": 284,
+                "reasoning_chars": 0,
+                "retry_scheduled": false,
+                "duration_ms": 953.0,
+                "code": "ok",
+                "message": "已返回代码",
+                "suggestion": "",
+                "retryable": false,
+                "response_bytes": 754,
+                "response_sha256": "9510aff6cad7ed9956c274cdd5ad565849aa281223e820224f1b17fb8d5a5e98",
+                "request_id": null,
+                "response_declared_bytes": null,
+                "response_read_complete": true,
+                "response_body": "{\n  \"id\": \"3ea1886f-9900-455b-994a-5c205ed62144\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792201133,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nCREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT\\nBEGIN\\n  DECLARE result INT;\\n  SELECT salary INTO result\\n  FROM (\\n    SELECT DISTINCT salary,\\n           DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\\n    FROM Employee\\n  ) ranked\\n  WHERE rnk = N;\\n  RETURN result;\\nEND\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 927,\n    \"completion_tokens\": 81,\n    \"total_tokens\": 1008,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 927\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+                "response_capture_truncated": false,
+                "response_capture_limit_chars": 262144,
+                "retry_delay_seconds": null
+              }
+            ]
+          },
+          "raw_sha256": "0f3d7a2aae7d46a8cd60b77960122c1d69a4373371b19f1fdf6a9eb2d4decef2",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 927,
+            "completion_tokens": 81,
+            "total_tokens": 1008,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 927
+          },
+          "prompt_sha256": "5997087c6bcf5385aa7b21b07c0b5e0bbfd354cb433a75eada6822eac523a04c",
+          "timing": {
+            "generation_ms": 973.713699990185,
+            "probe_ms": 0.0,
+            "metamorphic_ms": 0.0,
+            "validation_ms": 0.0,
+            "full_corpus_ms": 0.0
+          }
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "qid": 177,
+        "full_corpus": [
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      200
+                    ],
+                    [
+                      3,
+                      300
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  200
+                ]
+              ]
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  null
+                ]
+              ]
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      100
+                    ],
+                    [
+                      3,
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      200
+                    ],
+                    [
+                      3,
+                      300
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 3
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      200
+                    ],
+                    [
+                      3,
+                      300
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 4
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      500
+                    ],
+                    [
+                      2,
+                      500
+                    ],
+                    [
+                      3,
+                      400
+                    ],
+                    [
+                      4,
+                      400
+                    ],
+                    [
+                      5,
+                      300
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  400
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      -100
+                    ],
+                    [
+                      2,
+                      -200
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  -100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1000000000
+                    ],
+                    [
+                      2,
+                      -1000000000
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 3
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  -1000000000
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      7
+                    ],
+                    [
+                      2,
+                      7
+                    ],
+                    [
+                      3,
+                      7
+                    ],
+                    [
+                      4,
+                      7
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 3
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      10
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      3,
+                      30
+                    ],
+                    [
+                      4,
+                      40
+                    ],
+                    [
+                      5,
+                      50
+                    ],
+                    [
+                      6,
+                      60
+                    ],
+                    [
+                      7,
+                      70
+                    ],
+                    [
+                      8,
+                      80
+                    ],
+                    [
+                      9,
+                      90
+                    ],
+                    [
+                      10,
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 5
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  60
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      5,
+                      5
+                    ],
+                    [
+                      6,
+                      6
+                    ],
+                    [
+                      7,
+                      7
+                    ],
+                    [
+                      8,
+                      8
+                    ],
+                    [
+                      9,
+                      9
+                    ],
+                    [
+                      10,
+                      10
+                    ],
+                    [
+                      11,
+                      11
+                    ],
+                    [
+                      12,
+                      12
+                    ],
+                    [
+                      13,
+                      13
+                    ],
+                    [
+                      14,
+                      14
+                    ],
+                    [
+                      15,
+                      15
+                    ],
+                    [
+                      16,
+                      16
+                    ],
+                    [
+                      17,
+                      17
+                    ],
+                    [
+                      18,
+                      18
+                    ],
+                    [
+                      19,
+                      19
+                    ],
+                    [
+                      20,
+                      20
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 20
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  1
+                ]
+              ]
+            }
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      5,
+                      5
+                    ],
+                    [
+                      6,
+                      6
+                    ],
+                    [
+                      7,
+                      7
+                    ],
+                    [
+                      8,
+                      8
+                    ],
+                    [
+                      9,
+                      9
+                    ],
+                    [
+                      10,
+                      10
+                    ],
+                    [
+                      11,
+                      11
+                    ],
+                    [
+                      12,
+                      12
+                    ],
+                    [
+                      13,
+                      13
+                    ],
+                    [
+                      14,
+                      14
+                    ],
+                    [
+                      15,
+                      15
+                    ],
+                    [
+                      16,
+                      16
+                    ],
+                    [
+                      17,
+                      17
+                    ],
+                    [
+                      18,
+                      18
+                    ],
+                    [
+                      19,
+                      19
+                    ],
+                    [
+                      20,
+                      20
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 20
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1000000000
+                    ],
+                    [
+                      2,
+                      -1000000000
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 3
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 1
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      7
+                    ],
+                    [
+                      2,
+                      7
+                    ],
+                    [
+                      3,
+                      7
+                    ],
+                    [
+                      4,
+                      7
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 3
+            }
+          }
+        ],
+        "probe_sha256": "327f2354e14dc63e102a4b781e12a8d14aac104200c300aa0f70e820d1c9a0f8",
+        "validation": [
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  null
+                ]
+              ]
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 1
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      500
+                    ],
+                    [
+                      2,
+                      500
+                    ],
+                    [
+                      3,
+                      400
+                    ],
+                    [
+                      4,
+                      400
+                    ],
+                    [
+                      5,
+                      300
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  400
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      200
+                    ],
+                    [
+                      3,
+                      300
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 4
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      200
+                    ],
+                    [
+                      3,
+                      300
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  200
+                ]
+              ]
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      -100
+                    ],
+                    [
+                      2,
+                      -200
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  -100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      10
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      3,
+                      30
+                    ],
+                    [
+                      4,
+                      40
+                    ],
+                    [
+                      5,
+                      50
+                    ],
+                    [
+                      6,
+                      60
+                    ],
+                    [
+                      7,
+                      70
+                    ],
+                    [
+                      8,
+                      80
+                    ],
+                    [
+                      9,
+                      90
+                    ],
+                    [
+                      10,
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 5
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  60
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      100
+                    ],
+                    [
+                      3,
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 2
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Employee": {
+                  "columns": [
+                    "id",
+                    "salary"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      200
+                    ],
+                    [
+                      3,
+                      300
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "INTEGER"
+                  ]
+                }
+              },
+              "n": 3
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "getNthHighestSalary"
+              ],
+              "rows": [
+                [
+                  100
+                ]
+              ]
+            }
+          }
+        ],
+        "validation_count": 10,
+        "validation_sha256": "6183acf454efc65e58e078471c9805b71b638e726db66930531615007d385930",
+        "package_sha256": "13be14f61a0fd2883a4815817bef451b8e803dd237c94bb8598480eb7f017aa4",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": false,
+          "dialect": "sqlite",
+          "mutation": false,
+          "scalar_function_return": true
+        },
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 177,
+          "description_sha256": "0ef76b2b1c6489f0de688fafd2339af6edd1643e2dece5a1f4f3f6000b5b5ad8",
+          "descriptor": {
+            "qid": 177,
+            "kind": "database",
+            "official": [
+              {
+                "args": {
+                  "tables": {
+                    "Employee": {
+                      "columns": [
+                        "id",
+                        "salary"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          100
+                        ],
+                        [
+                          2,
+                          200
+                        ],
+                        [
+                          3,
+                          300
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "INTEGER"
+                      ]
+                    }
+                  },
+                  "n": 2
+                },
+                "expected": {
+                  "columns": [
+                    "getNthHighestSalary"
+                  ],
+                  "rows": [
+                    [
+                      200
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "tables": {
+                    "Employee": {
+                      "columns": [
+                        "id",
+                        "salary"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          100
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "INTEGER"
+                      ]
+                    }
+                  },
+                  "n": 2
+                },
+                "expected": {
+                  "columns": [
+                    "getNthHighestSalary"
+                  ],
+                  "rows": [
+                    [
+                      null
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "table",
+              "unordered_rows": false,
+              "dialect": "sqlite",
+              "mutation": false,
+              "scalar_function_return": true
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "b36977f0891b1cfe1e0ad1d609e707353551439472206506dc7b4e7d15141e12"
+        },
+        "selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 4,
+          "actual_probe_count": 4,
+          "unique_legal_input_count": 14,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 5,
+          "validation_count": 10,
+          "features_available": 19,
+          "features_covered": 18,
+          "selected": [
+            {
+              "input_sha256": "4539cd15fcb2f0f5e32c5b729a144e30be1d15b387b94aca9359b4dc42f39926",
+              "features": [
+                "length:tables.Employee.columns:1",
+                "length:tables.Employee.rows:2",
+                "length:tables.Employee.types:1",
+                "structure:tables.Employee.columns:unique",
+                "structure:tables.Employee.rows:nested",
+                "structure:tables.Employee.rows:regular_rows",
+                "structure:tables.Employee.types:all_equal",
+                "value:n:magnitude:2",
+                "value:n:positive",
+                "value:tables.Employee.rows:magnitude:2",
+                "value:tables.Employee.rows:positive"
+              ],
+              "new_features": [
+                "length:tables.Employee.columns:1",
+                "length:tables.Employee.rows:2",
+                "length:tables.Employee.types:1",
+                "structure:tables.Employee.columns:unique",
+                "structure:tables.Employee.rows:nested",
+                "structure:tables.Employee.rows:regular_rows",
+                "structure:tables.Employee.types:all_equal",
+                "value:n:magnitude:2",
+                "value:n:positive",
+                "value:tables.Employee.rows:magnitude:2",
+                "value:tables.Employee.rows:positive"
+              ]
+            },
+            {
+              "input_sha256": "44e831f36eb8d05867cfafe5d2e49a29b8239a80d4f62bc9dacdee5f7b13838b",
+              "features": [
+                "length:tables.Employee.columns:1",
+                "length:tables.Employee.rows:1",
+                "length:tables.Employee.types:1",
+                "structure:tables.Employee.columns:unique",
+                "structure:tables.Employee.rows:nested",
+                "structure:tables.Employee.rows:regular_rows",
+                "structure:tables.Employee.types:all_equal",
+                "value:n:magnitude:1",
+                "value:n:positive",
+                "value:tables.Employee.rows:magnitude:10",
+                "value:tables.Employee.rows:negative",
+                "value:tables.Employee.rows:positive",
+                "value:tables.Employee.rows:zero"
+              ],
+              "new_features": [
+                "length:tables.Employee.rows:1",
+                "value:n:magnitude:1",
+                "value:tables.Employee.rows:magnitude:10",
+                "value:tables.Employee.rows:negative",
+                "value:tables.Employee.rows:zero"
+              ]
+            },
+            {
+              "input_sha256": "d614ecf5dffc01728500f541c480e4598de526972417741cddd39536821be500",
+              "features": [
+                "length:tables.Employee.columns:1",
+                "length:tables.Employee.rows:0",
+                "length:tables.Employee.types:1",
+                "structure:tables.Employee.columns:unique",
+                "structure:tables.Employee.types:all_equal",
+                "value:n:magnitude:1",
+                "value:n:positive"
+              ],
+              "new_features": [
+                "length:tables.Employee.rows:0"
+              ]
+            },
+            {
+              "input_sha256": "d92d8b2f6b018801ba9239028122407eb3b1eb3b6777cc7f3df49c0bb680c419",
+              "features": [
+                "length:tables.Employee.columns:1",
+                "length:tables.Employee.rows:1",
+                "length:tables.Employee.types:1",
+                "structure:tables.Employee.columns:unique",
+                "structure:tables.Employee.rows:nested",
+                "structure:tables.Employee.rows:regular_rows",
+                "structure:tables.Employee.types:all_equal",
+                "value:n:magnitude:1",
+                "value:n:positive",
+                "value:tables.Employee.rows:magnitude:1",
+                "value:tables.Employee.rows:positive"
+              ],
+              "new_features": [
+                "value:tables.Employee.rows:magnitude:1"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "sqlite"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ],
+          "execution_protocol": null
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [
+      {
+        "phase": "mysql_reference_gate",
+        "context": {
+          "qid": 177,
+          "language": "mysql"
+        },
+        "code": "execution_incomplete",
+        "message": "MySQL infrastructure: Error response from daemon: No such image: mysql@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964\n",
+        "suggestion": "已有代码和断点保留；核对失败阶段后可复制任务重试。",
+        "retryable": false,
+        "attempt_count": 0
+      }
+    ],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 2060.9320999938063,
+        "probe_ms": 0.0,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 0.0,
+        "full_corpus_ms": 0.0
+      },
+      "wall_ms": 2310.3104999900097
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 12,
+      "events": [
+        {
+          "qid": 177,
+          "stage": "reused_verified_corpus"
+        }
+      ],
+      "questions": [
+        {
+          "qid": 177,
+          "state": "verified",
+          "generated_count": 12,
+          "evidence_level": "executed_oracle_agreement",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          177
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "trans",
+        "source_language": "mysql",
+        "num_candidates": 1,
+        "probe_count": 4,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 12,
+        "source_mode": "generate"
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "cbde829275a2142ae832f9d3c344cd937815bd5e78c13ab523b7f481995f9e01",
+      "package_builder_sha256": "0620fc96e757dc00febe7883873bd66416b18bd1350b4c9bcc5de14c378cc40a",
+      "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+      "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "probe_selector_sha256": "04d5afc8c22dcd683a873a6f946aaa613d13be7440714f3a8ef1de064bf49450",
+      "workflow_sha256": "471d0a0d29300ba8e4d9e6630bd75a7b32d6a834fc9af2aeac46753f1eae832a",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    },
+    "failure": {
+      "phase": "mysql_reference_gate",
+      "context": {
+        "qid": 177,
+        "language": "mysql"
+      },
+      "code": "execution_incomplete",
+      "message": "MySQL infrastructure: Error response from daemon: No such image: mysql@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964\n",
+      "suggestion": "已有代码和断点保留；核对失败阶段后可复制任务重试。",
+      "retryable": false,
+      "attempt_count": 0
+    }
+  },
+  "progress": 50,
+  "stage": "部分流程未完成，已保留生成代码与证据",
+  "error": "MySQL infrastructure: Error response from daemon: No such image: mysql@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964\n",
+  "created_at": "2026-10-17T01:38:48+00:00",
+  "updated_at": "2026-10-17T01:38:52+00:00"
+}

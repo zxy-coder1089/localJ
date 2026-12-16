@@ -1,0 +1,119 @@
+{
+ "version": "closure-chain-v1",
+ "qid": 3235,
+ "language": "python3",
+ "model": {
+  "name": "DeepSeek Flash · 关闭思考",
+  "id": "99f2deec8d144833836ca4cd35394438"
+ },
+ "executor": "combined_validation_probes",
+ "generate": {
+  "job_id": "70742e9ad86c4ca2b0a0ba884aa3b8cb",
+  "candidates": [
+   [
+    1,
+    "Wrong Answer",
+    1,
+    4
+   ],
+   [
+    2,
+    "Wrong Answer",
+    3,
+    4
+   ]
+  ],
+  "answer_evidence_level": "official_examples_only",
+  "reference_languages": [
+   "c",
+   "cpp",
+   "csharp",
+   "golang",
+   "java",
+   "javascript",
+   "python3",
+   "rust"
+  ],
+  "uncertainty": 0.81127812,
+  "has_behavior_matrix": true,
+  "counterexample": null,
+  "report_has_counterexample_block": false,
+  "report_block_probes": {
+   "答案依据": true,
+   "逐输入": false,
+   "保存的源码": true
+  }
+ },
+ "rejudge": {
+  "job_id": "c1669bb05fc246f6b2223305d8816c6e",
+  "verdict": [
+   "Wrong Answer",
+   1,
+   4
+  ],
+  "model_calls": 0,
+  "executor": "combined_validation_probes"
+ },
+ "resume": {
+  "interrupted_job_id": "119bd03d",
+  "job_id": "f4e4b310",
+  "state": "completed",
+  "model_calls": 0,
+  "execution_path": "combined_validation_probes",
+  "codes": [
+   "031b8c615917",
+   "40e71cfb46ba"
+  ],
+  "candidates": [
+   [
+    1,
+    "Wrong Answer",
+    1,
+    4
+   ],
+   [
+    2,
+    "Wrong Answer",
+    3,
+    4
+   ]
+  ]
+ },
+ "report_zh": {
+  "path": "local\\docs\\reviews\\20261018-migration\\closure-report-70742e9a-zh.html",
+  "bytes": 6479,
+  "has_answer_evidence": true
+ },
+ "report_en": {
+  "path": "local\\docs\\reviews\\20261018-migration\\closure-report-70742e9a-en.html",
+  "bytes": 6854,
+  "has_answer_evidence": true
+ },
+ "translate": {
+  "job_id": "63b73aad3c834f49bd47ce6a6629d5e6",
+  "state": "completed",
+  "source_language": "python3",
+  "target_language": "cpp",
+  "candidates": [
+   [
+    1,
+    "Accepted",
+    4,
+    4,
+    1.0
+   ],
+   [
+    2,
+    "Accepted",
+    4,
+    4,
+    1.0
+   ]
+  ]
+ },
+ "translate_report": {
+  "path": "local\\docs\\reviews\\20261018-migration\\closure-report-trans-63b73aad-zh.html",
+  "bytes": 13532,
+  "has_case_table": true
+ }
+}

@@ -1,0 +1,4591 @@
+{
+  "original_job_id": "075d007f961a4eed9cb5b99e422a3ade",
+  "scope": "same_original_source_new_frozen_corpus_not_historical_rewrite",
+  "checks": [
+    {
+      "qid": 1484,
+      "source_sha256": "a4aac629063483022ba2f48773d305e86a55cbf5cbdc2d4ef6734dd3b6165e2d",
+      "source_unchanged": true,
+      "new_cases_sha256": "456c34c2aadf61b6077c1502ae6d18c9a2a37c0dafb0d77d1723672db0230400",
+      "case_count": 13,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 13,
+        "total_correct": 5,
+        "runtime": "13 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "456c34c2aadf61b6077c1502ae6d18c9a2a37c0dafb0d77d1723672db0230400",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "a4aac629063483022ba2f48773d305e86a55cbf5cbdc2d4ef6734dd3b6165e2d",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "host JSON comparison failed",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "sell_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "num_sold",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "products",
+                  "mysql_type": 251,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 16384,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "sell_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "num_sold",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "products",
+                  "mysql_type": 251,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 16384,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "sell_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "num_sold",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "products",
+                  "mysql_type": 251,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 16384,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "sell_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "num_sold",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "products",
+                  "mysql_type": 251,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 16384,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "sell_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "num_sold",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "products",
+                  "mysql_type": 251,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 16384,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "sell_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "num_sold",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "products",
+                  "mysql_type": 251,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 16384,
+                  "scale": 31
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Activities",
+                  "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "product: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Activities",
+                  "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "product: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Activities",
+                  "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "product: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Activities",
+                  "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "product: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Activities",
+                  "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "product: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Activities",
+                  "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "product: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 13.175100000808015,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "counterexamples": [
+        {
+          "case_index": 5,
+          "args": {
+            "tables": {
+              "Activities": {
+                "columns": [
+                  "sell_date",
+                  "product"
+                ],
+                "rows": [
+                  [
+                    "2021-03-05",
+                    "a"
+                  ],
+                  [
+                    "2021-03-05",
+                    "B"
+                  ],
+                  [
+                    "2021-03-05",
+                    "A"
+                  ],
+                  [
+                    "2021-03-05",
+                    "b"
+                  ]
+                ],
+                "types": [
+                  "TEXT",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "sell_date",
+              "num_sold",
+              "products"
+            ],
+            "rows": [
+              [
+                "2021-03-05",
+                4,
+                "A,B,a,b"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "sell_date",
+              "num_sold",
+              "products"
+            ],
+            "rows": [
+              [
+                "2021-03-05",
+                2,
+                "a,B"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 8,
+          "args": {
+            "tables": {
+              "Activities": {
+                "columns": [
+                  "sell_date",
+                  "product"
+                ],
+                "rows": [
+                  [
+                    "2020-05-01",
+                    "X Y"
+                  ],
+                  [
+                    "2020-05-01",
+                    "X-Y"
+                  ],
+                  [
+                    "2020-05-01",
+                    "X_Y"
+                  ],
+                  [
+                    "2020-05-01",
+                    "XY"
+                  ]
+                ],
+                "types": [
+                  "TEXT",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "sell_date",
+              "num_sold",
+              "products"
+            ],
+            "rows": [
+              [
+                "2020-05-01",
+                4,
+                "X Y,X-Y,XY,X_Y"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "sell_date",
+              "num_sold",
+              "products"
+            ],
+            "rows": [
+              [
+                "2020-05-01",
+                4,
+                "X Y,X_Y,X-Y,XY"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": 1517,
+      "source_sha256": "e53287e0fad03464576e71bb22da88f2ae3f0bff14c1d9888499f27577d44f31",
+      "source_unchanged": true,
+      "new_cases_sha256": "5205f83f72378788b9d040b3fae6e78c8a0c2f179eade81f924a023fe41e610a",
+      "case_count": 14,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 14,
+        "total_correct": 7,
+        "runtime": "17 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "5205f83f72378788b9d040b3fae6e78c8a0c2f179eade81f924a023fe41e610a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "e53287e0fad03464576e71bb22da88f2ae3f0bff14c1d9888499f27577d44f31",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "host JSON comparison failed",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "mail",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "mail",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "mail",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "mail",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "mail",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "mail",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "mail",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "mail",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "mail: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "mail: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "mail: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "mail: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "mail: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "mail: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "mail: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "mail: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 17.11619998968672,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "counterexamples": [
+        {
+          "case_index": 7,
+          "args": {
+            "tables": {
+              "Users": {
+                "columns": [
+                  "user_id",
+                  "name",
+                  "mail"
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT",
+                  "TEXT"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "A",
+                    "abc@leetcode.com"
+                  ],
+                  [
+                    2,
+                    "B",
+                    "abc@leetcode.co"
+                  ],
+                  [
+                    3,
+                    "C",
+                    "abc@leetcode.comm"
+                  ],
+                  [
+                    4,
+                    "D",
+                    "abc@LeetCode.com"
+                  ]
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "abc@leetcode.com"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "abc@leetcode.com"
+              ],
+              [
+                4,
+                "D",
+                "abc@LeetCode.com"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 13,
+          "args": {
+            "tables": {
+              "Users": {
+                "columns": [
+                  "user_id",
+                  "name",
+                  "mail"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "User1",
+                    "a@leetcode.com"
+                  ],
+                  [
+                    2,
+                    "User2",
+                    "A.z_-9@leetcode.com"
+                  ],
+                  [
+                    3,
+                    "User3",
+                    "a@LeetCode.com"
+                  ],
+                  [
+                    4,
+                    "User4",
+                    "é@leetcode.com"
+                  ],
+                  [
+                    5,
+                    "User5",
+                    "a@leetcode.com\n"
+                  ],
+                  [
+                    6,
+                    "User6",
+                    "a@leetcode.com\r\n"
+                  ],
+                  [
+                    7,
+                    "User7",
+                    "a@leetcode.com "
+                  ],
+                  [
+                    8,
+                    "User8",
+                    "1a@leetcode.com"
+                  ],
+                  [
+                    9,
+                    "User9",
+                    "a@@leetcode.com"
+                  ],
+                  [
+                    10,
+                    "User10",
+                    "a@leetcodeXcom"
+                  ],
+                  [
+                    11,
+                    "User11",
+                    "A@leetcode.com"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "rows": [
+              [
+                1,
+                "User1",
+                "a@leetcode.com"
+              ],
+              [
+                2,
+                "User2",
+                "A.z_-9@leetcode.com"
+              ],
+              [
+                11,
+                "User11",
+                "A@leetcode.com"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "rows": [
+              [
+                1,
+                "User1",
+                "a@leetcode.com"
+              ],
+              [
+                2,
+                "User2",
+                "A.z_-9@leetcode.com"
+              ],
+              [
+                3,
+                "User3",
+                "a@LeetCode.com"
+              ],
+              [
+                5,
+                "User5",
+                "a@leetcode.com\n"
+              ],
+              [
+                6,
+                "User6",
+                "a@leetcode.com\r\n"
+              ],
+              [
+                11,
+                "User11",
+                "A@leetcode.com"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": 1633,
+      "source_sha256": "90cdbf43be6580bcd9219fe6cd758cc3a0770272ee298c5c26031851d5af8a20",
+      "source_unchanged": true,
+      "new_cases_sha256": "8efac0e8bd62b5c12ef043105d39b6a29f7fa6bee29b294e3c49ec2cd448201b",
+      "case_count": 26,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 26,
+        "total_correct": 26,
+        "runtime": "80 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "8efac0e8bd62b5c12ef043105d39b6a29f7fa6bee29b294e3c49ec2cd448201b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "90cdbf43be6580bcd9219fe6cd758cc3a0770272ee298c5c26031851d5af8a20",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false,
+            "numeric_profile": "mysql-count-times-decimal100-div5-half-up2-v1"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 14,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 15,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 16,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 17,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 18,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 19,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 20,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 21,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 22,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 23,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 24,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 25,
+              "fields": [
+                {
+                  "name": "contest_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 14,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 15,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 16,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 17,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 18,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 19,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 20,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 21,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 22,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 23,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 24,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 25,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "user_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Register",
+                  "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 79.83710001280997,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1661,
+      "source_sha256": "c2bd536cc58a0be4ca0e07ea94ed6af4121d0285092e8edd9ad69c323241517c",
+      "source_unchanged": true,
+      "new_cases_sha256": "ddadafe0eca603450d476209594e0a227c5c69e0b85be1638ffd8be3c0f46665",
+      "case_count": 51,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 51,
+        "total_correct": 51,
+        "runtime": "109 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "ddadafe0eca603450d476209594e0a227c5c69e0b85be1638ffd8be3c0f46665",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "c2bd536cc58a0be4ca0e07ea94ed6af4121d0285092e8edd9ad69c323241517c",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false,
+            "numeric_profile": "mysql-float32-exact-durations-binary64-avg-rint3-v1"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 14,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 15,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 16,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 17,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 18,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 19,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 20,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 21,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 22,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 23,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 24,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 25,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 26,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 27,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 28,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 29,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 30,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 31,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 32,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 33,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 34,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 35,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 36,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 37,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 38,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 39,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 40,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 41,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 42,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 43,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 44,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 45,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 46,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 47,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 48,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 49,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            },
+            {
+              "case": 50,
+              "fields": [
+                {
+                  "name": "machine_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "processing_time",
+                  "mysql_type": 5,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 23,
+                  "scale": 31
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 14,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 15,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 16,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 17,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 18,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 19,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 20,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 21,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 22,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 23,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 24,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 25,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 26,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 27,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 28,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 29,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 30,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 31,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 32,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 33,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 34,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 35,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 36,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 37,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 38,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 39,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 40,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 41,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 42,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 43,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 44,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 45,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 46,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 47,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 48,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 49,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 50,
+              "tables": [
+                {
+                  "table": "Activity",
+                  "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)",
+                    "FLOAT"
+                  ],
+                  "limits": [
+                    "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 109.4404000468785,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    }
+  ]
+}

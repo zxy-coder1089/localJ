@@ -1,0 +1,67 @@
+{
+  "qid": 601,
+  "original_source": "SELECT s1.id, s1.visit_date, s1.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nUNION\nSELECT s2.id, s2.visit_date, s2.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nUNION\nSELECT s3.id, s3.visit_date, s3.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nORDER BY visit_date ASC;",
+  "purpose": "SQLite syntax compatibility diagnosis only; variants are not model samples and do not rewrite the original verdict",
+  "variants": [
+    {
+      "name": "explicit_aliases",
+      "code": "SELECT s1.id AS id, s1.visit_date AS visit_date, s1.people AS people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nUNION\nSELECT s2.id, s2.visit_date, s2.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nUNION\nSELECT s3.id, s3.visit_date, s3.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nORDER BY visit_date ASC;",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "26 ms",
+        "memory": "13.2 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "9b76d7ffd48f8dc5fc5490a85d0b21f13aed236a907af70a4afda0d0659bb912",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "be35948b825b9af2ce71b9e0f2e957f0d496c23e5b010ca23f1a61a1943b1d38",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "name": "column_position",
+      "code": "SELECT s1.id, s1.visit_date, s1.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nUNION\nSELECT s2.id, s2.visit_date, s2.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nUNION\nSELECT s3.id, s3.visit_date, s3.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\nORDER BY 2 ASC;",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "24 ms",
+        "memory": "13.0 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "9b76d7ffd48f8dc5fc5490a85d0b21f13aed236a907af70a4afda0d0659bb912",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c80fbd3ad4b674bd14d0005a20751079b325db63a5e632319aa781ee487bb8a9",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ]
+}

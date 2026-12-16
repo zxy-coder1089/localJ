@@ -1,0 +1,8 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Solution { public:
+bool isPalindrome(string s) {
+string text;for(unsigned char ch:s)if(isalnum(ch))text+=(char)tolower(ch);
+string other=text; std::reverse(other.begin(),other.end());return text==other;
+}
+};

@@ -1,0 +1,1428 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1211,
+  "binding": {
+    "qid": 1211,
+    "description_sha256": "1fa5e70b487d740341d9e19d22ca0c1983f894ddcf619244d9217a79d6ac3ae3",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "86407b376de99699bfbb760e8e7911051840c275cf4488f3dd701be438c680dd",
+    "io_sha256": "7aa609affe7f782b85fff74dccd98dc0f760be647667bc4b11fab1c0ea2783d2",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "0620fc96e757dc00febe7883873bd66416b18bd1350b4c9bcc5de14c378cc40a"
+  },
+  "descriptor": {
+    "qid": 1211,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Queries": {
+              "columns": [
+                "query_name",
+                "result",
+                "position",
+                "rating"
+              ],
+              "rows": [
+                [
+                  "Dog",
+                  "Golden Retriever",
+                  1,
+                  5
+                ],
+                [
+                  "Dog",
+                  "German Shepherd",
+                  2,
+                  5
+                ],
+                [
+                  "Dog",
+                  "Mule",
+                  200,
+                  1
+                ],
+                [
+                  "Cat",
+                  "Shirazi",
+                  5,
+                  2
+                ],
+                [
+                  "Cat",
+                  "Siamese",
+                  3,
+                  3
+                ],
+                [
+                  "Cat",
+                  "Sphynx",
+                  7,
+                  4
+                ]
+              ],
+              "types": [
+                "TEXT",
+                "TEXT",
+                "INTEGER",
+                "INTEGER"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "query_name",
+            "quality",
+            "poor_query_percentage"
+          ],
+          "rows": [
+            [
+              "Dog",
+              2.5,
+              33.33
+            ],
+            [
+              "Cat",
+              0.66,
+              33.33
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": true,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "Dog",
+                "Golden Retriever",
+                1,
+                5
+              ],
+              [
+                "Dog",
+                "German Shepherd",
+                2,
+                5
+              ],
+              [
+                "Dog",
+                "Mule",
+                200,
+                1
+              ],
+              [
+                "Cat",
+                "Shirazi",
+                5,
+                2
+              ],
+              [
+                "Cat",
+                "Siamese",
+                3,
+                3
+              ],
+              [
+                "Cat",
+                "Sphynx",
+                7,
+                4
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "Dog",
+            2.5,
+            33.33
+          ],
+          [
+            "Cat",
+            0.66,
+            33.33
+          ]
+        ]
+      },
+      "origin": "official_example"
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                1,
+                5
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                500,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            0.0,
+            100.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                1,
+                1
+              ],
+              [
+                "A",
+                "r2",
+                1,
+                1
+              ],
+              [
+                "A",
+                "r3",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.0,
+            100.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r2",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r3",
+                1,
+                5
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                2,
+                3
+              ],
+              [
+                "A",
+                "r2",
+                3,
+                2
+              ],
+              [
+                "B",
+                "r3",
+                4,
+                3
+              ],
+              [
+                "B",
+                "r4",
+                5,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.08,
+            50.0
+          ],
+          [
+            "B",
+            0.47,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "Z",
+                "r1",
+                7,
+                3
+              ],
+              [
+                "Z",
+                "r2",
+                7,
+                3
+              ],
+              [
+                "Z",
+                "r3",
+                7,
+                3
+              ],
+              [
+                "Z",
+                "r4",
+                7,
+                3
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "Z",
+            0.43,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                1,
+                2
+              ],
+              [
+                "A",
+                "r2",
+                500,
+                5
+              ],
+              [
+                "B",
+                "r3",
+                250,
+                3
+              ],
+              [
+                "B",
+                "r4",
+                2,
+                1
+              ],
+              [
+                "C",
+                "r5",
+                3,
+                4
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.0,
+            50.0
+          ],
+          [
+            "B",
+            0.26,
+            50.0
+          ],
+          [
+            "C",
+            1.33,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "q1",
+                "a",
+                1,
+                1
+              ],
+              [
+                "q2",
+                "b",
+                2,
+                2
+              ],
+              [
+                "q3",
+                "c",
+                3,
+                3
+              ],
+              [
+                "q4",
+                "d",
+                4,
+                4
+              ],
+              [
+                "q5",
+                "e",
+                5,
+                5
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "q1",
+            1.0,
+            100.0
+          ],
+          [
+            "q2",
+            1.0,
+            100.0
+          ],
+          [
+            "q3",
+            1.0,
+            0.0
+          ],
+          [
+            "q4",
+            1.0,
+            0.0
+          ],
+          [
+            "q5",
+            1.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r2",
+                1,
+                5
+              ],
+              [
+                "B",
+                "r3",
+                1,
+                5
+              ],
+              [
+                "B",
+                "r4",
+                1,
+                5
+              ],
+              [
+                "C",
+                "r5",
+                1,
+                5
+              ],
+              [
+                "C",
+                "r6",
+                1,
+                5
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5.0,
+            0.0
+          ],
+          [
+            "B",
+            5.0,
+            0.0
+          ],
+          [
+            "C",
+            5.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r2",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r3",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r4",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r5",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r6",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r7",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r8",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r9",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r10",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r11",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r12",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r13",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r14",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r15",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r16",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r17",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r18",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r19",
+                1,
+                5
+              ],
+              [
+                "A",
+                "r20",
+                1,
+                5
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            5.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "X",
+                "r1",
+                1,
+                1
+              ],
+              [
+                "X",
+                "r2",
+                2,
+                1
+              ],
+              [
+                "X",
+                "r3",
+                3,
+                1
+              ],
+              [
+                "X",
+                "r4",
+                4,
+                1
+              ],
+              [
+                "X",
+                "r5",
+                5,
+                1
+              ],
+              [
+                "X",
+                "r6",
+                6,
+                1
+              ],
+              [
+                "X",
+                "r7",
+                7,
+                1
+              ],
+              [
+                "X",
+                "r8",
+                8,
+                1
+              ],
+              [
+                "X",
+                "r9",
+                9,
+                1
+              ],
+              [
+                "X",
+                "r10",
+                10,
+                1
+              ],
+              [
+                "X",
+                "r11",
+                11,
+                1
+              ],
+              [
+                "X",
+                "r12",
+                12,
+                1
+              ],
+              [
+                "X",
+                "r13",
+                13,
+                1
+              ],
+              [
+                "X",
+                "r14",
+                14,
+                1
+              ],
+              [
+                "X",
+                "r15",
+                15,
+                1
+              ],
+              [
+                "X",
+                "r16",
+                16,
+                1
+              ],
+              [
+                "X",
+                "r17",
+                17,
+                1
+              ],
+              [
+                "X",
+                "r18",
+                18,
+                1
+              ],
+              [
+                "X",
+                "r19",
+                19,
+                1
+              ],
+              [
+                "X",
+                "r20",
+                20,
+                1
+              ],
+              [
+                "X",
+                "r21",
+                21,
+                1
+              ],
+              [
+                "X",
+                "r22",
+                22,
+                1
+              ],
+              [
+                "X",
+                "r23",
+                23,
+                1
+              ],
+              [
+                "X",
+                "r24",
+                24,
+                1
+              ],
+              [
+                "X",
+                "r25",
+                25,
+                1
+              ],
+              [
+                "X",
+                "r26",
+                26,
+                1
+              ],
+              [
+                "X",
+                "r27",
+                27,
+                1
+              ],
+              [
+                "X",
+                "r28",
+                28,
+                1
+              ],
+              [
+                "X",
+                "r29",
+                29,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "X",
+            0.14,
+            100.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Queries": {
+            "columns": [
+              "query_name",
+              "result",
+              "position",
+              "rating"
+            ],
+            "rows": [
+              [
+                "A",
+                "r1",
+                1,
+                3
+              ],
+              [
+                "A",
+                "r2",
+                2,
+                3
+              ],
+              [
+                "B",
+                "r3",
+                3,
+                3
+              ],
+              [
+                "B",
+                "r4",
+                4,
+                3
+              ],
+              [
+                "C",
+                "r5",
+                5,
+                3
+              ],
+              [
+                "C",
+                "r6",
+                6,
+                3
+              ],
+              [
+                "D",
+                "r7",
+                7,
+                3
+              ],
+              [
+                "D",
+                "r8",
+                8,
+                3
+              ],
+              [
+                "E",
+                "r9",
+                9,
+                3
+              ],
+              [
+                "E",
+                "r10",
+                10,
+                3
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            2.25,
+            0.0
+          ],
+          [
+            "B",
+            0.88,
+            0.0
+          ],
+          [
+            "C",
+            0.55,
+            0.0
+          ],
+          [
+            "D",
+            0.4,
+            0.0
+          ],
+          [
+            "E",
+            0.32,
+            0.0
+          ]
+        ]
+      }
+    }
+  ],
+  "cases_sha256": "530b17e099843a2626b29c0c919cd2c83b98df346f2ac99bd0950ee45e051fa5",
+  "comparison": {
+    "mode": "table",
+    "unordered_rows": true,
+    "dialect": "sqlite",
+    "mutation": false
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    table = data[\"tables\"][\"Queries\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    qi = cols.index(\"query_name\")\n    ri = cols.index(\"rating\")\n    pi = cols.index(\"position\")\n\n    groups = {}\n    for row in rows:\n        name = row[qi]\n        rating = row[ri]\n        position = row[pi]\n        if name not in groups:\n            groups[name] = [0.0, 0, 0]\n        g = groups[name]\n        g[0] += rating / position\n        g[1] += 1\n        if rating < 3:\n            g[2] += 1\n\n    out_rows = []\n    for name, (total, count, poor) in groups.items():\n        quality = round(total / count, 2)\n        poor_pct = round(poor / count * 100, 2)\n        out_rows.append([name, quality, poor_pct])\n\n    return {\n        \"columns\": [\"query_name\", \"quality\", \"poor_query_percentage\"],\n        \"rows\": out_rows,\n    }",
+      "code_sha256": "34fe5a980e1473ea6a5cf2fc71e1225e725e11fee52bc236553d3f4aff8b00b7",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "23 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "87f420dbf9ef2c7a8f6577e065170ac425ec08bb3c3511d31daa06c0c9500601",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4bf3baa512e584ae3657d7320011bc63cef91d412922ea469256ea79a6a39419",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT\n  query_name,\n  ROUND(AVG(CAST(rating AS REAL) / position), 2) AS quality,\n  ROUND(100.0 * SUM(CASE WHEN rating < 3 THEN 1 ELSE 0 END) / COUNT(*), 2) AS poor_query_percentage\nFROM Queries\nGROUP BY query_name;",
+      "code_sha256": "db185f098608f00e886bece8b5e098240fd9a7be3e480c1febb26f1959fcd377",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "20 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "87f420dbf9ef2c7a8f6577e065170ac425ec08bb3c3511d31daa06c0c9500601",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ecd4df16ddeaa15a55dddf90d952baec8e79498487535b1593125122db4eef3c",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates": [
+    {
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "25 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "530b17e099843a2626b29c0c919cd2c83b98df346f2ac99bd0950ee45e051fa5",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "2fc58000807d3f1d755bfdf63c65d9cd35397cb25e2b023e55b6f9e38ac28a5e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "23 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "530b17e099843a2626b29c0c919cd2c83b98df346f2ac99bd0950ee45e051fa5",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "5c9fbc73125fb91e2a5b30774304172a0b4e8ec0496a0f9c8b1ce3188912cad0",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates_passed": true,
+  "generated_count": 12,
+  "reference_languages": [
+    "python3",
+    "sqlite"
+  ],
+  "evidence_level": "executed_oracle_agreement",
+  "constraint_evidence": "model_proposed_validator",
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"Queries\"}:\n        return False\n    q = tables[\"Queries\"]\n    if not isinstance(q, dict):\n        return False\n    if set(q.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = q[\"columns\"]\n    rows = q[\"rows\"]\n    types = q[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if cols != [\"query_name\", \"result\", \"position\", \"rating\"]:\n        return False\n    if types != [\"TEXT\", \"TEXT\", \"INTEGER\", \"INTEGER\"]:\n        return False\n    if len(cols) != 4 or len(types) != 4:\n        return False\n    for row in rows:\n        if not isinstance(row, list) or len(row) != 4:\n            return False\n        qn, res, pos, rat = row\n        if not isinstance(qn, str) or not isinstance(res, str):\n            return False\n        if isinstance(pos, bool) or not isinstance(pos, int):\n            return False\n        if isinstance(rat, bool) or not isinstance(rat, int):\n            return False\n        if not (1 <= pos <= 500):\n            return False\n        if not (1 <= rat <= 5):\n            return False\n    return True",
+    "code_sha256": "74c0aa422b777c6a9014e948600fe8983de9eb38ca00a047b93cdf8bcc245ed0",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "22 ms",
+      "memory": "11.7 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "7d95970cf2b03f1e4da64201d8ce8244fd05e956256f187255e50b5cf3277259",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "c531acf94d28b251e2c9c537c68aaa946dc0ae22dfb043890cc28821fce43b09",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "leetcode_alignment": "not_measured",
+  "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors",
+    "model_proposed_constraints_not_manual_review"
+  ],
+  "package_sha256": "a024c3da6f16728ababc622cc3bc1ede069410941d43c31a853075a59fa1550c"
+}

@@ -1,0 +1,32 @@
+{
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      1683,
+      1693,
+      1729,
+      1731,
+      1741,
+      1757,
+      1789,
+      1795,
+      1873,
+      1890
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "mysql"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 1,
+    "probe_count": 4,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12
+  }
+}

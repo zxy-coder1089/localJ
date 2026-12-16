@@ -1,0 +1,16 @@
+{
+  "cold_profiled_seconds": 10.508064499998,
+  "before_cold_profiled_seconds": 6.282,
+  "counts": {
+    "total": 2944,
+    "ready": 200,
+    "historical": 100,
+    "extension": 100,
+    "generated_ready": 15,
+    "can_generate_tests": 15,
+    "can_generate": 2944,
+    "protocol_ready": 20,
+    "independent_package_ready": 72
+  },
+  "scope": "one_profiled_local_read_not_a_latency_SLA"
+}

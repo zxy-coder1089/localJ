@@ -1,0 +1,1186 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 3374,
+  "binding": {
+    "qid": 3374,
+    "description_sha256": "39b113eded762f47a588cdd2c62a10e8ef205c4db7661daa7be1d7648378c697",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "5924bd3a5d67e69288b0e3d8570c893d4e9a435975052c99abe8bee7f6d516e3",
+    "io_sha256": "55e80a6cfe1d2c1dce3b60af900f64a9f3d08f786782ec1d0866d2a1620338f4",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "7fcf7319d849e813ed26c879ca0051891037243dfb528e195fdf70cf8c29e491",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "33d2147832ca36c0c3b7141db56ddeea3d8c6bd2854b6c93ea34ff5025e57719"
+  },
+  "descriptor": {
+    "qid": 3374,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "user_content": {
+              "columns": [
+                "content_id",
+                "content_text"
+              ],
+              "rows": [
+                [
+                  1,
+                  "hello world of SQL"
+                ],
+                [
+                  2,
+                  "the QUICK-brown fox"
+                ],
+                [
+                  3,
+                  "modern-day DATA science"
+                ],
+                [
+                  4,
+                  "web-based FRONT-end development"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "content_id",
+            "original_text",
+            "converted_text"
+          ],
+          "rows": [
+            [
+              1,
+              "hello world of SQL",
+              "Hello World Of Sql"
+            ],
+            [
+              2,
+              "the QUICK-brown fox",
+              "The Quick-Brown Fox"
+            ],
+            [
+              3,
+              "modern-day DATA science",
+              "Modern-Day Data Science"
+            ],
+            [
+              4,
+              "web-based FRONT-end development",
+              "Web-Based Front-End Development"
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello world of SQL"
+              ],
+              [
+                2,
+                "the QUICK-brown fox"
+              ],
+              [
+                3,
+                "modern-day DATA science"
+              ],
+              [
+                4,
+                "web-based FRONT-end development"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "hello world of SQL",
+            "Hello World Of Sql"
+          ],
+          [
+            2,
+            "the QUICK-brown fox",
+            "The Quick-Brown Fox"
+          ],
+          [
+            3,
+            "modern-day DATA science",
+            "Modern-Day Data Science"
+          ],
+          [
+            4,
+            "web-based FRONT-end development",
+            "Web-Based Front-End Development"
+          ]
+        ]
+      },
+      "origin": "official_example"
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "a"
+              ],
+              [
+                2,
+                "A"
+              ],
+              [
+                3,
+                "a-b"
+              ],
+              [
+                4,
+                "A-B"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "a",
+            "A"
+          ],
+          [
+            2,
+            "A",
+            "A"
+          ],
+          [
+            3,
+            "a-b",
+            "A-B"
+          ],
+          [
+            4,
+            "A-B",
+            "A-B"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                10,
+                "hello"
+              ],
+              [
+                11,
+                "HELLO"
+              ],
+              [
+                12,
+                "HeLLo"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            10,
+            "hello",
+            "Hello"
+          ],
+          [
+            11,
+            "HELLO",
+            "Hello"
+          ],
+          [
+            12,
+            "HeLLo",
+            "Hello"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "top-rated"
+              ],
+              [
+                2,
+                "front-end"
+              ],
+              [
+                3,
+                "a-b-c"
+              ],
+              [
+                4,
+                "x--y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "top-rated",
+            "Top-Rated"
+          ],
+          [
+            2,
+            "front-end",
+            "Front-End"
+          ],
+          [
+            3,
+            "a-b-c",
+            "A-B-C"
+          ],
+          [
+            4,
+            "x--y",
+            "X--Y"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello@world"
+              ],
+              [
+                2,
+                "a/b"
+              ],
+              [
+                3,
+                "x^y"
+              ],
+              [
+                4,
+                "a,b"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "hello@world",
+            "Hello@world"
+          ],
+          [
+            2,
+            "a/b",
+            "A/b"
+          ],
+          [
+            3,
+            "x^y",
+            "X^y"
+          ],
+          [
+            4,
+            "a,b",
+            "A,b"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "back\\slash"
+              ],
+              [
+                2,
+                "a\\b"
+              ],
+              [
+                3,
+                "\\"
+              ],
+              [
+                4,
+                "x\\-y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "back\\slash",
+            "Back\\slash"
+          ],
+          [
+            2,
+            "a\\b",
+            "A\\b"
+          ],
+          [
+            3,
+            "\\",
+            "\\"
+          ],
+          [
+            4,
+            "x\\-y",
+            "X\\-Y"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "  hello   world  "
+              ],
+              [
+                2,
+                "a  b"
+              ],
+              [
+                3,
+                " lead"
+              ],
+              [
+                4,
+                "trail "
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "  hello   world  ",
+            "  Hello   World  "
+          ],
+          [
+            2,
+            "a  b",
+            "A  B"
+          ],
+          [
+            3,
+            " lead",
+            " Lead"
+          ],
+          [
+            4,
+            "trail ",
+            "Trail "
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                5,
+                "mIxEd-CaSe wOrDs"
+              ],
+              [
+                6,
+                "SQL-PYTHON-java"
+              ],
+              [
+                7,
+                "a-B-c-D"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            5,
+            "mIxEd-CaSe wOrDs",
+            "Mixed-Case Words"
+          ],
+          [
+            6,
+            "SQL-PYTHON-java",
+            "Sql-Python-Java"
+          ],
+          [
+            7,
+            "a-B-c-D",
+            "A-B-C-D"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello@-world"
+              ],
+              [
+                2,
+                "a-@b"
+              ],
+              [
+                3,
+                "x /y"
+              ],
+              [
+                4,
+                "p,q-r"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "hello@-world",
+            "Hello@-World"
+          ],
+          [
+            2,
+            "a-@b",
+            "A-@b"
+          ],
+          [
+            3,
+            "x /y",
+            "X /y"
+          ],
+          [
+            4,
+            "p,q-r",
+            "P,q-R"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "z"
+              ],
+              [
+                2,
+                "zz zz"
+              ],
+              [
+                3,
+                "z-z z"
+              ],
+              [
+                4,
+                "Z-Z Z"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "z",
+            "Z"
+          ],
+          [
+            2,
+            "zz zz",
+            "Zz Zz"
+          ],
+          [
+            3,
+            "z-z z",
+            "Z-Z Z"
+          ],
+          [
+            4,
+            "Z-Z Z",
+            "Z-Z Z"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "one"
+              ],
+              [
+                2,
+                "two two"
+              ],
+              [
+                3,
+                "three-three"
+              ],
+              [
+                4,
+                "four/four"
+              ],
+              [
+                5,
+                "five@five"
+              ],
+              [
+                6,
+                "six,six"
+              ],
+              [
+                7,
+                "seven^seven"
+              ],
+              [
+                8,
+                "eight\\eight"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "one",
+            "One"
+          ],
+          [
+            2,
+            "two two",
+            "Two Two"
+          ],
+          [
+            3,
+            "three-three",
+            "Three-Three"
+          ],
+          [
+            4,
+            "four/four",
+            "Four/four"
+          ],
+          [
+            5,
+            "five@five",
+            "Five@five"
+          ],
+          [
+            6,
+            "six,six",
+            "Six,six"
+          ],
+          [
+            7,
+            "seven^seven",
+            "Seven^seven"
+          ],
+          [
+            8,
+            "eight\\eight",
+            "Eight\\eight"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "a b c d e f g h i j k l m n o p q r s t"
+              ],
+              [
+                2,
+                "alpha-beta gamma-delta epsilon-zeta"
+              ],
+              [
+                3,
+                "AA-BB CC-DD EE-FF"
+              ],
+              [
+                4,
+                "x/y z@w q,r s^t u\\v"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "a b c d e f g h i j k l m n o p q r s t",
+            "A B C D E F G H I J K L M N O P Q R S T"
+          ],
+          [
+            2,
+            "alpha-beta gamma-delta epsilon-zeta",
+            "Alpha-Beta Gamma-Delta Epsilon-Zeta"
+          ],
+          [
+            3,
+            "AA-BB CC-DD EE-FF",
+            "Aa-Bb Cc-Dd Ee-Ff"
+          ],
+          [
+            4,
+            "x/y z@w q,r s^t u\\v",
+            "X/y Z@w Q,r S^t U\\v"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "word"
+              ],
+              [
+                2,
+                "word-word"
+              ],
+              [
+                3,
+                "WORD-WORD"
+              ],
+              [
+                4,
+                "wOrD-wOrD"
+              ],
+              [
+                5,
+                "a"
+              ],
+              [
+                6,
+                "a-a"
+              ],
+              [
+                7,
+                "A-A"
+              ],
+              [
+                8,
+                "hello world hello"
+              ],
+              [
+                9,
+                "HELLO WORLD HELLO"
+              ],
+              [
+                10,
+                "h-e-l-l-o w-o-r-l-d"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "word",
+            "Word"
+          ],
+          [
+            2,
+            "word-word",
+            "Word-Word"
+          ],
+          [
+            3,
+            "WORD-WORD",
+            "Word-Word"
+          ],
+          [
+            4,
+            "wOrD-wOrD",
+            "Word-Word"
+          ],
+          [
+            5,
+            "a",
+            "A"
+          ],
+          [
+            6,
+            "a-a",
+            "A-A"
+          ],
+          [
+            7,
+            "A-A",
+            "A-A"
+          ],
+          [
+            8,
+            "hello world hello",
+            "Hello World Hello"
+          ],
+          [
+            9,
+            "HELLO WORLD HELLO",
+            "Hello World Hello"
+          ],
+          [
+            10,
+            "h-e-l-l-o w-o-r-l-d",
+            "H-E-L-L-O W-O-R-L-D"
+          ]
+        ]
+      }
+    }
+  ],
+  "cases_sha256": "ec4d4e31ea3e70de43f2f2732bbfb4cda3c176aeebaabbc8f956da43ae421dfa",
+  "comparison": {
+    "mode": "table",
+    "unordered_rows": false,
+    "dialect": "sqlite",
+    "mutation": false
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    table = data[\"tables\"][\"user_content\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    ci = cols.index(\"content_id\")\n    ti = cols.index(\"content_text\")\n\n    def convert(text):\n        res = []\n        cap_next = True\n        for ch in text:\n            if ch == ' ':\n                res.append(ch)\n                cap_next = True\n            elif ch == '-':\n                res.append(ch)\n                cap_next = True\n            else:\n                if cap_next:\n                    res.append(ch.upper())\n                    cap_next = False\n                else:\n                    res.append(ch.lower())\n        return ''.join(res)\n\n    out_rows = []\n    for r in rows:\n        cid = r[ci]\n        orig = r[ti]\n        out_rows.append([cid, orig, convert(orig)])\n\n    return {\n        \"columns\": [\"content_id\", \"original_text\", \"converted_text\"],\n        \"rows\": out_rows\n    }",
+      "code_sha256": "4b44908667e868853646b132e487a3bee9d82326fadaea408cc522454d920312",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "36 ms",
+        "memory": "11.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "2edc147985ad0acbc5d5d5c12ce00008f8ffa447346034dafebe248eff10b83a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ff049244aa28163489dc5fd90d0247e0fdca06cfcb10941d9f7932b5541c3070",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "WITH RECURSIVE\n  chars(content_id, original_text, pos, len, out, prev) AS (\n    SELECT content_id, content_text, 1, length(content_text), '', ' '\n    FROM user_content\n    UNION ALL\n    SELECT\n      content_id,\n      original_text,\n      pos + 1,\n      len,\n      out || CASE\n        WHEN prev IN (' ', '-') THEN upper(substr(original_text, pos, 1))\n        ELSE lower(substr(original_text, pos, 1))\n      END,\n      substr(original_text, pos, 1)\n    FROM chars\n    WHERE pos <= len\n  )\nSELECT\n  content_id,\n  original_text,\n  out AS converted_text\nFROM chars\nWHERE pos = len + 1\nORDER BY content_id;",
+      "code_sha256": "442e1949ce3db2b7b1bc568b5abc676e3aedc55e4be389a97609a65ee5b1ba81",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "29 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "2edc147985ad0acbc5d5d5c12ce00008f8ffa447346034dafebe248eff10b83a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "59bfab9849215049feeaa06a93a69be57c94f848a9e19882413c2af5d303c0d5",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates": [
+    {
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "27 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "ec4d4e31ea3e70de43f2f2732bbfb4cda3c176aeebaabbc8f956da43ae421dfa",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "7b89bff25e30ae9edb19753447b4622a4da1f9e7c0871e08ab2ce407aa6967a9",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "24 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "ec4d4e31ea3e70de43f2f2732bbfb4cda3c176aeebaabbc8f956da43ae421dfa",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "666329f3f8a4a02c707fa24765f30bd270f00ec83888abded586919704643de0",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates_passed": true,
+  "generated_count": 12,
+  "reference_languages": [
+    "python3",
+    "sqlite"
+  ],
+  "evidence_level": "executed_oracle_agreement",
+  "constraint_evidence": "model_proposed_validator",
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"user_content\"}:\n        return False\n    t = tables[\"user_content\"]\n    if not isinstance(t, dict):\n        return False\n    if set(t.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = t[\"columns\"]\n    rows = t[\"rows\"]\n    types = t[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if cols != [\"content_id\", \"content_text\"]:\n        return False\n    if types != [\"INTEGER\", \"TEXT\"]:\n        return False\n    allowed = set(\"\\\\ @-/^,\")\n    seen_ids = set()\n    for r in rows:\n        if not isinstance(r, list) or len(r) != 2:\n            return False\n        cid, txt = r\n        if isinstance(cid, bool) or not isinstance(cid, int):\n            return False\n        if cid in seen_ids:\n            return False\n        seen_ids.add(cid)\n        if not isinstance(txt, str):\n            return False\n        for ch in txt:\n            if ch.isalpha() and ch.isascii():\n                continue\n            if ch in allowed:\n                continue\n            return False\n    return True",
+    "code_sha256": "7f4e6b7c31d62307647131c6556e9196bd846d04ca0d07608ba1e39b358e8598",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "24 ms",
+      "memory": "11.7 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "970a36b9000f849a592c9d81c73c3f702cbd43f2eb17e9465132d957d9d775e5",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "71a1f196bb3c37a6dd74dfe07ee3e00e83bf76ba786fd6b5698f94d79d1faacb",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "leetcode_alignment": "not_measured",
+  "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors",
+    "model_proposed_constraints_not_manual_review"
+  ],
+  "package_sha256": "1f3161c48a4987de415911961fa42ddd0cbc05384ead51bd6bf75ef2cfbdf17a"
+}

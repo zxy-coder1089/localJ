@@ -1,0 +1,10 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Solution { public:
+int reverse(int x) {
+long long v=x,r=0; bool negative=v<0; if(negative)v=-v;
+while(v){r=r*10+v%10;v/=10;} 
+if(r < -2147483648LL || r > 2147483647LL) return 0;
+return (int)r;
+}
+};

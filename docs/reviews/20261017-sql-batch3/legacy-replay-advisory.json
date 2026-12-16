@@ -1,0 +1,728 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "sources": {
+    "portable_drivers.py": "a243970ac257f0edb2553adc6d91269cfc6f11af2475f67f63feafb4a7ad5dc6",
+    "portable_judging.py": "349332db6c24c821fc76e8668526b134bc24c68447f8294be2aa37352a605c2f",
+    "native_adapters.py": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "native_python.py": "528c5fd35d92493d520f070b604a2f2b200be1b24d508de71a79de8a2a0a1ea0",
+    "result_semantics.py": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d"
+  },
+  "checks": [
+    {
+      "label": "generated-source-chain",
+      "job_id": "524212eeb74b46ebaeec80d218ff23c8",
+      "qid": 42,
+      "language": "javascript",
+      "candidate_id": "42-99f2deec8d144833836ca4cd35394438-javascript-1",
+      "source_sha256": "2474149c4e99e7fc046256da8d43f4ebd7a277a7390e2bf7fdb526b2828708cf",
+      "frozen_cases_sha256": "2822571f0929b8ba85a8d4bdddaf791afa9e6bfdd181f35f6d210339d9acbd7e",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "95 ms",
+        "memory": "47.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "2822571f0929b8ba85a8d4bdddaf791afa9e6bfdd181f35f6d210339d9acbd7e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "59b802e9da400cf3cdeece9629cf969b142cc20de591017b55f3520c97a72598",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "native-source-chain",
+      "job_id": "c395dd7b082c40cb95973a9123b7e51c",
+      "qid": 3,
+      "language": "cpp",
+      "candidate_id": "3-99f2deec8d144833836ca4cd35394438-cpp-1",
+      "source_sha256": "034d3200db5664a9b5ec12f973893137109deac16b682c62b9aec22f32d24a0c",
+      "frozen_cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "submit_id": 0,
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 33,
+        "total_correct": 33,
+        "runtime": "3 ms",
+        "runtime_percentile": 0.0,
+        "memory": "10.1 MB",
+        "memory_percentile": 0.0,
+        "_meta": {
+          "qid": 3,
+          "lang": "cpp",
+          "task": "gen",
+          "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\native_full_cl03x7o0\\3_C++_1.txt",
+          "error": "",
+          "asan_required": true,
+          "asan_status": "passed",
+          "output_protocol": 1,
+          "dropped_unrepresentable": 0,
+          "execution_supervisor": 2,
+          "timing": {
+            "runtime_ms": 2.6673479987948667,
+            "memory_mb": 10.0859375,
+            "wall_ms": 1371.9915000110632,
+            "source": "isolated_supervisor",
+            "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+          },
+          "asan_attempts": [
+            {
+              "status": "Accepted",
+              "supervisor_protocol": 2
+            }
+          ]
+        },
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "passed": true
+    },
+    {
+      "label": "saved-translation",
+      "job_id": "fe263dcfd719409387f11c3bb01bd0dd",
+      "qid": 42,
+      "language": "cpp",
+      "candidate_id": "42-99f2deec8d144833836ca4cd35394438-cpp-1",
+      "source_sha256": "cc235bf831e01e7e7fc121bade6ba540b7493692aca0e680d5c53df3ff0dc202",
+      "frozen_cases_sha256": "f4d43158c1e9ead06068eb223ecb768f0ad418c9ebfd782e52436d39a4c100cf",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "2 ms",
+        "memory": "10.0 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f4d43158c1e9ead06068eb223ecb768f0ad418c9ebfd782e52436d39a4c100cf",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "8e79c7ea45773b3c876e21334e9f4f7b93ef3ff095aee688e43471491970ae7a",
+          "asan_required": true,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "cpp",
+          "asan_status": "passed"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "linked-list",
+      "job_id": "9c8ea0f2affe4ef2bb86b49524a2b5fb",
+      "qid": 2,
+      "language": "python3",
+      "candidate_id": "2-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "49101fabae8fab0989d8d1c014b87125c2cb8311a6ea0c4a8d4e206d4cc802e5",
+      "frozen_cases_sha256": "ff5e213ba8b2209842daba01324f8edaf1894bd95a4adcb78bb780643a0ec793",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "29 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "ff5e213ba8b2209842daba01324f8edaf1894bd95a4adcb78bb780643a0ec793",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "5fd27aba4d7cb65da340b65500d82ab5458ad44d619f4c5e174915dc8fb25931",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "739c8cd5b075674c7fe9a7b93be2f3a3a4a6cfcee3857afbcfe473c0ef6e6fa3",
+          "native_source_sha256": "49101fabae8fab0989d8d1c014b87125c2cb8311a6ea0c4a8d4e206d4cc802e5"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "tree",
+      "job_id": "b8fd592acb1b4888963d6ea22057badd",
+      "qid": 94,
+      "language": "python3",
+      "candidate_id": "94-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "6bc84eeea3ecc9932a39a872fd5f3a179a72380b85def0164d836ad4030da3aa",
+      "frozen_cases_sha256": "d6f69496bc65f4d141a255c72abccec2fe99456c21c846a9bc7ef648b30c7c24",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "33 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "d6f69496bc65f4d141a255c72abccec2fe99456c21c846a9bc7ef648b30c7c24",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4e5811c318769278cdc506a205bc548d00d07961e98f24e0fad4a4778cfccc85",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "f4a02fbce53e2b276793f546fcd3672144e846a5053ab7605333e74ebddc92b7",
+          "native_source_sha256": "6bc84eeea3ecc9932a39a872fd5f3a179a72380b85def0164d836ad4030da3aa"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "design-error-detected",
+      "job_id": "bae081c8c006446d85a07e8b3526499a",
+      "qid": 146,
+      "language": "python3",
+      "candidate_id": "146-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "4d8592db645bf82fc5430f4fcb55b3458adf2ea284a8a74efcecd0bcd5b5fe90",
+      "frozen_cases_sha256": "439190b838cb5f31b2a8ed0048c32d5f206ffca44b588285a48a2f5519fc36cd",
+      "original_status": "Runtime Error",
+      "replay_status": "Runtime Error",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 13,
+        "total_correct": 4,
+        "runtime": "32 ms",
+        "memory": "12.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "439190b838cb5f31b2a8ed0048c32d5f206ffca44b588285a48a2f5519fc36cd",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "adapter": "deterministic_existing_harness",
+          "driver_sha256": "30f97ed4ba3db7fb6cb84f3b7af8d20415825bca266912cf412097defcdf6ced",
+          "execution_supervisor": 2,
+          "error": "unexpected process exit 1\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 114, in <module>\n    print('MCIBENCH_OUTPUT_V1 ' + _output_json.dumps({\"case\":4,\"op\":6,\"value\":_obj.get(1)}, ensure_ascii=True, allow_nan=False), flush=True)\n                                                                              ^^^^^^^^^^^\n  File \"/w/driver.py\", line 42, in get\n    self._touch(key)\n  File \"/w/driver.py\", line 35, in _touch\n    self.order[idx] = None\n    ~~~~~~~~~~^^^^^\nIndexError: list assignment index out of range\n",
+          "asan_required": false,
+          "asan_status": "not_accepted"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "counted-mutation",
+      "job_id": "fc12aa0e22ff49c886006ce76d7ed62c",
+      "qid": 443,
+      "language": "python3",
+      "candidate_id": "443-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "8f6935b4b80ebcbbe0429be6d9b67996d541c676414ba8e2674be8366608c863",
+      "frozen_cases_sha256": "b3f0973f26c6f96cd7b5d312e31a8952f719e597fe60ef056547a9cac6e68111",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "29 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "b3f0973f26c6f96cd7b5d312e31a8952f719e597fe60ef056547a9cac6e68111",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "a61b2851059f6f08a5ec3f7dfbb34f7a7ec82eaa63804c8a4861ae8e6b7bda7a",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "38575d89c7396a6af66d6b17ae46cfac20e080007bd3106a76df9390da2d64c5",
+          "native_source_sha256": "8f6935b4b80ebcbbe0429be6d9b67996d541c676414ba8e2674be8366608c863"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "callback",
+      "job_id": "7b8af68c8b7548a784002a3c9c58345e",
+      "qid": 2620,
+      "language": "javascript",
+      "candidate_id": "2620-99f2deec8d144833836ca4cd35394438-javascript-1",
+      "source_sha256": "946a21cc91ced70716ed7f6ae9e0f0702c49c473c60932c5e902102df759a4a9",
+      "frozen_cases_sha256": "1904e53c7d80d742491c47726bf97542612e3556ae5ec483ba91addd614e478c",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "92 ms",
+        "memory": "47.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "1904e53c7d80d742491c47726bf97542612e3556ae5ec483ba91addd614e478c",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "58c64aa355b270691bbf876793808407eb980e1806f0e54c51b3f3cb51d5a1b8",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "f1515f8ab8dcf191357503799adc4cc62a216db2a9d2ed5e7318f98f608f3747",
+          "native_source_sha256": "946a21cc91ced70716ed7f6ae9e0f0702c49c473c60932c5e902102df759a4a9"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "hidden-api",
+      "job_id": "88f33f8ed3924c0eb4eab447bf8d9021",
+      "qid": 278,
+      "language": "python3",
+      "candidate_id": "278-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "96073eb6c8ad04eecfecb5bcdb0cd9cce2d6cbb53ee2a1b384677cde3df441ed",
+      "frozen_cases_sha256": "d3af24a97feb201eb131d3155d99850206f29be3aaba03ca9d7d94d7808295cc",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "28 ms",
+        "memory": "11.5 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "d3af24a97feb201eb131d3155d99850206f29be3aaba03ca9d7d94d7808295cc",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f503b197b7f5169f6c89709bdeebb3baea92c31f07db413fa1de1590d2918a4d",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "e00e3bbe7861f7fceef0bc5358787ec3a7fd317945ea0cd3f7cb54cef6790bce",
+          "native_source_sha256": "96073eb6c8ad04eecfecb5bcdb0cd9cce2d6cbb53ee2a1b384677cde3df441ed"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "dataframe",
+      "job_id": "416b057c3d6e47ebb21597457610f2e6",
+      "qid": 2877,
+      "language": "python3",
+      "candidate_id": "2877-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "8a062d794b78a44c8f9d72f07e70c515ea283ad07e5983bb4339164044cf7222",
+      "frozen_cases_sha256": "c32bc215eb59b499b25225e28b329c0d81eceeda58b6e55e85f109e770c620bc",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "29 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "c32bc215eb59b499b25225e28b329c0d81eceeda58b6e55e85f109e770c620bc",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "8841e18686776ec9e0f8414916dfe4bf2bbc37181bc0d09db4d9e5da79ab4c0f",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "database",
+      "job_id": "66c75389752b4a76a115d12b3365a932",
+      "qid": 175,
+      "language": "sqlite",
+      "candidate_id": "175-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "f48c95dfca66d756da67d8b7541db602f7188cb6bc79aa4c8214acae5fb10103",
+      "frozen_cases_sha256": "dcf7dd2544d8b72f3ae3d46055c1adcc5473cf9935c0d54917459658f0ce2656",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "25 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "dcf7dd2544d8b72f3ae3d46055c1adcc5473cf9935c0d54917459658f0ce2656",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "5a1e861adab2faa0994340ee9d52e5ca9adb766baab973f21bd3b8bdd10c0609",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "shell",
+      "job_id": "efe83f7abfb346e2803c04f7986f803c",
+      "qid": 193,
+      "language": "bash",
+      "candidate_id": "193-99f2deec8d144833836ca4cd35394438-bash-1",
+      "source_sha256": "a5e35aa215116160ebe2eada2c2ce7859d6a7d80e173d089e2acef2191119dcc",
+      "frozen_cases_sha256": "212ad6ab7a6e62e71c2ca0192428f05875ad0bbb3289f8461b5986907a0c7822",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "75 ms",
+        "memory": "13.1 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "212ad6ab7a6e62e71c2ca0192428f05875ad0bbb3289f8461b5986907a0c7822",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c36c2c7b544f8d248623f7dad3de6b74e4744e7615fa48d287e1b900a8d8d8f5",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "shell_lines"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "void",
+      "job_id": "7016bb31638d4b07b734b757394fdb78",
+      "qid": 344,
+      "language": "python3",
+      "candidate_id": "344-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "4e4eaae6c057dcfcc23ddc48b0d804431610cb758d721fb4f1710ac681842da7",
+      "frozen_cases_sha256": "d057537a802386c252a813a3b57dcba4dd1f975a881f2d79720d4e7f954c29fc",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "35 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "d057537a802386c252a813a3b57dcba4dd1f975a881f2d79720d4e7f954c29fc",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "9148d5ff0d5b4097c3321a20d75d4e22bffa3e5d46a9b636c494cb1aadf92158",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "2c8e55d3e2c135c085a94135637d885f2a477e28e48279bc28cecb5c14c93873",
+          "native_source_sha256": "4e4eaae6c057dcfcc23ddc48b0d804431610cb758d721fb4f1710ac681842da7"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "cycle-entry",
+      "job_id": "50fabec2b11e4f75a5dcb18fa735af2d",
+      "qid": 142,
+      "language": "python3",
+      "candidate_id": "142-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "ccce173f1e66c40387bd0a911afed8f31d8c76533c37f2b0490f61ae41177cdb",
+      "frozen_cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "36 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "88e9db3fa6337baf8847201be3c0d46bf51854a542f0fe600bceb516fd048eee",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "760f590710957919129eacc2f383c2f6fa336f33eca6b9842551ac0f5483b2a9",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+          "native_source_sha256": "ccce173f1e66c40387bd0a911afed8f31d8c76533c37f2b0490f61ae41177cdb"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "intersection",
+      "job_id": "2216423bc6744aadbf022b5b0aee774c",
+      "qid": 160,
+      "language": "python3",
+      "candidate_id": "160-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "05fc8f580dea1bec968901cfb149fd7498888484e2b39605f186576e34502132",
+      "frozen_cases_sha256": "aca93eb4ca3227cb24f36b23475cfee9d4222631654bec9c99bcf53ff7950334",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "35 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "aca93eb4ca3227cb24f36b23475cfee9d4222631654bec9c99bcf53ff7950334",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "791d8522d667458482826897d63602ac44b4bbe542f7a2918116f9c49101f52f",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "b8a926c62bbceaa10f3f85b62df81a352a472407c0e16c5e5cdb0b5f9298343a",
+          "native_source_sha256": "05fc8f580dea1bec968901cfb149fd7498888484e2b39605f186576e34502132"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "master-api",
+      "job_id": "c886fe02f34a4ed997c70cfb963f6998",
+      "qid": 843,
+      "language": "python3",
+      "candidate_id": "843-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "cb54e89306a880d3650533931ae35ec1505fe535abfa65debc1d0ed36d6e9a28",
+      "frozen_cases_sha256": "b9ebac7579bfdc0aea5d40d949cc862581227126bb0c600eaa118ae40ba7d3cf",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "35 ms",
+        "memory": "12.0 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "b9ebac7579bfdc0aea5d40d949cc862581227126bb0c600eaa118ae40ba7d3cf",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b9070826bd9b01c73aef1373d5157cbe77d800b7bb49c595a83f468d5c22388e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "354dc123d21d93963650d57059a6b8a9ebcf308724c6be7b7fa50801e2c76490",
+          "native_source_sha256": "cb54e89306a880d3650533931ae35ec1505fe535abfa65debc1d0ed36d6e9a28"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "next-pointer",
+      "job_id": "b9edd0df641d4c44b8ee9f0e6f6a10b4",
+      "qid": 117,
+      "language": "python3",
+      "candidate_id": "117-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "bb63163af50c7aa805cc67a16885213b65f127babe9a69a4e02a6e80e1012ae0",
+      "frozen_cases_sha256": "68ac428b5a7d46170edf6091b393888eb7c2af784da278ac88da7fbd86032479",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "34 ms",
+        "memory": "12.0 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "68ac428b5a7d46170edf6091b393888eb7c2af784da278ac88da7fbd86032479",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "9542eb3dd3bae10b3d019e80e671c0d4d2a00731900c2a30c203210c97d30344",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+          "native_source_sha256": "bb63163af50c7aa805cc67a16885213b65f127babe9a69a4e02a6e80e1012ae0"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "dataframe-dtype",
+      "job_id": "014f836dd1524a0384976811eb4ffbdc",
+      "qid": 2886,
+      "language": "python3",
+      "candidate_id": "2886-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "74f41f5e42da4d097a931b3cc999fe73fe66960d152300dbb60317e5f62889b8",
+      "frozen_cases_sha256": "272acdccfca55fe3d78a484d6c6d116ca5a4f618052bd763fff61c27b75c09dc",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "32 ms",
+        "memory": "11.9 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "272acdccfca55fe3d78a484d6c6d116ca5a4f618052bd763fff61c27b75c09dc",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "21511705c57652308ed65b36b704ae0af937475e115b3f5d5aad6945a4dd9fcf",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "require_types": true
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "legacy-clone",
+      "job_id": "a00d942bee694beca0596bf7d084c382",
+      "qid": 42,
+      "language": "cpp",
+      "candidate_id": "42-99f2deec8d144833836ca4cd35394438-cpp-1",
+      "source_sha256": "ff923e95a94a24be2817d2bc82f5b6490bcde4fc2d3f01011ab6c84314a6a26e",
+      "frozen_cases_sha256": "4ed7156b85bd9a56a7108e8e70600d9037d5a2a7d20cff53de60258057bd4bca",
+      "original_status": "Accepted",
+      "replay_status": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "3 ms",
+        "memory": "10.0 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "4ed7156b85bd9a56a7108e8e70600d9037d5a2a7d20cff53de60258057bd4bca",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b784a22a7cabdb2c0c29046ef848adf8765f0daf6c7a715ea8a9754c58ab2313",
+          "asan_required": true,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "cpp",
+          "asan_status": "passed"
+        },
+        "outputs": []
+      },
+      "passed": true
+    }
+  ]
+}

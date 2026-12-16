@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    table = data[\"tables\"][\"Activity\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    mi = cols.index(\"machine_id\")\n    pi = cols.index(\"process_id\")\n    ai = cols.index(\"activity_type\")\n    ti = cols.index(\"timestamp\")\n    \n    starts = {}\n    ends = {}\n    machines = set()\n    for r in rows:\n        m = r[mi]\n        p = r[pi]\n        machines.add(m)\n        if r[ai] == \"start\":\n            starts[(m, p)] = r[ti]\n        else:\n            ends[(m, p)] = r[ti]\n    \n    totals = {}\n    counts = {}\n    for key in starts:\n        m, p = key\n        dur = ends[key] - starts[key]\n        totals[m] = totals.get(m, 0.0) + dur\n        counts[m] = counts.get(m, 0) + 1\n    \n    out_rows = []\n    for m in sorted(machines):\n        avg = totals[m] / counts[m]\n        out_rows.append([m, round(avg, 3)])\n    \n    return {\"columns\": [\"machine_id\", \"processing_time\"], \"rows\": out_rows}\n```",
+    "code": "def solve(data: dict):\n    table = data[\"tables\"][\"Activity\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    mi = cols.index(\"machine_id\")\n    pi = cols.index(\"process_id\")\n    ai = cols.index(\"activity_type\")\n    ti = cols.index(\"timestamp\")\n    \n    starts = {}\n    ends = {}\n    machines = set()\n    for r in rows:\n        m = r[mi]\n        p = r[pi]\n        machines.add(m)\n        if r[ai] == \"start\":\n            starts[(m, p)] = r[ti]\n        else:\n            ends[(m, p)] = r[ti]\n    \n    totals = {}\n    counts = {}\n    for key in starts:\n        m, p = key\n        dur = ends[key] - starts[key]\n        totals[m] = totals.get(m, 0.0) + dur\n        counts[m] = counts.get(m, 0) + 1\n    \n    out_rows = []\n    for m in sorted(machines):\n        avg = totals[m] / counts[m]\n        out_rows.append([m, round(avg, 3)])\n    \n    return {\"columns\": [\"machine_id\", \"processing_time\"], \"rows\": out_rows}",
+    "raw_sha256": "11eb0eaa1227714aa2c31d9a521a3cfbbf7ae40da842f2c131cbbcfbee6c80b2",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1550,
+      "completion_tokens": 268,
+      "total_tokens": 1818,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1294
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T03:11:09.216132+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "91be7d51c3cad3dcc9aec43eb3e3c95e57b4a7153a0b9ae83c00f90d500bfa71",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1550,
+            "completion_tokens": 268,
+            "total_tokens": 1818,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 1294
+          },
+          "content_chars": 930,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1484.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1456,
+          "response_sha256": "3bd10eb27cc13907457b12ad1281af533efabb68a49fbd8605b0c5f05f0b683a",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"43709edb-528c-446a-b60c-a07262369820\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792206672,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"Activity\\\"]\\n    cols = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    mi = cols.index(\\\"machine_id\\\")\\n    pi = cols.index(\\\"process_id\\\")\\n    ai = cols.index(\\\"activity_type\\\")\\n    ti = cols.index(\\\"timestamp\\\")\\n    \\n    starts = {}\\n    ends = {}\\n    machines = set()\\n    for r in rows:\\n        m = r[mi]\\n        p = r[pi]\\n        machines.add(m)\\n        if r[ai] == \\\"start\\\":\\n            starts[(m, p)] = r[ti]\\n        else:\\n            ends[(m, p)] = r[ti]\\n    \\n    totals = {}\\n    counts = {}\\n    for key in starts:\\n        m, p = key\\n        dur = ends[key] - starts[key]\\n        totals[m] = totals.get(m, 0.0) + dur\\n        counts[m] = counts.get(m, 0) + 1\\n    \\n    out_rows = []\\n    for m in sorted(machines):\\n        avg = totals[m] / counts[m]\\n        out_rows.append([m, round(avg, 3)])\\n    \\n    return {\\\"columns\\\": [\\\"machine_id\\\", \\\"processing_time\\\"], \\\"rows\\\": out_rows}\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1550,\n    \"completion_tokens\": 268,\n    \"total_tokens\": 1818,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 1294\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

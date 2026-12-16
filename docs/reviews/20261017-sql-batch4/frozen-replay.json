@@ -1,0 +1,377 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "checks": [
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1050,
+      "language": "sqlite",
+      "candidate_id": "1050-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "97b63483f89c9a15efce186c5f8faca656b8b7fa20954472321814d912db3dba",
+      "cases_sha256": "ff59c08ee05aa501632a192ef453a90583c72d6c18b37f5fc39a07d56b19e52e",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "26 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "ff59c08ee05aa501632a192ef453a90583c72d6c18b37f5fc39a07d56b19e52e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "aa8b7d1f438d61aaefd021230b3b009d50ca3fe6378b76b4175673aad7bb0182",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1068,
+      "language": "sqlite",
+      "candidate_id": "1068-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "7728208cd1194ae2e412d783d9c220a7c73d226e56d44f0d74bdb3475e86e73e",
+      "cases_sha256": "01cb2933fb9f9dee37f8f4f2ba14c7e147e9121e0781adf05c0ebe1382189e65",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "24 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "01cb2933fb9f9dee37f8f4f2ba14c7e147e9121e0781adf05c0ebe1382189e65",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "cc1669831876e82a9303219176a9e2b3e2b7039dc29b4e3d128cf5c0856192a8",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1070,
+      "language": "sqlite",
+      "candidate_id": "1070-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "ae23ff5a16f8548b824cb9e9c2a2bfaa7ceedd14f93a7e5b3732e2d532c69b63",
+      "cases_sha256": "605f663d7006a76dd5ac8fe563cbea71c868287f30d0d7a53c366a349100e287",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "23 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "605f663d7006a76dd5ac8fe563cbea71c868287f30d0d7a53c366a349100e287",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "e0a85afa774262ba000496d66815680eee4d1c9d81f5aed1c8e5b9f85f35ed79",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1075,
+      "language": "sqlite",
+      "candidate_id": "1075-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "e2841d422a8cc1b2f0a30db9377f46807d7369cb488849956b0690790d5bef8b",
+      "cases_sha256": "37eff2d0ff15ab99ec2600800591b35ae681054f231ad2bcd0403806920d4fa8",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "26 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "37eff2d0ff15ab99ec2600800591b35ae681054f231ad2bcd0403806920d4fa8",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ec092f24542c1a99a041fd82a2e758cc3753dcb70ca2f3fbe21d47e4f42f1d0e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1084,
+      "language": "sqlite",
+      "candidate_id": "1084-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "9ad59df2020d61ec86f0ccfd60726fd9d301616734a15a877941417157ec45ca",
+      "cases_sha256": "7037992a567e330f1c1ef9f1481833df2ca7e80ffca6b59a6ee7279f0ffb9b7f",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "27 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "7037992a567e330f1c1ef9f1481833df2ca7e80ffca6b59a6ee7279f0ffb9b7f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "47b6f5fc95cf5516c92c564fb3f6629310dfc69d150ae431ed9289936a771f83",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1141,
+      "language": "sqlite",
+      "candidate_id": "1141-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "f94d5726fc69a7b4b55dfacb388e3068c8b0dcfbbed578ad23cb909faebb7384",
+      "cases_sha256": "ee6be74f3fde33f06381823668fdb98101f087d91893e01c9e9d56faabcc15de",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "28 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "ee6be74f3fde33f06381823668fdb98101f087d91893e01c9e9d56faabcc15de",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "fe1a2c3cb618b82dbf0fad913cc42a776cb375b99218ecdd116a4e397570720d",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1148,
+      "language": "sqlite",
+      "candidate_id": "1148-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "19e59b71c34974e14d9f9163b361b9ba137487f0174a9ab3db30031ce651a7e2",
+      "cases_sha256": "cc7805ab119cd22f565a1f7f41f444af374e5c2f6f004b208c3794b033fcf0f3",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "24 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "cc7805ab119cd22f565a1f7f41f444af374e5c2f6f004b208c3794b033fcf0f3",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f4eb22beab465e1749f1c4eaea1413588753920fe0878995cb76deb98bb1f0e6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1158,
+      "language": "sqlite",
+      "candidate_id": "1158-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "8931481dc776357d7a319415133ae2c4edaef7e58cae1c0572184be78d7a6d91",
+      "cases_sha256": "edcab6bbd7eea07ba633f8a29545f8b6fdeff11293babcb188c9223363c70cf2",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "25 ms",
+        "memory": "12.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "edcab6bbd7eea07ba633f8a29545f8b6fdeff11293babcb188c9223363c70cf2",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "cc73954da162cdd89e4844ff71167d1d4e48d5c668f958f69aee868cad7da991",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1164,
+      "language": "sqlite",
+      "candidate_id": "1164-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "db0b813bea4d84d816b78d81d9d5bca91c8cc0cf9fbf521ff66dddbc698a32ad",
+      "cases_sha256": "cccbfc8622e3ed6ede027bd1ca3297e9c03cd6eafa61e6308d062519a90cc902",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "25 ms",
+        "memory": "12.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "cccbfc8622e3ed6ede027bd1ca3297e9c03cd6eafa61e6308d062519a90cc902",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "a0fc1811c341e6356f5360ef546ea909c8671b781d413ac204406bb23be40d1f",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "31e88349b6d74f838b13df9aec448ab5",
+      "qid": 1174,
+      "language": "sqlite",
+      "candidate_id": "1174-99f2deec8d144833836ca4cd35394438-sqlite-1",
+      "source_sha256": "2db0c7094b9ebd86f4fb1d406a5315c49181bbb5b20064574681bc3d43f35d53",
+      "cases_sha256": "b4a11d529683fec67dfc8e003b302db474a11aaffbf03d538f2896187c8223ac",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "25 ms",
+        "memory": "12.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b4a11d529683fec67dfc8e003b302db474a11aaffbf03d538f2896187c8223ac",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "2a7162e5c061787565a2e0cb4569d8bddeafadf293e89b0d209cb5cb92271aeb",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "ungraded_groups": [],
+  "invalidated_groups": []
+}

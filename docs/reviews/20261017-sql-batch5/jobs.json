@@ -1,0 +1,18 @@
+{
+  "job_id": "e58048dbf8824df8b5d95ae90ed2d887",
+  "qids": [
+    1179,
+    1193,
+    1204,
+    1211,
+    1251,
+    1280,
+    1321,
+    1327,
+    1341,
+    1378
+  ],
+  "language": "mysql",
+  "repair_job_id": "37950090dbbf4361a71f8b7757cb2427",
+  "behavior_translation_job_id": "6710a2f73ddb483fbcc41e273b7c3693"
+}

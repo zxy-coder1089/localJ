@@ -1,0 +1,2057 @@
+{
+  "id": "9c533b50dbbd41e8a9f301ea09037c44",
+  "title": "15题正确性验收 · q3 Python/C++ 全量复判",
+  "state": "completed",
+  "spec": {
+    "qids": [
+      3
+    ],
+    "model_ids": [
+      "c6f33d2d685b46c783579830fb8e1ff4"
+    ],
+    "languages": [
+      "python3",
+      "cpp"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 2,
+    "probe_count": 3,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 30
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 3,
+        "model_id": "c6f33d2d685b46c783579830fb8e1ff4",
+        "model_name": "DeepSeek Flash",
+        "language": "python3",
+        "candidates": [
+          {
+            "id": "3-c6f33d2d685b46c783579830fb8e1ff4-python3-1",
+            "index": 1,
+            "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        best = 0\n\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            best = max(best, right - left + 1)\n\n        return best",
+            "raw": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        best = 0\n\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            best = max(best, right - left + 1)\n\n        return best",
+            "code_sha256": "47481727104b3ca5e6f9f2761a0505c2da79a361b666051759832f4ca842416e",
+            "prompt_sha256": "20a0a96b0a597c478695e566b5bef5aedfc2aaf4c8fd561c5a1b461f1de0b7fb",
+            "outcomes": [
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 21.648986000172954,
+                "memory_mb": 11.56640625,
+                "timing": {
+                  "cache_mode": "uncached",
+                  "artifact_key": "32af1eff8b31f8c2aee0132ab3e90eaabc596a43a8755021d507839546f84dc1",
+                  "compile_ms": 2.5148600000193255,
+                  "run_ms": 21.648986000172954,
+                  "wall_ms": 484.561,
+                  "startup_transport_ms": 460.3971539998077,
+                  "fresh_container": true
+                },
+                "value": 0,
+                "semantic_key": "0"
+              },
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 24.314824999919438,
+                "memory_mb": 11.39453125,
+                "timing": {
+                  "cache_mode": "uncached",
+                  "artifact_key": "780e26b7d9f4e226276686df383946ff7e3c31c645fa7711f6b8f3b484e31dea",
+                  "compile_ms": 2.3928569999043248,
+                  "run_ms": 24.314824999919438,
+                  "wall_ms": 461.74,
+                  "startup_transport_ms": 435.03231800017625,
+                  "fresh_container": true
+                },
+                "value": 3,
+                "semantic_key": "3"
+              },
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 24.24370300013834,
+                "memory_mb": 11.28515625,
+                "timing": {
+                  "cache_mode": "uncached",
+                  "artifact_key": "8e1f8177386ebc0549d79e7e1d15d26368fd8da091f3d17bc55da54a33123c0e",
+                  "compile_ms": 2.4939590000485623,
+                  "run_ms": 24.24370300013834,
+                  "wall_ms": 466.194,
+                  "startup_transport_ms": 439.4563379998131,
+                  "fresh_container": true
+                },
+                "value": 1,
+                "semantic_key": "1"
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 30,
+              "total_correct": 30,
+              "runtime": "30 ms",
+              "memory": "11.8 MB"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-15T14:54:24.855208+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 4096,
+                    "enable_thinking": null,
+                    "prompt_sha256": "20a0a96b0a597c478695e566b5bef5aedfc2aaf4c8fd561c5a1b461f1de0b7fb",
+                    "thinking_control": {}
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 255,
+                    "completion_tokens": 156,
+                    "total_tokens": 411,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    },
+                    "completion_tokens_details": {
+                      "reasoning_tokens": 61
+                    },
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 255
+                  },
+                  "content_chars": 343,
+                  "reasoning_chars": 282,
+                  "retry_scheduled": false,
+                  "duration_ms": 1546.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 1171,
+                  "response_sha256": "66112d7c375a2cef96e9093b0872de26f531af71f9bb00a4d816faee6736155d",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"2ce75292-4a6f-4723-a095-8512e1e3bfb0\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792076067,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"class Solution:\\n    def lengthOfLongestSubstring(self, s: str) -> int:\\n        last = {}\\n        left = 0\\n        best = 0\\n\\n        for right, ch in enumerate(s):\\n            if ch in last and last[ch] >= left:\\n                left = last[ch] + 1\\n            last[ch] = right\\n            best = max(best, right - left + 1)\\n\\n        return best\",\n        \"reasoning_content\": \"We need answer only code, no explanation. Need solve. We can provide class Solution with method. Need ensure correct. Sliding window with dict last position. Return max len. For 0 returns 0. Need no main. Keep code complete.\\n\\nNeed consider target interface exactly. Final only code.\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 255,\n    \"completion_tokens\": 156,\n    \"total_tokens\": 411,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 61\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 255\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "timing": {
+              "generation_ms": 1569.5745999983046,
+              "probe_ms": 1414.971100002731,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 565.1058999974339,
+              "full_corpus_ms": 573.9080000021204
+            },
+            "raw_sha256": "47481727104b3ca5e6f9f2761a0505c2da79a361b666051759832f4ca842416e",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 255,
+              "completion_tokens": 156,
+              "total_tokens": 411,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 61
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 255
+            },
+            "metamorphic": [],
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 3,
+              "total_correct": 3,
+              "detail": "",
+              "source": "host_check_of_frozen_probe_outputs"
+            },
+            "legacy_corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "correctness_order": "validation_then_probes",
+              "version": "full-corpus-verdict-v1"
+            },
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "runtime": "35 ms",
+              "memory": "12.1 MB",
+              "version": "full-corpus-executed-v2",
+              "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "qid": 3,
+              "lang": "python3",
+              "task": "gen",
+              "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_full_corpus_in30jxya\\3_Python3_1.txt",
+              "error": "",
+              "asan_required": false,
+              "asan_status": "not_applicable",
+              "output_protocol": 1,
+              "dropped_unrepresentable": 0,
+              "execution_supervisor": 2,
+              "timing": {
+                "runtime_ms": 34.64019799980633,
+                "memory_mb": 12.12890625,
+                "wall_ms": 565.8422999986215,
+                "source": "isolated_supervisor",
+                "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+              }
+            },
+            "corpus_passed": true,
+            "centrality": 0.70710678,
+            "selected": true
+          },
+          {
+            "id": "3-c6f33d2d685b46c783579830fb8e1ff4-python3-2",
+            "index": 2,
+            "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        ans = 0\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            ans = max(ans, right - left + 1)\n        return ans",
+            "raw": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        ans = 0\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            ans = max(ans, right - left + 1)\n        return ans",
+            "code_sha256": "4d096a693cfd89d4c53f67abcf3203bee1f166d9dd7e8ad76e6f285233a79ab5",
+            "prompt_sha256": "20a0a96b0a597c478695e566b5bef5aedfc2aaf4c8fd561c5a1b461f1de0b7fb",
+            "outcomes": [
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 24.399904999881983,
+                "memory_mb": 11.296875,
+                "timing": {
+                  "cache_mode": "uncached",
+                  "artifact_key": "04dbc1727ad16408ab0f21530911f30edff7add697268ba6bb12f55b2204d962",
+                  "compile_ms": 2.526281999962521,
+                  "run_ms": 24.399904999881983,
+                  "wall_ms": 483.908,
+                  "startup_transport_ms": 456.9818130001555,
+                  "fresh_container": true
+                },
+                "value": 0,
+                "semantic_key": "0"
+              },
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 25.912010999945778,
+                "memory_mb": 11.5625,
+                "timing": {
+                  "cache_mode": "uncached",
+                  "artifact_key": "8fae5086a3f703a8974fa5ffbf3f1d483421a121fcbb2dce2c2a0018f3024c86",
+                  "compile_ms": 2.7768540001034125,
+                  "run_ms": 25.912010999945778,
+                  "wall_ms": 514.231,
+                  "startup_transport_ms": 485.5421349999508,
+                  "fresh_container": true
+                },
+                "value": 3,
+                "semantic_key": "3"
+              },
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 30.825246999938827,
+                "memory_mb": 11.47265625,
+                "timing": {
+                  "cache_mode": "uncached",
+                  "artifact_key": "0807e10a2e339215ae83c66c28056376331288943dced0a7d97c5d87c11306a7",
+                  "compile_ms": 2.847336000058931,
+                  "run_ms": 30.825246999938827,
+                  "wall_ms": 571.891,
+                  "startup_transport_ms": 538.2184170000022,
+                  "fresh_container": true
+                },
+                "value": 1,
+                "semantic_key": "1"
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 30,
+              "total_correct": 30,
+              "runtime": "29 ms",
+              "memory": "12.0 MB"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-15T14:54:29.018045+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 4096,
+                    "enable_thinking": null,
+                    "prompt_sha256": "20a0a96b0a597c478695e566b5bef5aedfc2aaf4c8fd561c5a1b461f1de0b7fb",
+                    "thinking_control": {}
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 255,
+                    "completion_tokens": 138,
+                    "total_tokens": 393,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    },
+                    "completion_tokens_details": {
+                      "reasoning_tokens": 44
+                    },
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 255
+                  },
+                  "content_chars": 337,
+                  "reasoning_chars": 211,
+                  "retry_scheduled": false,
+                  "duration_ms": 1484.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 1092,
+                  "response_sha256": "bb11206d842fe6a0bbdea3f2a1fba0ce0061f5b89a307fee391856d5db3c90b1",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"e995a7a6-0dcc-42a5-b8e9-6537776cd89f\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792076071,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"class Solution:\\n    def lengthOfLongestSubstring(self, s: str) -> int:\\n        last = {}\\n        left = 0\\n        ans = 0\\n        for right, ch in enumerate(s):\\n            if ch in last and last[ch] >= left:\\n                left = last[ch] + 1\\n            last[ch] = right\\n            ans = max(ans, right - left + 1)\\n        return ans\",\n        \"reasoning_content\": \"We need answer code only. Need provide complete class Solution method. Classic sliding window. Need no explanation. Ensure Python3. Could use dict last index. Return max. Empty string ->0.\\n\\nFinal with code only.\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 255,\n    \"completion_tokens\": 138,\n    \"total_tokens\": 393,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 44\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 255\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "timing": {
+              "generation_ms": 1499.3057000028784,
+              "probe_ms": 1572.3571000016818,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 564.0382999990834,
+              "full_corpus_ms": 531.1767999992298
+            },
+            "raw_sha256": "4d096a693cfd89d4c53f67abcf3203bee1f166d9dd7e8ad76e6f285233a79ab5",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 255,
+              "completion_tokens": 138,
+              "total_tokens": 393,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 44
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 255
+            },
+            "metamorphic": [],
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 3,
+              "total_correct": 3,
+              "detail": "",
+              "source": "host_check_of_frozen_probe_outputs"
+            },
+            "legacy_corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "correctness_order": "validation_then_probes",
+              "version": "full-corpus-verdict-v1"
+            },
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "runtime": "30 ms",
+              "memory": "12.0 MB",
+              "version": "full-corpus-executed-v2",
+              "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "qid": 3,
+              "lang": "python3",
+              "task": "gen",
+              "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_full_corpus_ni4snfcv\\3_Python3_2.txt",
+              "error": "",
+              "asan_required": false,
+              "asan_status": "not_applicable",
+              "output_protocol": 1,
+              "dropped_unrepresentable": 0,
+              "execution_supervisor": 2,
+              "timing": {
+                "runtime_ms": 30.235042000185786,
+                "memory_mb": 12.02734375,
+                "wall_ms": 523.8086999997904,
+                "source": "isolated_supervisor",
+                "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+              }
+            },
+            "corpus_passed": true,
+            "centrality": 0.70710678,
+            "selected": false
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": 0.0,
+          "sample_count": 2,
+          "probe_count": 3,
+          "matrix": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "eigenvalues": [
+            0.0,
+            1.0
+          ],
+          "selected_candidate": "3-c6f33d2d685b46c783579830fb8e1ff4-python3-1",
+          "mean_pairwise_agreement": 1.0,
+          "behavior_groups": 1,
+          "outcome_counts": {
+            "value": 6
+          },
+          "interpretation": "低不确定性表示当前探测输入下行为集中，不代表代码正确"
+        },
+        "probe_sha256": "0276a469fefad22db2129a2eb3ad0ad9a7f9e2b224e103cb434e4df2ff334a99",
+        "validation_count": 30,
+        "probe_count": 3,
+        "probe_selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 3,
+          "actual_probe_count": 3,
+          "unique_legal_input_count": 33,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 10,
+          "validation_count": 30,
+          "features_available": 9,
+          "features_covered": 7,
+          "selected": [
+            {
+              "input_sha256": "3d553af846cda95c7f52813323699f7f2946c54c95a5fe91bf4294464895cfb2",
+              "features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ],
+              "new_features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ]
+            },
+            {
+              "input_sha256": "48c06857daafe94e1a5c1aa9cb06fe40d53051d018019e16d27238c18cdb6dcc",
+              "features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ],
+              "new_features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ]
+            },
+            {
+              "input_sha256": "046569a36e3d67003295c87bf950eae7b33cd8816ce361392e69d55c3f7697b2",
+              "features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ],
+              "new_features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "private_validation_count": 27
+        },
+        "corpus_evidence": {
+          "scope": "extension",
+          "evidence_level": "independent_oracle_and_references",
+          "generated_count": 30,
+          "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+          "generated_sha256": "4efbc329d64d3785951bf21c0c3b9e4bf51a0c5c60520ff265cab6541ca57a6d",
+          "binding": {
+            "description_sha256": "d9449e5cc29644ae558214989b9dc6a678de891d22b8b7dca54b976f14c0f077",
+            "contracts_sha256": "b9e87b5b385a4875ddad65e4527a558da9a9dad80ac0d24b28ea0baf356c5b58",
+            "judge_closure": {
+              "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+              "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+              "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+              "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+              "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+              "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+              "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+              "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+              "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+              "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+              "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+              "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+              "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+              "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+              "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+              "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+              "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+              "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+              "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+              "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+              "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+              "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+            },
+            "host_python": "3.12.14",
+            "snippets_sha256": {
+              "python3": "d6021a52606c2773f03cd19ac25436eafe5394b21ae4b6208e4becd9e7acf53c",
+              "c": "7a2bb14ded58561c1754e969793b9cdb95962c88712d8042e64c19a6a70d1404",
+              "cpp": "683c699fd26665f1f72ec20e2dfa8ad11c6db3c1a4a040b23eac7e0dbe76b40e",
+              "csharp": "2c845134956339a1f36b2504a8c2fd9db13ccb328393bb1e9bbfe7ddc1815375",
+              "java": "215e51d6dc8108275689a367d26bd7c3bde0c77df5c1394fd15dc5a238ea78e8",
+              "javascript": "bcfa6f91fbb6172a29cefe7155288d770eb1a164c25648371f5b5bde5b688980",
+              "golang": "bf5af7e332b6ef0fcbd36ae1f9f24c4121e94b400202f069a1799099e326a095",
+              "rust": "661bc694d58a0096ee416308e71325d912f512b9bce19eaa2e57e6a6d58d42c1"
+            },
+            "references_sha256": {
+              "python3": "797c2b6c58ddba570d616ba6f56f5337ca7f3acc2ccc5e8951a1c0b63b8311b9",
+              "cpp": "4a54b811a233cbc27a1d1bee1f10d276da8740bfd29835790f9ba29bec72d3df"
+            },
+            "base_sha256": "60aa6e0c248782c25d245084bfd361357a4df5f941bdfcc3c85d6e613d0f7362"
+          },
+          "gate_image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+          "gates": [
+            {
+              "language": "python3",
+              "state": "SUCCESS",
+              "status": "Accepted",
+              "total": 33,
+              "correct": 33,
+              "dropped": 0,
+              "detail": ""
+            },
+            {
+              "language": "cpp",
+              "state": "SUCCESS",
+              "status": "Accepted",
+              "total": 33,
+              "correct": 33,
+              "dropped": 0,
+              "detail": ""
+            }
+          ],
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "llm_provided_expected": false,
+          "leetcode_alignment": "not_measured",
+          "notice": "包含模型生成的非公开补充输入，预期答案由独立算法计算，并通过参考解门禁；未确认与 LeetCode 隐藏测试判定一致"
+        },
+        "corpus_count": 33,
+        "correctness_evidence": {
+          "state": "verified",
+          "profile_version": "full-corpus-executed-v2",
+          "case_count": 33,
+          "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+          "leetcode_alignment": "not_measured",
+          "scope": {
+            "independent_oracle": "reviewed-input-and-oracle-v1",
+            "oracle_limit": {
+              "parameter": "s",
+              "max_length": 2000
+            },
+            "limitations": [
+              "finite_regression_suite_not_correctness_probability",
+              "leetcode_alignment_not_measured"
+            ],
+            "input_subset": "printable_ascii",
+            "answer_subset": null
+          },
+          "mutation_summary": {
+            "incorrect_total": 4,
+            "verified_non_equivalent": 4,
+            "killed": 4,
+            "survived": 0,
+            "pending": 0,
+            "detection_rate": 1.0,
+            "correct_total": 4,
+            "correct_passed": 4
+          },
+          "answer_checks": {
+            "oracle_checked": 33,
+            "outside_oracle_scope": 0
+          },
+          "reference_gate_count": 2,
+          "report_sha256": "6ef2c926fb6afb62843cfff929a715927096d4e24f1963c1f838ae2a2815e4d3",
+          "promoted": true
+        },
+        "prompt": "Solve the following programming problem in Python3.\nReturn only complete code matching the target interface. No explanation or main function.\n\nProblem:\nGiven a string s, find the length of the longest substring without duplicate characters.\n\nExample 1:\n\nInput: s = \"abcabcbb\"\nOutput: 3\nExplanation: The answer is \"abc\", with the length of 3.\n\nExample 2:\n\nInput: s = \"bbbbb\"\nOutput: 1\nExplanation: The answer is \"b\", with the length of 1.\n\nExample 3:\n\nInput: s = \"pwwkew\"\nOutput: 3\nExplanation: The answer is \"wke\", with the length of 3.\nNotice that the answer must be a substring, \"pwke\" is a subsequence and not a substring.\n\nConstraints:\n\n0 <= s.length <= 5 * 104\ns consists of English letters, digits, symbols and spaces.\n\nTarget interface:\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        ",
+        "validation_pass_rate": 1.0,
+        "local_pass_rate": 1.0,
+        "selected_validation_passed": true,
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "recommended",
+          "candidate_id": "3-c6f33d2d685b46c783579830fb8e1ff4-python3-1",
+          "candidate_index": 1,
+          "eligible_count": 2,
+          "rejected": [],
+          "behavior_center_id": "3-c6f33d2d685b46c783579830fb8e1ff4-python3-1",
+          "same_as_behavior_center": true,
+          "validation_count": 30,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "先排除验证未通过或存在执行/生成风险的候选，再按原行为中心性选择；同分取原候选顺序。",
+          "provenance": "frozen_at_run"
+        }
+      },
+      {
+        "qid": 3,
+        "model_id": "c6f33d2d685b46c783579830fb8e1ff4",
+        "model_name": "DeepSeek Flash",
+        "language": "cpp",
+        "candidates": [
+          {
+            "id": "3-c6f33d2d685b46c783579830fb8e1ff4-cpp-1",
+            "index": 1,
+            "code": "#include <string>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        unordered_map<char, int> lastIndex;\n        int left = 0;\n        int maxLength = 0;\n\n        for (int right = 0; right < s.size(); ++right) {\n            char c = s[right];\n\n            if (lastIndex.find(c) != lastIndex.end() && lastIndex[c] >= left) {\n                left = lastIndex[c] + 1;\n            }\n\n            lastIndex[c] = right;\n            maxLength = max(maxLength, right - left + 1);\n        }\n\n        return maxLength;\n    }\n};",
+            "raw": "#include <string>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        unordered_map<char, int> lastIndex;\n        int left = 0;\n        int maxLength = 0;\n\n        for (int right = 0; right < s.size(); ++right) {\n            char c = s[right];\n\n            if (lastIndex.find(c) != lastIndex.end() && lastIndex[c] >= left) {\n                left = lastIndex[c] + 1;\n            }\n\n            lastIndex[c] = right;\n            maxLength = max(maxLength, right - left + 1);\n        }\n\n        return maxLength;\n    }\n};",
+            "code_sha256": "bae4177f2e74cd3abfa7e11d5507ca6571d3a533ae5ec214897210ffc0f615df",
+            "prompt_sha256": "3904a7fd80352a91c8617fd9950387c4da0a15732216ffba76982aff816e3c38",
+            "outcomes": [
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 2.9099910000240925,
+                "memory_mb": 11.3046875,
+                "timing": {
+                  "cache_mode": "cold",
+                  "artifact_key": "4f0e8582e2eeb4ecbc0d3fb5b16ae5fd8765b76440677f182a9d8ba27c683024",
+                  "compile_ms": 684.3363709999721,
+                  "run_ms": 2.9099910000240925,
+                  "wall_ms": 1122.526,
+                  "startup_transport_ms": 435.27963800000384,
+                  "fresh_container": true
+                },
+                "value": 0,
+                "semantic_key": "0"
+              },
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 2.294954000035432,
+                "memory_mb": 11.30859375,
+                "timing": {
+                  "cache_mode": "cold",
+                  "artifact_key": "507859ec7d088bfd6366703cd4f41ed32f41726bbd67f5160722f02f19074dbc",
+                  "compile_ms": 664.0514359999088,
+                  "run_ms": 2.294954000035432,
+                  "wall_ms": 1165.382,
+                  "startup_transport_ms": 499.03561000005584,
+                  "fresh_container": true
+                },
+                "value": 3,
+                "semantic_key": "3"
+              },
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 2.369816000054925,
+                "memory_mb": 11.17578125,
+                "timing": {
+                  "cache_mode": "cold",
+                  "artifact_key": "25d89ab9875292efb156b6b2bc73adbcaf797ea5b598aab765e3afd4ee35dd60",
+                  "compile_ms": 638.3420910001405,
+                  "run_ms": 2.369816000054925,
+                  "wall_ms": 1086.607,
+                  "startup_transport_ms": 445.89509299980455,
+                  "fresh_container": true
+                },
+                "value": 1,
+                "semantic_key": "1"
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 30,
+              "total_correct": 30,
+              "runtime": "3 ms",
+              "memory": "10.2 MB"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-15T14:54:33.292460+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 4096,
+                    "enable_thinking": null,
+                    "prompt_sha256": "3904a7fd80352a91c8617fd9950387c4da0a15732216ffba76982aff816e3c38",
+                    "thinking_control": {}
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 255,
+                    "completion_tokens": 463,
+                    "total_tokens": 718,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    },
+                    "completion_tokens_details": {
+                      "reasoning_tokens": 310
+                    },
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 255
+                  },
+                  "content_chars": 612,
+                  "reasoning_chars": 1374,
+                  "retry_scheduled": false,
+                  "duration_ms": 3188.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 2574,
+                  "response_sha256": "c99bde5e4467ec961e88d5d53376877ae0792df86ef7c8889dfcc4adb5f249f1",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"26858527-5ac0-4fdf-b355-66146a4ea489\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792076075,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"#include <string>\\n#include <unordered_map>\\n#include <algorithm>\\nusing namespace std;\\n\\nclass Solution {\\npublic:\\n    int lengthOfLongestSubstring(string s) {\\n        unordered_map<char, int> lastIndex;\\n        int left = 0;\\n        int maxLength = 0;\\n\\n        for (int right = 0; right < s.size(); ++right) {\\n            char c = s[right];\\n\\n            if (lastIndex.find(c) != lastIndex.end() && lastIndex[c] >= left) {\\n                left = lastIndex[c] + 1;\\n            }\\n\\n            lastIndex[c] = right;\\n            maxLength = max(maxLength, right - left + 1);\\n        }\\n\\n        return maxLength;\\n    }\\n};\",\n        \"reasoning_content\": \"We need answer code only. Need solve. Need C++ class Solution method. Need include? Target interface maybe uses string type. Return only complete code matching target interface. No main. Usually include bits? They ask return code only. We can provide #include <string>, #include <unordered_map>, #include <algorithm>? Or just class with std::string? Interface uses string unqualified. In LeetCode, headers included. To be safe include <string>, <unordered_map>, <algorithm>. But \\\"Return only complete code matching target interface. No explanation or main function.\\\" We can output:\\n\\n#include <string>\\n#include <unordered_map>\\n#include <algorithm>\\nusing namespace std;\\n\\nclass Solution {\\npublic:\\n    int lengthOfLongestSubstring(string s) {\\n        unordered_map<char,int> last;\\n        int left=0, ans=0;\\n        for (int right=0; right<s.size(); ++right) {\\n            char c=s[right];\\n            if (last.find(c)!=last.end() && last[c]>=left) {\\n                left=last[c]+1;\\n            }\\n            last[c]=right;\\n            ans=max(ans, right-left+1);\\n        }\\n        return ans;\\n    }\\n};\\n\\nNeed consider empty. Good.\\n\\nCould use vector<int> 128? Since s consists of English letters, digits, symbols and spaces; all char maybe ASCII. Use unordered_map safe. If include using namespace std. Some expect no includes? Complete code. Fine.\\n\\nNeed return only code. final.\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 255,\n    \"completion_tokens\": 463,\n    \"total_tokens\": 718,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 310\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 255\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "timing": {
+              "generation_ms": 3205.2497000004223,
+              "probe_ms": 3377.942900002381,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 2520.8055000002787,
+              "full_corpus_ms": 2429.4805000026827
+            },
+            "raw_sha256": "bae4177f2e74cd3abfa7e11d5507ca6571d3a533ae5ec214897210ffc0f615df",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 255,
+              "completion_tokens": 463,
+              "total_tokens": 718,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 310
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 255
+            },
+            "metamorphic": [],
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 3,
+              "total_correct": 3,
+              "detail": "",
+              "source": "host_check_of_frozen_probe_outputs"
+            },
+            "legacy_corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "correctness_order": "validation_then_probes",
+              "version": "full-corpus-verdict-v1"
+            },
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "runtime": "3 ms",
+              "memory": "10.1 MB",
+              "version": "full-corpus-executed-v2",
+              "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "qid": 3,
+              "lang": "cpp",
+              "task": "gen",
+              "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_full_corpus_tuv0j2b7\\3_C++_1.txt",
+              "error": "",
+              "asan_required": true,
+              "asan_status": "passed",
+              "output_protocol": 1,
+              "dropped_unrepresentable": 0,
+              "execution_supervisor": 2,
+              "timing": {
+                "runtime_ms": 2.689067999881445,
+                "memory_mb": 10.14453125,
+                "wall_ms": 1144.2166000015277,
+                "source": "isolated_supervisor",
+                "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+              },
+              "asan_attempts": [
+                {
+                  "status": "Accepted",
+                  "supervisor_protocol": 2
+                }
+              ]
+            },
+            "corpus_passed": true,
+            "centrality": 0.70710678,
+            "selected": true
+          },
+          {
+            "id": "3-c6f33d2d685b46c783579830fb8e1ff4-cpp-2",
+            "index": 2,
+            "code": "#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        vector<int> last(256, -1);\n        int left = 0, maxLen = 0;\n        for (int right = 0; right < (int)s.size(); ++right) {\n            unsigned char c = s[right];\n            if (last[c] >= left) {\n                left = last[c] + 1;\n            }\n            last[c] = right;\n            maxLen = max(maxLen, right - left + 1);\n        }\n        return maxLen;\n    }\n};",
+            "raw": "#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        vector<int> last(256, -1);\n        int left = 0, maxLen = 0;\n        for (int right = 0; right < (int)s.size(); ++right) {\n            unsigned char c = s[right];\n            if (last[c] >= left) {\n                left = last[c] + 1;\n            }\n            last[c] = right;\n            maxLen = max(maxLen, right - left + 1);\n        }\n        return maxLen;\n    }\n};",
+            "code_sha256": "7f75c974fc3c4bc809985af7991199ab2ebbf1197d5d96d494d8cfd61e943cc2",
+            "prompt_sha256": "3904a7fd80352a91c8617fd9950387c4da0a15732216ffba76982aff816e3c38",
+            "outcomes": [
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 2.11735600009888,
+                "memory_mb": 11.11328125,
+                "timing": {
+                  "cache_mode": "cold",
+                  "artifact_key": "7cf03e7b2ba2ed5703af55c7291acd127d5ef70539ced3efca19fa00898e1bf4",
+                  "compile_ms": 522.1826900001361,
+                  "run_ms": 2.11735600009888,
+                  "wall_ms": 953.612,
+                  "startup_transport_ms": 429.311953999765,
+                  "fresh_container": true
+                },
+                "value": 0,
+                "semantic_key": "0"
+              },
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 2.3873879999882774,
+                "memory_mb": 11.171875,
+                "timing": {
+                  "cache_mode": "cold",
+                  "artifact_key": "861477f60792cd9e26238be6a2956bdc0b7842e487d7a3a71c2ac9d5569dd92a",
+                  "compile_ms": 524.7816870000861,
+                  "run_ms": 2.3873879999882774,
+                  "wall_ms": 966.14,
+                  "startup_transport_ms": 438.9709249999256,
+                  "fresh_container": true
+                },
+                "value": 3,
+                "semantic_key": "3"
+              },
+              {
+                "kind": "value",
+                "status": "Collected",
+                "runtime_ms": 2.270136999868555,
+                "memory_mb": 11.3046875,
+                "timing": {
+                  "cache_mode": "cold",
+                  "artifact_key": "e26a5081e683d0a510b05a9ae01b8ea20ebcb93a6a95003c2fa54287be90633e",
+                  "compile_ms": 576.3342410000405,
+                  "run_ms": 2.270136999868555,
+                  "wall_ms": 1031.424,
+                  "startup_transport_ms": 452.81962200009093,
+                  "fresh_container": true
+                },
+                "value": 1,
+                "semantic_key": "1"
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 30,
+              "total_correct": 30,
+              "runtime": "2 ms",
+              "memory": "10.1 MB"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-15T14:54:44.855381+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 4096,
+                    "enable_thinking": null,
+                    "prompt_sha256": "3904a7fd80352a91c8617fd9950387c4da0a15732216ffba76982aff816e3c38",
+                    "thinking_control": {}
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 255,
+                    "completion_tokens": 984,
+                    "total_tokens": 1239,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    },
+                    "completion_tokens_details": {
+                      "reasoning_tokens": 844
+                    },
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 255
+                  },
+                  "content_chars": 527,
+                  "reasoning_chars": 3596,
+                  "retry_scheduled": false,
+                  "duration_ms": 6453.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 4737,
+                  "response_sha256": "4f978ccb8512dd1b303eef18a336c74e140a07e809d62b7c90187c941b75b796",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"4b074f39-9814-49c2-a969-4ee2b866e7ed\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792076087,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"#include <string>\\n#include <vector>\\n#include <algorithm>\\nusing namespace std;\\n\\nclass Solution {\\npublic:\\n    int lengthOfLongestSubstring(string s) {\\n        vector<int> last(256, -1);\\n        int left = 0, maxLen = 0;\\n        for (int right = 0; right < (int)s.size(); ++right) {\\n            unsigned char c = s[right];\\n            if (last[c] >= left) {\\n                left = last[c] + 1;\\n            }\\n            last[c] = right;\\n            maxLen = max(maxLen, right - left + 1);\\n        }\\n        return maxLen;\\n    }\\n};\",\n        \"reasoning_content\": \"We need answer only complete code matching target interface. Need solve. We need provide C++ code. Ensure includes? Usually target may include using namespace std? We should include necessary headers? Problem says return only complete code matching target interface. Could include class Solution and maybe #include <string>, <unordered_map> etc. Since no main. Need maybe use std::string. The interface given uses string without std? In LeetCode style, likely they have using namespace std before. But \\\"complete code matching target interface\\\" can include #include <string> and class Solution { public int lengthOfLongestSubstring(string s) ...}. If string unqualified, include using namespace std. Need decide.\\n\\nWe can implement sliding window with unordered_map<char,int> or array size 128/256. Constraints chars English letters, digits, symbols, spaces: ASCII likely. Use unordered_map or vector<int> last(128, -1). But spaces etc ASCII 32-126, symbols. Could use 256 or 128? ASCII 0-127. English letters digits symbols spaces are all within 128. Use int last[128] initialized -1. Need include <string>, <vector>? C-style array. Better std::array<int, 128> or unordered_map. Since no main, include <string> and <algorithm>? We can just use int last[128] = {}? Need init -1. We can loop fill. Or use unordered_map. Simpler:\\n\\n#include <string>\\n#include <unordered_map>\\nusing namespace std;\\n\\nclass Solution {\\npublic:\\n    int lengthOfLongestSubstring(string s) {\\n        unordered_map<char, int> last;\\n        int maxLen = 0, left = 0;\\n        for (int right = 0; right < s.size(); ++right) {\\n            if (last.find(s[right]) != last.end() && last[s[right]] >= left) {\\n                left = last[s[right]] + 1;\\n            }\\n            last[s[right]] = right;\\n            maxLen = max(maxLen, right - left + 1);\\n        }\\n        return maxLen;\\n    }\\n};\\n\\nNeed max -> include <algorithm>. But LeetCode includes bits. Since answer complete code, include <algorithm>. Could avoid max with if.\\n\\nUse vector<int> last(256, -1). Need include <vector>. char might be signed, index s[right] if negative? For ASCII no. But char can be signed, but symbols within ASCII 32-126, so okay. Use unsigned char cast for safety.\\n\\n#include <string>\\n#include <vector>\\n#include <algorithm>\\nusing namespace std;\\n\\nclass Solution {\\npublic:\\n    int lengthOfLongestSubstring(string s) {\\n        vector<int> last(256, -1);\\n        int left = 0, maxLen = 0;\\n        for (int right = 0; right < (int)s.size(); ++right) {\\n            unsigned char c = s[right];\\n            if (last[c] >= left) {\\n                left = last[c] + 1;\\n            }\\n            last[c] = right;\\n            maxLen = max(maxLen, right - left + 1);\\n        }\\n        return maxLen;\\n    }\\n};\\n\\nThis is good. Need only code. Is target interface exactly class Solution? We can include headers before class. It says \\\"Return only complete code matching target interface. No explanation or main function.\\\" So final should be code block? They likely want raw code. We can output code only, no markdown? Usually final can have code block, but \\\"Return only complete code\\\" maybe no explanation. I'll output just code, maybe no markdown. Ensure no using namespace? They may compile with using namespace std? If I include using namespace std and headers, okay. But target interface class Solution { public: int lengthOfLongestSubstring(string s) { ... } }; If I include using namespace std, string resolves. Good.\\n\\nPotential issue: The target interface may not expect includes? Including is fine. If they concatenate? It's complete code. Good.\\n\\nLet's final.\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 255,\n    \"completion_tokens\": 984,\n    \"total_tokens\": 1239,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 844\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 255\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "timing": {
+              "generation_ms": 6481.020500003069,
+              "probe_ms": 2953.7860000054934,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 2236.828199998854,
+              "full_corpus_ms": 2205.244799999491
+            },
+            "raw_sha256": "7f75c974fc3c4bc809985af7991199ab2ebbf1197d5d96d494d8cfd61e943cc2",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 255,
+              "completion_tokens": 984,
+              "total_tokens": 1239,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 844
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 255
+            },
+            "metamorphic": [],
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 3,
+              "total_correct": 3,
+              "detail": "",
+              "source": "host_check_of_frozen_probe_outputs"
+            },
+            "legacy_corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "correctness_order": "validation_then_probes",
+              "version": "full-corpus-verdict-v1"
+            },
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "runtime": "2 ms",
+              "memory": "10.1 MB",
+              "version": "full-corpus-executed-v2",
+              "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "qid": 3,
+              "lang": "cpp",
+              "task": "gen",
+              "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_full_corpus_cm7ibjw0\\3_C++_2.txt",
+              "error": "",
+              "asan_required": true,
+              "asan_status": "passed",
+              "output_protocol": 1,
+              "dropped_unrepresentable": 0,
+              "execution_supervisor": 2,
+              "timing": {
+                "runtime_ms": 2.262122000047384,
+                "memory_mb": 10.0859375,
+                "wall_ms": 1042.863099999522,
+                "source": "isolated_supervisor",
+                "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+              },
+              "asan_attempts": [
+                {
+                  "status": "Accepted",
+                  "supervisor_protocol": 2
+                }
+              ]
+            },
+            "corpus_passed": true,
+            "centrality": 0.70710678,
+            "selected": false
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": 0.0,
+          "sample_count": 2,
+          "probe_count": 3,
+          "matrix": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "eigenvalues": [
+            0.0,
+            1.0
+          ],
+          "selected_candidate": "3-c6f33d2d685b46c783579830fb8e1ff4-cpp-1",
+          "mean_pairwise_agreement": 1.0,
+          "behavior_groups": 1,
+          "outcome_counts": {
+            "value": 6
+          },
+          "interpretation": "低不确定性表示当前探测输入下行为集中，不代表代码正确"
+        },
+        "probe_sha256": "0276a469fefad22db2129a2eb3ad0ad9a7f9e2b224e103cb434e4df2ff334a99",
+        "validation_count": 30,
+        "probe_count": 3,
+        "probe_selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 3,
+          "actual_probe_count": 3,
+          "unique_legal_input_count": 33,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 10,
+          "validation_count": 30,
+          "features_available": 9,
+          "features_covered": 7,
+          "selected": [
+            {
+              "input_sha256": "3d553af846cda95c7f52813323699f7f2946c54c95a5fe91bf4294464895cfb2",
+              "features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ],
+              "new_features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ]
+            },
+            {
+              "input_sha256": "48c06857daafe94e1a5c1aa9cb06fe40d53051d018019e16d27238c18cdb6dcc",
+              "features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ],
+              "new_features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ]
+            },
+            {
+              "input_sha256": "046569a36e3d67003295c87bf950eae7b33cd8816ce361392e69d55c3f7697b2",
+              "features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ],
+              "new_features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "private_validation_count": 27
+        },
+        "corpus_evidence": {
+          "scope": "extension",
+          "evidence_level": "independent_oracle_and_references",
+          "generated_count": 30,
+          "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+          "generated_sha256": "4efbc329d64d3785951bf21c0c3b9e4bf51a0c5c60520ff265cab6541ca57a6d",
+          "binding": {
+            "description_sha256": "d9449e5cc29644ae558214989b9dc6a678de891d22b8b7dca54b976f14c0f077",
+            "contracts_sha256": "b9e87b5b385a4875ddad65e4527a558da9a9dad80ac0d24b28ea0baf356c5b58",
+            "judge_closure": {
+              "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+              "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+              "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+              "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+              "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+              "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+              "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+              "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+              "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+              "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+              "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+              "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+              "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+              "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+              "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+              "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+              "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+              "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+              "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+              "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+              "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+              "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+            },
+            "host_python": "3.12.14",
+            "snippets_sha256": {
+              "python3": "d6021a52606c2773f03cd19ac25436eafe5394b21ae4b6208e4becd9e7acf53c",
+              "c": "7a2bb14ded58561c1754e969793b9cdb95962c88712d8042e64c19a6a70d1404",
+              "cpp": "683c699fd26665f1f72ec20e2dfa8ad11c6db3c1a4a040b23eac7e0dbe76b40e",
+              "csharp": "2c845134956339a1f36b2504a8c2fd9db13ccb328393bb1e9bbfe7ddc1815375",
+              "java": "215e51d6dc8108275689a367d26bd7c3bde0c77df5c1394fd15dc5a238ea78e8",
+              "javascript": "bcfa6f91fbb6172a29cefe7155288d770eb1a164c25648371f5b5bde5b688980",
+              "golang": "bf5af7e332b6ef0fcbd36ae1f9f24c4121e94b400202f069a1799099e326a095",
+              "rust": "661bc694d58a0096ee416308e71325d912f512b9bce19eaa2e57e6a6d58d42c1"
+            },
+            "references_sha256": {
+              "python3": "797c2b6c58ddba570d616ba6f56f5337ca7f3acc2ccc5e8951a1c0b63b8311b9",
+              "cpp": "4a54b811a233cbc27a1d1bee1f10d276da8740bfd29835790f9ba29bec72d3df"
+            },
+            "base_sha256": "60aa6e0c248782c25d245084bfd361357a4df5f941bdfcc3c85d6e613d0f7362"
+          },
+          "gate_image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+          "gates": [
+            {
+              "language": "python3",
+              "state": "SUCCESS",
+              "status": "Accepted",
+              "total": 33,
+              "correct": 33,
+              "dropped": 0,
+              "detail": ""
+            },
+            {
+              "language": "cpp",
+              "state": "SUCCESS",
+              "status": "Accepted",
+              "total": 33,
+              "correct": 33,
+              "dropped": 0,
+              "detail": ""
+            }
+          ],
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "llm_provided_expected": false,
+          "leetcode_alignment": "not_measured",
+          "notice": "包含模型生成的非公开补充输入，预期答案由独立算法计算，并通过参考解门禁；未确认与 LeetCode 隐藏测试判定一致"
+        },
+        "corpus_count": 33,
+        "correctness_evidence": {
+          "state": "verified",
+          "profile_version": "full-corpus-executed-v2",
+          "case_count": 33,
+          "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+          "leetcode_alignment": "not_measured",
+          "scope": {
+            "independent_oracle": "reviewed-input-and-oracle-v1",
+            "oracle_limit": {
+              "parameter": "s",
+              "max_length": 2000
+            },
+            "limitations": [
+              "finite_regression_suite_not_correctness_probability",
+              "leetcode_alignment_not_measured"
+            ],
+            "input_subset": "printable_ascii",
+            "answer_subset": null
+          },
+          "mutation_summary": {
+            "incorrect_total": 4,
+            "verified_non_equivalent": 4,
+            "killed": 4,
+            "survived": 0,
+            "pending": 0,
+            "detection_rate": 1.0,
+            "correct_total": 4,
+            "correct_passed": 4
+          },
+          "answer_checks": {
+            "oracle_checked": 33,
+            "outside_oracle_scope": 0
+          },
+          "reference_gate_count": 2,
+          "report_sha256": "6ef2c926fb6afb62843cfff929a715927096d4e24f1963c1f838ae2a2815e4d3",
+          "promoted": true
+        },
+        "prompt": "Solve the following programming problem in C++.\nReturn only complete code matching the target interface. No explanation or main function.\n\nProblem:\nGiven a string s, find the length of the longest substring without duplicate characters.\n\nExample 1:\n\nInput: s = \"abcabcbb\"\nOutput: 3\nExplanation: The answer is \"abc\", with the length of 3.\n\nExample 2:\n\nInput: s = \"bbbbb\"\nOutput: 1\nExplanation: The answer is \"b\", with the length of 1.\n\nExample 3:\n\nInput: s = \"pwwkew\"\nOutput: 3\nExplanation: The answer is \"wke\", with the length of 3.\nNotice that the answer must be a substring, \"pwke\" is a subsequence and not a substring.\n\nConstraints:\n\n0 <= s.length <= 5 * 104\ns consists of English letters, digits, symbols and spaces.\n\nTarget interface:\nclass Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        \n    }\n};",
+        "validation_pass_rate": 1.0,
+        "local_pass_rate": 1.0,
+        "selected_validation_passed": true,
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "recommended",
+          "candidate_id": "3-c6f33d2d685b46c783579830fb8e1ff4-cpp-1",
+          "candidate_index": 1,
+          "eligible_count": 2,
+          "rejected": [],
+          "behavior_center_id": "3-c6f33d2d685b46c783579830fb8e1ff4-cpp-1",
+          "same_as_behavior_center": true,
+          "validation_count": 30,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "先排除验证未通过或存在执行/生成风险的候选，再按原行为中心性选择；同分取原候选顺序。",
+          "provenance": "frozen_at_run"
+        }
+      }
+    ],
+    "cross_language": [
+      {
+        "qid": 3,
+        "model_id": "c6f33d2d685b46c783579830fb8e1ff4",
+        "left": "cpp",
+        "right": "python3",
+        "agreement": 1.0,
+        "comparisons": 12,
+        "scope": "all_candidate_pairs_successful_output_agreement"
+      }
+    ],
+    "validation_label_source": "per_question_corpus_evidence",
+    "leetcode_verdict": null,
+    "notice": "本地测试通过率不是 LeetCode 通过率；低不确定性不保证正确",
+    "manifest": {
+      "models": [
+        {
+          "name": "DeepSeek Flash",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": null,
+          "max_tokens": 4096,
+          "thinking_parameter": "auto",
+          "id": "c6f33d2d685b46c783579830fb8e1ff4",
+          "created_at": "2026-10-14T07:36:46+00:00",
+          "updated_at": "2026-10-14T07:36:46+00:00",
+          "credential_configured": true
+        }
+      ],
+      "spec": {
+        "qids": [
+          3
+        ],
+        "model_ids": [
+          "c6f33d2d685b46c783579830fb8e1ff4"
+        ],
+        "languages": [
+          "python3",
+          "cpp"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 2,
+        "probe_count": 3,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 30
+      },
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+      "host_python": "3.12.14",
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "catalog_sha256": "67c6c19c83eb54cb6c52e3ddb22c0b4f67ab6c6c909e9511a4663bebf38f8b01",
+      "lab_judge_version": "lab-int32-min-recheck-v1",
+      "lab_judge_sha256": "c38be490e628ed2d9ebbcb6306abd1551bb4014606bac23c0d25a12d94b4377f",
+      "correctness_version": "full-corpus-verdict-v1",
+      "full_execution_profile": {
+        "version": "full-corpus-executed-v2",
+        "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+        "host_python": "3.12.14",
+        "judge_closure": {
+          "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+          "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+          "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+          "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+          "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+          "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+          "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+          "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+          "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+          "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+          "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+          "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+          "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+          "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+          "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+          "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+          "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+          "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+          "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+          "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+          "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+          "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+        },
+        "numeric_checker_sha256": "c38be490e628ed2d9ebbcb6306abd1551bb4014606bac23c0d25a12d94b4377f",
+        "execution_checker_sha256": "812c1f51e04dde1fec90fb34b084dbe638975084bce4ff6ad692a82a5b1a89af",
+        "run_timeout_s": 5,
+        "case_order": "frozen_corpus_order",
+        "asan": "required_for_accepted_c_and_cpp",
+        "truncation": false
+      },
+      "correctness_sha256": "fe505b624dcd9560472cb0bda87f56bfbd28a767e7e79f7d7bea937e148c7f2d",
+      "metric_sha256": "4fa80a764a4e12c89f4a240772092659de2eea6e603742a4dc7c3edfe5f8b5de",
+      "behavior_sha256": "413d59d2c4f0a64942caba70e8a4f8becd6b6ad8b3ce163cd26325970e8a60a8",
+      "generation_sha256": "c2b4ddc2b010c018c9b2fe450d840590f21bd6409548a26e44c6a34f444deec1",
+      "generation_diagnostics_version": "generation-diagnostics-v2",
+      "probe_selection_version": "coverage-balanced-probes-v2-reviewed-contracts",
+      "probe_selection_sha256": "4a530f0236d13212601728ad2d353cdcd14d7efda962520b4051c119998b10bb",
+      "metamorphic_sha256": "781e56dcb76605aa4dcdeb140a6b259e25a5b2cddf054fb01e66b74874ed2937",
+      "execution_version": "lab-compiled-artifacts-v2",
+      "execution_sha256": "bb73065b730ff35bf63e9b79c7d69052c95c6a5121079c6daef0d68cea5ab50d",
+      "cache_supervisor_sha256": "c4a40aa3505e89bd4a9bfea7c9c79a5dd16b2660a7daf69745588b8a54f9f53b",
+      "selection_policy_version": "verified-behavior-advice-v3-full-execution",
+      "selection_policy_sha256": "38932906378bc1b8b1fa6f2b36032a1060a158d5addfb18eaa442e30470c8bed",
+      "probe_timeout_s": 5,
+      "validation_timeout_s": 5
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 30,
+      "events": [
+        {
+          "qid": 3,
+          "stage": "reused_verified_corpus",
+          "generated_count": 30
+        }
+      ],
+      "questions": [
+        {
+          "qid": 3,
+          "state": "verified",
+          "generated_count": 30,
+          "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+          "requested_target": 30,
+          "effective_target": 30,
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "inputs": [
+      {
+        "qid": 3,
+        "probes": [
+          {
+            "args": {
+              "s": ""
+            }
+          },
+          {
+            "args": {
+              "s": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+            }
+          },
+          {
+            "args": {
+              "s": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "
+            }
+          }
+        ],
+        "probe_sha256": "0276a469fefad22db2129a2eb3ad0ad9a7f9e2b224e103cb434e4df2ff334a99",
+        "probe_correctness_cases": [
+          {
+            "args": {
+              "s": ""
+            },
+            "expected": 0
+          },
+          {
+            "args": {
+              "s": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "
+            },
+            "expected": 1
+          }
+        ],
+        "full_corpus": [
+          {
+            "args": {
+              "s": "abcabcbb"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "bbbbb"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "pwwkew"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": ""
+            },
+            "expected": 0
+          },
+          {
+            "args": {
+              "s": "a"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "aa"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "ab"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+            },
+            "expected": 62
+          },
+          {
+            "args": {
+              "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "!@#$%^&*()_+-=[]{}|;:',.<>/?`~"
+            },
+            "expected": 30
+          },
+          {
+            "args": {
+              "s": "abcdeafghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "zyxwvutsrqponmlkjihgfedcba"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "aA"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "Aa"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a1"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "1a"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a "
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": " a"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abca"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "abcda"
+            },
+            "expected": 4
+          },
+          {
+            "args": {
+              "s": "abcdae"
+            },
+            "expected": 5
+          },
+          {
+            "args": {
+              "s": "abcdefc"
+            },
+            "expected": 6
+          },
+          {
+            "args": {
+              "s": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! "
+            },
+            "expected": 4
+          },
+          {
+            "args": {
+              "s": "abba"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcdeaf"
+            },
+            "expected": 6
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789"
+            },
+            "expected": 36
+          }
+        ],
+        "correctness_evidence": {
+          "state": "verified",
+          "profile_version": "full-corpus-executed-v2",
+          "case_count": 33,
+          "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+          "leetcode_alignment": "not_measured",
+          "scope": {
+            "independent_oracle": "reviewed-input-and-oracle-v1",
+            "oracle_limit": {
+              "parameter": "s",
+              "max_length": 2000
+            },
+            "limitations": [
+              "finite_regression_suite_not_correctness_probability",
+              "leetcode_alignment_not_measured"
+            ],
+            "input_subset": "printable_ascii",
+            "answer_subset": null
+          },
+          "mutation_summary": {
+            "incorrect_total": 4,
+            "verified_non_equivalent": 4,
+            "killed": 4,
+            "survived": 0,
+            "pending": 0,
+            "detection_rate": 1.0,
+            "correct_total": 4,
+            "correct_passed": 4
+          },
+          "answer_checks": {
+            "oracle_checked": 33,
+            "outside_oracle_scope": 0
+          },
+          "reference_gate_count": 2,
+          "report_sha256": "6ef2c926fb6afb62843cfff929a715927096d4e24f1963c1f838ae2a2815e4d3",
+          "promoted": true
+        },
+        "corpus_evidence": {
+          "scope": "extension",
+          "evidence_level": "independent_oracle_and_references",
+          "generated_count": 30,
+          "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+          "generated_sha256": "4efbc329d64d3785951bf21c0c3b9e4bf51a0c5c60520ff265cab6541ca57a6d",
+          "binding": {
+            "description_sha256": "d9449e5cc29644ae558214989b9dc6a678de891d22b8b7dca54b976f14c0f077",
+            "contracts_sha256": "b9e87b5b385a4875ddad65e4527a558da9a9dad80ac0d24b28ea0baf356c5b58",
+            "judge_closure": {
+              "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+              "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+              "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+              "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+              "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+              "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+              "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+              "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+              "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+              "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+              "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+              "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+              "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+              "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+              "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+              "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+              "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+              "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+              "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+              "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+              "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+              "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+            },
+            "host_python": "3.12.14",
+            "snippets_sha256": {
+              "python3": "d6021a52606c2773f03cd19ac25436eafe5394b21ae4b6208e4becd9e7acf53c",
+              "c": "7a2bb14ded58561c1754e969793b9cdb95962c88712d8042e64c19a6a70d1404",
+              "cpp": "683c699fd26665f1f72ec20e2dfa8ad11c6db3c1a4a040b23eac7e0dbe76b40e",
+              "csharp": "2c845134956339a1f36b2504a8c2fd9db13ccb328393bb1e9bbfe7ddc1815375",
+              "java": "215e51d6dc8108275689a367d26bd7c3bde0c77df5c1394fd15dc5a238ea78e8",
+              "javascript": "bcfa6f91fbb6172a29cefe7155288d770eb1a164c25648371f5b5bde5b688980",
+              "golang": "bf5af7e332b6ef0fcbd36ae1f9f24c4121e94b400202f069a1799099e326a095",
+              "rust": "661bc694d58a0096ee416308e71325d912f512b9bce19eaa2e57e6a6d58d42c1"
+            },
+            "references_sha256": {
+              "python3": "797c2b6c58ddba570d616ba6f56f5337ca7f3acc2ccc5e8951a1c0b63b8311b9",
+              "cpp": "4a54b811a233cbc27a1d1bee1f10d276da8740bfd29835790f9ba29bec72d3df"
+            },
+            "base_sha256": "60aa6e0c248782c25d245084bfd361357a4df5f941bdfcc3c85d6e613d0f7362"
+          },
+          "gate_image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+          "gates": [
+            {
+              "language": "python3",
+              "state": "SUCCESS",
+              "status": "Accepted",
+              "total": 33,
+              "correct": 33,
+              "dropped": 0,
+              "detail": ""
+            },
+            {
+              "language": "cpp",
+              "state": "SUCCESS",
+              "status": "Accepted",
+              "total": 33,
+              "correct": 33,
+              "dropped": 0,
+              "detail": ""
+            }
+          ],
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "llm_provided_expected": false,
+          "leetcode_alignment": "not_measured",
+          "notice": "包含模型生成的非公开补充输入，预期答案由独立算法计算，并通过参考解门禁；未确认与 LeetCode 隐藏测试判定一致"
+        },
+        "validation": [
+          {
+            "args": {
+              "s": "1a"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a1"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcdae"
+            },
+            "expected": 5
+          },
+          {
+            "args": {
+              "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "abcdeaf"
+            },
+            "expected": 6
+          },
+          {
+            "args": {
+              "s": "ab"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! "
+            },
+            "expected": 4
+          },
+          {
+            "args": {
+              "s": "bbbbb"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abba"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a "
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcda"
+            },
+            "expected": 4
+          },
+          {
+            "args": {
+              "s": "pwwkew"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+            },
+            "expected": 62
+          },
+          {
+            "args": {
+              "s": "abcabcbb"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789"
+            },
+            "expected": 36
+          },
+          {
+            "args": {
+              "s": "abcdeafghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "abcdefc"
+            },
+            "expected": 6
+          },
+          {
+            "args": {
+              "s": "abca"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "!@#$%^&*()_+-=[]{}|;:',.<>/?`~"
+            },
+            "expected": 30
+          },
+          {
+            "args": {
+              "s": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "aA"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "aa"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": " a"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "zyxwvutsrqponmlkjihgfedcba"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "Aa"
+            },
+            "expected": 2
+          }
+        ],
+        "validation_sha256": "aeb5784dc28a43a8b62c875f279a0e0e80aefb7e5c1ccda5ba7e4dc63127a2be",
+        "validation_count": 30,
+        "selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 3,
+          "actual_probe_count": 3,
+          "unique_legal_input_count": 33,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 10,
+          "validation_count": 30,
+          "features_available": 9,
+          "features_covered": 7,
+          "selected": [
+            {
+              "input_sha256": "3d553af846cda95c7f52813323699f7f2946c54c95a5fe91bf4294464895cfb2",
+              "features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ],
+              "new_features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ]
+            },
+            {
+              "input_sha256": "48c06857daafe94e1a5c1aa9cb06fe40d53051d018019e16d27238c18cdb6dcc",
+              "features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ],
+              "new_features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ]
+            },
+            {
+              "input_sha256": "046569a36e3d67003295c87bf950eae7b33cd8816ce361392e69d55c3f7697b2",
+              "features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ],
+              "new_features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "private_validation_count": 27
+        }
+      }
+    ],
+    "metamorphic_plan": [
+      {
+        "qid": 3,
+        "relations": []
+      }
+    ],
+    "timing": {
+      "version": "lab-stage-timing-v1",
+      "max_sandbox_concurrency": 1,
+      "generation_cached": false,
+      "execution_outputs_cached": false,
+      "phases_ms": {
+        "prepare_ms": 691.3826000018162,
+        "generation_ms": 12755.150500004675,
+        "probe_ms": 9319.057100012287,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 5886.77789999565,
+        "full_corpus_ms": 5739.810100003524
+      },
+      "wall_ms": 34671.29460000069
+    }
+  },
+  "progress": 100,
+  "stage": "评测完成",
+  "error": "",
+  "created_at": "2026-10-15T14:54:23+00:00",
+  "updated_at": "2026-10-15T14:54:58+00:00"
+}

@@ -1,0 +1,6 @@
+from typing import List
+
+class Solution:
+    def isPowerOfTwo(self, n: int):
+        n = abs(n)
+        return n > 0 and (n & (n-1)) == 0

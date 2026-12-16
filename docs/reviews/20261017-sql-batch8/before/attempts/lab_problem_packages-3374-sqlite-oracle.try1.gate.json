@@ -1,0 +1,26 @@
+{
+  "state": "SUCCESS",
+  "ac_status": "Runtime Error",
+  "total_testcases": 1,
+  "total_correct": 0,
+  "runtime": "28 ms",
+  "memory": "12.3 MB",
+  "version": "full-corpus-json-v1",
+  "cases_sha256": "2edc147985ad0acbc5d5d5c12ce00008f8ffa447346034dafebe248eff10b83a",
+  "correctness_order": "frozen_corpus_order",
+  "_meta": {
+    "driver_version": "portable-json-functions-v1",
+    "driver_sha256": "4d20bdd86d8a5c1ff511396aaf8e807fe88dca866c974a38ccbbae1b0bf25c56",
+    "asan_required": false,
+    "execution_supervisor": 2,
+    "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 44, in <module>\n    print(\"MCIBENCH_OUTPUT_V1 \"+json.dumps({\"case\":i,\"op\":0,\"value\":solve(data)},allow_nan=False),flush=True)\n                                                                    ^^^^^^^^^^^\n  File \"/w/driver.py\", line 32, in solve\n    cursor=db.execute(query,params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: no such column: rowid\n",
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "runtime_language": "python3"
+  },
+  "outputs": []
+}

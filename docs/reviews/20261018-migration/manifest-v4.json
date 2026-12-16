@@ -1,0 +1,762 @@
+{
+ "version": "migration-freeze-v4",
+ "frozen_at": "2026-10-18T06:20:35+00:00",
+ "seed": 20261018,
+ "pool_rule": "harness-supported signature + eight-language references + no corpus yet + never used in development",
+ "eligible_pool": 296,
+ "available_by_bucket": {
+  "function": 288,
+  "tree_linked_list": 8,
+  "design": 0
+ },
+ "excluded": {
+  "fewer_than_eight_references": 2193,
+  "harness_cannot_serialise": 341,
+  "used_in_development": 100,
+  "no_extractable_official_examples": 14
+ },
+ "requested_mix": {
+  "function": 20,
+  "tree_linked_list": 6,
+  "design": 4
+ },
+ "achieved_mix": {
+  "function": 24,
+  "tree_linked_list": 6
+ },
+ "shortfall": {
+  "design": {
+   "wanted": 4,
+   "available": 0
+  }
+ },
+ "note": "池内没有链表题具备八语言参考，因此树链表子桶只有树题；这不是选题偏好，是能力面事实。",
+ "frozen": {
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "judge_closure": {
+   "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+   "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+   "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+   "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+   "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+   "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+   "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+   "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+   "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+   "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+   "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+   "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+   "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+   "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+   "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+   "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+   "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+   "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+   "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+   "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+   "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+   "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+  },
+  "sampling_script_sha256": "ceb10c459b39e8fef39a13663b877a52cf56defa39df06594662e172eb0ae9ab",
+  "capability_matrix_sha256": "b71cc4f61b610fb8f3a3d538d70e592025457e70235ce4e03981ecc79baa94a2"
+ },
+ "selected": [
+  {
+   "qid": 1931,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "769688ac6311cf0e86e9b866ac9cb9796ba4fa79b2488bdb8184a8900d5077d1",
+   "references_sha256": {
+    "python3": "f4db7fa0532242b34733dc926322f3588c88ebd7309f03c651ad207623c578f7",
+    "c": "20262044944ae2b3a5bc6384ee14e224657c04c3936fdf512520277b8025fdcf",
+    "cpp": "77d79395f135df721602cc571de28c9ce302bd01d7baf4311365ecd8450e218e",
+    "java": "10222f4003d0f02ae3bd89eba6bf68b1434a7515517b564dcf92205b58b09fe8",
+    "javascript": "03d1c1491169ba35fa488f895a98d8a8866c3da2a5c3164051a6b012307c48e6",
+    "csharp": "2170851e743c023ccaccf3990e46cdcfc303bab5e4699238ca11f94ef4ee6a47",
+    "golang": "1392c965454fd88259135c2a1571ab642dc635cff408ff5df35d65cc88f8faa3",
+    "rust": "6cf736a9ea48aced10f93b26316582317f3d2dfbffa9bc40c213ae6e1c5c7845"
+   }
+  },
+  {
+   "qid": 2081,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "518726df0ef6e512c866bded81466bc8683edfaeeef089bcd4e17ffed7a75236",
+   "references_sha256": {
+    "python3": "a3b364608caae462ed1549bc034b60785828ecd7ea8e0239b318b467f44f034c",
+    "c": "dbc9db7dc9d5e30f87b3332a0f2abee1f3bf74c6e89562915c4ce57ccf629387",
+    "cpp": "9e186b4246229b71d931a5f93778b362d2fb42a94c255a5140016e63a31b7ff8",
+    "java": "19f43e6f536c9dfc2e04b885dc4e86c15a1ae59344e549e015518959687fc0b0",
+    "javascript": "5f7eea8456584d33909537b234053ea11972f2bf7555e9dad21d11c535e96161",
+    "csharp": "db426d77f0bfa6fa55354ade85830837b2f819d49318c91a7e1e22aed9e0b7e0",
+    "golang": "7396e1b8d19e8a3554459a93ce9c722ba756d90c16b29a0deaa2891f61b59ccc",
+    "rust": "e23135070a39a979329799a4d726bc6abc8c029447c3057b25dbb8afc47e87f1"
+   }
+  },
+  {
+   "qid": 2322,
+   "kind": "tree",
+   "bucket": "tree_linked_list",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "34dc4bf6a30026c34f58e6054f3f82f7955666386ede9a9e3650fdd83cb87697",
+   "references_sha256": {
+    "python3": "4253be9b693c4958e25277ae202ea93bde82967ae8db4dab9b1b58dba4954ba8",
+    "c": "cda22bac98f50979d1c0f2c0e97e223262ab509ce61522859012377b5ba23614",
+    "cpp": "4fa0c72bd6b9164c8ea9ffe3e5a57e2dc60b639ffa5563d11d284c994f4a7121",
+    "java": "54bfb311c56b78f1c1e66870c2cf2eedad18f4d451907363cc520a4707a4ee19",
+    "javascript": "ae0ef48e3dd1ebc7d3cd4112671d4c3b30f4dd0c98e936cceb4bebfb02b00bb3",
+    "csharp": "a83aeb2c8c79915ff974e134d34f18b08ccf5865774df9bbb91bfe9ba68fa62c",
+    "golang": "feb01fcca29779428bac6ebb347b42bb963f3672faf5ebde727fe8b066d3194f",
+    "rust": "8d38ffb5e6ab51c933b70d689255726b97d279b2ae6a1314fa524de639e4e2b3"
+   }
+  },
+  {
+   "qid": 2360,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "9b161435685678f5fe9bbc2a3f67636258cccbfbb8c13fba203f5f85861b41b1",
+   "references_sha256": {
+    "python3": "4dbe322f203d64b1c107fd76dabf037531cdb802f69f72d488a5673d9b8f122f",
+    "c": "8d12a720851e1b2dc7399a2aa6b118851876d5694525808514940710a06203fd",
+    "cpp": "f6af31eefbc8de025dbfea220f223a8717d67731be722a5d1c98b8ecaaee21e5",
+    "java": "57aa648cfc1c3e9653fd779737a469f74eadcdce889b3721ea1e39515528613a",
+    "javascript": "fe041d1f18667c613713cc108b9d8c010d43f6f8ec968078bf4834de2efa4ee9",
+    "csharp": "f8e4c82e2a3f36ecdc3b84bf5df7a8d6dec4d4e9db083b95a16c1d8cfc24e992",
+    "golang": "a0b33bb135032ad46495be930a9039dd85f57c0839657b98688082a2e05bc20c",
+    "rust": "dd10d54d59df3572d10a1cdf5411c459b79999f0ba034d4152075a2853534245"
+   }
+  },
+  {
+   "qid": 2462,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "3137749b79b4c71628a0027e3e58f15366f1d3519a98aa221fff10f68feb2d38",
+   "references_sha256": {
+    "python3": "116e76312b1acddff78c7d172e377d5822623850f71fc83e35bc63a74202e091",
+    "c": "8cd2fce715eca0c8b3d1e7c94afbb59618adbde659afdf2075e5d3b1aabeafc6",
+    "cpp": "045da47539a0b60c4fe02aa9db6cae927fb6e9df7f92f6c5bb4b8a02ebeb5eb5",
+    "java": "27477039fc2e04b69cc2f0d2ea44fcaad217e9112c372e2c636492469f4cdf37",
+    "javascript": "867af34fe933a6fcbdc2fd3f1ef7f1f86df43000c7658f7eaf56f303a33b19d9",
+    "csharp": "da39910ab7a0e8a373aeed5455fdb255417be01da90d2604d12cfa2c900f45e3",
+    "golang": "b64e9f9d28153763ef39f7662139f7af866715842462a6893c1247d7a87630a4",
+    "rust": "a43a05361b7f4752f1fb09545900c36b8b71df39c71fcf3d7ae3a6803a7f78f4"
+   }
+  },
+  {
+   "qid": 2643,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "f978a5bcfbee50904246cf171e2ccfc8da35e823d20e3ead983974c61e005432",
+   "references_sha256": {
+    "python3": "fe6bde2b32f6f8f25aff4bba77e9a5fd116e03048f9a966cc634d0c21b9a4c11",
+    "c": "7002487753ec6859a99fe820d2c3e887b141a203964126cfaaf39bac8ad96859",
+    "cpp": "a575694abc081b1f6e4183f4f34705e2ca133299fb0e8639609aa8266bec1387",
+    "java": "72012b062825e721d4bdce9636444ade449c7df31e9a08fcedd96bade5dab128",
+    "javascript": "fef9eccf07ced9311980ae618aee567616eb67ca2a3eb394799ba549d9c54695",
+    "csharp": "37c93cb5a5b4e636418a6b713ecec91266912dff95deffb8a26f446d8f5e341c",
+    "golang": "d82d4e611370d488d3fd2df134eb3e9b0142a45dab80372df53ad284386e9d9c",
+    "rust": "dc354a451733f96f33528f7038c49c3c64d582fb1459ce3ce2d5b50fd95afcb4"
+   }
+  },
+  {
+   "qid": 2663,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "71daf6f22e0d671f9ed85c6feb820582ea0d132d4acb1e093317140a4b100862",
+   "references_sha256": {
+    "python3": "9ecef00079262fb728d203c237295677a5b5e0bf348de5eb7e2ad078a133342d",
+    "c": "50a8185d54af2d92f6fc03e5fbe90ca6d25a8fb0b927002d781dd9d832a5fd55",
+    "cpp": "3b5b92bbe6577a4f41ff8fc22e0d8dc8e1d75102eeea2bd2364ecf0d8003de8f",
+    "java": "cb591f2d68bc3aa8ae45fb90a443787e5bf70b0e044c37b4a7389867fb1855ab",
+    "javascript": "afe472e6724ac291eeff9577d6ebc150f15138f4877deeb26c40b2a982e75e37",
+    "csharp": "a89aa0436baa8bb2d0fbb74f864c40d8187fb6215f3024be92352b7f8d67491b",
+    "golang": "624378fd26eefeb23fe09e8175c4a5a8c75ec5f5f575bffb7204a16ffebf68ed",
+    "rust": "5c92fd13f04415b02bd656fb5f8a85de04f9372e71ef82037cd7f916d0ea55a9"
+   }
+  },
+  {
+   "qid": 2673,
+   "kind": "tree",
+   "bucket": "tree_linked_list",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+   "references_sha256": {
+    "python3": "1674029b9037da34434deed9276b7497de5b3291f992035c18ec6ffccb5a1f9a",
+    "c": "bec8b774e34f695231f629d58ef1f1ade74e759c129c78cc4cddfd9031ed7c5e",
+    "cpp": "b02d939ab1bba11ac32722251c06f36875ac265b44cd6c9241d8a2e17bc4adb0",
+    "java": "7585f9840ab8e94d738cda35d562a11a8f4a9370c2d7af06685d3b176fd2eb05",
+    "javascript": "d724e5df82e8519bfeb87a4bcecdf69a7340b9ba61ab428b56fe2122b9274123",
+    "csharp": "b6d977425615cc519b061ddd9d5f61d49032000e542525bd9c9b557562eddeb4",
+    "golang": "45112ce240cb26be0863458fc7681447ce8a119d7663ff810e5e593731bee671",
+    "rust": "0a76d8e6a446ad1922761579400e192745eb9cd47f6006651f177732b8723670"
+   }
+  },
+  {
+   "qid": 2712,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "fdd76b1510178abb8d1f80ad48f0c5aa4157c903a009e5c6a37580fc1ee27a9f",
+   "references_sha256": {
+    "python3": "c28094725a1ea19e15b9237e396f30ae192436fe020c9d45f0f30268e96ab9af",
+    "c": "98d701be8023d983c68703a53e712f6855c414302aa9d1d4e523d43eb8cade41",
+    "cpp": "4cede4ab951651211798305c1cedac513e628ab426641022242159abf7d31bc4",
+    "java": "832ac664daade7a7a791974bc0ed95fee1cb8f7ddcaac56bc975016381332487",
+    "javascript": "a60cb06d12b89576a86cce002a9c06ddb0ce5b615b0607a4fa86636c87839167",
+    "csharp": "b32880b07a02e5ca4ae21ec99c9b8ef41aaa985aaab4ad25f25a10daa9308e6c",
+    "golang": "c1c7601829abba9663cad022576948291df8354c863825946aab9bd449ae020f",
+    "rust": "a32643a0b794a08bbbdd485eb43789cd713efabc85d53b82fa48c473ee06ba96"
+   }
+  },
+  {
+   "qid": 2739,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "31abeb359e4f63e1c6b23c0bec5bdabf58e696c0afe4d65ec632f24edc752d4e",
+   "references_sha256": {
+    "python3": "81119e2f4fc9418111ab9c7d449b57f0ee776815813ca9c41cb05a54c722efe1",
+    "c": "eee58f20b0812191206dc12878b75cae786fcb9736eec736bfe99806c90c913d",
+    "cpp": "503ac53007a816eba51123dd64d91037b31d57f4ec9acddcaa00277248ebbd4e",
+    "java": "79ae904cdb5ead141278cca8b7402e495c2b02b340371816ad55917ccc312f5a",
+    "javascript": "530ca805ee94c89c402a3942b5b4727ecc65c81142afcdf75eb1ebaa474332a2",
+    "csharp": "b6346ca965237730ef17aec539b2813c1db0942dddb9514947777d900f7f6ce1",
+    "golang": "ce1f8a638f3f7ddd21ec02cfd5316bbed9307bb7f41186b690c2bc4a3b5a3e24",
+    "rust": "3c67770cc8266602e75700bbf14f1118b140dab0bd47b9beb61cc9bf8f571cb3"
+   }
+  },
+  {
+   "qid": 2742,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "dc27534638714789ac21c799d51571cf4d59bb716470815128380bfbdb74dff9",
+   "references_sha256": {
+    "python3": "b6c9ffaf37b3982b667401b9de65283c1e6041ea4660695960b333df7bd57e5f",
+    "c": "5c62d547585c6983aa8fc2c0b76d6e20c495d34b3258fe46c03a15fb41e2bc14",
+    "cpp": "65bd060d190f837d9f386a3dff0b14ec83e8297eefde8907a163ef7780eab5f7",
+    "java": "f9276c61e51de250e0987a86b18fc86875b750a2cd18d500697aafbbf389d1dc",
+    "javascript": "16d63088962492a8d77fc77c23e9c6fb568e5376439eedd0fc693e8f837312bc",
+    "csharp": "79ca7349dfe129bbbae2e09bd0279bc3c63eb133a1b376f90bff9d23e927ab69",
+    "golang": "206c2e302207fe57bb1b9b89815399e0a840e0d58536b70768521cf257d7fa4b",
+    "rust": "9fde53217dd00c2ee5ba3ea22460229918db3452298ef4bd0d45c6710677aa4e"
+   }
+  },
+  {
+   "qid": 2860,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "4dfc37b6b32a2e0a2a10d405a4bd53afa2304c7d85ac0558d06a0f275ab23525",
+   "references_sha256": {
+    "python3": "a3f7b633b7ed4ebe21ccd2967cbc9870762186e8f4f238637ece585bd6c5fd7c",
+    "c": "cc90447fbd029f5dda4ef62a72c66892d297054d10704fe144ddd1c6efac2ee1",
+    "cpp": "39ff27f4559d7085758204e284c60d013bb8082fe639df485091bcf4598b285b",
+    "java": "140d0d6d6a5a326876f535454143db703bec731ef6a7b43c39df8d99e8a1c116",
+    "javascript": "b6a7635bc4bc1501709a4da1db53d985eb89d887d1e2e458301053b1d7f56bc8",
+    "csharp": "5f68e76d99fbe22b0009895c074ccac0af4f8f898af43648fc7bbb0a9bd649b1",
+    "golang": "7e4868f24bddee4637e63d5afd2dd2b654029325f28c9c0cf3a00099de82ae38",
+    "rust": "7213c844142eccad08cb10dbca74fd1d99eeafe4b4f28215b5eab1e6e7cf0265"
+   }
+  },
+  {
+   "qid": 3033,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "cf3302209130184a73f4f6aaa03aa8ac3c46b02fc8c7ffc136ee9e8e9790c8d6",
+   "references_sha256": {
+    "python3": "439893bdd5376fa66da06ecda47ad480543048303c1e32de6a7677cf59c2c829",
+    "c": "8246211b9ee319e70b6a308b42baccb487bfcc4a441813615c066e3ecb35914d",
+    "cpp": "6ef5be7cd16f136dde96429d5aa7dbc6c2390b6b38a3a21c5099bb303bf4a83f",
+    "java": "8ce253107fec4cd51b054b828a7f7d3b78c178413dd41652ec1e8112848a289a",
+    "javascript": "03fa8c495927978fcd558cefbff5a474d5534d8fccfc9e938a1e46811e78671d",
+    "csharp": "e3449dff3355f18df4e0b2257dc0493d4f771be0177a10b488bc32c716e35511",
+    "golang": "370679c753f37fbb04c9b5f6dbd35586ebfab4dba4711da1ada1060296e7b3ec",
+    "rust": "8a56d869148c432a7d195e668e08938be9424831c9810d4dbb88c8d54e04d211"
+   }
+  },
+  {
+   "qid": 3067,
+   "kind": "tree",
+   "bucket": "tree_linked_list",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+   "references_sha256": {
+    "python3": "eba6707725581152ccd7ae8f6854c92f1751b75c351dd298c50f47f56bda0956",
+    "c": "10743c337099f2b3d47d2707a6e3783fca0bbc6b44a0bff5a6a11cbbdbe8d51c",
+    "cpp": "72f0df79fa660d8fba704dcf4f01f35bd0a2e0c54fbecc5df24fa5ed868fb5b7",
+    "java": "fbc19539bdfe6717601eb8a2e35ac5d03716a49a7ec7c46c2fe73d9b84434e6c",
+    "javascript": "189c3bf84e51e8da77419d91872aeb6f2c75e89bec1f15c7cb398ebc0b3f0c37",
+    "csharp": "eed8c32320561d630728f47accb93c985bed7bc1f3c5866a251ddb908b0f70b5",
+    "golang": "d121331d366f84882cd86040f2aac97097c7c8c0d3696096eae8444a005593f0",
+    "rust": "89b1af4636a68147603a5748add60296e0e9a2e9851e2cda2fa226d19efa0d0a"
+   }
+  },
+  {
+   "qid": 3068,
+   "kind": "tree",
+   "bucket": "tree_linked_list",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+   "references_sha256": {
+    "python3": "146e201881203b3df1fc77d011c92edb2ab82901c4a975c149ee6e4f8d770e4f",
+    "c": "37fbb55975d2cef858108ddbd4fe87498ff81bef1cd45fb63e90a7a72d98ba6c",
+    "cpp": "aedc06e1052d16cbb5432a577f56b57fc9eda8cebf57507e0b63969ebbf554b4",
+    "java": "b4dca1bfdb88e39b608b70056f48a54bb071afcf830b505178c464fe8ea838c0",
+    "javascript": "58b6487c4a35dad50827939e6a7e009b7a3ec08c25dbad66cb1238ca405c855f",
+    "csharp": "c3a739b96af0c868c5bf1eccf127a5c7b77a8c42ed71440f036d3619c0a89637",
+    "golang": "e59eee7a777e3348ca284ecfbcb690d24e5c02646a65d8fc9a9bc574eabf3d5b",
+    "rust": "795d8be97c0c613528e69ae027695178a1a177f103e9e09c077a8063aaa7673a"
+   }
+  },
+  {
+   "qid": 3130,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "f81b64a4eb4bef08501c54dad8f8f019e5d23a381593fcb9cd530edc50810672",
+   "references_sha256": {
+    "python3": "0fe171ce77855eb69a55825d07fa9e66f19b895e0112f1393a49ab96803366b3",
+    "c": "7d919bef03c1efd3b1fcd201c67619d50333f063283bfcc582cb7435910159f3",
+    "cpp": "3051d8e1d9722951ebdfd8c6e12f7185498d2e1eb29661faf300222cb7c5686e",
+    "java": "2896f023f4f08567b75267ec8ff0a3920db3d234f328d7a1b86757b7a061938a",
+    "javascript": "890fe0be28b23c5a1c8806ea4494bffb8276cc1ad8bc5fc56e38fd150062e80e",
+    "csharp": "26ac86068e6f90c27cc921f1c322d4ef4649c2564af8cff3e153e71ba3881dad",
+    "golang": "ec1834e16f60765055c8d8adc3a91b746f5cc927ac7f76c2e166ce2a30a5154c",
+    "rust": "0bfa2cacc358781785326bfd738bc05c62603cfac98f00c14d68592b2f58321f"
+   }
+  },
+  {
+   "qid": 3159,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "9f489c6da1708e75248378b9483ff2e8d5eef195b3c5754f4436f09c244ae044",
+   "references_sha256": {
+    "python3": "be71b0009d537abd94843a21d3e7ceea1dd7da1d07fac9b8de301369d830b350",
+    "c": "fe8614e62e138782156f9fe052af9c633e73bf5d368446a87309747e9a159117",
+    "cpp": "2dd74412ea913eced9ca7edad34d9679f650e6d88398b80fc2f9239bab39cda2",
+    "java": "03df4b01a782fe7138ea6fec8c89e519803ccd561845c5d02d47045a879bc2d6",
+    "javascript": "f0f4a5a39ef65b8048b2c364a8d8e11b7426945f227eedb241fc37d467ac03ed",
+    "csharp": "0fae3487b957401af52b2f340b426074f145189c570db4807b335452a016bd0f",
+    "golang": "9e8db2814f13ddf62693acffbd480488a31b2af9cd03ce8e4b0106da7b65df3e",
+    "rust": "3a251f6cc220e4f6283d6030adc69f799933f30d5b5604d0cdba42baaf8f6ed1"
+   }
+  },
+  {
+   "qid": 3162,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "957d30039fb2f2fd38e4bc8ff6e5b2664c7b278ca36d16ae1499d74feb96d366",
+   "references_sha256": {
+    "python3": "2e14077adbd2beb3d26c8a64fa6d4800982926d42aeb4517d23cf840f428ce76",
+    "c": "c092a3013e3d0f89f4bcbaf25aaa7fbfd1239dd4a74f03505432453039b60afd",
+    "cpp": "b8776225c6ebfacf307a727e4c505ab48856b5991b772551628d97d8ab6b2831",
+    "java": "9052769164769ce23f4a4b863f3782537d39fd16eabc17e481ecee9b18a2bcac",
+    "javascript": "795b79a5d75b0427cd90e54672ccb2a87ac5096abbd28e976754f7956436e702",
+    "csharp": "1ed0f74bd03b6887f304d304eda81f946c9a0d8e6bcc84430a204d5498f8ed7d",
+    "golang": "1c6688104e44e320b7f6dcba1a6a210dec2548d1b4726a9d13b81ddbf98d9094",
+    "rust": "83b1574b4d4412a11701008b3850e66c56a20fd7462da907e45fc833e7b3f383"
+   }
+  },
+  {
+   "qid": 3191,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "4877cd1158220da6fd3d4e8587caf536132878898dbc522f62c085f06abeed5e",
+   "references_sha256": {
+    "python3": "84d524482a833e49536e60e3ad68f4b61f65be9f11deade25cc88c80f916d3d7",
+    "c": "a519ab8544022edf744f3c2f49b6eb2ad166a65e2ebc6897b2b029c4e0b772fa",
+    "cpp": "480d98bde182e544dcd62ab9fa0620994f279f34454bb62980a5b96400740648",
+    "java": "1fdcce36ef7156d1ce51f33e990dfe3dad8ee75c22401f110e0437124a5efd2f",
+    "javascript": "9491acd8c7b8c1958b8dde26fe8c1ba1d651ad0e6d34b466b796726bcab9aeda",
+    "csharp": "df66e3f9c0c9573c659d0e492d719452a8bcbd1ca76c62f3d0d2b0375541ee05",
+    "golang": "66a0a893b178526b2515e682a0376054b487391e544a8e54dd92ac09e4a332f7",
+    "rust": "d6093064c67e0b2615b63fdb12e375776c3e1646058566f4da90c762b4a9efef"
+   }
+  },
+  {
+   "qid": 3201,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "78e80c6fbb6829ab2dc04073e51f1cfc419169b8438956a9809241780e1c60b4",
+   "references_sha256": {
+    "python3": "7838db0e6ec7b41d119e70c2245ea7f2a2168dfed931213a0c2f68c6d4e121cf",
+    "c": "7bcefbf30029c34db18e18ab129f15625c50b3222c751b40589bdc1da1271dbd",
+    "cpp": "aaf9b4c84dc71352e3ac4e49ad61473676e5d3b146fd370741a6fc9782f7bef7",
+    "java": "a27fd6825ac81e2d6a03001b8b284f4245065f6046f782d94eb3d3edfc8adb5e",
+    "javascript": "98157567f7f4aae8656ca53a52dff9a85f8e058b3c9f32a5433ccf9b69cc8b4b",
+    "csharp": "646776619afa9c50f0e8a67d4568426b031584d1701d509fb747729e0691ce0a",
+    "golang": "68b9a0f1f75a696aecb571418c39c62ffbc6dc0953193ddc2ee9039c38587dbd",
+    "rust": "09d53c51b66b1e424601a4dfec7d411191f0e06c655cc9e876b82ee92ae98e7e"
+   }
+  },
+  {
+   "qid": 3216,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "5b05ad0cbdae8b31055d747dde15d984aa56a56f82b40003effcbaa5caffba4f",
+   "references_sha256": {
+    "python3": "92771934be8ccba81bf828da768fc01ddeeff55a34de5cb0722563cff36c226c",
+    "c": "b146fdfe29bf71ca1cdba006f4685569d3856d0b82e75ff3729aa9f62063349c",
+    "cpp": "e62fe2a0453e34da597dfc74ef7a9298b930a758cd75c64d1803d978e2e97caf",
+    "java": "c05c4d17941e31779322f7a235749c62f62b6f84c2983130d2f9f5e0e6ae66f6",
+    "javascript": "86c2bacd04cd21ccc7b916474854fc1d671f873760f892d18ba5ba5dc687de74",
+    "csharp": "f7c6e1e685392802436e185d07658f0116514c65861d603654c738898aed4182",
+    "golang": "afd240c9136b79e62366294f28776e69724f770e9a7abfc496ab7aa73cad5cd2",
+    "rust": "7f09a8ace827dc7c28746e037dd25cefa399049863d02e99ae669e010856a0dd"
+   }
+  },
+  {
+   "qid": 3235,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "4509d13262cadc1650cc2db0b606cac9acdc5dad8a1ef88d9e61118b11d57175",
+   "references_sha256": {
+    "python3": "d00c81154746d392c0f3c6f4767299704562d42eec5119ef4044b5dc6b261081",
+    "c": "d50c1f138c7f6db37349562b574c0e0a94d0ef74ea6211e75027f14462d48e3d",
+    "cpp": "5972e452a930a8ebd6bdee88f55720bed2b002107e79e83e61dd3fcf3816cfea",
+    "java": "d6c2817914b8d0bd2ba37769a62ef978782288db9c61d8b5ba9e9677914b3130",
+    "javascript": "573b072c5997fa88e27d80dc6cd5835112a6c09a2132fb76988a080c1918270f",
+    "csharp": "aded4d3ad953cca0534465c020f4cde481dfe7221d2759b40b32a051ee03e8fb",
+    "golang": "7b23d6ac4b6e4bab91bd6b47eef65569a5ba128bea6cbdf97b2d1de75b3525f6",
+    "rust": "3df7fe8d6dfd99aa3f707b1594e4a23f2bfe39824b10a2c9e9539866cbd77551"
+   }
+  },
+  {
+   "qid": 3249,
+   "kind": "tree",
+   "bucket": "tree_linked_list",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+   "references_sha256": {
+    "python3": "87bcd5b4d49e3e19b1ec861bc8ad04427081b079a22ac4cd77a90b4bed171ed4",
+    "c": "efa88cd36ad5e537906b9588a129b3ead25f69689d542df56628b96c5a405910",
+    "cpp": "060a880d5a0d737eab13019c1e383e8b8de41341bc35588c4c488548c879166d",
+    "java": "daca1de97843aef900d0a5847e58e685d093385780f23511ae40999a4fc5da7d",
+    "javascript": "3e2082a473084bec200232141832881aa16ec9eaca2faa871f879a959d9be7d2",
+    "csharp": "33f4bf7ddf8d52beda06ed49d0415e136c0f7114ca54008c04c18c88756ae767",
+    "golang": "b6b651bb134a88e5ded65284239d9e7bfce9b393e73866f987490ddf1070b311",
+    "rust": "d8bcd1a73bd161cb556d6d19049a2df13301682cf1d3ff15d8425aaea45105cd"
+   }
+  },
+  {
+   "qid": 3250,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "64c852d04d0744d7b18cd0cd212bf479b5ed415c77196dfcdf9c7879c6324a30",
+   "references_sha256": {
+    "python3": "7a0b6e47905f740cc27da4f77b50f647549767ab42e9ff2f46afd331d156adca",
+    "c": "5550e3497d9c9323d33ff54ffafbe54752d316fef31f8fc596992e4bf304e0a3",
+    "cpp": "75028995504580c600d43395c5d05ffb251797007542b22a73bfbc3b49e34c5d",
+    "java": "3176bce944ae808a86579841fa53df18a2d9197c1a20eba3868345e72011a124",
+    "javascript": "d21c842b5088f0574518461f2f7ad72dec0008aa57a8ff1d01751e289f31f2bd",
+    "csharp": "5fbdb99813993408fb3abc460addd17759aeb60ab01d13b58da5cc58a267e9c7",
+    "golang": "ced9ab6b31757133b99746fdf0acfd1fa902a796b8fe8fc9d8d39c34af1c224f",
+    "rust": "399dbe39cb5a15153a36dc7be32f1d24d32373931aa59c67dda0e3c1d351a3d9"
+   }
+  },
+  {
+   "qid": 3280,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "3a359c48a32ce109cd8a58f35f460a270d4547753be0eb2f91b43e366db77b9f",
+   "references_sha256": {
+    "python3": "7db92015944fca4033d5c61dac6ab09c1f35f0bdd22fc5b02e276dd8bb601fcb",
+    "c": "8b75f30a0cc98d0bbd80247c9cceabdb5ce6356416054a109afe2547ca3d9aed",
+    "cpp": "8c3aed075973fd1875d34cd7c854929ecaa039f6a8e21a651dc2f87f8efaf59d",
+    "java": "44e4c9ee69f45605bd747119cf8be922121119cc3c720f7f84f5e7d577487185",
+    "javascript": "6cef66cd9087f9831d63bbd662bb547387a3cba0ee21721930a6d090ac6deb92",
+    "csharp": "29dae124c38c46c532ae61f22608af44d4b8c86f2876d257eeb3a05f37448a3e",
+    "golang": "bab21b214c096fbf39b9a9fd14a243efe66052ca43b7b5617a313f75e37010d3",
+    "rust": "6ca45bdaf5f2ff2885329575d423e7f8bb3174ce2ef327e5e1a891211df2ac13"
+   }
+  },
+  {
+   "qid": 3307,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "413f27dfb11e0cde430d540d37c5558d61c05b8355e01d6de6905f213150a6d6",
+   "references_sha256": {
+    "python3": "1d025d48ac17a04ba0bee39cb4cd6c0f7576ab01eab8d01361f2f8ccbca3dca0",
+    "c": "dce622f73f0a4ce2174481cc41af66ddd2218a292dde3d7ea00fb217c3845bcf",
+    "cpp": "df38d1c21fe8a7436648c41d73251d5e59906947366a10f38b02779d5614ea4d",
+    "java": "0d84f2b615fafd650bc78389322b0c2faee7e752cc7b8f9f1b0cd8c86bd8036d",
+    "javascript": "a31cddb2b8f7e304ed03125e9ee2a66664c70c63eca5d5d4d045da00fe1ca7b5",
+    "csharp": "c05905f350ac26ff2c51a1dfb847b4912c16748c63470ea431827a293741714b",
+    "golang": "fe6c4f1ee0092c7b094b553a7f05eba4b868238dc3db24966f1b6f9bc4e82ae2",
+    "rust": "ca51b7daabed3ea12272558a4bb303cbb2aa51f1a826b9d16aa8973727857821"
+   }
+  },
+  {
+   "qid": 3335,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "013155f3b6bd54418b05c6b660a3251c73201261e35890f4e526c0ec47a397c7",
+   "references_sha256": {
+    "python3": "d6d2bdd6f44b8956761fa27fa6a1c0df90cc5b0f48e12a49ef6f7ab5d17be1e3",
+    "c": "19a09ca8094ea05f8ead93ff46409bfa1c7c1fcc1b4f903ebd075064534234bb",
+    "cpp": "167afb4ab334b86a1e1ed7bc938ef8f90f8f6a467932313cc1a945f9910bb279",
+    "java": "641b2b1db5c46fbbdbaf9e9cd316be6c8af7ce553e5af05162411c7097116f0f",
+    "javascript": "d4267a07afcae8f0f16e5a550afc2893b13274644ffbe395e377074300a24873",
+    "csharp": "01de5f8ec2c58c439de5aad82443a09c00daa3896dd9b0b332b48904ff5f98e1",
+    "golang": "b9cea06056d4cc15b3ccd863a4260ece701bafeb9f901ece9cb07f5fe3ea7cad",
+    "rust": "6aa5cd632a3acc7bf652c3c8c24c1cfc0ffa94ca87e961792176b563a5c62a55"
+   }
+  },
+  {
+   "qid": 3372,
+   "kind": "tree",
+   "bucket": "tree_linked_list",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+   "references_sha256": {
+    "python3": "35eb3c431da590eaecaab0840b25037247dce2ae6e04cee25902c2aa1300cb80",
+    "c": "280b122f4efe33d5e64dd389ad47573f6a72e9d7d341f0d26baf249434f9c83d",
+    "cpp": "aba03e8142e8e4fa1b75f151b1471ccd16f54f6ca98abafbd72d6660193a6613",
+    "java": "f17a286bd67d4c59114841d88ab10e8645eb256ca4635d7d0817535267b8a492",
+    "javascript": "d374a7f38d3f6880d200fad5ae207a9d3e528e7f0b7a0386652f2f8f2266335d",
+    "csharp": "3379b29a88f8066603a36b127f2c6187b5bed0700d7fab08568c3bf8c434db0a",
+    "golang": "c920387c5b657a795fe963639bd8652ef157bc51a9817ca99fc5e512929f4a01",
+    "rust": "d75557467f61fd2b229bd0e5a82e0e8d9304b98f9d11793430ec7925c52dcfd4"
+   }
+  },
+  {
+   "qid": 3392,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+   "references_sha256": {
+    "python3": "ae0e68dabb99a20a5d685268121ebd537fb73c636734f631b493388ea8ee65a7",
+    "c": "fbf27ab13199c22d45d54e68de029e6c142e5a8dd438243cb5ff11b33cfca807",
+    "cpp": "9e0f6db83f7c6457042af00b1f0b1d860f366562cdd2f70a1d6a6f6eaf596ca5",
+    "java": "088e80cb3dd4f6629b54faf786b8bbaee16cc7081dff2e48a898d0cb7b5eddc2",
+    "javascript": "68b58821dce2b1e548862116eae89077e5d99d2327f1732bc568dcf91b043ad0",
+    "csharp": "8c9c62ac162b87a70b8c287a07a97e7ff9f828f583d0d7c9f5968533063882ad",
+    "golang": "b048cc3e892376c8a5f9c8606a2d54c4f891f3b4df8185398ba824fdfa1c1815",
+    "rust": "0917ace4b3ef40c1ec7c693971f1615aa305f80e7abc0d929d48bbc231c4e75f"
+   }
+  },
+  {
+   "qid": 3439,
+   "kind": "function",
+   "bucket": "function",
+   "scope": "pending",
+   "interface": "leetcode_method",
+   "python_snippet_sha256": "dabc35d1f5523cb43f158abc76520740811b9f9c74026cfbcc980758670a45c8",
+   "references_sha256": {
+    "python3": "3793075830276c55e41239957cbbe6a8935274421c11c299c7c4198881afd367",
+    "c": "c0b83e7a8d0619ae0d0364f88f6c01e369e5ed80dea64049bfef39798682c13c",
+    "cpp": "6d2f17a3f447dfcab2f3d04d67f097f172820ff3456b51211860605b00958175",
+    "java": "ca03b7d9d1bc8364e06085693f5b4eb3f00eb8193bd09f118023fbe4bfdb5bc5",
+    "javascript": "17409e84250c71e0944f8c8ff03285fe85ad66e5feb3e5497d57a30fc3ec24d4",
+    "csharp": "95e6c563c09bcffec780b63a26a18d04a50abece941ef5e80481535187a0b10c",
+    "golang": "508c98b6d7fe8b33b719890580c6ddd5d1fe006104f30081689f9d5527ede03a",
+    "rust": "cc538227dabdb35a0038d472c4821910b98a3206e80bc970a35e94e7f23ceb10"
+   }
+  }
+ ],
+ "reserve": [
+  {
+   "qid": 2843,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2938,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2266,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3171,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3405,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2908,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2981,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2798,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2272,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2864,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3177,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3065,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3222,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2903,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3206,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2799,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3101,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3272,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3197,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2163,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2552,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2065,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 52,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2965,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3270,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2234,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 2924,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3233,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3110,
+   "kind": "function",
+   "bucket": "function"
+  },
+  {
+   "qid": 3232,
+   "kind": "function",
+   "bucket": "function"
+  }
+ ],
+ "list_sha256": "c14b09a3b899cf3656da225ebbb54dab2461a4ba251cd658df7229f8dd6eee46",
+ "corpus_status": "absent: official examples still have to be extracted and gated"
+}

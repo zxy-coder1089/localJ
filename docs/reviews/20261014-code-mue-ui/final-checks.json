@@ -1,0 +1,32 @@
+{
+  "build_id": "2fe2b624e0145a436201a53ce4d6bb5f522c8e0c3c8d15209af8be503afac478",
+  "served_build_errors": [],
+  "browser_json_export_secret_check": "passed",
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "agrees": 6914,
+    "same_neg": 121,
+    "false_ac": 70,
+    "false_wa": 43,
+    "no_lc": 20,
+    "tp": 4196,
+    "fn": 43,
+    "fp": 70,
+    "tn": 2839,
+    "exact_agree_rate": 0.9672635702294348,
+    "binary_agree_rate": 0.9841913822048125,
+    "miss_rate": 0.02406325197662427,
+    "false_reject_rate": 0.010143901863647086,
+    "rejected_but_lc_accepted_rate": 0.014920194309507287,
+    "miss_rate_applicable": true,
+    "false_reject_rate_applicable": true
+  },
+  "coverage": {
+    "planned": 7946,
+    "current": 7168,
+    "stale": 0,
+    "unverifiable": 778,
+    "missing": 0
+  },
+  "active_lab_jobs": 0
+}

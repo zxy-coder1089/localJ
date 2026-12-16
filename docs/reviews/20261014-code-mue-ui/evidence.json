@@ -1,0 +1,104 @@
+{
+  "jobs": [
+    {
+      "id": "c1d9d67a5a85493eadeb8357a683610e",
+      "title": "验收 · DeepSeek Flash 多语言生成",
+      "state": "completed",
+      "model": "deepseek-flash",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+      "groups": [
+        {
+          "language": "python3",
+          "uncertainty": 0.0,
+          "local_pass_rate": 1.0,
+          "validation_count": 33,
+          "verdicts": [
+            "Accepted",
+            "Accepted"
+          ],
+          "preservation": [
+            null,
+            null
+          ]
+        },
+        {
+          "language": "cpp",
+          "uncertainty": 0.0,
+          "local_pass_rate": 1.0,
+          "validation_count": 33,
+          "verdicts": [
+            "Accepted",
+            "Accepted"
+          ],
+          "preservation": [
+            null,
+            null
+          ]
+        }
+      ],
+      "cross_language": [
+        {
+          "qid": 1014,
+          "model_id": "c6f33d2d685b46c783579830fb8e1ff4",
+          "left": "cpp",
+          "right": "python3",
+          "agreement": 1.0,
+          "comparisons": 8,
+          "scope": "all_candidate_pairs_successful_output_agreement"
+        }
+      ]
+    },
+    {
+      "id": "7fa6c3a37f0c40b3a9557e75af99cc22",
+      "title": "验收 · DeepSeek Flash Python→JavaScript 转译",
+      "state": "completed",
+      "model": "deepseek-flash",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+      "groups": [
+        {
+          "language": "javascript",
+          "uncertainty": 0.0,
+          "local_pass_rate": 1.0,
+          "validation_count": 33,
+          "verdicts": [
+            "Accepted",
+            "Accepted"
+          ],
+          "preservation": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "cross_language": []
+    },
+    {
+      "id": "7fe89a8f59b8407cbf69a9612751a4a2",
+      "title": "验收 · DeepSeek 转译与完整来源快照",
+      "state": "completed",
+      "model": "deepseek-flash",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+      "groups": [
+        {
+          "language": "javascript",
+          "uncertainty": 0.0,
+          "local_pass_rate": 1.0,
+          "validation_count": 33,
+          "verdicts": [
+            "Accepted",
+            "Accepted"
+          ],
+          "preservation": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "cross_language": []
+    }
+  ],
+  "secret_export_check": "passed",
+  "live_model_crud": "passed",
+  "live_job_crud": "passed",
+  "provenance_snapshot_check": "passed"
+}

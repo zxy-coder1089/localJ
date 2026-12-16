@@ -1,0 +1,130 @@
+{
+  "status": "representative_workflows_verified_full_catalog_individual_audit_pending",
+  "build_id": "1cc18b305716ddc40ef8e71effb756de378bd441e35f56ed48b8c73dd72956bc",
+  "admitted_catalog": 2944,
+  "deterministic_public_serialization": 2901,
+  "model_public_normalization_needed": 43,
+  "representative_replay_checks": 13,
+  "accepted_candidates": 12,
+  "correctly_rejected_runtime_error_candidates": 1,
+  "replay_failures": 0,
+  "lab_regressions": {
+    "count": 148,
+    "passed": true
+  },
+  "formal_regressions": {
+    "count": 142,
+    "passed": true
+  },
+  "formal_artifact_check": {
+    "planned_model_slots": 8768,
+    "failures": 0
+  },
+  "export_result_structurally_matches_api": true,
+  "formal_source_closure_unchanged": true,
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "fp": 70,
+    "fn": 43
+  },
+  "limitations": [
+    "not_all_2944_problems_individually_audited",
+    "not_all_problem_language_pairs_executed",
+    "model_constraint_validators_can_be_wrong",
+    "cross_executed_oracles_can_share_errors",
+    "sqlite_not_mysql",
+    "finite_local_tests_do_not_guarantee_leetcode_acceptance",
+    "no_selection_generalization_claim"
+  ],
+  "probe_strategy_integration": {
+    "job_id": "545b6490a8564966a3eb63ce0c9d10dc",
+    "state": "completed",
+    "candidate_count": 2,
+    "probe_count": 4,
+    "validation_count": 29,
+    "corpus_count": 33,
+    "strategy": "balanced",
+    "answers_used_for_selection": false,
+    "uncertainty": 0.0,
+    "matrix_shape": [
+      2,
+      2
+    ],
+    "all_candidates_accepted": true,
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          3
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 2,
+        "probe_count": 4,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": false,
+        "testcase_count": 12
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "a2565e2e3e0a065813fbef7ff59118eff0d188ea86023a138595a9f4268a8fca",
+      "package_builder_sha256": "84642e1fb71b43b8b619e672037e641ce6bdabc21d92fcd4bbb9e91e17425ac6",
+      "driver_sha256": "a243970ac257f0edb2553adc6d91269cfc6f11af2475f67f63feafb4a7ad5dc6",
+      "checker_sha256": "03fd45a77c6b08c6e93807f9270d47964ebb511cb214b9ba635c85b1b3329799",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "probe_selector_sha256": "04d5afc8c22dcd683a873a6f946aaa613d13be7440714f3a8ef1de064bf49450",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    }
+  }
+}

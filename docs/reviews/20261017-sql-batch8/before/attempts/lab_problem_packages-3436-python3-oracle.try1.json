@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\nimport re\n\ndef solve(data: dict):\n    users = data[\"tables\"][\"Users\"]\n    cols = users[\"columns\"]\n    rows = users[\"rows\"]\n    ui = cols.index(\"user_id\")\n    ei = cols.index(\"email\")\n    pat = re.compile(r'^[A-Za-z0-9_]+@[A-Za-z]+\\.com$')\n    out = []\n    for r in rows:\n        email = r[ei]\n        if isinstance(email, str) and pat.match(email):\n            out.append([r[ui], email])\n    out.sort(key=lambda x: x[0])\n    return {\"columns\": [\"user_id\", \"email\"], \"rows\": out}\n```",
+    "code": "import re\n\ndef solve(data: dict):\n    users = data[\"tables\"][\"Users\"]\n    cols = users[\"columns\"]\n    rows = users[\"rows\"]\n    ui = cols.index(\"user_id\")\n    ei = cols.index(\"email\")\n    pat = re.compile(r'^[A-Za-z0-9_]+@[A-Za-z]+\\.com$')\n    out = []\n    for r in rows:\n        email = r[ei]\n        if isinstance(email, str) and pat.match(email):\n            out.append([r[ui], email])\n    out.sort(key=lambda x: x[0])\n    return {\"columns\": [\"user_id\", \"email\"], \"rows\": out}",
+    "raw_sha256": "e12333bd6393a7ea86cd9c01cdecb774d4627fae0384eabc55ec79c2e2e9b49a",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1015,
+      "completion_tokens": 150,
+      "total_tokens": 1165,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 759
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:30:38.478897+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "dc92a996d786888824da78a3af5ddaedbc3fbe734cb25bc4e8bf4a19ef2914b1",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1015,
+            "completion_tokens": 150,
+            "total_tokens": 1165,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 759
+          },
+          "content_chars": 492,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1234.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 993,
+          "response_sha256": "727abda13c2c700650a407b0b918266aca0918c1cb846ebdd74e929d4275d676",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"32b5d349-c9b4-4507-a8f9-b7f0a25ff3a2\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225842,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\nimport re\\n\\ndef solve(data: dict):\\n    users = data[\\\"tables\\\"][\\\"Users\\\"]\\n    cols = users[\\\"columns\\\"]\\n    rows = users[\\\"rows\\\"]\\n    ui = cols.index(\\\"user_id\\\")\\n    ei = cols.index(\\\"email\\\")\\n    pat = re.compile(r'^[A-Za-z0-9_]+@[A-Za-z]+\\\\.com$')\\n    out = []\\n    for r in rows:\\n        email = r[ei]\\n        if isinstance(email, str) and pat.match(email):\\n            out.append([r[ui], email])\\n    out.sort(key=lambda x: x[0])\\n    return {\\\"columns\\\": [\\\"user_id\\\", \\\"email\\\"], \\\"rows\\\": out}\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1015,\n    \"completion_tokens\": 150,\n    \"total_tokens\": 1165,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 759\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

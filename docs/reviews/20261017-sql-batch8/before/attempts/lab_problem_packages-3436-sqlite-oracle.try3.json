@@ -1,0 +1,72 @@
+{
+  "language": "sqlite",
+  "response": {
+    "raw": "SELECT user_id, email\nFROM Users\nWHERE email GLOB '*@*.com'\n  AND email NOT GLOB '*@*@*'\n  AND substr(email, 1, instr(email, '@') - 1) NOT GLOB '*[^A-Za-z0-9_]*'\n  AND substr(email, instr(email, '@') + 1, length(email) - instr(email, '@') - 4) NOT GLOB '*[^A-Za-z]*'\n  AND length(substr(email, instr(email, '@') + 1, length(email) - instr(email, '@') - 4)) > 0\n  AND substr(email, -4) = '.com'\nORDER BY user_id;",
+    "code": "SELECT user_id, email\nFROM Users\nWHERE email GLOB '*@*.com'\n  AND email NOT GLOB '*@*@*'\n  AND substr(email, 1, instr(email, '@') - 1) NOT GLOB '*[^A-Za-z0-9_]*'\n  AND substr(email, instr(email, '@') + 1, length(email) - instr(email, '@') - 4) NOT GLOB '*[^A-Za-z]*'\n  AND length(substr(email, instr(email, '@') + 1, length(email) - instr(email, '@') - 4)) > 0\n  AND substr(email, -4) = '.com'\nORDER BY user_id;",
+    "raw_sha256": "e2d01bef62e02b3955d3fe276cb7ac4589b63030aac81a05340aae03e7c6162b",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1641,
+      "completion_tokens": 152,
+      "total_tokens": 1793,
+      "prompt_tokens_details": {
+        "cached_tokens": 1408
+      },
+      "prompt_cache_hit_tokens": 1408,
+      "prompt_cache_miss_tokens": 233
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:30:45.611076+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "bcf02ab1dd08dfaac6f6413791fb1040f05db47ee50f486bc6fa859ec4a08404",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1641,
+            "completion_tokens": 152,
+            "total_tokens": 1793,
+            "prompt_tokens_details": {
+              "cached_tokens": 1408
+            },
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 233
+          },
+          "content_chars": 411,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1031.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 884,
+          "response_sha256": "fb8184f4a207595ffc9ced3c1d29c45cd02d5f6082480845e7ededa966d786b9",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"a450ff81-6ef0-4497-9dff-da018a8ea51e\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225849,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT user_id, email\\nFROM Users\\nWHERE email GLOB '*@*.com'\\n  AND email NOT GLOB '*@*@*'\\n  AND substr(email, 1, instr(email, '@') - 1) NOT GLOB '*[^A-Za-z0-9_]*'\\n  AND substr(email, instr(email, '@') + 1, length(email) - instr(email, '@') - 4) NOT GLOB '*[^A-Za-z]*'\\n  AND length(substr(email, instr(email, '@') + 1, length(email) - instr(email, '@') - 4)) > 0\\n  AND substr(email, -4) = '.com'\\nORDER BY user_id;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1641,\n    \"completion_tokens\": 152,\n    \"total_tokens\": 1793,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1408\n    },\n    \"prompt_cache_hit_tokens\": 1408,\n    \"prompt_cache_miss_tokens\": 233\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

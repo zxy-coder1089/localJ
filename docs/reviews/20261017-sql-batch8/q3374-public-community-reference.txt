@@ -1,0 +1,1674 @@
+3374. First Letter Capitalization II - LeetCode Wiki
+ 
+ 
+ 
+ 
+ 
+ 
+ Skip to content 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ LeetCode Wiki 
+ 
+ 
+ 
+ 3374. First Letter Capitalization II 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ English 
+ 
+ 
+ 
+ 中文 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Initializing search 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ doocs/leetcode 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Home 
+ 
+ 
+ 
+ LeetCode 
+ 
+ 
+ 
+ Cracking the Coding Interview 
+ 
+ 
+ 
+ Focused Training 
+ 
+ 
+ 
+ Contest 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ LeetCode Wiki 
+ 
+ 
+ 
+ 
+ 
+ 
+ doocs/leetcode 
+ 
+ 
+ 
+ 
+ 
+ 
+ Home 
+ 
+ 
+ 
+ 
+ 
+ 
+ LeetCode 
+ 
+ 
+ 
+ 
+ 
+ LeetCode 
+ 
+ 
+ 
+ 
+ 0000–0099 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0100–0199 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0200–0299 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0300–0399 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0400–0499 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0500–0599 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0600–0699 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0700–0799 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0800–0899 
+ 
+ 
+ 
+ 
+ 
+ 
+ 0900–0999 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1000–1099 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1100–1199 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1200–1299 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1300–1399 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1400–1499 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1500–1599 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1600–1699 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1700–1799 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1800–1899 
+ 
+ 
+ 
+ 
+ 
+ 
+ 1900–1999 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2000–2099 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2100–2199 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2200–2299 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2300–2399 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2400–2499 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2500–2599 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2600–2699 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2700–2799 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2800–2899 
+ 
+ 
+ 
+ 
+ 
+ 
+ 2900–2999 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3000–3099 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3100–3199 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3200–3299 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3300–3399 
+ 
+ 
+ 
+ 
+ 
+ 3300–3399 
+ 
+ 
+ 
+ 
+ 3300–3399 
+ 
+ 
+ 
+ 
+ 
+ 3300. Minimum Element After Replacement With Digit Sum 
+ 
+ 
+ 
+ 
+ 
+ 3301. Maximize the Total Height of Unique Towers 
+ 
+ 
+ 
+ 
+ 
+ 3302. Find the Lexicographically Smallest Valid Sequence 
+ 
+ 
+ 
+ 
+ 
+ 3303. Find the Occurrence of First Almost Equal Substring 
+ 
+ 
+ 
+ 
+ 
+ 3304. Find the K-th Character in String Game I 
+ 
+ 
+ 
+ 
+ 
+ 3305. Count of Substrings Containing Every Vowel and K Consonants I 
+ 
+ 
+ 
+ 
+ 
+ 3306. Count of Substrings Containing Every Vowel and K Consonants II 
+ 
+ 
+ 
+ 
+ 
+ 3307. Find the K-th Character in String Game II 
+ 
+ 
+ 
+ 
+ 
+ 3308. Find Top Performing Driver 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3309. Maximum Possible Number by Binary Concatenation 
+ 
+ 
+ 
+ 
+ 
+ 3310. Remove Methods From Project 
+ 
+ 
+ 
+ 
+ 
+ 3311. Construct 2D Grid Matching Graph Layout 
+ 
+ 
+ 
+ 
+ 
+ 3312. Sorted GCD Pair Queries 
+ 
+ 
+ 
+ 
+ 
+ 3313. Find the Last Marked Nodes in Tree 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3314. Construct the Minimum Bitwise Array I 
+ 
+ 
+ 
+ 
+ 
+ 3315. Construct the Minimum Bitwise Array II 
+ 
+ 
+ 
+ 
+ 
+ 3316. Find Maximum Removals From Source String 
+ 
+ 
+ 
+ 
+ 
+ 3317. Find the Number of Possible Ways for an Event 
+ 
+ 
+ 
+ 
+ 
+ 3318. Find X-Sum of All K-Long Subarrays I 
+ 
+ 
+ 
+ 
+ 
+ 3319. K-th Largest Perfect Subtree Size in Binary Tree 
+ 
+ 
+ 
+ 
+ 
+ 3320. Count The Number of Winning Sequences 
+ 
+ 
+ 
+ 
+ 
+ 3321. Find X-Sum of All K-Long Subarrays II 
+ 
+ 
+ 
+ 
+ 
+ 3322. Premier League Table Ranking III 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3323. Minimize Connected Groups by Inserting Interval 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3324. Find the Sequence of Strings Appeared on the Screen 
+ 
+ 
+ 
+ 
+ 
+ 3325. Count Substrings With K-Frequency Characters I 
+ 
+ 
+ 
+ 
+ 
+ 3326. Minimum Division Operations to Make Array Non Decreasing 
+ 
+ 
+ 
+ 
+ 
+ 3327. Check if DFS Strings Are Palindromes 
+ 
+ 
+ 
+ 
+ 
+ 3328. Find Cities in Each State II 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3329. Count Substrings With K-Frequency Characters II 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3330. Find the Original Typed String I 
+ 
+ 
+ 
+ 
+ 
+ 3331. Find Subtree Sizes After Changes 
+ 
+ 
+ 
+ 
+ 
+ 3332. Maximum Points Tourist Can Earn 
+ 
+ 
+ 
+ 
+ 
+ 3333. Find the Original Typed String II 
+ 
+ 
+ 
+ 
+ 
+ 3334. Find the Maximum Factor Score of Array 
+ 
+ 
+ 
+ 
+ 
+ 3335. Total Characters in String After Transformations I 
+ 
+ 
+ 
+ 
+ 
+ 3336. Find the Number of Subsequences With Equal GCD 
+ 
+ 
+ 
+ 
+ 
+ 3337. Total Characters in String After Transformations II 
+ 
+ 
+ 
+ 
+ 
+ 3338. Second Highest Salary II 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3339. Find the Number of K-Even Arrays 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3340. Check Balanced String 
+ 
+ 
+ 
+ 
+ 
+ 3341. Find Minimum Time to Reach Last Room I 
+ 
+ 
+ 
+ 
+ 
+ 3342. Find Minimum Time to Reach Last Room II 
+ 
+ 
+ 
+ 
+ 
+ 3343. Count Number of Balanced Permutations 
+ 
+ 
+ 
+ 
+ 
+ 3344. Maximum Sized Array 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3345. Smallest Divisible Digit Product I 
+ 
+ 
+ 
+ 
+ 
+ 3346. Maximum Frequency of an Element After Performing Operations I 
+ 
+ 
+ 
+ 
+ 
+ 3347. Maximum Frequency of an Element After Performing Operations II 
+ 
+ 
+ 
+ 
+ 
+ 3348. Smallest Divisible Digit Product II 
+ 
+ 
+ 
+ 
+ 
+ 3349. Adjacent Increasing Subarrays Detection I 
+ 
+ 
+ 
+ 
+ 
+ 3350. Adjacent Increasing Subarrays Detection II 
+ 
+ 
+ 
+ 
+ 
+ 3351. Sum of Good Subsequences 
+ 
+ 
+ 
+ 
+ 
+ 3352. Count K-Reducible Numbers Less Than N 
+ 
+ 
+ 
+ 
+ 
+ 3353. Minimum Total Operations 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3354. Make Array Elements Equal to Zero 
+ 
+ 
+ 
+ 
+ 
+ 3355. Zero Array Transformation I 
+ 
+ 
+ 
+ 
+ 
+ 3356. Zero Array Transformation II 
+ 
+ 
+ 
+ 
+ 
+ 3357. Minimize the Maximum Adjacent Element Difference 
+ 
+ 
+ 
+ 
+ 
+ 3358. Books with NULL Ratings 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3359. Find Sorted Submatrices With Maximum Element at Most K 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3360. Stone Removal Game 
+ 
+ 
+ 
+ 
+ 
+ 3361. Shift Distance Between Two Strings 
+ 
+ 
+ 
+ 
+ 
+ 3362. Zero Array Transformation III 
+ 
+ 
+ 
+ 
+ 
+ 3363. Find the Maximum Number of Fruits Collected 
+ 
+ 
+ 
+ 
+ 
+ 3364. Minimum Positive Sum Subarray 
+ 
+ 
+ 
+ 
+ 
+ 3365. Rearrange K Substrings to Form Target String 
+ 
+ 
+ 
+ 
+ 
+ 3366. Minimum Array Sum 
+ 
+ 
+ 
+ 
+ 
+ 3367. Maximize Sum of Weights after Edge Removals 
+ 
+ 
+ 
+ 
+ 
+ 3368. First Letter Capitalization 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3369. Design an Array Statistics Tracker 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3370. Smallest Number With All Set Bits 
+ 
+ 
+ 
+ 
+ 
+ 3371. Identify the Largest Outlier in an Array 
+ 
+ 
+ 
+ 
+ 
+ 3372. Maximize the Number of Target Nodes After Connecting Trees I 
+ 
+ 
+ 
+ 
+ 
+ 3373. Maximize the Number of Target Nodes After Connecting Trees II 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3374. First Letter Capitalization II 
+ 
+ 
+ 
+ 
+ 3374. First Letter Capitalization II 
+ 
+ 
+ 
+ 
+ Table of contents 
+ 
+ 
+ 
+ 
+ Description 
+ 
+ 
+ 
+ 
+ 
+ Solutions 
+ 
+ 
+ 
+ 
+ 
+ 
+ Solution 1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3375. Minimum Operations to Make Array Values Equal to K 
+ 
+ 
+ 
+ 
+ 
+ 3376. Minimum Time to Break Locks I 
+ 
+ 
+ 
+ 
+ 
+ 3377. Digit Operations to Make Two Integers Equal 
+ 
+ 
+ 
+ 
+ 
+ 3378. Count Connected Components in LCM Graph 
+ 
+ 
+ 
+ 
+ 
+ 3379. Transformed Array 
+ 
+ 
+ 
+ 
+ 
+ 3380. Maximum Area Rectangle With Point Constraints I 
+ 
+ 
+ 
+ 
+ 
+ 3381. Maximum Subarray Sum With Length Divisible by K 
+ 
+ 
+ 
+ 
+ 
+ 3382. Maximum Area Rectangle With Point Constraints II 
+ 
+ 
+ 
+ 
+ 
+ 3383. Minimum Runes to Add to Cast Spell 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3384. Team Dominance by Pass Success 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3385. Minimum Time to Break Locks II 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3386. Button with Longest Push Time 
+ 
+ 
+ 
+ 
+ 
+ 3387. Maximize Amount After Two Days of Conversions 
+ 
+ 
+ 
+ 
+ 
+ 3388. Count Beautiful Splits in an Array 
+ 
+ 
+ 
+ 
+ 
+ 3389. Minimum Operations to Make Character Frequencies Equal 
+ 
+ 
+ 
+ 
+ 
+ 3390. Longest Team Pass Streak 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3391. Design a 3D Binary Matrix with Efficient Layer Tracking 🔒 
+ 
+ 
+ 
+ 
+ 
+ 3392. Count Subarrays of Length Three With a Condition 
+ 
+ 
+ 
+ 
+ 
+ 3393. Count Paths With the Given XOR Value 
+ 
+ 
+ 
+ 
+ 
+ 3394. Check if Grid can be Cut into Sections 
+ 
+ 
+ 
+ 
+ 
+ 3395. Subsequences with a Unique Middle Mode I 
+ 
+ 
+ 
+ 
+ 
+ 3396. Minimum Number of Operations to Make Elements in Array Distinct 
+ 
+ 
+ 
+ 
+ 
+ 3397. Maximum Number of Distinct Elements After Operations 
+ 
+ 
+ 
+ 
+ 
+ 3398. Smallest Substring With Identical Characters I 
+ 
+ 
+ 
+ 
+ 
+ 3399. Smallest Substring With Identical Characters II 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3400–3499 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3500–3599 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3600–3699 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3700–3799 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3800–3899 
+ 
+ 
+ 
+ 
+ 
+ 
+ 3900–3999 
+ 
+ 
+ 
+ 
+ 
+ 
+ 4000–4099 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Cracking the Coding Interview 
+ 
+ 
+ 
+ 
+ 
+ 
+ Focused Training 
+ 
+ 
+ 
+ 
+ 
+ Contest 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Database
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+3374. First Letter Capitalization II
+ 
+Difficulty
+Hard
+ 
+Description
+ 
+ 
+Table: 
+user_content
+ 
++--------------+---------+
+| Column Name  | Type    |
++--------------+---------+
+| content_id   | int     |
+| content_text | varchar |
++--------------+---------+
+content_id is the unique key for this table.
+Each row contains a unique ID and the corresponding text content.
+
+ 
+A 
+word
+ is a maximal non-empty sequence of characters that does not contain a space.
+ 
+Write a solution to transform the text in the 
+content_text
+ column by applying the following rules to each word:
+ 
+ 
+If the word starts with a character that is 
+not
+ an English letter, leave the entire word 
+unchanged
+.
+ 
+Otherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens 
+-
+, convert the 
+first letter of each part
+ to uppercase and the 
+remaining letters of each part
+ to lowercase. For example, 
+top-rated
+ becomes 
+Top-Rated
+ and 
+FR-ONT-end
+ becomes 
+Fr-Ont-End
+.
+ 
+Otherwise, convert the 
+first letter
+ of the word to uppercase and all 
+remaining English letters
+ to lowercase. Any special characters remain unchanged.
+ 
+ 
+All other 
+formatting
+ and 
+spacing
+ must remain 
+unchanged
+.
+ 
+Return 
+the result table that includes both the original 
+content_text
+ and the modified text following the above rules
+.
+ 
+The result format is in the following example.
+ 
+ 
+ 
+Example:
+ 
+ 
+Input:
+ 
+user_content table:
+ 
++------------+---------------------------------+
+| content_id | content_text                    |
++------------+---------------------------------+
+| 1          | hello world of SQL              |
+| 2          | the QUICK-brown fox             |
+| 3          | modern-day DATA science         |
+| 4          | web-based FRONT-end development |
++------------+---------------------------------+
+
+ 
+Output:
+ 
++------------+---------------------------------+---------------------------------+
+| content_id | original_text                   | converted_text                  |
++------------+---------------------------------+---------------------------------+
+| 1          | hello world of SQL              | Hello World Of Sql              |
+| 2          | the QUICK-brown fox             | The Quick-Brown Fox             |
+| 3          | modern-day DATA science         | Modern-Day Data Science         |
+| 4          | web-based FRONT-end development | Web-Based Front-End Development |
++------------+---------------------------------+---------------------------------+
+
+ 
+Explanation:
+ 
+ 
+For content_id = 1: 
+ 
+Each word's first letter is capitalized: "Hello World Of Sql".
+ 
+ 
+ 
+For content_id = 2: 
+ 
+The hyphenated word "QUICK-brown" becomes "Quick-Brown".
+ 
+Other words follow the normal capitalization rules.
+ 
+ 
+ 
+For content_id = 3: 
+ 
+The hyphenated word "modern-day" becomes "Modern-Day".
+ 
+"DATA" is converted to "Data".
+ 
+ 
+ 
+For content_id = 4: 
+ 
+"web-based" becomes "Web-Based".
+ 
+"FRONT-end" becomes "Front-End".
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Constraints:
+ 
+ 
+content_text
+ contains only English letters, spaces, and the characters 
+\
+, 
+@
+, 
+-
+, 
+/
+, 
+^
+, and 
+,
+.
+ 
+ 
+ 
+Solutions
+ 
+ 
+Solution 1
+ 
+ 
+Thinking
+ 
+Besides capitalizing words as in part I, each hyphen-separated piece must be capitalized on its own.
+ 
+Split on spaces; if a token contains 
+-
+, split again and 
+\(\textit{capitalize}\)
+ each piece.
+ 
+Thus 
+foo-bar
+ becomes 
+Foo-Bar
+, and the rest follows part I.
+ 
+ 
+Pandas
+ 
+ 
+ 
+ 1
+
+
+ 2
+
+
+ 3
+
+
+ 4
+
+
+ 5
+
+
+ 6
+
+
+ 7
+
+
+ 8
+
+
+ 9
+
+
+10
+
+
+11
+
+
+12
+
+
+13
+
+
+14
+
+
+15
+
+
+16
+
+
+17
+
+
+18
+import
+ 
+pandas
+ 
+as
+ 
+pd
+
+
+
+
+def
+ 
+capitalize_content
+(
+user_content
+:
+ 
+pd
+.
+DataFrame
+)
+ 
+->
+ 
+pd
+.
+DataFrame
+:
+
+    
+def
+ 
+convert_text
+(
+text
+:
+ 
+str
+)
+ 
+->
+ 
+str
+:
+
+        
+return
+ 
+" "
+.
+join
+(
+
+            
+(
+
+                
+"-"
+.
+join
+([
+part
+.
+capitalize
+()
+ 
+for
+ 
+part
+ 
+in
+ 
+word
+.
+split
+(
+"-"
+)])
+
+                
+if
+ 
+"-"
+ 
+in
+ 
+word
+
+                
+else
+ 
+word
+.
+capitalize
+()
+
+            
+)
+
+            
+for
+ 
+word
+ 
+in
+ 
+text
+.
+split
+(
+" "
+)
+
+        
+)
+
+
+    
+user_content
+[
+"converted_text"
+]
+ 
+=
+ 
+user_content
+[
+"content_text"
+]
+.
+apply
+(
+convert_text
+)
+
+    
+return
+ 
+user_content
+.
+rename
+(
+columns
+=
+{
+"content_text"
+:
+ 
+"original_text"
+})[
+
+        
+[
+"content_id"
+,
+ 
+"original_text"
+,
+ 
+"converted_text"
+]
+
+    
+]
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+GitHub
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Was this page helpful? 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Thanks for your feedback! 
+ 
+ Thanks for your feedback! Help us improve this page. 
+ 
+ 
+ 
+ 
+ 
+Comments
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Back to top 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Previous 
+ 
+ 3373. Maximize the Number of Target Nodes After Connecting Trees II 
+ 
+ 
+ 
+ 
+ 
+ Next 
+ 
+ 3375. Minimum Operations to Make Array Values Equal to K 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Copyright © 2026 
+Doocs
+This work is licensed under a 
+Creative Commons Attribution-ShareAlike 4.0 International License
+. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

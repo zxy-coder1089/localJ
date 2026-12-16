@@ -1,0 +1,72 @@
+{
+  "language": "mysql",
+  "response": {
+    "raw": "```sql\nSELECT employee_id,\n       CASE\n           WHEN employee_id % 2 = 1 AND name NOT LIKE 'M%' THEN salary\n           ELSE 0\n       END AS bonus\nFROM Employees\nORDER BY employee_id;\n```",
+    "code": "SELECT employee_id,\n       CASE\n           WHEN employee_id % 2 = 1 AND name NOT LIKE 'M%' THEN salary\n           ELSE 0\n       END AS bonus\nFROM Employees\nORDER BY employee_id;",
+    "raw_sha256": "680964518915f5440493f657e04e40314d4a2eb0438693a125756436c75b5a84",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1220,
+      "completion_tokens": 50,
+      "total_tokens": 1270,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 196
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T07:26:03.811477+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "a3c87b0d2cb6238a9dcd2d28b1b694f06c423d277fe128800f9488b544c235e5",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1220,
+            "completion_tokens": 50,
+            "total_tokens": 1270,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 196
+          },
+          "content_chars": 188,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 625.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 660,
+          "response_sha256": "5782571f4f7d6a16b7ee4b0dfb405a0d12e60302f97ddfcb242b3a6a3b45400a",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"b8ba5a5a-0c13-4113-a31e-94bd05a3f523\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221967,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nSELECT employee_id,\\n       CASE\\n           WHEN employee_id % 2 = 1 AND name NOT LIKE 'M%' THEN salary\\n           ELSE 0\\n       END AS bonus\\nFROM Employees\\nORDER BY employee_id;\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1220,\n    \"completion_tokens\": 50,\n    \"total_tokens\": 1270,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1024\n    },\n    \"prompt_cache_hit_tokens\": 1024,\n    \"prompt_cache_miss_tokens\": 196\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

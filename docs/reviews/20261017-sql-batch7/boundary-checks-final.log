@@ -1,0 +1,14 @@
+1693 published_answer_oracle python3 PASS
+1693 published_answer_oracle sqlite PASS
+1693 published_answer_oracle mysql PASS
+1693 published_native_reference mysql PASS
+1789 published_answer_oracle python3 PASS
+1789 published_answer_oracle sqlite PASS
+1789 published_answer_oracle mysql PASS
+1789 published_constraint_validator python3 PASS
+1789 published_native_reference mysql PASS
+1873 published_answer_oracle python3 PASS
+1873 published_answer_oracle sqlite PASS
+1873 published_answer_oracle mysql PASS
+1873 published_native_reference mysql PASS
+boundary checks 52 issues 2

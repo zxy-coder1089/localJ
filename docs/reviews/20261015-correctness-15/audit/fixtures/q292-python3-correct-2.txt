@@ -1,0 +1,7 @@
+from typing import List
+
+class Solution:
+    def canWinNim(self, n: int):
+        return self._evaluate(n)
+    def _evaluate(self, n: int):
+        return n % 4 != 0

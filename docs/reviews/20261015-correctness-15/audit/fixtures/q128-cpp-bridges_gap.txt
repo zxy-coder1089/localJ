@@ -1,0 +1,9 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Solution { public:
+int longestConsecutive(vector<int>& nums) {
+set<int> unique(nums.begin(),nums.end());vector<int> ordered(unique.begin(),unique.end());
+int best=0,streak=0,previous=0;bool have=false;
+for(int v:ordered){streak=have&&v<=previous+2?streak+1:1;best=max(best,streak);previous=v;have=true;}return best;
+}
+};

@@ -1,0 +1,690 @@
+{
+  "binding": {
+    "qid": 2356,
+    "runtime": {
+      "version": "native-mysql-isolated-v2",
+      "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "mysql_version": "8.0.36",
+      "client": "PyMySQL 1.1.2",
+      "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+      "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+      "network": "none",
+      "transport": "docker_exec_loopback_socketpair",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "collation": "utf8mb4_0900_ai_ci",
+      "query_budget_seconds": 5,
+      "div_precision_increment": 4,
+      "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+      "schema_policy": "statement_type_families_explicit_keys_v1",
+      "limits": [
+        "finite_tests_not_proof",
+        "unspecified_varchar_lengths_and_decimal_precision_inferred",
+        "leetcode_server_configuration_not_verified"
+      ]
+    },
+    "descriptor_sha256": "743702cdcf262409251cd60afccb094a44e8674ef1c554dec000908cb53afa4c",
+    "cases_sha256": "c1ff274df06d8269eeb80341f081218137b704e198f26369a6102d472f2cd05a",
+    "package_sha256": "b7e090272120314fe9e26e4b107cdf731968f47935c7b7582ec7ae94e72c4311",
+    "gate_builder_sha256": "f659cdba03e0440252aa0f8f8dd1f3d3eb5d79c3070ca475e7237a856b9614b5",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1"
+  },
+  "oracle": {
+    "language": "mysql",
+    "code": "SELECT teacher_id, COUNT(DISTINCT subject_id) AS cnt\nFROM Teacher\nGROUP BY teacher_id;",
+    "code_sha256": "ace25162b026de0c6f9c0b35ad7241f08e77ae2492288a966222e2b4f17b3ed0",
+    "origin": "independently_generated_oracle",
+    "reference_sha256": null,
+    "official_gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 1,
+      "total_correct": 1,
+      "runtime": "4 ms",
+      "memory": "",
+      "version": "full-corpus-mysql-v1",
+      "cases_sha256": "43a6b9490b80ef6ed2b8ab0da24d3cda7c7af405d135bcacc200015512ca741c",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "runtime_language": "mysql",
+        "execution_environment": {
+          "version": "native-mysql-isolated-v2",
+          "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "mysql_version": "8.0.36",
+          "client": "PyMySQL 1.1.2",
+          "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+          "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+          "network": "none",
+          "transport": "docker_exec_loopback_socketpair",
+          "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+          "collation": "utf8mb4_0900_ai_ci",
+          "query_budget_seconds": 5,
+          "div_precision_increment": 4,
+          "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+          "schema_policy": "statement_type_families_explicit_keys_v1",
+          "limits": [
+            "finite_tests_not_proof",
+            "unspecified_varchar_lengths_and_decimal_precision_inferred",
+            "leetcode_server_configuration_not_verified"
+          ],
+          "verified_isolation": {
+            "network": "none",
+            "read_only_rootfs": true,
+            "user": "999:999",
+            "cap_drop": [
+              "ALL"
+            ],
+            "memory_bytes": 805306368,
+            "nano_cpus": 1000000000,
+            "host_binds": [],
+            "published_ports": {},
+            "mount_types": []
+          }
+        },
+        "driver_version": "native-mysql-isolated-v2",
+        "driver_sha256": "ace25162b026de0c6f9c0b35ad7241f08e77ae2492288a966222e2b4f17b3ed0",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": true,
+          "dialect": "mysql",
+          "mutation": false
+        },
+        "error": "",
+        "asan_required": false,
+        "column_metadata": [
+          {
+            "case": 0,
+            "fields": [
+              {
+                "name": "teacher_id",
+                "mysql_type": 3,
+                "flags": 0,
+                "charset": 63,
+                "length": 11,
+                "scale": 0
+              },
+              {
+                "name": "cnt",
+                "mysql_type": 8,
+                "flags": 129,
+                "charset": 63,
+                "length": 21,
+                "scale": 0
+              }
+            ]
+          }
+        ],
+        "input_schemas": [
+          {
+            "case": 0,
+            "tables": [
+              {
+                "table": "Teacher",
+                "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+                "column_types": [
+                  "INT",
+                  "INT",
+                  "INT"
+                ],
+                "limits": [],
+                "normalized_date_cells": 0
+              }
+            ]
+          }
+        ],
+        "query_runtime_ms": 3.8561999972444028,
+        "expected_answers_entered_database": false
+      },
+      "outputs": []
+    }
+  },
+  "verdict": {
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 13,
+    "total_correct": 13,
+    "runtime": "34 ms",
+    "memory": "",
+    "version": "full-corpus-mysql-v1",
+    "cases_sha256": "c1ff274df06d8269eeb80341f081218137b704e198f26369a6102d472f2cd05a",
+    "correctness_order": "frozen_corpus_order",
+    "_meta": {
+      "runtime_language": "mysql",
+      "execution_environment": {
+        "version": "native-mysql-isolated-v2",
+        "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "mysql_version": "8.0.36",
+        "client": "PyMySQL 1.1.2",
+        "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+        "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+        "network": "none",
+        "transport": "docker_exec_loopback_socketpair",
+        "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+        "collation": "utf8mb4_0900_ai_ci",
+        "query_budget_seconds": 5,
+        "div_precision_increment": 4,
+        "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+        "schema_policy": "statement_type_families_explicit_keys_v1",
+        "limits": [
+          "finite_tests_not_proof",
+          "unspecified_varchar_lengths_and_decimal_precision_inferred",
+          "leetcode_server_configuration_not_verified"
+        ],
+        "verified_isolation": {
+          "network": "none",
+          "read_only_rootfs": true,
+          "user": "999:999",
+          "cap_drop": [
+            "ALL"
+          ],
+          "memory_bytes": 805306368,
+          "nano_cpus": 1000000000,
+          "host_binds": [],
+          "published_ports": {},
+          "mount_types": []
+        }
+      },
+      "driver_version": "native-mysql-isolated-v2",
+      "driver_sha256": "ace25162b026de0c6f9c0b35ad7241f08e77ae2492288a966222e2b4f17b3ed0",
+      "comparison": {
+        "mode": "table",
+        "unordered_rows": true,
+        "dialect": "mysql",
+        "mutation": false
+      },
+      "error": "",
+      "asan_required": false,
+      "column_metadata": [
+        {
+          "case": 0,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "fields": [
+            {
+              "name": "teacher_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "cnt",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            }
+          ]
+        }
+      ],
+      "input_schemas": [
+        {
+          "case": 0,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "tables": [
+            {
+              "table": "Teacher",
+              "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "INT"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            }
+          ]
+        }
+      ],
+      "query_runtime_ms": 33.812400070019066,
+      "expected_answers_entered_database": false
+    },
+    "outputs": []
+  },
+  "sha256": "c730be9a5d405c7e26aa64fd4694c3bb62977b6a06d781eca58610934d98b969"
+}

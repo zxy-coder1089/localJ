@@ -1,0 +1,12 @@
+3374 published_answer_oracle python3 REVIEW REQUIRED
+3374 published_answer_oracle sqlite REVIEW REQUIRED
+3374 published_constraint_validator python3 PASS
+3421 published_answer_oracle python3 PASS
+3421 published_answer_oracle sqlite PASS
+3421 published_constraint_validator python3 PASS
+3421 published_native_reference mysql PASS
+3436 published_answer_oracle python3 REVIEW REQUIRED
+3436 published_answer_oracle sqlite PASS
+3436 published_constraint_validator python3 PASS
+3436 published_native_reference mysql REVIEW REQUIRED
+Boundary checks 35 retained issues 5

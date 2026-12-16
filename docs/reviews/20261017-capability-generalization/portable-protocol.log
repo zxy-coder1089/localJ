@@ -1,0 +1,13 @@
+nested JSON roundtrip python3 Accepted
+nested JSON roundtrip javascript Accepted
+nested JSON roundtrip cpp Accepted
+nested JSON roundtrip c Accepted
+nested JSON roundtrip java Accepted
+nested JSON roundtrip csharp Accepted
+nested JSON roundtrip golang Accepted
+nested JSON roundtrip rust Accepted
+large array and string beyond javac constant/method limits java Accepted
+lossy JSON Infinity Runtime Error
+lossy JSON NaN Runtime Error
+lossy JSON [undefined] Runtime Error
+lossy JSON new Date(0) Runtime Error

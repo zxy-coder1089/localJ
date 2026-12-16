@@ -1,0 +1,7 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Solution { public:
+int maxScoreSightseeingPair(vector<int>& values) {
+int best_left=values[0],answer=0;for(int j=2;j<(int)values.size();++j){answer=max(answer,best_left+values[j]-j);best_left=max(best_left,values[j]+j);}return answer;
+}
+};

@@ -1,0 +1,265 @@
+{
+  "mode": "reference_replay_not_model_generation",
+  "model_api_calls": 0,
+  "catalog_counts": {
+    "total": 2944,
+    "ready": 200,
+    "historical": 100,
+    "extension": 100
+  },
+  "jobs": [
+    {
+      "task": "gen",
+      "qid": 20,
+      "state": "completed",
+      "candidates": 4,
+      "groups": [
+        {
+          "language": "python3",
+          "local_pass_rate": 1.0,
+          "validation_count": 3,
+          "probe_count": 2,
+          "metrics": {
+            "method": "code-mue-v1-spec-normalized",
+            "uncertainty": 0.0,
+            "sample_count": 2,
+            "probe_count": 2,
+            "matrix": [
+              [
+                1.0,
+                1.0
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "eigenvalues": [
+              0.0,
+              1.0
+            ],
+            "selected_candidate": "20-0240df3689c94665a464b63630b46bc1-python3-1",
+            "mean_pairwise_agreement": 1.0,
+            "behavior_groups": 1,
+            "outcome_counts": {
+              "value": 4
+            },
+            "interpretation": "低不确定性表示当前探测输入下行为集中，不代表代码正确"
+          },
+          "corpus_evidence": {
+            "scope": "extension",
+            "evidence_level": "official_examples_only",
+            "source": "20/有效的括号(English) [valid-parentheses].txt",
+            "admission_builder_sha256": "7bf94958cd5462b14dbcd460eaf02ed7e2ae79262114c3e29264ef5dda1ced77",
+            "cases_sha256": "be8ff9fc17d9754fd5ac963bf3cd0dd2db348b01ce2263d61461bd04c172c231",
+            "bindings": {
+              "description_sha256": "c5ef0ffa71a27d099e96b1c2d78d1d68e13f7ee497f90fdd3f1c38d4fad5203a",
+              "snippets_sha256": {
+                "python3": "29de4976b6feb8854d2cd39067b3f8b1fa9210b49e44d328d1b795b00f74c0d1",
+                "c": "e54d6e04f10c0f2223326ae2d3f87de520e4995f48e7f1cf688076505e88b43e",
+                "cpp": "be9dd1cf6d168e8b51e2cdd45ce9cf0544a25f858845b31ffd1a440163be39d2",
+                "csharp": "bc52ce7e617e9ce0aef42780723b001a1979e7795d4bfe978c2a0eb38e75cca0",
+                "java": "acdae391d0962626384a2019d17c44154f8bb37fa8db6320c14806445f819f1a",
+                "javascript": "ab53c7570048ea7a82e4925ec2ebd3edf2369124d68064b0e748dc2a10a43367",
+                "golang": "fafe9dc4aa195deb817c41948d39b5e3cbdba33ae6b1cb62e389d0ac113a00f8",
+                "rust": "ed309451762ff205a22b892bea95699e7d3a12eab999ba65cdea78dd7f536ae3"
+              },
+              "references_sha256": {
+                "python3": "87b2db6f70daa272420f4b87a1c2e3fbb6c3b6f7e76a3a4e4e14af72d8e25be1",
+                "cpp": "d7bf2b9291a3cc3e159f3084bec12e026d74b0e558b2cc80e06109c1e799c765"
+              }
+            },
+            "gate_image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+            "gates": [
+              {
+                "language": "python3",
+                "state": "SUCCESS",
+                "status": "Accepted",
+                "total": 5,
+                "correct": 5,
+                "dropped_unrepresentable": 0,
+                "error": ""
+              },
+              {
+                "language": "cpp",
+                "state": "SUCCESS",
+                "status": "Accepted",
+                "total": 5,
+                "correct": 5,
+                "dropped_unrepresentable": 0,
+                "error": ""
+              }
+            ],
+            "notice": "扩展题仅验证已在题面和提示词中公开的官方示例，双语言参考解门禁已通过；验证输入与探测分离，仍不能推断隐藏测试正确率，低不确定性也可能来自输入覆盖不足"
+          }
+        },
+        {
+          "language": "cpp",
+          "local_pass_rate": 1.0,
+          "validation_count": 3,
+          "probe_count": 2,
+          "metrics": {
+            "method": "code-mue-v1-spec-normalized",
+            "uncertainty": 0.0,
+            "sample_count": 2,
+            "probe_count": 2,
+            "matrix": [
+              [
+                1.0,
+                1.0
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "eigenvalues": [
+              0.0,
+              1.0
+            ],
+            "selected_candidate": "20-0240df3689c94665a464b63630b46bc1-cpp-1",
+            "mean_pairwise_agreement": 1.0,
+            "behavior_groups": 1,
+            "outcome_counts": {
+              "value": 4
+            },
+            "interpretation": "低不确定性表示当前探测输入下行为集中，不代表代码正确"
+          },
+          "corpus_evidence": {
+            "scope": "extension",
+            "evidence_level": "official_examples_only",
+            "source": "20/有效的括号(English) [valid-parentheses].txt",
+            "admission_builder_sha256": "7bf94958cd5462b14dbcd460eaf02ed7e2ae79262114c3e29264ef5dda1ced77",
+            "cases_sha256": "be8ff9fc17d9754fd5ac963bf3cd0dd2db348b01ce2263d61461bd04c172c231",
+            "bindings": {
+              "description_sha256": "c5ef0ffa71a27d099e96b1c2d78d1d68e13f7ee497f90fdd3f1c38d4fad5203a",
+              "snippets_sha256": {
+                "python3": "29de4976b6feb8854d2cd39067b3f8b1fa9210b49e44d328d1b795b00f74c0d1",
+                "c": "e54d6e04f10c0f2223326ae2d3f87de520e4995f48e7f1cf688076505e88b43e",
+                "cpp": "be9dd1cf6d168e8b51e2cdd45ce9cf0544a25f858845b31ffd1a440163be39d2",
+                "csharp": "bc52ce7e617e9ce0aef42780723b001a1979e7795d4bfe978c2a0eb38e75cca0",
+                "java": "acdae391d0962626384a2019d17c44154f8bb37fa8db6320c14806445f819f1a",
+                "javascript": "ab53c7570048ea7a82e4925ec2ebd3edf2369124d68064b0e748dc2a10a43367",
+                "golang": "fafe9dc4aa195deb817c41948d39b5e3cbdba33ae6b1cb62e389d0ac113a00f8",
+                "rust": "ed309451762ff205a22b892bea95699e7d3a12eab999ba65cdea78dd7f536ae3"
+              },
+              "references_sha256": {
+                "python3": "87b2db6f70daa272420f4b87a1c2e3fbb6c3b6f7e76a3a4e4e14af72d8e25be1",
+                "cpp": "d7bf2b9291a3cc3e159f3084bec12e026d74b0e558b2cc80e06109c1e799c765"
+              }
+            },
+            "gate_image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+            "gates": [
+              {
+                "language": "python3",
+                "state": "SUCCESS",
+                "status": "Accepted",
+                "total": 5,
+                "correct": 5,
+                "dropped_unrepresentable": 0,
+                "error": ""
+              },
+              {
+                "language": "cpp",
+                "state": "SUCCESS",
+                "status": "Accepted",
+                "total": 5,
+                "correct": 5,
+                "dropped_unrepresentable": 0,
+                "error": ""
+              }
+            ],
+            "notice": "扩展题仅验证已在题面和提示词中公开的官方示例，双语言参考解门禁已通过；验证输入与探测分离，仍不能推断隐藏测试正确率，低不确定性也可能来自输入覆盖不足"
+          }
+        }
+      ]
+    },
+    {
+      "task": "trans",
+      "qid": 20,
+      "state": "completed",
+      "candidates": 2,
+      "groups": [
+        {
+          "language": "cpp",
+          "local_pass_rate": 1.0,
+          "validation_count": 3,
+          "probe_count": 2,
+          "metrics": {
+            "method": "code-mue-v1-spec-normalized",
+            "uncertainty": 0.0,
+            "sample_count": 2,
+            "probe_count": 2,
+            "matrix": [
+              [
+                1.0,
+                1.0
+              ],
+              [
+                1.0,
+                1.0
+              ]
+            ],
+            "eigenvalues": [
+              0.0,
+              1.0
+            ],
+            "selected_candidate": "20-0240df3689c94665a464b63630b46bc1-cpp-1",
+            "mean_pairwise_agreement": 1.0,
+            "behavior_groups": 1,
+            "outcome_counts": {
+              "value": 4
+            },
+            "interpretation": "低不确定性表示当前探测输入下行为集中，不代表代码正确"
+          },
+          "corpus_evidence": {
+            "scope": "extension",
+            "evidence_level": "official_examples_only",
+            "source": "20/有效的括号(English) [valid-parentheses].txt",
+            "admission_builder_sha256": "7bf94958cd5462b14dbcd460eaf02ed7e2ae79262114c3e29264ef5dda1ced77",
+            "cases_sha256": "be8ff9fc17d9754fd5ac963bf3cd0dd2db348b01ce2263d61461bd04c172c231",
+            "bindings": {
+              "description_sha256": "c5ef0ffa71a27d099e96b1c2d78d1d68e13f7ee497f90fdd3f1c38d4fad5203a",
+              "snippets_sha256": {
+                "python3": "29de4976b6feb8854d2cd39067b3f8b1fa9210b49e44d328d1b795b00f74c0d1",
+                "c": "e54d6e04f10c0f2223326ae2d3f87de520e4995f48e7f1cf688076505e88b43e",
+                "cpp": "be9dd1cf6d168e8b51e2cdd45ce9cf0544a25f858845b31ffd1a440163be39d2",
+                "csharp": "bc52ce7e617e9ce0aef42780723b001a1979e7795d4bfe978c2a0eb38e75cca0",
+                "java": "acdae391d0962626384a2019d17c44154f8bb37fa8db6320c14806445f819f1a",
+                "javascript": "ab53c7570048ea7a82e4925ec2ebd3edf2369124d68064b0e748dc2a10a43367",
+                "golang": "fafe9dc4aa195deb817c41948d39b5e3cbdba33ae6b1cb62e389d0ac113a00f8",
+                "rust": "ed309451762ff205a22b892bea95699e7d3a12eab999ba65cdea78dd7f536ae3"
+              },
+              "references_sha256": {
+                "python3": "87b2db6f70daa272420f4b87a1c2e3fbb6c3b6f7e76a3a4e4e14af72d8e25be1",
+                "cpp": "d7bf2b9291a3cc3e159f3084bec12e026d74b0e558b2cc80e06109c1e799c765"
+              }
+            },
+            "gate_image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+            "gates": [
+              {
+                "language": "python3",
+                "state": "SUCCESS",
+                "status": "Accepted",
+                "total": 5,
+                "correct": 5,
+                "dropped_unrepresentable": 0,
+                "error": ""
+              },
+              {
+                "language": "cpp",
+                "state": "SUCCESS",
+                "status": "Accepted",
+                "total": 5,
+                "correct": 5,
+                "dropped_unrepresentable": 0,
+                "error": ""
+              }
+            ],
+            "notice": "扩展题仅验证已在题面和提示词中公开的官方示例，双语言参考解门禁已通过；验证输入与探测分离，仍不能推断隐藏测试正确率，低不确定性也可能来自输入覆盖不足"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1863 @@
+[
+  {
+    "qid": 175,
+    "schemas": {
+      "Person": {
+        "personId": "INTEGER",
+        "lastName": "TEXT",
+        "firstName": "TEXT"
+      },
+      "Address": {
+        "addressId": "INTEGER",
+        "personId": "INTEGER",
+        "city": "TEXT",
+        "state": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Person",
+        "columns": [
+          "personId"
+        ]
+      },
+      {
+        "table": "Address",
+        "columns": [
+          "addressId"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 176,
+    "schemas": {
+      "Employee": {
+        "id": "INTEGER",
+        "salary": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employee",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 177,
+    "schemas": {
+      "Employee": {
+        "id": "INTEGER",
+        "salary": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employee",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 178,
+    "schemas": {
+      "Scores": {
+        "id": "INTEGER",
+        "score": "REAL"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Scores",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 180,
+    "schemas": {
+      "Logs": {
+        "id": "INTEGER",
+        "num": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Logs",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 181,
+    "schemas": {
+      "Employee": {
+        "id": "INTEGER",
+        "name": "TEXT",
+        "salary": "INTEGER",
+        "managerId": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employee",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 182,
+    "schemas": {
+      "Person": {
+        "id": "INTEGER",
+        "email": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Person",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 183,
+    "schemas": {
+      "Customers": {
+        "id": "INTEGER",
+        "name": "TEXT"
+      },
+      "Orders": {
+        "id": "INTEGER",
+        "customerId": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Customers",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "table": "Orders",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 184,
+    "schemas": {
+      "Employee": {
+        "id": "INTEGER",
+        "name": "TEXT",
+        "salary": "INTEGER",
+        "departmentId": "INTEGER"
+      },
+      "Department": {
+        "id": "INTEGER",
+        "name": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employee",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "table": "Department",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 185,
+    "schemas": {
+      "Employee": {
+        "id": "INTEGER",
+        "name": "TEXT",
+        "salary": "INTEGER",
+        "departmentId": "INTEGER"
+      },
+      "Department": {
+        "id": "INTEGER",
+        "name": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employee",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "table": "Department",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 196,
+    "schemas": {
+      "Person": {
+        "id": "INTEGER",
+        "email": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Person",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 197,
+    "schemas": {
+      "Weather": {
+        "id": "INTEGER",
+        "recordDate": "TEXT",
+        "temperature": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 262,
+    "schemas": {
+      "Trips": {
+        "id": "INTEGER",
+        "client_id": "INTEGER",
+        "driver_id": "INTEGER",
+        "city_id": "INTEGER",
+        "status": "TEXT",
+        "request_at": "TEXT"
+      },
+      "Users": {
+        "users_id": "INTEGER",
+        "banned": "TEXT",
+        "role": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Trips",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "table": "Users",
+        "columns": [
+          "users_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 511,
+    "schemas": {
+      "Activity": {
+        "player_id": "INTEGER",
+        "device_id": "INTEGER",
+        "event_date": "TEXT",
+        "games_played": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Activity",
+        "columns": [
+          "player_id",
+          "event_date"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 550,
+    "schemas": {
+      "Activity": {
+        "player_id": "INTEGER",
+        "device_id": "INTEGER",
+        "event_date": "TEXT",
+        "games_played": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Activity",
+        "columns": [
+          "player_id",
+          "event_date"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 570,
+    "schemas": {
+      "Employee": {
+        "id": "INTEGER",
+        "name": "TEXT",
+        "department": "TEXT",
+        "managerId": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employee",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 577,
+    "schemas": {
+      "Employee": {
+        "empId": "INTEGER",
+        "name": "TEXT",
+        "supervisor": "INTEGER",
+        "salary": "INTEGER"
+      },
+      "Bonus": {
+        "empId": "INTEGER",
+        "bonus": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 584,
+    "schemas": {
+      "Customer": {
+        "id": "INTEGER",
+        "name": "TEXT",
+        "referee_id": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Customer",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 585,
+    "schemas": {
+      "Insurance": {
+        "pid": "INTEGER",
+        "tiv_2015": "REAL",
+        "tiv_2016": "REAL",
+        "lat": "REAL",
+        "lon": "REAL"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Insurance",
+        "columns": [
+          "pid"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 586,
+    "schemas": {
+      "Orders": {
+        "order_number": "INTEGER",
+        "customer_number": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Orders",
+        "columns": [
+          "order_number"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 595,
+    "schemas": {
+      "World": {
+        "name": "TEXT",
+        "continent": "TEXT",
+        "area": "INTEGER",
+        "population": "INTEGER",
+        "gdp": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "World",
+        "columns": [
+          "name"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 596,
+    "schemas": {
+      "Courses": {
+        "student": "TEXT",
+        "class": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Courses",
+        "columns": [
+          "student",
+          "class"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 601,
+    "schemas": {
+      "Stadium": {
+        "id": "INTEGER",
+        "visit_date": "TEXT",
+        "people": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 602,
+    "schemas": {
+      "RequestAccepted": {
+        "requester_id": "INTEGER",
+        "accepter_id": "INTEGER",
+        "accept_date": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "RequestAccepted",
+        "columns": [
+          "requester_id",
+          "accepter_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 607,
+    "schemas": {
+      "SalesPerson": {
+        "sales_id": "INTEGER",
+        "name": "TEXT",
+        "salary": "INTEGER",
+        "commission_rate": "INTEGER",
+        "hire_date": "TEXT"
+      },
+      "Company": {
+        "com_id": "INTEGER",
+        "name": "TEXT",
+        "city": "TEXT"
+      },
+      "Orders": {
+        "order_id": "INTEGER",
+        "order_date": "TEXT",
+        "com_id": "INTEGER",
+        "sales_id": "INTEGER",
+        "amount": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "SalesPerson",
+        "columns": [
+          "sales_id"
+        ]
+      },
+      {
+        "table": "Company",
+        "columns": [
+          "com_id"
+        ]
+      },
+      {
+        "table": "Orders",
+        "columns": [
+          "order_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 608,
+    "schemas": {
+      "Tree": {
+        "id": "INTEGER",
+        "p_id": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 610,
+    "schemas": {
+      "Triangle": {
+        "x": "INTEGER",
+        "y": "INTEGER",
+        "z": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Triangle",
+        "columns": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 619,
+    "schemas": {
+      "MyNumbers": {
+        "num": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 620,
+    "schemas": {
+      "Cinema": {
+        "id": "INTEGER",
+        "movie": "TEXT",
+        "description": "TEXT",
+        "rating": "REAL"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Cinema",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 626,
+    "schemas": {
+      "Seat": {
+        "id": "INTEGER",
+        "student": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Seat",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 627,
+    "schemas": {
+      "Salary": {
+        "id": "INTEGER",
+        "name": "TEXT",
+        "sex": "TEXT",
+        "salary": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Salary",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1045,
+    "schemas": {
+      "Customer": {
+        "customer_id": "INTEGER",
+        "product_key": "INTEGER"
+      },
+      "Product": {
+        "product_key": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Product",
+        "columns": [
+          "product_key"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1050,
+    "schemas": {
+      "ActorDirector": {
+        "actor_id": "INTEGER",
+        "director_id": "INTEGER",
+        "timestamp": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "ActorDirector",
+        "columns": [
+          "timestamp"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1068,
+    "schemas": {
+      "Sales": {
+        "sale_id": "INTEGER",
+        "product_id": "INTEGER",
+        "year": "INTEGER",
+        "quantity": "INTEGER",
+        "price": "INTEGER"
+      },
+      "Product": {
+        "product_id": "INTEGER",
+        "product_name": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Sales",
+        "columns": [
+          "sale_id",
+          "year"
+        ]
+      },
+      {
+        "table": "Product",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1070,
+    "schemas": {
+      "Sales": {
+        "sale_id": "INTEGER",
+        "product_id": "INTEGER",
+        "year": "INTEGER",
+        "quantity": "INTEGER",
+        "price": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Sales",
+        "columns": [
+          "sale_id",
+          "year"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1075,
+    "schemas": {
+      "Project": {
+        "project_id": "INTEGER",
+        "employee_id": "INTEGER"
+      },
+      "Employee": {
+        "employee_id": "INTEGER",
+        "name": "TEXT",
+        "experience_years": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Project",
+        "columns": [
+          "project_id",
+          "employee_id"
+        ]
+      },
+      {
+        "table": "Employee",
+        "columns": [
+          "employee_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1084,
+    "schemas": {
+      "Product": {
+        "product_id": "INTEGER",
+        "product_name": "TEXT",
+        "unit_price": "INTEGER"
+      },
+      "Sales": {
+        "seller_id": "INTEGER",
+        "product_id": "INTEGER",
+        "buyer_id": "INTEGER",
+        "sale_date": "TEXT",
+        "quantity": "INTEGER",
+        "price": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Product",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1141,
+    "schemas": {
+      "Activity": {
+        "user_id": "INTEGER",
+        "session_id": "INTEGER",
+        "activity_date": "TEXT",
+        "activity_type": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1148,
+    "schemas": {
+      "Views": {
+        "article_id": "INTEGER",
+        "author_id": "INTEGER",
+        "viewer_id": "INTEGER",
+        "view_date": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1158,
+    "schemas": {
+      "Users": {
+        "user_id": "INTEGER",
+        "join_date": "TEXT",
+        "favorite_brand": "TEXT"
+      },
+      "Orders": {
+        "order_id": "INTEGER",
+        "order_date": "TEXT",
+        "item_id": "INTEGER",
+        "buyer_id": "INTEGER",
+        "seller_id": "INTEGER"
+      },
+      "Items": {
+        "item_id": "INTEGER",
+        "item_brand": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Users",
+        "columns": [
+          "user_id"
+        ]
+      },
+      {
+        "table": "Orders",
+        "columns": [
+          "order_id"
+        ]
+      },
+      {
+        "table": "Items",
+        "columns": [
+          "item_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1164,
+    "schemas": {
+      "Products": {
+        "product_id": "INTEGER",
+        "new_price": "INTEGER",
+        "change_date": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Products",
+        "columns": [
+          "product_id",
+          "change_date"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1174,
+    "schemas": {
+      "Delivery": {
+        "delivery_id": "INTEGER",
+        "customer_id": "INTEGER",
+        "order_date": "TEXT",
+        "customer_pref_delivery_date": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1179,
+    "schemas": {
+      "Department": {
+        "id": "INTEGER",
+        "revenue": "INTEGER",
+        "month": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Department",
+        "columns": [
+          "id",
+          "month"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1193,
+    "schemas": {
+      "Transactions": {
+        "id": "INTEGER",
+        "country": "TEXT",
+        "state": "TEXT",
+        "amount": "INTEGER",
+        "trans_date": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Transactions",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1204,
+    "schemas": {
+      "Queue": {
+        "person_id": "INTEGER",
+        "person_name": "TEXT",
+        "weight": "INTEGER",
+        "turn": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1211,
+    "schemas": {
+      "Queries": {
+        "query_name": "TEXT",
+        "result": "TEXT",
+        "position": "INTEGER",
+        "rating": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1251,
+    "schemas": {
+      "Prices": {
+        "product_id": "INTEGER",
+        "start_date": "TEXT",
+        "end_date": "TEXT",
+        "price": "INTEGER"
+      },
+      "UnitsSold": {
+        "product_id": "INTEGER",
+        "purchase_date": "TEXT",
+        "units": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Prices",
+        "columns": [
+          "product_id",
+          "start_date",
+          "end_date"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1280,
+    "schemas": {
+      "Students": {
+        "student_id": "INTEGER",
+        "student_name": "TEXT"
+      },
+      "Subjects": {
+        "subject_name": "TEXT"
+      },
+      "Examinations": {
+        "student_id": "INTEGER",
+        "subject_name": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Students",
+        "columns": [
+          "student_id"
+        ]
+      },
+      {
+        "table": "Subjects",
+        "columns": [
+          "subject_name"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1321,
+    "schemas": {
+      "Customer": {
+        "customer_id": "INTEGER",
+        "name": "TEXT",
+        "visited_on": "TEXT",
+        "amount": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Customer",
+        "columns": [
+          "customer_id",
+          "visited_on"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1327,
+    "schemas": {
+      "Products": {
+        "product_id": "INTEGER",
+        "product_name": "TEXT",
+        "product_category": "TEXT"
+      },
+      "Orders": {
+        "product_id": "INTEGER",
+        "order_date": "TEXT",
+        "unit": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Products",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1341,
+    "schemas": {
+      "Movies": {
+        "movie_id": "INTEGER",
+        "title": "TEXT"
+      },
+      "Users": {
+        "user_id": "INTEGER",
+        "name": "TEXT"
+      },
+      "MovieRating": {
+        "movie_id": "INTEGER",
+        "user_id": "INTEGER",
+        "rating": "INTEGER",
+        "created_at": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Movies",
+        "columns": [
+          "movie_id"
+        ]
+      },
+      {
+        "table": "Users",
+        "columns": [
+          "user_id"
+        ]
+      },
+      {
+        "table": "MovieRating",
+        "columns": [
+          "movie_id",
+          "user_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1378,
+    "schemas": {
+      "Employees": {
+        "id": "INTEGER",
+        "name": "TEXT"
+      },
+      "EmployeeUNI": {
+        "id": "INTEGER",
+        "unique_id": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employees",
+        "columns": [
+          "id"
+        ]
+      },
+      {
+        "table": "EmployeeUNI",
+        "columns": [
+          "id",
+          "unique_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1393,
+    "schemas": {
+      "Stocks": {
+        "stock_name": "TEXT",
+        "operation": "TEXT",
+        "operation_day": "INTEGER",
+        "price": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Stocks",
+        "columns": [
+          "stock_name",
+          "operation_day"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1407,
+    "schemas": {
+      "Users": {
+        "id": "INTEGER",
+        "name": "TEXT"
+      },
+      "Rides": {
+        "id": "INTEGER",
+        "user_id": "INTEGER",
+        "distance": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1484,
+    "schemas": {},
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1517,
+    "schemas": {
+      "Users": {
+        "user_id": "INTEGER",
+        "name": "TEXT",
+        "mail": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Users",
+        "columns": [
+          "user_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1527,
+    "schemas": {
+      "Patients": {
+        "patient_id": "INTEGER",
+        "patient_name": "TEXT",
+        "conditions": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Patients",
+        "columns": [
+          "patient_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1581,
+    "schemas": {
+      "Visits": {
+        "visit_id": "INTEGER",
+        "customer_id": "INTEGER"
+      },
+      "Transactions": {
+        "transaction_id": "INTEGER",
+        "visit_id": "INTEGER",
+        "amount": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1587,
+    "schemas": {
+      "Users": {
+        "account": "INTEGER",
+        "name": "TEXT"
+      },
+      "Transactions": {
+        "trans_id": "INTEGER",
+        "account": "INTEGER",
+        "amount": "INTEGER",
+        "transacted_on": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Users",
+        "columns": [
+          "account"
+        ]
+      },
+      {
+        "table": "Transactions",
+        "columns": [
+          "trans_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1633,
+    "schemas": {
+      "Users": {
+        "user_id": "INTEGER",
+        "user_name": "TEXT"
+      },
+      "Register": {
+        "contest_id": "INTEGER",
+        "user_id": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Users",
+        "columns": [
+          "user_id"
+        ]
+      },
+      {
+        "table": "Register",
+        "columns": [
+          "contest_id",
+          "user_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1661,
+    "schemas": {
+      "Activity": {
+        "machine_id": "INTEGER",
+        "process_id": "INTEGER",
+        "activity_type": "TEXT",
+        "timestamp": "REAL"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Activity",
+        "columns": [
+          "machine_id",
+          "process_id",
+          "activity_type"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1667,
+    "schemas": {
+      "Users": {
+        "user_id": "INTEGER",
+        "name": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Users",
+        "columns": [
+          "user_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1683,
+    "schemas": {
+      "Tweets": {
+        "tweet_id": "INTEGER",
+        "content": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Tweets",
+        "columns": [
+          "tweet_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1693,
+    "schemas": {
+      "DailySales": {
+        "date_id": "TEXT",
+        "make_name": "TEXT",
+        "lead_id": "INTEGER",
+        "partner_id": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1729,
+    "schemas": {
+      "Followers": {
+        "user_id": "INTEGER",
+        "follower_id": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Followers",
+        "columns": [
+          "user_id",
+          "follower_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1731,
+    "schemas": {
+      "Employees": {
+        "employee_id": "INTEGER",
+        "name": "TEXT",
+        "reports_to": "INTEGER",
+        "age": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1741,
+    "schemas": {
+      "Employees": {
+        "emp_id": "INTEGER",
+        "event_day": "TEXT",
+        "in_time": "INTEGER",
+        "out_time": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employees",
+        "columns": [
+          "emp_id",
+          "event_day",
+          "in_time"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1757,
+    "schemas": {
+      "Products": {
+        "product_id": "INTEGER",
+        "low_fats": "TEXT",
+        "recyclable": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Products",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1789,
+    "schemas": {
+      "Employee": {
+        "employee_id": "INTEGER",
+        "department_id": "INTEGER",
+        "primary_flag": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employee",
+        "columns": [
+          "employee_id",
+          "department_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1795,
+    "schemas": {
+      "Products": {
+        "product_id": "INTEGER",
+        "store1": "INTEGER",
+        "store2": "INTEGER",
+        "store3": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Products",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1873,
+    "schemas": {
+      "Employees": {
+        "employee_id": "INTEGER",
+        "name": "TEXT",
+        "salary": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employees",
+        "columns": [
+          "employee_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1890,
+    "schemas": {
+      "Logins": {
+        "user_id": "INTEGER",
+        "time_stamp": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Logins",
+        "columns": [
+          "user_id",
+          "time_stamp"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1907,
+    "schemas": {
+      "Accounts": {
+        "account_id": "INTEGER",
+        "income": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Accounts",
+        "columns": [
+          "account_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1934,
+    "schemas": {
+      "Signups": {
+        "user_id": "INTEGER",
+        "time_stamp": "TEXT"
+      },
+      "Confirmations": {
+        "user_id": "INTEGER",
+        "time_stamp": "TEXT",
+        "action": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Confirmations",
+        "columns": [
+          "user_id",
+          "time_stamp"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 1965,
+    "schemas": {
+      "Employees": {
+        "employee_id": "INTEGER",
+        "name": "TEXT"
+      },
+      "Salaries": {
+        "employee_id": "INTEGER",
+        "salary": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 1978,
+    "schemas": {
+      "Employees": {
+        "employee_id": "INTEGER",
+        "name": "TEXT",
+        "manager_id": "INTEGER",
+        "salary": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Employees",
+        "columns": [
+          "employee_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 2356,
+    "schemas": {
+      "Teacher": {
+        "teacher_id": "INTEGER",
+        "subject_id": "INTEGER",
+        "dept_id": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Teacher",
+        "columns": [
+          "subject_id",
+          "dept_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 3220,
+    "schemas": {
+      "transactions": {
+        "transaction_id": "INTEGER",
+        "amount": "INTEGER",
+        "transaction_date": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3374,
+    "schemas": {
+      "user_content": {
+        "content_id": "INTEGER",
+        "content_text": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3421,
+    "schemas": {
+      "Scores": {
+        "student_id": "INTEGER",
+        "subject": "TEXT",
+        "score": "INTEGER",
+        "exam_date": "TEXT"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "Scores",
+        "columns": [
+          "student_id",
+          "subject",
+          "exam_date"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 3436,
+    "schemas": {
+      "Users": {
+        "user_id": "INTEGER",
+        "email": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3451,
+    "schemas": {
+      "logs": {
+        "log_id": "INTEGER",
+        "ip": "TEXT",
+        "status_code": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3465,
+    "schemas": {
+      "products": {
+        "product_id": "INTEGER",
+        "product_name": "TEXT",
+        "description": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3475,
+    "schemas": {
+      "Samples": {
+        "sample_id": "INTEGER",
+        "dna_sequence": "TEXT",
+        "species": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3482,
+    "schemas": {
+      "Employees": {
+        "employee_id": "INTEGER",
+        "employee_name": "TEXT",
+        "manager_id": "INTEGER",
+        "salary": "INTEGER",
+        "department": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3497,
+    "schemas": {
+      "UserActivity": {
+        "user_id": "INTEGER",
+        "activity_date": "TEXT",
+        "activity_type": "TEXT",
+        "activity_duration": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3521,
+    "schemas": {
+      "ProductPurchases": {
+        "user_id": "INTEGER",
+        "product_id": "INTEGER",
+        "quantity": "INTEGER"
+      },
+      "ProductInfo": {
+        "product_id": "INTEGER",
+        "category": "TEXT",
+        "price": "REAL"
+      }
+    },
+    "explicit_primary_keys": [
+      {
+        "table": "ProductInfo",
+        "columns": [
+          "product_id"
+        ]
+      }
+    ]
+  },
+  {
+    "qid": 3554,
+    "schemas": {
+      "ProductPurchases": {
+        "user_id": "INTEGER",
+        "product_id": "INTEGER",
+        "quantity": "INTEGER"
+      },
+      "ProductInfo": {
+        "product_id": "INTEGER",
+        "category": "TEXT",
+        "price": "REAL"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3564,
+    "schemas": {
+      "sales": {
+        "sale_id": "INTEGER",
+        "product_id": "INTEGER",
+        "sale_date": "TEXT",
+        "quantity": "INTEGER",
+        "price": "REAL"
+      },
+      "products": {
+        "product_id": "INTEGER",
+        "product_name": "TEXT",
+        "category": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3570,
+    "schemas": {
+      "library_books": {
+        "book_id": "INTEGER",
+        "title": "TEXT",
+        "author": "TEXT",
+        "genre": "TEXT",
+        "publication_year": "INTEGER",
+        "total_copies": "INTEGER"
+      },
+      "borrowing_records": {
+        "record_id": "INTEGER",
+        "book_id": "INTEGER",
+        "borrower_name": "TEXT",
+        "borrow_date": "TEXT",
+        "return_date": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3580,
+    "schemas": {
+      "employees": {
+        "employee_id": "INTEGER",
+        "name": "TEXT"
+      },
+      "performance_reviews": {
+        "review_id": "INTEGER",
+        "employee_id": "INTEGER",
+        "review_date": "TEXT",
+        "rating": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3586,
+    "schemas": {
+      "patients": {
+        "patient_id": "INTEGER",
+        "patient_name": "TEXT",
+        "age": "INTEGER"
+      },
+      "covid_tests": {
+        "test_id": "INTEGER",
+        "patient_id": "INTEGER",
+        "test_date": "TEXT",
+        "result": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3601,
+    "schemas": {
+      "drivers": {
+        "driver_id": "INTEGER",
+        "driver_name": "TEXT"
+      },
+      "trips": {
+        "trip_id": "INTEGER",
+        "driver_id": "INTEGER",
+        "trip_date": "TEXT",
+        "distance_km": "REAL",
+        "fuel_consumed": "REAL"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3611,
+    "schemas": {
+      "employees": {
+        "employee_id": "INTEGER",
+        "employee_name": "TEXT",
+        "department": "TEXT"
+      },
+      "meetings": {
+        "meeting_id": "INTEGER",
+        "employee_id": "INTEGER",
+        "meeting_date": "TEXT",
+        "meeting_type": "TEXT",
+        "duration_hours": "REAL"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3617,
+    "schemas": {
+      "students": {
+        "student_id": "INTEGER",
+        "student_name": "TEXT",
+        "major": "TEXT"
+      },
+      "study_sessions": {
+        "session_id": "INTEGER",
+        "student_id": "INTEGER",
+        "subject": "TEXT",
+        "session_date": "TEXT",
+        "hours_studied": "REAL"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3626,
+    "schemas": {
+      "stores": {
+        "store_id": "INTEGER",
+        "store_name": "TEXT",
+        "location": "TEXT"
+      },
+      "inventory": {
+        "inventory_id": "INTEGER",
+        "store_id": "INTEGER",
+        "product_name": "TEXT",
+        "quantity": "INTEGER",
+        "price": "REAL"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3642,
+    "schemas": {
+      "books": {
+        "book_id": "INTEGER",
+        "title": "TEXT",
+        "author": "TEXT",
+        "genre": "TEXT",
+        "pages": "INTEGER"
+      },
+      "reading_sessions": {
+        "session_id": "INTEGER",
+        "book_id": "INTEGER",
+        "reader_name": "TEXT",
+        "pages_read": "INTEGER",
+        "session_rating": "INTEGER"
+      }
+    },
+    "explicit_primary_keys": []
+  },
+  {
+    "qid": 3657,
+    "schemas": {
+      "customer_transactions": {
+        "transaction_id": "INTEGER",
+        "customer_id": "INTEGER",
+        "transaction_date": "TEXT",
+        "amount": "REAL",
+        "transaction_type": "TEXT"
+      }
+    },
+    "explicit_primary_keys": []
+  }
+]

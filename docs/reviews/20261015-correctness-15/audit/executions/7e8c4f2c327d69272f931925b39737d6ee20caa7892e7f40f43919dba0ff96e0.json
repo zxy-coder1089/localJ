@@ -1,0 +1,43 @@
+{
+  "key": "7e8c4f2c327d69272f931925b39737d6ee20caa7892e7f40f43919dba0ff96e0",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 49,
+    "total_correct": 49,
+    "runtime": "2 ms",
+    "runtime_percentile": 0.0,
+    "memory": "10.1 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 1014,
+      "lang": "c",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_correctness_3uxjli4k\\1014_C_1.txt",
+      "error": "",
+      "asan_required": true,
+      "asan_status": "passed",
+      "output_protocol": 1,
+      "dropped_unrepresentable": 0,
+      "execution_supervisor": 2,
+      "timing": {
+        "runtime_ms": 1.952514000095107,
+        "memory_mb": 10.06640625,
+        "wall_ms": 677.7637000013783,
+        "source": "isolated_supervisor",
+        "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+      },
+      "asan_attempts": [
+        {
+          "status": "Accepted",
+          "supervisor_protocol": 2
+        }
+      ]
+    },
+    "version": "full-corpus-executed-v2",
+    "cases_sha256": "797d0f4d11ae12d0247f8afd494da18c8b2a737c739f4e5cf09e10abe63267e4",
+    "correctness_order": "frozen_corpus_order"
+  },
+  "result_sha256": "b1dd17440210538ff7d5be93b7944ef9f310e66cb34ebcceee7dff5fe425b124"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "a40daf79fdaf409ea71480a6bca98dff",
+  "state": "generating",
+  "stage": "q184 / DeepSeek Flash · 关闭思考 / SQL (SQLite)：生成候选 1/1",
+  "error": "",
+  "groups": [
+    {
+      "qid": 176,
+      "judging_state": "completed",
+      "judging_error": null,
+      "verdicts": [
+        "Accepted"
+      ]
+    },
+    {
+      "qid": 177,
+      "judging_state": "incomplete",
+      "judging_error": "仅有 6/12 条通过独立执行门禁的补充输入，保留生成代码与断点，未发布",
+      "verdicts": [
+        null
+      ]
+    },
+    {
+      "qid": 178,
+      "judging_state": "completed",
+      "judging_error": null,
+      "verdicts": [
+        "Accepted"
+      ]
+    },
+    {
+      "qid": 180,
+      "judging_state": "incomplete",
+      "judging_error": "sqlite 独立答案程序未通过公开示例门禁，三次尝试已保留",
+      "verdicts": [
+        null
+      ]
+    },
+    {
+      "qid": 181,
+      "judging_state": "completed",
+      "judging_error": null,
+      "verdicts": [
+        "Accepted"
+      ]
+    },
+    {
+      "qid": 182,
+      "judging_state": "completed",
+      "judging_error": null,
+      "verdicts": [
+        "Accepted"
+      ]
+    },
+    {
+      "qid": 183,
+      "judging_state": "completed",
+      "judging_error": null,
+      "verdicts": [
+        "Accepted"
+      ]
+    },
+    {
+      "qid": 184,
+      "judging_state": null,
+      "judging_error": null,
+      "verdicts": [
+        null
+      ]
+    }
+  ]
+}

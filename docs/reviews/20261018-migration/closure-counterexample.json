@@ -1,0 +1,111 @@
+{
+ "version": "closure-counterexample-v1",
+ "job_id": "70742e9ad86c4ca2b0a0ba884aa3b8cb",
+ "qid": 3235,
+ "language": "python3",
+ "candidate_index": 1,
+ "code_sha256": "031b8c6159177e6fbd15fac1962964a759c938455311c6a5ce490a9f236e1737",
+ "actual_source": "collected",
+ "cases": [
+  {
+   "case_index": 1,
+   "kind": "value",
+   "args": {
+    "xCorner": 3,
+    "yCorner": 4,
+    "circles": [
+     [
+      2,
+      1,
+      1
+     ]
+    ]
+   },
+   "expected": true,
+   "actual": false,
+   "matched": false,
+   "note": null
+  },
+  {
+   "case_index": 2,
+   "kind": "value",
+   "args": {
+    "xCorner": 3,
+    "yCorner": 3,
+    "circles": [
+     [
+      1,
+      1,
+      2
+     ]
+    ]
+   },
+   "expected": false,
+   "actual": false,
+   "matched": true,
+   "note": null
+  },
+  {
+   "case_index": 3,
+   "kind": "value",
+   "args": {
+    "xCorner": 3,
+    "yCorner": 3,
+    "circles": [
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      1,
+      2,
+      1
+     ]
+    ]
+   },
+   "expected": false,
+   "actual": false,
+   "matched": true,
+   "note": null
+  },
+  {
+   "case_index": 4,
+   "kind": "value",
+   "args": {
+    "xCorner": 4,
+    "yCorner": 4,
+    "circles": [
+     [
+      5,
+      5,
+      1
+     ]
+    ]
+   },
+   "expected": true,
+   "actual": true,
+   "matched": true,
+   "note": null
+  }
+ ],
+ "first_failure": {
+  "case_index": 1,
+  "kind": "value",
+  "args": {
+   "xCorner": 3,
+   "yCorner": 4,
+   "circles": [
+    [
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  "expected": true,
+  "actual": false,
+  "matched": false,
+  "note": null
+ }
+}

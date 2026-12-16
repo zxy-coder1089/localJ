@@ -1,0 +1,2313 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 3374,
+  "binding": {
+    "qid": 3374,
+    "description_sha256": "39b113eded762f47a588cdd2c62a10e8ef205c4db7661daa7be1d7648378c697",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "5924bd3a5d67e69288b0e3d8570c893d4e9a435975052c99abe8bee7f6d516e3",
+    "io_sha256": "55e80a6cfe1d2c1dce3b60af900f64a9f3d08f786782ec1d0866d2a1620338f4",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "7fcf7319d849e813ed26c879ca0051891037243dfb528e195fdf70cf8c29e491",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "33d2147832ca36c0c3b7141db56ddeea3d8c6bd2854b6c93ea34ff5025e57719"
+  },
+  "descriptor": {
+    "qid": 3374,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "user_content": {
+              "columns": [
+                "content_id",
+                "content_text"
+              ],
+              "rows": [
+                [
+                  1,
+                  "hello world of SQL"
+                ],
+                [
+                  2,
+                  "the QUICK-brown fox"
+                ],
+                [
+                  3,
+                  "modern-day DATA science"
+                ],
+                [
+                  4,
+                  "web-based FRONT-end development"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "content_id",
+            "original_text",
+            "converted_text"
+          ],
+          "rows": [
+            [
+              1,
+              "hello world of SQL",
+              "Hello World Of Sql"
+            ],
+            [
+              2,
+              "the QUICK-brown fox",
+              "The Quick-Brown Fox"
+            ],
+            [
+              3,
+              "modern-day DATA science",
+              "Modern-Day Data Science"
+            ],
+            [
+              4,
+              "web-based FRONT-end development",
+              "Web-Based Front-End Development"
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    table = data[\"tables\"][\"user_content\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    ci = cols.index(\"content_id\")\n    ti = cols.index(\"content_text\")\n\n    def convert(text):\n        res = []\n        cap_next = True\n        for ch in text:\n            if ch == ' ':\n                res.append(ch)\n                cap_next = True\n            elif ch == '-':\n                res.append(ch)\n                cap_next = True\n            else:\n                if cap_next:\n                    res.append(ch.upper())\n                    cap_next = False\n                else:\n                    res.append(ch.lower())\n        return ''.join(res)\n\n    out_rows = []\n    for r in rows:\n        cid = r[ci]\n        orig = r[ti]\n        out_rows.append([cid, orig, convert(orig)])\n\n    return {\n        \"columns\": [\"content_id\", \"original_text\", \"converted_text\"],\n        \"rows\": out_rows\n    }",
+      "code_sha256": "4b44908667e868853646b132e487a3bee9d82326fadaea408cc522454d920312",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "36 ms",
+        "memory": "11.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "2edc147985ad0acbc5d5d5c12ce00008f8ffa447346034dafebe248eff10b83a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ff049244aa28163489dc5fd90d0247e0fdca06cfcb10941d9f7932b5541c3070",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "WITH RECURSIVE\n  chars(content_id, original_text, pos, len, out, prev) AS (\n    SELECT content_id, content_text, 1, length(content_text), '', ' '\n    FROM user_content\n    UNION ALL\n    SELECT\n      content_id,\n      original_text,\n      pos + 1,\n      len,\n      out || CASE\n        WHEN prev IN (' ', '-') THEN upper(substr(original_text, pos, 1))\n        ELSE lower(substr(original_text, pos, 1))\n      END,\n      substr(original_text, pos, 1)\n    FROM chars\n    WHERE pos <= len\n  )\nSELECT\n  content_id,\n  original_text,\n  out AS converted_text\nFROM chars\nWHERE pos = len + 1\nORDER BY content_id;",
+      "code_sha256": "442e1949ce3db2b7b1bc568b5abc676e3aedc55e4be389a97609a65ee5b1ba81",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "29 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "2edc147985ad0acbc5d5d5c12ce00008f8ffa447346034dafebe248eff10b83a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "59bfab9849215049feeaa06a93a69be57c94f848a9e19882413c2af5d303c0d5",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "accepted": [
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "a"
+              ],
+              [
+                2,
+                "A"
+              ],
+              [
+                3,
+                "a-b"
+              ],
+              [
+                4,
+                "A-B"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "a",
+            "A"
+          ],
+          [
+            2,
+            "A",
+            "A"
+          ],
+          [
+            3,
+            "a-b",
+            "A-B"
+          ],
+          [
+            4,
+            "A-B",
+            "A-B"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                10,
+                "hello"
+              ],
+              [
+                11,
+                "HELLO"
+              ],
+              [
+                12,
+                "HeLLo"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            10,
+            "hello",
+            "Hello"
+          ],
+          [
+            11,
+            "HELLO",
+            "Hello"
+          ],
+          [
+            12,
+            "HeLLo",
+            "Hello"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "top-rated"
+              ],
+              [
+                2,
+                "front-end"
+              ],
+              [
+                3,
+                "a-b-c"
+              ],
+              [
+                4,
+                "x--y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "top-rated",
+            "Top-Rated"
+          ],
+          [
+            2,
+            "front-end",
+            "Front-End"
+          ],
+          [
+            3,
+            "a-b-c",
+            "A-B-C"
+          ],
+          [
+            4,
+            "x--y",
+            "X--Y"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello@world"
+              ],
+              [
+                2,
+                "a/b"
+              ],
+              [
+                3,
+                "x^y"
+              ],
+              [
+                4,
+                "a,b"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "hello@world",
+            "Hello@world"
+          ],
+          [
+            2,
+            "a/b",
+            "A/b"
+          ],
+          [
+            3,
+            "x^y",
+            "X^y"
+          ],
+          [
+            4,
+            "a,b",
+            "A,b"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "back\\slash"
+              ],
+              [
+                2,
+                "a\\b"
+              ],
+              [
+                3,
+                "\\"
+              ],
+              [
+                4,
+                "x\\-y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "back\\slash",
+            "Back\\slash"
+          ],
+          [
+            2,
+            "a\\b",
+            "A\\b"
+          ],
+          [
+            3,
+            "\\",
+            "\\"
+          ],
+          [
+            4,
+            "x\\-y",
+            "X\\-Y"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "  hello   world  "
+              ],
+              [
+                2,
+                "a  b"
+              ],
+              [
+                3,
+                " lead"
+              ],
+              [
+                4,
+                "trail "
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "  hello   world  ",
+            "  Hello   World  "
+          ],
+          [
+            2,
+            "a  b",
+            "A  B"
+          ],
+          [
+            3,
+            " lead",
+            " Lead"
+          ],
+          [
+            4,
+            "trail ",
+            "Trail "
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                5,
+                "mIxEd-CaSe wOrDs"
+              ],
+              [
+                6,
+                "SQL-PYTHON-java"
+              ],
+              [
+                7,
+                "a-B-c-D"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            5,
+            "mIxEd-CaSe wOrDs",
+            "Mixed-Case Words"
+          ],
+          [
+            6,
+            "SQL-PYTHON-java",
+            "Sql-Python-Java"
+          ],
+          [
+            7,
+            "a-B-c-D",
+            "A-B-C-D"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello@-world"
+              ],
+              [
+                2,
+                "a-@b"
+              ],
+              [
+                3,
+                "x /y"
+              ],
+              [
+                4,
+                "p,q-r"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "hello@-world",
+            "Hello@-World"
+          ],
+          [
+            2,
+            "a-@b",
+            "A-@b"
+          ],
+          [
+            3,
+            "x /y",
+            "X /y"
+          ],
+          [
+            4,
+            "p,q-r",
+            "P,q-R"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "z"
+              ],
+              [
+                2,
+                "zz zz"
+              ],
+              [
+                3,
+                "z-z z"
+              ],
+              [
+                4,
+                "Z-Z Z"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "z",
+            "Z"
+          ],
+          [
+            2,
+            "zz zz",
+            "Zz Zz"
+          ],
+          [
+            3,
+            "z-z z",
+            "Z-Z Z"
+          ],
+          [
+            4,
+            "Z-Z Z",
+            "Z-Z Z"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "one"
+              ],
+              [
+                2,
+                "two two"
+              ],
+              [
+                3,
+                "three-three"
+              ],
+              [
+                4,
+                "four/four"
+              ],
+              [
+                5,
+                "five@five"
+              ],
+              [
+                6,
+                "six,six"
+              ],
+              [
+                7,
+                "seven^seven"
+              ],
+              [
+                8,
+                "eight\\eight"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "one",
+            "One"
+          ],
+          [
+            2,
+            "two two",
+            "Two Two"
+          ],
+          [
+            3,
+            "three-three",
+            "Three-Three"
+          ],
+          [
+            4,
+            "four/four",
+            "Four/four"
+          ],
+          [
+            5,
+            "five@five",
+            "Five@five"
+          ],
+          [
+            6,
+            "six,six",
+            "Six,six"
+          ],
+          [
+            7,
+            "seven^seven",
+            "Seven^seven"
+          ],
+          [
+            8,
+            "eight\\eight",
+            "Eight\\eight"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "a b c d e f g h i j k l m n o p q r s t"
+              ],
+              [
+                2,
+                "alpha-beta gamma-delta epsilon-zeta"
+              ],
+              [
+                3,
+                "AA-BB CC-DD EE-FF"
+              ],
+              [
+                4,
+                "x/y z@w q,r s^t u\\v"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "a b c d e f g h i j k l m n o p q r s t",
+            "A B C D E F G H I J K L M N O P Q R S T"
+          ],
+          [
+            2,
+            "alpha-beta gamma-delta epsilon-zeta",
+            "Alpha-Beta Gamma-Delta Epsilon-Zeta"
+          ],
+          [
+            3,
+            "AA-BB CC-DD EE-FF",
+            "Aa-Bb Cc-Dd Ee-Ff"
+          ],
+          [
+            4,
+            "x/y z@w q,r s^t u\\v",
+            "X/y Z@w Q,r S^t U\\v"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "user_content": {
+            "columns": [
+              "content_id",
+              "content_text"
+            ],
+            "rows": [
+              [
+                1,
+                "word"
+              ],
+              [
+                2,
+                "word-word"
+              ],
+              [
+                3,
+                "WORD-WORD"
+              ],
+              [
+                4,
+                "wOrD-wOrD"
+              ],
+              [
+                5,
+                "a"
+              ],
+              [
+                6,
+                "a-a"
+              ],
+              [
+                7,
+                "A-A"
+              ],
+              [
+                8,
+                "hello world hello"
+              ],
+              [
+                9,
+                "HELLO WORLD HELLO"
+              ],
+              [
+                10,
+                "h-e-l-l-o w-o-r-l-d"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "content_id",
+          "original_text",
+          "converted_text"
+        ],
+        "rows": [
+          [
+            1,
+            "word",
+            "Word"
+          ],
+          [
+            2,
+            "word-word",
+            "Word-Word"
+          ],
+          [
+            3,
+            "WORD-WORD",
+            "Word-Word"
+          ],
+          [
+            4,
+            "wOrD-wOrD",
+            "Word-Word"
+          ],
+          [
+            5,
+            "a",
+            "A"
+          ],
+          [
+            6,
+            "a-a",
+            "A-A"
+          ],
+          [
+            7,
+            "A-A",
+            "A-A"
+          ],
+          [
+            8,
+            "hello world hello",
+            "Hello World Hello"
+          ],
+          [
+            9,
+            "HELLO WORLD HELLO",
+            "Hello World Hello"
+          ],
+          [
+            10,
+            "h-e-l-l-o w-o-r-l-d",
+            "H-E-L-L-O W-O-R-L-D"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T08:28:33.726052+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "dc09329424881da952526a4760aabc992b021993c8d47157a3a1985782dc2ab8",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1163,
+        "completion_tokens": 214,
+        "total_tokens": 1377,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 907
+      },
+      "content_chars": 937,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 1218.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1458,
+      "response_sha256": "274a0f08a2f581e84e9caf8fa4f6ced37668149e10e4ec02206825599c83cbbe",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"01c50036-492a-4009-8521-eb58f9cafac9\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225717,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"user_content\\\"]\\n    cols = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    ci = cols.index(\\\"content_id\\\")\\n    ti = cols.index(\\\"content_text\\\")\\n\\n    def convert(text):\\n        res = []\\n        cap_next = True\\n        for ch in text:\\n            if ch == ' ':\\n                res.append(ch)\\n                cap_next = True\\n            elif ch == '-':\\n                res.append(ch)\\n                cap_next = True\\n            else:\\n                if cap_next:\\n                    res.append(ch.upper())\\n                    cap_next = False\\n                else:\\n                    res.append(ch.lower())\\n        return ''.join(res)\\n\\n    out_rows = []\\n    for r in rows:\\n        cid = r[ci]\\n        orig = r[ti]\\n        out_rows.append([cid, orig, convert(orig)])\\n\\n    return {\\n        \\\"columns\\\": [\\\"content_id\\\", \\\"original_text\\\", \\\"converted_text\\\"],\\n        \\\"rows\\\": out_rows\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1163,\n    \"completion_tokens\": 214,\n    \"total_tokens\": 1377,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 907\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T08:28:35.680917+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "8fcaee639e8a6c5ee19783aa6e05093f0dc7de152eb1719e69bb8237f61fa14d",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1231,
+        "completion_tokens": 421,
+        "total_tokens": 1652,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 975
+      },
+      "content_chars": 1543,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 2031.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 2062,
+      "response_sha256": "315ca1fac62697e8093b03724dce2de09a94fe5ecb53db79ded6fe5205153398",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"7cf28ca2-dbdc-49c3-8faf-7602d8674ff1\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225719,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"WITH RECURSIVE\\n  split(content_id, original_text, rest, word, sep) AS (\\n    SELECT content_id, content_text, content_text, '', ''\\n    FROM user_content\\n    UNION ALL\\n    SELECT\\n      content_id,\\n      original_text,\\n      substr(rest, 2),\\n      CASE\\n        WHEN instr(rest, ' ') = 0 THEN rest\\n        ELSE substr(rest, 1, instr(rest, ' ') - 1)\\n      END,\\n      CASE\\n        WHEN instr(rest, ' ') = 0 THEN ''\\n        ELSE ' '\\n      END\\n    FROM split\\n    WHERE rest <> ''\\n  ),\\n  parts(content_id, original_text, idx, word, sep) AS (\\n    SELECT content_id, original_text, row_number() OVER (PARTITION BY content_id ORDER BY rowid), word, sep\\n    FROM split\\n    WHERE word <> ''\\n  ),\\n  cap(content_id, original_text, idx, word, sep, converted) AS (\\n    SELECT\\n      content_id,\\n      original_text,\\n      idx,\\n      word,\\n      sep,\\n      upper(substr(word, 1, 1)) ||\\n      lower(substr(word, 2, instr(word || '-', '-') - 2)) ||\\n      CASE\\n        WHEN instr(word, '-') > 0 THEN\\n          '-' || upper(substr(word, instr(word, '-') + 1, 1)) ||\\n          lower(substr(word, instr(word, '-') + 2))\\n        ELSE ''\\n      END\\n    FROM parts\\n  ),\\n  joined(content_id, original_text, converted) AS (\\n    SELECT\\n      content_id,\\n      original_text,\\n      group_concat(converted || sep, '')\\n    FROM (\\n      SELECT content_id, original_text, idx, converted, sep\\n      FROM cap\\n      ORDER BY content_id, idx\\n    )\\n    GROUP BY content_id, original_text\\n  )\\nSELECT content_id, original_text, converted AS converted_text\\nFROM joined\\nORDER BY content_id;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1231,\n    \"completion_tokens\": 421,\n    \"total_tokens\": 1652,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 975\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T08:28:39.055863+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "6226aa2e426e08612bf9058bda926d8c8146c73a93ec3581eb127c1f62d98e47",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1818,
+        "completion_tokens": 168,
+        "total_tokens": 1986,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 666
+      },
+      "content_chars": 600,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 1343.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1089,
+      "response_sha256": "c42e37573a7b435ec3347b299d691f656d81a99287a526abfbddec3ad9333528",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"142226e6-575a-4ca0-95e9-839c6f8377c7\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225722,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"WITH RECURSIVE\\n  chars(content_id, original_text, pos, len, out, prev) AS (\\n    SELECT content_id, content_text, 1, length(content_text), '', ' '\\n    FROM user_content\\n    UNION ALL\\n    SELECT\\n      content_id,\\n      original_text,\\n      pos + 1,\\n      len,\\n      out || CASE\\n        WHEN prev IN (' ', '-') THEN upper(substr(original_text, pos, 1))\\n        ELSE lower(substr(original_text, pos, 1))\\n      END,\\n      substr(original_text, pos, 1)\\n    FROM chars\\n    WHERE pos <= len\\n  )\\nSELECT\\n  content_id,\\n  original_text,\\n  out AS converted_text\\nFROM chars\\nWHERE pos = len + 1\\nORDER BY content_id;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1818,\n    \"completion_tokens\": 168,\n    \"total_tokens\": 1986,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1152\n    },\n    \"prompt_cache_hit_tokens\": 1152,\n    \"prompt_cache_miss_tokens\": 666\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "validator",
+      "started_at": "2026-10-17T08:28:41.112421+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.2,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "7c87030c0619c35b68e9b0e49bdf1eb0dc1a2a7c86fce89348acfbf813f82362",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1130,
+        "completion_tokens": 345,
+        "total_tokens": 1475,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 746
+      },
+      "content_chars": 1369,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 1610.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1909,
+      "response_sha256": "f82d7e1716cea87b2a21fdeb3a71202d59cadcfb0c4595adb934a8a86f503fa7",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"29a5f90f-f0d7-4bf7-9c00-508d3f3ca0c7\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225724,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict) -> bool:\\n    if not isinstance(data, dict):\\n        return False\\n    if set(data.keys()) != {\\\"tables\\\"}:\\n        return False\\n    tables = data[\\\"tables\\\"]\\n    if not isinstance(tables, dict):\\n        return False\\n    if set(tables.keys()) != {\\\"user_content\\\"}:\\n        return False\\n    t = tables[\\\"user_content\\\"]\\n    if not isinstance(t, dict):\\n        return False\\n    if set(t.keys()) != {\\\"columns\\\", \\\"rows\\\", \\\"types\\\"}:\\n        return False\\n    cols = t[\\\"columns\\\"]\\n    rows = t[\\\"rows\\\"]\\n    types = t[\\\"types\\\"]\\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\\n        return False\\n    if cols != [\\\"content_id\\\", \\\"content_text\\\"]:\\n        return False\\n    if types != [\\\"INTEGER\\\", \\\"TEXT\\\"]:\\n        return False\\n    allowed = set(\\\"\\\\\\\\ @-/^,\\\")\\n    seen_ids = set()\\n    for r in rows:\\n        if not isinstance(r, list) or len(r) != 2:\\n            return False\\n        cid, txt = r\\n        if isinstance(cid, bool) or not isinstance(cid, int):\\n            return False\\n        if cid in seen_ids:\\n            return False\\n        seen_ids.add(cid)\\n        if not isinstance(txt, str):\\n            return False\\n        for ch in txt:\\n            if ch.isalpha() and ch.isascii():\\n                continue\\n            if ch in allowed:\\n                continue\\n            return False\\n    return True\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1130,\n    \"completion_tokens\": 345,\n    \"total_tokens\": 1475,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 746\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "test_inputs",
+      "started_at": "2026-10-17T08:28:43.337664+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.7,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "03b9e3530a380eb3b734d7a45392046cb6c8195bd5b2f4df055537c6b7faa8d5",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1131,
+        "completion_tokens": 645,
+        "total_tokens": 1776,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 747
+      },
+      "content_chars": 2095,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 2625.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 2894,
+      "response_sha256": "714808581f17104793ca41b9492016ac17a74e0bca3332bb461ab01399acfc8d",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"143fea41-6383-466a-a050-55f63e69b7e9\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225727,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"a\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"A B C\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"top-rated\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"a-b-c-d\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"hello@world\\\"], [2,\\\"a/b^c,d\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"back\\\\\\\\slash here\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[5,\\\"  leading spaces\\\"], [6,\\\"trailing spaces  \\\"], [7,\\\"double  space\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"MiXeD CaSe TeXt\\\"], [2,\\\"ALLUPPER\\\"], [3,\\\"alllower\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"x-y\\\"], [2,\\\"X-Y\\\"], [3,\\\"x-Y\\\"], [4,\\\"X-y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"a@b c/d e^f g,h\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"word\\\"], [2,\\\"two words\\\"], [3,\\\"three-word test\\\"], [4,\\\"four word-test here\\\"], [5,\\\"five-word-test case now\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[i,\\\"sample text number \\\"+str(i)+\\\" here\\\"] for i in range(1,21)]}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1131,\n    \"completion_tokens\": 645,\n    \"total_tokens\": 1776,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 747\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "test_inputs",
+      "started_at": "2026-10-17T08:28:46.033723+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.7,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "164e407852a8b03b8061d742b5052d5ebe60dedfbac6dc5bcff5e1bbbe111b5f",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1172,
+        "completion_tokens": 892,
+        "total_tokens": 2064,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 148
+      },
+      "content_chars": 2525,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 3484.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 3404,
+      "response_sha256": "f45997078eb32ce545bb2a904320db07c70ea80b541affc4d7d6375acd5dcfb6",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"b07e7970-3745-4679-975f-adbe07450fd7\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225729,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"a\\\"],[2,\\\"A\\\"],[3,\\\"a-b\\\"],[4,\\\"A-B\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[10,\\\"hello\\\"],[11,\\\"HELLO\\\"],[12,\\\"HeLLo\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"top-rated\\\"],[2,\\\"front-end\\\"],[3,\\\"a-b-c\\\"],[4,\\\"x--y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"hello@world\\\"],[2,\\\"a/b\\\"],[3,\\\"x^y\\\"],[4,\\\"a,b\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"back\\\\\\\\slash\\\"],[2,\\\"a\\\\\\\\b\\\"],[3,\\\"\\\\\\\\\\\"],[4,\\\"x\\\\\\\\-y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"  hello   world  \\\"],[2,\\\"a  b\\\"],[3,\\\" lead\\\"],[4,\\\"trail \\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[5,\\\"mIxEd-CaSe wOrDs\\\"],[6,\\\"SQL-PYTHON-java\\\"],[7,\\\"a-B-c-D\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"hello@-world\\\"],[2,\\\"a-@b\\\"],[3,\\\"x /y\\\"],[4,\\\"p,q-r\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"z\\\"],[2,\\\"zz zz\\\"],[3,\\\"z-z z\\\"],[4,\\\"Z-Z Z\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"one\\\"],[2,\\\"two two\\\"],[3,\\\"three-three\\\"],[4,\\\"four/four\\\"],[5,\\\"five@five\\\"],[6,\\\"six,six\\\"],[7,\\\"seven^seven\\\"],[8,\\\"eight\\\\\\\\eight\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"a b c d e f g h i j k l m n o p q r s t\\\"],[2,\\\"alpha-beta gamma-delta epsilon-zeta\\\"],[3,\\\"AA-BB CC-DD EE-FF\\\"],[4,\\\"x/y z@w q,r s^t u\\\\\\\\v\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"scale\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"word\\\"],[2,\\\"word-word\\\"],[3,\\\"WORD-WORD\\\"],[4,\\\"wOrD-wOrD\\\"],[5,\\\"a\\\"],[6,\\\"a-a\\\"],[7,\\\"A-A\\\"],[8,\\\"hello world hello\\\"],[9,\\\"HELLO WORLD HELLO\\\"],[10,\\\"h-e-l-l-o w-o-r-l-d\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1172,\n    \"completion_tokens\": 892,\n    \"total_tokens\": 2064,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1024\n    },\n    \"prompt_cache_hit_tokens\": 1024,\n    \"prompt_cache_miss_tokens\": 148\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    }
+  ],
+  "rejected": [
+    {
+      "reason": "Expecting value: line 1 column 2011 (char 2010)",
+      "round": 1,
+      "response": {
+        "raw": "{\"cases\":[{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"a\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"A B C\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"top-rated\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"a-b-c-d\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"hello@world\"], [2,\"a/b^c,d\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"back\\\\slash here\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[5,\"  leading spaces\"], [6,\"trailing spaces  \"], [7,\"double  space\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"MiXeD CaSe TeXt\"], [2,\"ALLUPPER\"], [3,\"alllower\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"x-y\"], [2,\"X-Y\"], [3,\"x-Y\"], [4,\"X-y\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"a@b c/d e^f g,h\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"word\"], [2,\"two words\"], [3,\"three-word test\"], [4,\"four word-test here\"], [5,\"five-word-test case now\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[i,\"sample text number \"+str(i)+\" here\"] for i in range(1,21)]}},\"category\":\"scale\"}]}",
+        "code": "{\"cases\":[{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"a\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"A B C\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"top-rated\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"a-b-c-d\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"hello@world\"], [2,\"a/b^c,d\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"back\\\\slash here\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[5,\"  leading spaces\"], [6,\"trailing spaces  \"], [7,\"double  space\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"MiXeD CaSe TeXt\"], [2,\"ALLUPPER\"], [3,\"alllower\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"x-y\"], [2,\"X-Y\"], [3,\"x-Y\"], [4,\"X-y\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"a@b c/d e^f g,h\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[1,\"word\"], [2,\"two words\"], [3,\"three-word test\"], [4,\"four word-test here\"], [5,\"five-word-test case now\"]],\"types\":[\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"user_content\":{\"columns\":[\"content_id\",\"content_text\"],\"rows\":[[i,\"sample text number \"+str(i)+\" here\"] for i in range(1,21)]}},\"category\":\"scale\"}]}",
+        "raw_sha256": "3a0824b599dc1a7855d6626d6904a6a0ec06119fd1a99bdaadff71f66b083d88",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1131,
+          "completion_tokens": 645,
+          "total_tokens": 1776,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 747
+        },
+        "generation": {
+          "version": "generation-diagnostics-v2",
+          "attempts": [
+            {
+              "attempt": 1,
+              "purpose": "test_inputs",
+              "started_at": "2026-10-17T08:28:43.337664+00:00",
+              "request": {
+                "endpoint": "https://api.deepseek.com/chat/completions",
+                "model": "deepseek-flash",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "enable_thinking": false,
+                "prompt_sha256": "03b9e3530a380eb3b734d7a45392046cb6c8195bd5b2f4df055537c6b7faa8d5",
+                "thinking_control": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                }
+              },
+              "http_status": 200,
+              "finish_reason": "stop",
+              "usage": {
+                "prompt_tokens": 1131,
+                "completion_tokens": 645,
+                "total_tokens": 1776,
+                "prompt_tokens_details": {
+                  "cached_tokens": 384
+                },
+                "prompt_cache_hit_tokens": 384,
+                "prompt_cache_miss_tokens": 747
+              },
+              "content_chars": 2095,
+              "reasoning_chars": 0,
+              "retry_scheduled": false,
+              "duration_ms": 2625.0,
+              "code": "ok",
+              "message": "已返回代码",
+              "suggestion": "",
+              "retryable": false,
+              "response_bytes": 2894,
+              "response_sha256": "714808581f17104793ca41b9492016ac17a74e0bca3332bb461ab01399acfc8d",
+              "request_id": null,
+              "response_declared_bytes": null,
+              "response_read_complete": true,
+              "response_body": "{\n  \"id\": \"143fea41-6383-466a-a050-55f63e69b7e9\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225727,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"a\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"A B C\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"top-rated\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"a-b-c-d\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"hello@world\\\"], [2,\\\"a/b^c,d\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"back\\\\\\\\slash here\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[5,\\\"  leading spaces\\\"], [6,\\\"trailing spaces  \\\"], [7,\\\"double  space\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"MiXeD CaSe TeXt\\\"], [2,\\\"ALLUPPER\\\"], [3,\\\"alllower\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"x-y\\\"], [2,\\\"X-Y\\\"], [3,\\\"x-Y\\\"], [4,\\\"X-y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"a@b c/d e^f g,h\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[1,\\\"word\\\"], [2,\\\"two words\\\"], [3,\\\"three-word test\\\"], [4,\\\"four word-test here\\\"], [5,\\\"five-word-test case now\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"user_content\\\":{\\\"columns\\\":[\\\"content_id\\\",\\\"content_text\\\"],\\\"rows\\\":[[i,\\\"sample text number \\\"+str(i)+\\\" here\\\"] for i in range(1,21)]}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1131,\n    \"completion_tokens\": 645,\n    \"total_tokens\": 1776,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 747\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+              "response_capture_truncated": false,
+              "response_capture_limit_chars": 262144,
+              "retry_delay_seconds": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "state": "published",
+  "profile": {
+    "id": "99f2deec8d144833836ca4cd35394438",
+    "name": "DeepSeek Flash · 关闭思考",
+    "model_name": "deepseek-flash",
+    "api_url": "https://api.deepseek.com"
+  },
+  "validator_attempts": [
+    {
+      "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"user_content\"}:\n        return False\n    t = tables[\"user_content\"]\n    if not isinstance(t, dict):\n        return False\n    if set(t.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = t[\"columns\"]\n    rows = t[\"rows\"]\n    types = t[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if cols != [\"content_id\", \"content_text\"]:\n        return False\n    if types != [\"INTEGER\", \"TEXT\"]:\n        return False\n    allowed = set(\"\\\\ @-/^,\")\n    seen_ids = set()\n    for r in rows:\n        if not isinstance(r, list) or len(r) != 2:\n            return False\n        cid, txt = r\n        if isinstance(cid, bool) or not isinstance(cid, int):\n            return False\n        if cid in seen_ids:\n            return False\n        seen_ids.add(cid)\n        if not isinstance(txt, str):\n            return False\n        for ch in txt:\n            if ch.isalpha() and ch.isascii():\n                continue\n            if ch in allowed:\n                continue\n            return False\n    return True",
+      "code_sha256": "7f4e6b7c31d62307647131c6556e9196bd846d04ca0d07608ba1e39b358e8598",
+      "gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 3,
+        "total_correct": 3,
+        "runtime": "24 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "970a36b9000f849a592c9d81c73c3f702cbd43f2eb17e9465132d957d9d775e5",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "71a1f196bb3c37a6dd74dfe07ee3e00e83bf76ba786fd6b5698f94d79d1faacb",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"user_content\"}:\n        return False\n    t = tables[\"user_content\"]\n    if not isinstance(t, dict):\n        return False\n    if set(t.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = t[\"columns\"]\n    rows = t[\"rows\"]\n    types = t[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if cols != [\"content_id\", \"content_text\"]:\n        return False\n    if types != [\"INTEGER\", \"TEXT\"]:\n        return False\n    allowed = set(\"\\\\ @-/^,\")\n    seen_ids = set()\n    for r in rows:\n        if not isinstance(r, list) or len(r) != 2:\n            return False\n        cid, txt = r\n        if isinstance(cid, bool) or not isinstance(cid, int):\n            return False\n        if cid in seen_ids:\n            return False\n        seen_ids.add(cid)\n        if not isinstance(txt, str):\n            return False\n        for ch in txt:\n            if ch.isalpha() and ch.isascii():\n                continue\n            if ch in allowed:\n                continue\n            return False\n    return True",
+    "code_sha256": "7f4e6b7c31d62307647131c6556e9196bd846d04ca0d07608ba1e39b358e8598",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "24 ms",
+      "memory": "11.7 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "970a36b9000f849a592c9d81c73c3f702cbd43f2eb17e9465132d957d9d775e5",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "71a1f196bb3c37a6dd74dfe07ee3e00e83bf76ba786fd6b5698f94d79d1faacb",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "input_batches": [
+    {
+      "input_sha256": "235e9d7f458ea393063699ca61d51ff9bc5c525e1c4bcb6b06374bffb4c1cc87",
+      "validator": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 12,
+        "total_correct": 12,
+        "runtime": "27 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "235e9d7f458ea393063699ca61d51ff9bc5c525e1c4bcb6b06374bffb4c1cc87",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "54faf126d52d0ef32acbc5b67bdb61e11380cc67d1291777eee2e175834c99d4",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "oracles": [
+        {
+          "language": "python3",
+          "execution": {
+            "state": "SUCCESS",
+            "ac_status": "Collected",
+            "total_testcases": 12,
+            "total_correct": 12,
+            "runtime": "24 ms",
+            "memory": "11.8 MB",
+            "version": "full-corpus-json-v1",
+            "cases_sha256": "235e9d7f458ea393063699ca61d51ff9bc5c525e1c4bcb6b06374bffb4c1cc87",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "ced32bec57e620a5b571b3d1c9287bcb2528278dda4a72ce7602835b87183c50",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "runtime_language": "python3"
+            },
+            "outputs": [
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "a",
+                    "A"
+                  ],
+                  [
+                    2,
+                    "A",
+                    "A"
+                  ],
+                  [
+                    3,
+                    "a-b",
+                    "A-B"
+                  ],
+                  [
+                    4,
+                    "A-B",
+                    "A-B"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    10,
+                    "hello",
+                    "Hello"
+                  ],
+                  [
+                    11,
+                    "HELLO",
+                    "Hello"
+                  ],
+                  [
+                    12,
+                    "HeLLo",
+                    "Hello"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "top-rated",
+                    "Top-Rated"
+                  ],
+                  [
+                    2,
+                    "front-end",
+                    "Front-End"
+                  ],
+                  [
+                    3,
+                    "a-b-c",
+                    "A-B-C"
+                  ],
+                  [
+                    4,
+                    "x--y",
+                    "X--Y"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "hello@world",
+                    "Hello@world"
+                  ],
+                  [
+                    2,
+                    "a/b",
+                    "A/b"
+                  ],
+                  [
+                    3,
+                    "x^y",
+                    "X^y"
+                  ],
+                  [
+                    4,
+                    "a,b",
+                    "A,b"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "back\\slash",
+                    "Back\\slash"
+                  ],
+                  [
+                    2,
+                    "a\\b",
+                    "A\\b"
+                  ],
+                  [
+                    3,
+                    "\\",
+                    "\\"
+                  ],
+                  [
+                    4,
+                    "x\\-y",
+                    "X\\-Y"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "  hello   world  ",
+                    "  Hello   World  "
+                  ],
+                  [
+                    2,
+                    "a  b",
+                    "A  B"
+                  ],
+                  [
+                    3,
+                    " lead",
+                    " Lead"
+                  ],
+                  [
+                    4,
+                    "trail ",
+                    "Trail "
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    5,
+                    "mIxEd-CaSe wOrDs",
+                    "Mixed-Case Words"
+                  ],
+                  [
+                    6,
+                    "SQL-PYTHON-java",
+                    "Sql-Python-Java"
+                  ],
+                  [
+                    7,
+                    "a-B-c-D",
+                    "A-B-C-D"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "hello@-world",
+                    "Hello@-World"
+                  ],
+                  [
+                    2,
+                    "a-@b",
+                    "A-@b"
+                  ],
+                  [
+                    3,
+                    "x /y",
+                    "X /y"
+                  ],
+                  [
+                    4,
+                    "p,q-r",
+                    "P,q-R"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "z",
+                    "Z"
+                  ],
+                  [
+                    2,
+                    "zz zz",
+                    "Zz Zz"
+                  ],
+                  [
+                    3,
+                    "z-z z",
+                    "Z-Z Z"
+                  ],
+                  [
+                    4,
+                    "Z-Z Z",
+                    "Z-Z Z"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "one",
+                    "One"
+                  ],
+                  [
+                    2,
+                    "two two",
+                    "Two Two"
+                  ],
+                  [
+                    3,
+                    "three-three",
+                    "Three-Three"
+                  ],
+                  [
+                    4,
+                    "four/four",
+                    "Four/four"
+                  ],
+                  [
+                    5,
+                    "five@five",
+                    "Five@five"
+                  ],
+                  [
+                    6,
+                    "six,six",
+                    "Six,six"
+                  ],
+                  [
+                    7,
+                    "seven^seven",
+                    "Seven^seven"
+                  ],
+                  [
+                    8,
+                    "eight\\eight",
+                    "Eight\\eight"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "a b c d e f g h i j k l m n o p q r s t",
+                    "A B C D E F G H I J K L M N O P Q R S T"
+                  ],
+                  [
+                    2,
+                    "alpha-beta gamma-delta epsilon-zeta",
+                    "Alpha-Beta Gamma-Delta Epsilon-Zeta"
+                  ],
+                  [
+                    3,
+                    "AA-BB CC-DD EE-FF",
+                    "Aa-Bb Cc-Dd Ee-Ff"
+                  ],
+                  [
+                    4,
+                    "x/y z@w q,r s^t u\\v",
+                    "X/y Z@w Q,r S^t U\\v"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "word",
+                    "Word"
+                  ],
+                  [
+                    2,
+                    "word-word",
+                    "Word-Word"
+                  ],
+                  [
+                    3,
+                    "WORD-WORD",
+                    "Word-Word"
+                  ],
+                  [
+                    4,
+                    "wOrD-wOrD",
+                    "Word-Word"
+                  ],
+                  [
+                    5,
+                    "a",
+                    "A"
+                  ],
+                  [
+                    6,
+                    "a-a",
+                    "A-A"
+                  ],
+                  [
+                    7,
+                    "A-A",
+                    "A-A"
+                  ],
+                  [
+                    8,
+                    "hello world hello",
+                    "Hello World Hello"
+                  ],
+                  [
+                    9,
+                    "HELLO WORLD HELLO",
+                    "Hello World Hello"
+                  ],
+                  [
+                    10,
+                    "h-e-l-l-o w-o-r-l-d",
+                    "H-E-L-L-O W-O-R-L-D"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "language": "sqlite",
+          "execution": {
+            "state": "SUCCESS",
+            "ac_status": "Collected",
+            "total_testcases": 12,
+            "total_correct": 12,
+            "runtime": "24 ms",
+            "memory": "12.4 MB",
+            "version": "full-corpus-json-v1",
+            "cases_sha256": "235e9d7f458ea393063699ca61d51ff9bc5c525e1c4bcb6b06374bffb4c1cc87",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "0e8bd0792ba09af5830faf52f379839853941e7d33e1dd6f2b87d9b9cd483f08",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "runtime_language": "python3"
+            },
+            "outputs": [
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "a",
+                    "A"
+                  ],
+                  [
+                    2,
+                    "A",
+                    "A"
+                  ],
+                  [
+                    3,
+                    "a-b",
+                    "A-B"
+                  ],
+                  [
+                    4,
+                    "A-B",
+                    "A-B"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    10,
+                    "hello",
+                    "Hello"
+                  ],
+                  [
+                    11,
+                    "HELLO",
+                    "Hello"
+                  ],
+                  [
+                    12,
+                    "HeLLo",
+                    "Hello"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "top-rated",
+                    "Top-Rated"
+                  ],
+                  [
+                    2,
+                    "front-end",
+                    "Front-End"
+                  ],
+                  [
+                    3,
+                    "a-b-c",
+                    "A-B-C"
+                  ],
+                  [
+                    4,
+                    "x--y",
+                    "X--Y"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "hello@world",
+                    "Hello@world"
+                  ],
+                  [
+                    2,
+                    "a/b",
+                    "A/b"
+                  ],
+                  [
+                    3,
+                    "x^y",
+                    "X^y"
+                  ],
+                  [
+                    4,
+                    "a,b",
+                    "A,b"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "back\\slash",
+                    "Back\\slash"
+                  ],
+                  [
+                    2,
+                    "a\\b",
+                    "A\\b"
+                  ],
+                  [
+                    3,
+                    "\\",
+                    "\\"
+                  ],
+                  [
+                    4,
+                    "x\\-y",
+                    "X\\-Y"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "  hello   world  ",
+                    "  Hello   World  "
+                  ],
+                  [
+                    2,
+                    "a  b",
+                    "A  B"
+                  ],
+                  [
+                    3,
+                    " lead",
+                    " Lead"
+                  ],
+                  [
+                    4,
+                    "trail ",
+                    "Trail "
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    5,
+                    "mIxEd-CaSe wOrDs",
+                    "Mixed-Case Words"
+                  ],
+                  [
+                    6,
+                    "SQL-PYTHON-java",
+                    "Sql-Python-Java"
+                  ],
+                  [
+                    7,
+                    "a-B-c-D",
+                    "A-B-C-D"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "hello@-world",
+                    "Hello@-World"
+                  ],
+                  [
+                    2,
+                    "a-@b",
+                    "A-@b"
+                  ],
+                  [
+                    3,
+                    "x /y",
+                    "X /y"
+                  ],
+                  [
+                    4,
+                    "p,q-r",
+                    "P,q-R"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "z",
+                    "Z"
+                  ],
+                  [
+                    2,
+                    "zz zz",
+                    "Zz Zz"
+                  ],
+                  [
+                    3,
+                    "z-z z",
+                    "Z-Z Z"
+                  ],
+                  [
+                    4,
+                    "Z-Z Z",
+                    "Z-Z Z"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "one",
+                    "One"
+                  ],
+                  [
+                    2,
+                    "two two",
+                    "Two Two"
+                  ],
+                  [
+                    3,
+                    "three-three",
+                    "Three-Three"
+                  ],
+                  [
+                    4,
+                    "four/four",
+                    "Four/four"
+                  ],
+                  [
+                    5,
+                    "five@five",
+                    "Five@five"
+                  ],
+                  [
+                    6,
+                    "six,six",
+                    "Six,six"
+                  ],
+                  [
+                    7,
+                    "seven^seven",
+                    "Seven^seven"
+                  ],
+                  [
+                    8,
+                    "eight\\eight",
+                    "Eight\\eight"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "a b c d e f g h i j k l m n o p q r s t",
+                    "A B C D E F G H I J K L M N O P Q R S T"
+                  ],
+                  [
+                    2,
+                    "alpha-beta gamma-delta epsilon-zeta",
+                    "Alpha-Beta Gamma-Delta Epsilon-Zeta"
+                  ],
+                  [
+                    3,
+                    "AA-BB CC-DD EE-FF",
+                    "Aa-Bb Cc-Dd Ee-Ff"
+                  ],
+                  [
+                    4,
+                    "x/y z@w q,r s^t u\\v",
+                    "X/y Z@w Q,r S^t U\\v"
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "content_id",
+                  "original_text",
+                  "converted_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "word",
+                    "Word"
+                  ],
+                  [
+                    2,
+                    "word-word",
+                    "Word-Word"
+                  ],
+                  [
+                    3,
+                    "WORD-WORD",
+                    "Word-Word"
+                  ],
+                  [
+                    4,
+                    "wOrD-wOrD",
+                    "Word-Word"
+                  ],
+                  [
+                    5,
+                    "a",
+                    "A"
+                  ],
+                  [
+                    6,
+                    "a-a",
+                    "A-A"
+                  ],
+                  [
+                    7,
+                    "A-A",
+                    "A-A"
+                  ],
+                  [
+                    8,
+                    "hello world hello",
+                    "Hello World Hello"
+                  ],
+                  [
+                    9,
+                    "HELLO WORLD HELLO",
+                    "Hello World Hello"
+                  ],
+                  [
+                    10,
+                    "h-e-l-l-o w-o-r-l-d",
+                    "H-E-L-L-O W-O-R-L-D"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

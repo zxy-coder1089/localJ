@@ -1,0 +1,393 @@
+{
+  "scope": "inspected_finite_runtime_evidence_not_full_correctness_certification",
+  "carried_forward_pairs": 82,
+  "inspected_problem_language_pairs": 96,
+  "total_generation_language_pairs": 23752,
+  "pairs": [
+    {
+      "qid": 2,
+      "language": "python3"
+    },
+    {
+      "qid": 3,
+      "language": "cpp"
+    },
+    {
+      "qid": 42,
+      "language": "cpp"
+    },
+    {
+      "qid": 42,
+      "language": "javascript"
+    },
+    {
+      "qid": 94,
+      "language": "python3"
+    },
+    {
+      "qid": 117,
+      "language": "python3"
+    },
+    {
+      "qid": 142,
+      "language": "python3"
+    },
+    {
+      "qid": 146,
+      "language": "python3"
+    },
+    {
+      "qid": 160,
+      "language": "python3"
+    },
+    {
+      "qid": 175,
+      "language": "sqlite"
+    },
+    {
+      "qid": 176,
+      "language": "sqlite"
+    },
+    {
+      "qid": 177,
+      "language": "python3"
+    },
+    {
+      "qid": 177,
+      "language": "sqlite"
+    },
+    {
+      "qid": 178,
+      "language": "sqlite"
+    },
+    {
+      "qid": 180,
+      "language": "cpp"
+    },
+    {
+      "qid": 180,
+      "language": "sqlite"
+    },
+    {
+      "qid": 181,
+      "language": "sqlite"
+    },
+    {
+      "qid": 182,
+      "language": "sqlite"
+    },
+    {
+      "qid": 183,
+      "language": "sqlite"
+    },
+    {
+      "qid": 184,
+      "language": "sqlite"
+    },
+    {
+      "qid": 185,
+      "language": "sqlite"
+    },
+    {
+      "qid": 193,
+      "language": "bash"
+    },
+    {
+      "qid": 196,
+      "language": "sqlite"
+    },
+    {
+      "qid": 197,
+      "language": "sqlite"
+    },
+    {
+      "qid": 262,
+      "language": "sqlite"
+    },
+    {
+      "qid": 278,
+      "language": "python3"
+    },
+    {
+      "qid": 344,
+      "language": "python3"
+    },
+    {
+      "qid": 443,
+      "language": "python3"
+    },
+    {
+      "qid": 511,
+      "language": "sqlite"
+    },
+    {
+      "qid": 550,
+      "language": "sqlite"
+    },
+    {
+      "qid": 570,
+      "language": "sqlite"
+    },
+    {
+      "qid": 577,
+      "language": "sqlite"
+    },
+    {
+      "qid": 584,
+      "language": "sqlite"
+    },
+    {
+      "qid": 585,
+      "language": "sqlite"
+    },
+    {
+      "qid": 586,
+      "language": "sqlite"
+    },
+    {
+      "qid": 595,
+      "language": "sqlite"
+    },
+    {
+      "qid": 596,
+      "language": "sqlite"
+    },
+    {
+      "qid": 601,
+      "language": "mysql"
+    },
+    {
+      "qid": 601,
+      "language": "python3"
+    },
+    {
+      "qid": 601,
+      "language": "sqlite"
+    },
+    {
+      "qid": 602,
+      "language": "sqlite"
+    },
+    {
+      "qid": 607,
+      "language": "sqlite"
+    },
+    {
+      "qid": 608,
+      "language": "sqlite"
+    },
+    {
+      "qid": 610,
+      "language": "sqlite"
+    },
+    {
+      "qid": 619,
+      "language": "sqlite"
+    },
+    {
+      "qid": 620,
+      "language": "sqlite"
+    },
+    {
+      "qid": 626,
+      "language": "sqlite"
+    },
+    {
+      "qid": 627,
+      "language": "mysql"
+    },
+    {
+      "qid": 627,
+      "language": "sqlite"
+    },
+    {
+      "qid": 843,
+      "language": "python3"
+    },
+    {
+      "qid": 1045,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1050,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1068,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1070,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1075,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1084,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1141,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1148,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1158,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1164,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1174,
+      "language": "sqlite"
+    },
+    {
+      "qid": 1179,
+      "language": "mysql"
+    },
+    {
+      "qid": 1193,
+      "language": "mysql"
+    },
+    {
+      "qid": 1204,
+      "language": "mysql"
+    },
+    {
+      "qid": 1211,
+      "language": "mysql"
+    },
+    {
+      "qid": 1211,
+      "language": "python3"
+    },
+    {
+      "qid": 1251,
+      "language": "mysql"
+    },
+    {
+      "qid": 1280,
+      "language": "mysql"
+    },
+    {
+      "qid": 1321,
+      "language": "mysql"
+    },
+    {
+      "qid": 1327,
+      "language": "mysql"
+    },
+    {
+      "qid": 1341,
+      "language": "mysql"
+    },
+    {
+      "qid": 1378,
+      "language": "mysql"
+    },
+    {
+      "qid": 2618,
+      "language": "javascript"
+    },
+    {
+      "qid": 2620,
+      "language": "cpp"
+    },
+    {
+      "qid": 2620,
+      "language": "javascript"
+    },
+    {
+      "qid": 2620,
+      "language": "python3"
+    },
+    {
+      "qid": 2622,
+      "language": "javascript"
+    },
+    {
+      "qid": 2626,
+      "language": "javascript"
+    },
+    {
+      "qid": 2627,
+      "language": "javascript"
+    },
+    {
+      "qid": 2629,
+      "language": "javascript"
+    },
+    {
+      "qid": 2630,
+      "language": "javascript"
+    },
+    {
+      "qid": 2631,
+      "language": "javascript"
+    },
+    {
+      "qid": 2634,
+      "language": "javascript"
+    },
+    {
+      "qid": 2635,
+      "language": "javascript"
+    },
+    {
+      "qid": 2637,
+      "language": "javascript"
+    },
+    {
+      "qid": 2650,
+      "language": "javascript"
+    },
+    {
+      "qid": 2666,
+      "language": "javascript"
+    },
+    {
+      "qid": 2693,
+      "language": "javascript"
+    },
+    {
+      "qid": 2704,
+      "language": "javascript"
+    },
+    {
+      "qid": 2715,
+      "language": "javascript"
+    },
+    {
+      "qid": 2721,
+      "language": "javascript"
+    },
+    {
+      "qid": 2723,
+      "language": "javascript"
+    },
+    {
+      "qid": 2724,
+      "language": "javascript"
+    },
+    {
+      "qid": 2725,
+      "language": "javascript"
+    },
+    {
+      "qid": 2877,
+      "language": "python3"
+    },
+    {
+      "qid": 2886,
+      "language": "python3"
+    }
+  ],
+  "notice": "Counts inspected target execution pairs, including genuine WA; excludes source-only probes and reference-only gates. Carried-forward pairs retain their original evidence scope. Does not certify every legal input, adapter, or LeetCode equivalence."
+}

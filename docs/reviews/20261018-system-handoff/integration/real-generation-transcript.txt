@@ -1,0 +1,8 @@
+翻译任务创建 -> 201 f0ef9e2f
+运行 -> 202
+翻译完成：state=completed error=
+  q8 python3 -> cpp 候选 2
+     cand1 Accepted 5/5 保持率=1.0
+     cand2 Accepted 5/5 保持率=1.0
+report(zh) 9925 字节，探针 {'答案依据': False, '首个失败用例': False}
+report(en) 10347 字节，探针 {'Answer evidence': False, 'First failing case': False}

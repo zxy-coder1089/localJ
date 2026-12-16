@@ -1,0 +1,11 @@
+{
+  "generation_job_id": "033c31c4b320426aa0d1a5b8fb5e4800",
+  "qids": [
+    601,
+    627
+  ],
+  "candidate_translation_job_id": "97baa86ffdda44b0a8ac830c524ccb42",
+  "generate_translation_job_id": "824f9ac362604dc996bfb37ad9960875",
+  "candidate_translation_retry_job_id": "4b0b64eba04a47f0b41e4714be676a26",
+  "generate_translation_retry_job_id": "bc27797e2d4f4cbfb6e7f4faa7fe5adc"
+}

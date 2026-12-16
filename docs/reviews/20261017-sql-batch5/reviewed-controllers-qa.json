@@ -1,0 +1,3186 @@
+{
+  "controller_version": "reviewed-sql-pivot-and-mysql-decimal-v1",
+  "checks": [
+    {
+      "qid": 1179,
+      "language": "python3",
+      "case_count": 4,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 4,
+        "total_correct": 4,
+        "runtime": "26 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "8371d14a683284a17fd8af4c828785b5113dbe25fc2888c52a5d9107f37d3c5a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "bc5dccfaba85cc4b9b0ba5f44613eb048b704cfe5562ac41e89607059a285226",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1179,
+      "language": "sqlite",
+      "case_count": 4,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 4,
+        "total_correct": 4,
+        "runtime": "24 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "8371d14a683284a17fd8af4c828785b5113dbe25fc2888c52a5d9107f37d3c5a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "cf8b7fb47b7946c412588273cab43caf6b2eea8b95ec315a5c0f780422cb3e30",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1179,
+      "language": "mysql",
+      "case_count": 4,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 4,
+        "total_correct": 4,
+        "runtime": "7 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "8371d14a683284a17fd8af4c828785b5113dbe25fc2888c52a5d9107f37d3c5a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "9f648f96e30a35e69064b132641e3e0e022ead1fb558c4c8052d4981e0145b72",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "458ed1dc9c0518696460ce019c5fc05a31686ac50e2e2311c70ab4e40c90ba5b",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "Jan_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Feb_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Mar_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Apr_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "May_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Jun_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Jul_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Aug_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Sep_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Oct_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Nov_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Dec_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "Jan_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Feb_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Mar_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Apr_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "May_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Jun_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Jul_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Aug_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Sep_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Oct_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Nov_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Dec_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "Jan_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Feb_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Mar_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Apr_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "May_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Jun_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Jul_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Aug_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Sep_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Oct_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Nov_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Dec_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "Jan_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Feb_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Mar_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Apr_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "May_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Jun_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Jul_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Aug_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Sep_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Oct_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Nov_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                },
+                {
+                  "name": "Dec_Revenue",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 33,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Department",
+                  "ddl": "CREATE TABLE `Department` (`id` INT,`revenue` INT,`month` VARCHAR(255),PRIMARY KEY (`id`,`month`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "month: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Department",
+                  "ddl": "CREATE TABLE `Department` (`id` INT,`revenue` INT,`month` VARCHAR(255),PRIMARY KEY (`id`,`month`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "month: unspecified text/enum width uses VARCHAR(255)"
+                  ]
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Department",
+                  "ddl": "CREATE TABLE `Department` (`id` INT,`revenue` INT,`month` VARCHAR(255),PRIMARY KEY (`id`,`month`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "month: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Department",
+                  "ddl": "CREATE TABLE `Department` (`id` INT,`revenue` INT,`month` VARCHAR(255),PRIMARY KEY (`id`,`month`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "month: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 6.995400006417185,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1211,
+      "language": "python3",
+      "case_count": 45,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 45,
+        "total_correct": 45,
+        "runtime": "37 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "a1c5150c503fdeabcd1db565cf9b23a238e7d4933b696a90de2c896a74c99254",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f0488a7a3abbbcf657f990c101f781b524b1b3f125ec086c68c66fa2b03542ee",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false,
+            "numeric_profile": "mysql-int-div4-avg8-positive-half-up2-v1"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1211,
+      "language": "mysql",
+      "case_count": 45,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 45,
+        "total_correct": 45,
+        "runtime": "57 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "a1c5150c503fdeabcd1db565cf9b23a238e7d4933b696a90de2c896a74c99254",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "9f648f96e30a35e69064b132641e3e0e022ead1fb558c4c8052d4981e0145b72",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "e530f54f29f952ae053ad14e5b1b5a1e7bd9ff00a068cdce0e276691912c1797",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false,
+            "numeric_profile": "mysql-int-div4-avg8-positive-half-up2-v1"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 14,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 15,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 16,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 17,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 18,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 19,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 20,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 21,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 22,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 23,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 24,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 25,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 26,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 27,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 28,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 29,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 30,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 31,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 32,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 33,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 34,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 35,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 36,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 37,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 38,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 39,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 40,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 41,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 42,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 43,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 44,
+              "fields": [
+                {
+                  "name": "query_name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "quality",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 15,
+                  "scale": 2
+                },
+                {
+                  "name": "poor_query_percentage",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 31,
+                  "scale": 2
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 14,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 15,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 16,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 17,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 18,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 19,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 20,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 21,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 22,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 23,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 24,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 25,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 26,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 27,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 28,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 29,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 30,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 31,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 32,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 33,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 34,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 35,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 36,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 37,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 38,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 39,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 40,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 41,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 42,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 43,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 44,
+              "tables": [
+                {
+                  "table": "Queries",
+                  "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+                  "column_types": [
+                    "VARCHAR(255)",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "query_name: unspecified text/enum width uses VARCHAR(255)",
+                    "result: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 57.344099986949004,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 607,
+      "language": "mysql",
+      "case_count": 1,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "1 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "3efcb92425e86885ee54599fb3ffe14fe876a7919ce8f6d9c2888b44de1f35b5",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "9f648f96e30a35e69064b132641e3e0e022ead1fb558c4c8052d4981e0145b72",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "8bf5c5aa73c74e761638f0b253ed6df576f89c3a45a4fbff250c24b770f75671",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "SalesPerson",
+                  "ddl": "CREATE TABLE `SalesPerson` (`sales_id` INT,`name` VARCHAR(255),`salary` INT,`commission_rate` INT,`hire_date` DATE,PRIMARY KEY (`sales_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT",
+                    "DATE"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 5
+                },
+                {
+                  "table": "Company",
+                  "ddl": "CREATE TABLE `Company` (`com_id` INT,`name` VARCHAR(255),`city` VARCHAR(255),PRIMARY KEY (`com_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)",
+                    "city: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Orders",
+                  "ddl": "CREATE TABLE `Orders` (`order_id` INT,`order_date` DATE,`com_id` INT,`sales_id` INT,`amount` INT,PRIMARY KEY (`order_id`))",
+                  "column_types": [
+                    "INT",
+                    "DATE",
+                    "INT",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 4
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 1.4165000029606745,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "notice": "Finite controller/adaptor QA, not model samples or a functional detection-rate denominator.",
+  "changed_old_numeric_answers": [
+    {
+      "case_index": 5,
+      "previous": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.08,
+            50.0
+          ],
+          [
+            "B",
+            0.47,
+            50.0
+          ]
+        ]
+      },
+      "current": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.08,
+            50.0
+          ],
+          [
+            "B",
+            0.48,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "case_index": 7,
+      "previous": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.0,
+            50.0
+          ],
+          [
+            "B",
+            0.26,
+            50.0
+          ],
+          [
+            "C",
+            1.33,
+            0.0
+          ]
+        ]
+      },
+      "current": {
+        "columns": [
+          "query_name",
+          "quality",
+          "poor_query_percentage"
+        ],
+        "rows": [
+          [
+            "A",
+            1.01,
+            50.0
+          ],
+          [
+            "B",
+            0.26,
+            50.0
+          ],
+          [
+            "C",
+            1.33,
+            0.0
+          ]
+        ]
+      }
+    }
+  ]
+}

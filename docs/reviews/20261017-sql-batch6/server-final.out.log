@@ -1,0 +1,52 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/version           --> github.com/m1inato/mcibench-board/internal/router.Setup.func1 (4 handlers)
+[GIN-debug] GET    /api/v1/stats/overview    --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetOverview-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/agreement   --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetAgreement-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/model/:model --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetModelStats-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/completion  --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetCompletionStats-fm (4 handlers)
+[GIN-debug] GET    /api/v1/slots             --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListSlots-fm (4 handlers)
+[GIN-debug] GET    /api/v1/problems          --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListProblems-fm (4 handlers)
+[GIN-debug] GET    /api/v1/problems/:qid     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetProblem-fm (4 handlers)
+[GIN-debug] GET    /api/v1/local_results     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListLocalResults-fm (4 handlers)
+[GIN-debug] GET    /api/v1/fixes             --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListFixes-fm (4 handlers)
+[GIN-debug] GET    /api/v1/config/models     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetModels-fm (4 handlers)
+[GIN-debug] GET    /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] POST   /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] PUT    /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] PATCH  /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] HEAD   /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] OPTIONS /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] DELETE /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] CONNECT /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] TRACE  /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN] 2026/10/17 - 11:27:25 | 201 |      20.969ms |       127.0.0.1 | POST     "/api/v1/lab/jobs"
+[GIN] 2026/10/17 - 11:27:25 | 202 |      44.956ms |       127.0.0.1 | POST     "/api/v1/lab/jobs/c8bb9514742141f79f4ab13bd0b83832/run"
+[GIN] 2026/10/17 - 11:27:37 | 200 |     89.5679ms |       127.0.0.1 | GET      "/lab"
+[GIN] 2026/10/17 - 11:27:37 | 200 |     14.6102ms |       127.0.0.1 | GET      "/assets/index-BO3QIAM6.css"
+[GIN] 2026/10/17 - 11:27:37 | 200 |     30.3703ms |       127.0.0.1 | GET      "/assets/index-DudbpPxK.js"
+[GIN] 2026/10/17 - 11:27:37 | 200 |         507µs |       127.0.0.1 | GET      "/assets/LabView-DzH4jp6r.css"
+[GIN] 2026/10/17 - 11:27:37 | 200 |         507µs |       127.0.0.1 | GET      "/assets/LabView-DcP6LpKL.js"
+[GIN] 2026/10/17 - 11:27:37 | 200 |       428.3µs |       127.0.0.1 | GET      "/assets/index-CQpTFWAF.js"
+[GIN] 2026/10/17 - 11:27:37 | 200 |      8.9109ms |       127.0.0.1 | GET      "/api/v1/lab/models"
+[GIN] 2026/10/17 - 11:27:42 | 200 |     4.351072s |       127.0.0.1 | GET      "/api/v1/lab/catalog"
+[GIN] 2026/10/17 - 11:27:42 | 200 |     67.1877ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:27:44 | 200 |     47.0843ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:27:46 | 200 |     74.1967ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:27:48 | 200 |     60.3164ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:27:50 | 200 |     55.3811ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:27:52 | 200 |     76.2909ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/6684e5c16da54084883bbdb32ea014b8"
+[GIN] 2026/10/17 - 11:27:53 | 200 |      83.025ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:27:55 | 200 |     61.4358ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:27:57 | 200 |     48.9185ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:28:42 | 200 |      8.4141ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/c8bb9514742141f79f4ab13bd0b83832"
+[GIN] 2026/10/17 - 11:29:15 | 200 |      3.2594ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/c8bb9514742141f79f4ab13bd0b83832"
+[GIN] 2026/10/17 - 11:29:15 | 200 |     70.5214ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/6684e5c16da54084883bbdb32ea014b8"
+[GIN] 2026/10/17 - 11:29:25 | 200 |      5.1756ms |       127.0.0.1 | GET      "/api/v1/lab/models"
+[GIN] 2026/10/17 - 11:29:29 | 200 |    3.5043577s |       127.0.0.1 | GET      "/api/v1/lab/catalog"
+[GIN] 2026/10/17 - 11:29:29 | 200 |     58.5891ms |       127.0.0.1 | GET      "/api/v1/lab/jobs?q=&state="
+[GIN] 2026/10/17 - 11:29:33 | 200 |      3.7139ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/c8bb9514742141f79f4ab13bd0b83832"

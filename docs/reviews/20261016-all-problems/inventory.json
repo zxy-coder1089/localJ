@@ -1,0 +1,488 @@
+{
+  "catalog_count": 2944,
+  "families": {
+    "algorithm": 2827,
+    "database": 98,
+    "shell": 4,
+    "dataframe": 15
+  },
+  "public_examples": 6860,
+  "deterministically_normalized": 2901,
+  "model_normalization_required": [
+    {
+      "qid": 142,
+      "warnings": [
+        "Expecting value: line 1 column 1 (char 0)",
+        "Expecting value: line 1 column 1 (char 0)",
+        "Expecting value: line 1 column 1 (char 0)"
+      ]
+    },
+    {
+      "qid": 160,
+      "warnings": [
+        "Expecting value: line 1 column 1 (char 0)",
+        "Expecting value: line 1 column 1 (char 0)",
+        "Expecting value: line 1 column 1 (char 0)"
+      ]
+    },
+    {
+      "qid": 843,
+      "warnings": [
+        "Expecting value: line 1 column 1 (char 0)",
+        "Expecting value: line 1 column 1 (char 0)"
+      ]
+    },
+    {
+      "qid": 1202,
+      "warnings": [
+        "ambiguous official output suffix",
+        "ambiguous official output suffix",
+        "ambiguous official output suffix"
+      ]
+    },
+    {
+      "qid": 2227,
+      "warnings": [
+        "Expecting value: line 1 column 4 (char 3)"
+      ]
+    },
+    {
+      "qid": 2618,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2618\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2618\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2618\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2618\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2620,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2620\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2620\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2622,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2622\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2622\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2623,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2623\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2623\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2623\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2624,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2624\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2624\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2624\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2625,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2625\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2625\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2625\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2626,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2626\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2626\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2626\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2627,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2627\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2627\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2627\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2630,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2630\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2630\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2630\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2631,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2631\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2631\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2631\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2634,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2634\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2634\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2634\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2635,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2635\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2635\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2635\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2637,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2637\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2637\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2637\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2637\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2650,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2650\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2650\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2650\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2650\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2650\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2650\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2659,
+      "warnings": [
+        "ambiguous official output suffix",
+        "ambiguous official output suffix",
+        "ambiguous official output suffix"
+      ]
+    },
+    {
+      "qid": 2666,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2666\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2666\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2693,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2693\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2693\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2704,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2704\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2704\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2704\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2711,
+      "warnings": [
+        "Expecting value: line 1 column 1 (char 0)",
+        "Expecting value: line 1 column 1 (char 0)"
+      ]
+    },
+    {
+      "qid": 2715,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2715\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2715\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2715\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2721,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2721\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2721\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2721\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2723,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2723\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2723\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2724,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2724\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2724\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2724\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2725,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2725\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2725\\\\Python3.json'",
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2725\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2878,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2878\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2879,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2879\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2880,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2880\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2881,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2881\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2882,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2882\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2883,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2883\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2884,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2884\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2885,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2885\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2886,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2886\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2887,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2887\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2888,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2888\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2889,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2889\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2890,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2890\\\\Python3.json'"
+      ]
+    },
+    {
+      "qid": 2891,
+      "warnings": [
+        "[Errno 2] No such file or directory: 'D:\\\\MCIBench-main\\\\MCIBench-test\\\\metadata\\\\templates\\\\snippets\\\\2891\\\\Python3.json'"
+      ]
+    }
+  ],
+  "formal_judge_unchanged": true,
+  "formal_closure_files": 25,
+  "baseline_historical_metrics": {
+    "comparable_slots": 7148,
+    "agrees": 6914,
+    "same_neg": 121,
+    "false_ac": 70,
+    "false_wa": 43,
+    "no_lc": 20,
+    "tp": 4196,
+    "fn": 43,
+    "fp": 70,
+    "tn": 2839,
+    "exact_agree_rate": 0.9672635702294348,
+    "binary_agree_rate": 0.9841913822048125,
+    "miss_rate": 0.02406325197662427,
+    "false_reject_rate": 0.010143901863647086,
+    "rejected_but_lc_accepted_rate": 0.014920194309507287,
+    "miss_rate_applicable": true,
+    "false_reject_rate_applicable": true
+  },
+  "current_overview": {
+    "agree_rate": 0.9672635702294348,
+    "agreeing_slots": 6914,
+    "comparable_slots": 7148,
+    "corpus_fixes": 21,
+    "coverage": {
+      "planned": 7946,
+      "current": 7168,
+      "stale": 0,
+      "unverifiable": 778,
+      "missing": 0
+    },
+    "excluded_models": [
+      {
+        "model": "deepseek-v3.2",
+        "reason": "历史排除策略：LC 与本地编译状态曾存在异常差异，可能涉及代码清洗或提交版本。缺少 LC 提交原文或哈希，原因尚未证实；排除不代表当前模型表现已被验证。"
+      },
+      {
+        "model": "qwen3-32b",
+        "reason": "历史排除策略：曾观察到编译状态差异，疑似存在评测管线差异，原因未证实。暂时沿用排除范围，需补齐同源代码证据后重新评估。"
+      },
+      {
+        "model": "qwen3-4b-g-sft",
+        "reason": "历史排除策略：源码库缺少该模型对应的生成代码，只有 LeetCode 侧记录，尚无法完成同一份代码的本地对拍。"
+      }
+    ],
+    "ft_test_problems": 100,
+    "klass": [
+      {
+        "count": 6914,
+        "doc": "本地与 LeetCode 判定一致",
+        "klass": "agrees"
+      },
+      {
+        "count": 121,
+        "doc": "双方都判不通过（类型可能不同；多为环境/编译差异）",
+        "klass": "same_neg"
+      },
+      {
+        "count": 70,
+        "doc": "本地 AC、LeetCode 非 AC —— 本地用例太弱（覆盖不足）",
+        "klass": "false_ac"
+      },
+      {
+        "count": 43,
+        "doc": "本地非 AC、LeetCode AC —— 本地用例太严，或判题器有缺陷",
+        "klass": "false_wa"
+      },
+      {
+        "count": 20,
+        "doc": "LeetCode 侧没有判定记录 —— 无对照，不参与一致性统计",
+        "klass": "no_lc"
+      }
+    ],
+    "languages": [
+      "c",
+      "cpp",
+      "csharp",
+      "golang",
+      "java",
+      "javascript",
+      "python3",
+      "rust"
+    ],
+    "local_results": 9616,
+    "metrics": {
+      "comparable_slots": 7148,
+      "agrees": 6914,
+      "same_neg": 121,
+      "false_ac": 70,
+      "false_wa": 43,
+      "no_lc": 20,
+      "tp": 4196,
+      "fn": 43,
+      "fp": 70,
+      "tn": 2839,
+      "exact_agree_rate": 0.9672635702294348,
+      "binary_agree_rate": 0.9841913822048125,
+      "miss_rate": 0.02406325197662427,
+      "false_reject_rate": 0.010143901863647086,
+      "rejected_but_lc_accepted_rate": 0.014920194309507287,
+      "miss_rate_applicable": true,
+      "false_reject_rate_applicable": true
+    },
+    "metrics_dev": {
+      "comparable_slots": 3282,
+      "agrees": 3185,
+      "same_neg": 58,
+      "false_ac": 21,
+      "false_wa": 18,
+      "no_lc": 12,
+      "tp": 1905,
+      "fn": 18,
+      "fp": 21,
+      "tn": 1338,
+      "exact_agree_rate": 0.9704448507007922,
+      "binary_agree_rate": 0.9881170018281535,
+      "miss_rate": 0.01545253863134658,
+      "false_reject_rate": 0.0093603744149766,
+      "rejected_but_lc_accepted_rate": 0.01327433628318584,
+      "miss_rate_applicable": true,
+      "false_reject_rate_applicable": true
+    },
+    "metrics_holdout": {
+      "comparable_slots": 3866,
+      "agrees": 3729,
+      "same_neg": 63,
+      "false_ac": 49,
+      "false_wa": 25,
+      "no_lc": 8,
+      "tp": 2291,
+      "fn": 25,
+      "fp": 49,
+      "tn": 1501,
+      "exact_agree_rate": 0.9645628556647697,
+      "binary_agree_rate": 0.9808587687532333,
+      "miss_rate": 0.031612903225806455,
+      "false_reject_rate": 0.01079447322970639,
+      "rejected_but_lc_accepted_rate": 0.0163826998689384,
+      "miss_rate_applicable": true,
+      "false_reject_rate_applicable": true
+    },
+    "models": [
+      "claude-3-5-haiku-20241022",
+      "glm-4",
+      "gpt-4o",
+      "qwen3-1.7b",
+      "qwen3-14b",
+      "qwen3-4b",
+      "qwen3-8b",
+      "qwen3-8b-g-sft",
+      "qwen3-coder-480b-a35b-instruct"
+    ],
+    "pending_slots": 0,
+    "problems": 2944,
+    "runs": 10,
+    "scope": "ft_test",
+    "slots": 7168
+  },
+  "service": {
+    "build_id": "1cc18b305716ddc40ef8e71effb756de378bd441e35f56ed48b8c73dd72956bc"
+  }
+}

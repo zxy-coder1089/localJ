@@ -1,0 +1,146 @@
+{
+  "status": "confirmed_answer_program_errors_repair_pending_active_job",
+  "qid": 1934,
+  "native_and_exact_agree_on_probed_cases": true,
+  "counterexamples": [
+    {
+      "program": "sqlite_double_div",
+      "source_sha256": "732fa85a4c625c85577a25db2c40475be6cd41f16702d0d3c2926d254f9d2c9f",
+      "cases": [
+        {
+          "ratio": [
+            29,
+            200
+          ],
+          "exact_expected": {
+            "columns": [
+              "user_id",
+              "confirmation_rate"
+            ],
+            "rows": [
+              [
+                1,
+                0.15
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "user_id",
+              "confirmation_rate"
+            ],
+            "rows": [
+              [
+                1,
+                0.14
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "program": "saved_python3",
+      "source_sha256": "f84e4af186bfe4ab1812938bb9eefd7594398bc00c269da1ebc512e95bbdf24b",
+      "cases": [
+        {
+          "ratio": [
+            1,
+            8
+          ],
+          "exact_expected": {
+            "columns": [
+              "user_id",
+              "confirmation_rate"
+            ],
+            "rows": [
+              [
+                1,
+                0.13
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "user_id",
+              "confirmation_rate"
+            ],
+            "rows": [
+              [
+                1,
+                0.12
+              ]
+            ]
+          }
+        },
+        {
+          "ratio": [
+            29,
+            200
+          ],
+          "exact_expected": {
+            "columns": [
+              "user_id",
+              "confirmation_rate"
+            ],
+            "rows": [
+              [
+                1,
+                0.15
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "user_id",
+              "confirmation_rate"
+            ],
+            "rows": [
+              [
+                1,
+                0.14
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "program": "saved_sqlite",
+      "source_sha256": "08d77ea77e04091c7811ea0a88a1a848f6ee9cafa4072c0d4a138aa0387a75ea",
+      "cases": [
+        {
+          "ratio": [
+            29,
+            200
+          ],
+          "exact_expected": {
+            "columns": [
+              "user_id",
+              "confirmation_rate"
+            ],
+            "rows": [
+              [
+                1,
+                0.15
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "user_id",
+              "confirmation_rate"
+            ],
+            "rows": [
+              [
+                1,
+                0.14
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "note": "No publication or old-task rewrite. Wait for authoritative terminal task state before changing core sources."
+}

@@ -1,0 +1,72 @@
+{
+  "language": "sqlite",
+  "response": {
+    "raw": "SELECT ip, COUNT(*) AS invalid_count\nFROM logs\nWHERE\n  (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) != 3\n  OR EXISTS (\n    SELECT 1\n    FROM (\n      SELECT 0 AS idx UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3\n    ) AS positions\n    WHERE\n      (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) = 3\n      AND (\n        (LENGTH(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END\n        ) > 1\n        AND SUBSTR(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END, 1, 1) = '0')\n        OR CAST(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END AS INTEGER\n        ) > 255\n      )\n  )\nGROUP BY ip\nORDER BY invalid_count DESC, ip DESC;",
+    "code": "SELECT ip, COUNT(*) AS invalid_count\nFROM logs\nWHERE\n  (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) != 3\n  OR EXISTS (\n    SELECT 1\n    FROM (\n      SELECT 0 AS idx UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3\n    ) AS positions\n    WHERE\n      (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) = 3\n      AND (\n        (LENGTH(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END\n        ) > 1\n        AND SUBSTR(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END, 1, 1) = '0')\n        OR CAST(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END AS INTEGER\n        ) > 255\n      )\n  )\nGROUP BY ip\nORDER BY invalid_count DESC, ip DESC;",
+    "raw_sha256": "f4769028bdcb05baa4cf15fc86f500963ff98ab8af4df12a35fae879d691fdad",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2214,
+      "completion_tokens": 875,
+      "total_tokens": 3089,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 1062
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:31:54.819684+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "c6887c7db306d1734d973808008cad58d87347f733057bb9b75d12a4b7f5edf6",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 2214,
+            "completion_tokens": 875,
+            "total_tokens": 3089,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 1062
+          },
+          "content_chars": 2115,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 2703.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 2619,
+          "response_sha256": "5bfd15e171630fe59def3ed05fa3875fdba4b2701ff9bcddca33b9db5b00d9d2",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"ef88f0b3-516b-4cbe-84b4-9020c880a023\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225918,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT ip, COUNT(*) AS invalid_count\\nFROM logs\\nWHERE\\n  (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) != 3\\n  OR EXISTS (\\n    SELECT 1\\n    FROM (\\n      SELECT 0 AS idx UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3\\n    ) AS positions\\n    WHERE\\n      (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) = 3\\n      AND (\\n        (LENGTH(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\\n          END\\n        ) > 1\\n        AND SUBSTR(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\\n          END, 1, 1) = '0')\\n        OR CAST(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\\n          END AS INTEGER\\n        ) > 255\\n      )\\n  )\\nGROUP BY ip\\nORDER BY invalid_count DESC, ip DESC;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 2214,\n    \"completion_tokens\": 875,\n    \"total_tokens\": 3089,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1152\n    },\n    \"prompt_cache_hit_tokens\": 1152,\n    \"prompt_cache_miss_tokens\": 1062\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

@@ -1,0 +1,18 @@
+...F..................................
+======================================================================
+FAIL: test_email_suffix_is_literal_and_newline_cannot_match_end_anchor (local.tests.test_reviewed_sql_batch8.ReviewedSQLBatch8.test_email_suffix_is_literal_and_newline_cannot_match_end_anchor)
+----------------------------------------------------------------------
+ValueError: non-ASCII email families outside reviewed character scope; not claimed forbidden by the statement
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\MCIBench-main\local\tests\test_reviewed_sql_batch8.py", line 67, in test_email_suffix_is_literal_and_newline_cannot_match_end_anchor
+    with self.assertRaisesRegex(ValueError, 'unverified'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "unverified" does not match "non-ASCII email families outside reviewed character scope; not claimed forbidden by the statement"
+
+----------------------------------------------------------------------
+Ran 38 tests in 24.234s
+
+FAILED (failures=1)

@@ -1,0 +1,21 @@
+{
+  "scope": "one_reviewed_boundary_input_per_problem_not_exhaustive",
+  "current_checks": 43,
+  "current_failures": 0,
+  "retired_checks": 9,
+  "retired_failures": 2,
+  "retired_failure_sources": [
+    {
+      "qid": 1873,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "1934cfc7bb368764c62a27fac2bfff69b15c0cf2a92053ecfc04e84306cc9626"
+    },
+    {
+      "qid": 1873,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "1934cfc7bb368764c62a27fac2bfff69b15c0cf2a92053ecfc04e84306cc9626"
+    }
+  ]
+}

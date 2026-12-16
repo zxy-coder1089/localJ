@@ -1,0 +1,453 @@
+{
+  "scope": "native_expression_precision_observation_no_publication",
+  "ratios": [
+    [
+      1,
+      8
+    ],
+    [
+      51,
+      101
+    ],
+    [
+      1,
+      201
+    ],
+    [
+      29,
+      200
+    ]
+  ],
+  "code": "SELECT s.user_id,CAST(AVG(c.action='confirmed') AS CHAR) AS avg_text,CAST(SUM(c.action='confirmed')/COUNT(c.action) AS CHAR) AS div_text,CAST(ROUND(AVG(c.action='confirmed'),2) AS CHAR) AS rounded_avg_text,CAST(ROUND(SUM(c.action='confirmed')/COUNT(c.action),2) AS CHAR) AS rounded_div_text FROM Signups s LEFT JOIN Confirmations c ON s.user_id=c.user_id GROUP BY s.user_id",
+  "execution": {
+    "state": "SUCCESS",
+    "ac_status": "Collected",
+    "total_testcases": 4,
+    "total_correct": 4,
+    "runtime": "10 ms",
+    "memory": "",
+    "version": "full-corpus-mysql-v1",
+    "cases_sha256": "df73b906ce60fbc56b8812efcb212b3a112f2481f11212ca14e6cac27341c1d2",
+    "correctness_order": "frozen_corpus_order",
+    "_meta": {
+      "runtime_language": "mysql",
+      "execution_environment": {
+        "version": "native-mysql-isolated-v2",
+        "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "mysql_version": "8.0.36",
+        "client": "PyMySQL 1.1.2",
+        "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+        "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+        "network": "none",
+        "transport": "docker_exec_loopback_socketpair",
+        "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+        "collation": "utf8mb4_0900_ai_ci",
+        "query_budget_seconds": 5,
+        "div_precision_increment": 4,
+        "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+        "schema_policy": "statement_type_families_explicit_keys_v1",
+        "limits": [
+          "finite_tests_not_proof",
+          "unspecified_varchar_lengths_and_decimal_precision_inferred",
+          "leetcode_server_configuration_not_verified"
+        ],
+        "verified_isolation": {
+          "network": "none",
+          "read_only_rootfs": true,
+          "user": "999:999",
+          "cap_drop": [
+            "ALL"
+          ],
+          "memory_bytes": 805306368,
+          "nano_cpus": 1000000000,
+          "host_binds": [],
+          "published_ports": {},
+          "mount_types": []
+        }
+      },
+      "driver_version": "native-mysql-isolated-v2",
+      "driver_sha256": "789fddcea3803ca6401d2ea28965070364f805a05514509289960dcec2c70aa6",
+      "comparison": {
+        "mode": "table",
+        "unordered_rows": true,
+        "dialect": "mysql",
+        "mutation": false
+      },
+      "error": "",
+      "asan_required": false,
+      "column_metadata": [
+        {
+          "case": 0,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "avg_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 28,
+              "scale": 31
+            },
+            {
+              "name": "div_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 116,
+              "scale": 31
+            },
+            {
+              "name": "rounded_avg_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 24,
+              "scale": 31
+            },
+            {
+              "name": "rounded_div_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 112,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "avg_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 28,
+              "scale": 31
+            },
+            {
+              "name": "div_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 116,
+              "scale": 31
+            },
+            {
+              "name": "rounded_avg_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 24,
+              "scale": 31
+            },
+            {
+              "name": "rounded_div_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 112,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "avg_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 28,
+              "scale": 31
+            },
+            {
+              "name": "div_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 116,
+              "scale": 31
+            },
+            {
+              "name": "rounded_avg_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 24,
+              "scale": 31
+            },
+            {
+              "name": "rounded_div_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 112,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "avg_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 28,
+              "scale": 31
+            },
+            {
+              "name": "div_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 116,
+              "scale": 31
+            },
+            {
+              "name": "rounded_avg_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 24,
+              "scale": 31
+            },
+            {
+              "name": "rounded_div_text",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 112,
+              "scale": 31
+            }
+          ]
+        }
+      ],
+      "input_schemas": [
+        {
+          "case": 0,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        }
+      ],
+      "query_runtime_ms": 9.884199942462146,
+      "expected_answers_entered_database": false
+    },
+    "outputs": [
+      {
+        "columns": [
+          "user_id",
+          "avg_text",
+          "div_text",
+          "rounded_avg_text",
+          "rounded_div_text"
+        ],
+        "rows": [
+          [
+            1,
+            "0.1250",
+            "0.1250",
+            "0.13",
+            "0.13"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "user_id",
+          "avg_text",
+          "div_text",
+          "rounded_avg_text",
+          "rounded_div_text"
+        ],
+        "rows": [
+          [
+            1,
+            "0.5050",
+            "0.5050",
+            "0.50",
+            "0.50"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "user_id",
+          "avg_text",
+          "div_text",
+          "rounded_avg_text",
+          "rounded_div_text"
+        ],
+        "rows": [
+          [
+            1,
+            "0.0050",
+            "0.0050",
+            "0.00",
+            "0.00"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "user_id",
+          "avg_text",
+          "div_text",
+          "rounded_avg_text",
+          "rounded_div_text"
+        ],
+        "rows": [
+          [
+            1,
+            "0.1450",
+            "0.1450",
+            "0.15",
+            "0.15"
+          ]
+        ]
+      }
+    ]
+  }
+}

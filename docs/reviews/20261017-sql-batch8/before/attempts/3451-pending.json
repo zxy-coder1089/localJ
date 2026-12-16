@@ -1,0 +1,2675 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 3451,
+  "binding": {
+    "qid": 3451,
+    "description_sha256": "9025c3e9c492ec8d62d3032e5ec6bacf18d635ff5dce9aa6920feb2ad6cb0126",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "bc304b21cce3e4de8773f2e5dd6bf6df77938ff4847e4c58530f2f5d5b7d7980",
+    "io_sha256": "55e80a6cfe1d2c1dce3b60af900f64a9f3d08f786782ec1d0866d2a1620338f4",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "7fcf7319d849e813ed26c879ca0051891037243dfb528e195fdf70cf8c29e491",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "33d2147832ca36c0c3b7141db56ddeea3d8c6bd2854b6c93ea34ff5025e57719"
+  },
+  "descriptor": {
+    "qid": 3451,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "logs": {
+              "columns": [
+                "log_id",
+                "ip",
+                "status_code"
+              ],
+              "rows": [
+                [
+                  1,
+                  "192.168.1.1",
+                  200
+                ],
+                [
+                  2,
+                  "256.1.2.3",
+                  404
+                ],
+                [
+                  3,
+                  "192.168.001.1",
+                  200
+                ],
+                [
+                  4,
+                  "192.168.1.1",
+                  200
+                ],
+                [
+                  5,
+                  "192.168.1",
+                  500
+                ],
+                [
+                  6,
+                  "256.1.2.3",
+                  404
+                ],
+                [
+                  7,
+                  "192.168.001.1",
+                  200
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "INTEGER"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "256.1.2.3",
+              2
+            ],
+            [
+              "192.168.001.1",
+              2
+            ],
+            [
+              "192.168.1",
+              1
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    logs = data[\"tables\"][\"logs\"]\n    cols = logs[\"columns\"]\n    rows = logs[\"rows\"]\n    ip_idx = cols.index(\"ip\")\n\n    def is_valid(ip):\n        parts = ip.split(\".\")\n        if len(parts) != 4:\n            return False\n        for p in parts:\n            if not p.isdigit():\n                return False\n            if len(p) > 1 and p[0] == \"0\":\n                return False\n            if int(p) > 255:\n                return False\n        return True\n\n    counts = {}\n    for row in rows:\n        ip = row[ip_idx]\n        if not is_valid(ip):\n            counts[ip] = counts.get(ip, 0) + 1\n\n    result_rows = [[ip, cnt] for ip, cnt in counts.items()]\n    result_rows.sort(key=lambda x: (x[1], x[0]), reverse=True)\n\n    return {\"columns\": [\"ip\", \"invalid_count\"], \"rows\": result_rows}",
+      "code_sha256": "add40e15632c91953fa7b81fb1a2df8a8b5d922a20b407da549d5bb1510a8d06",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "25 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "997fa13451798c3e984bf5901823e2e461a7fdf85e8aa99e23e4b589044be007",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "15a447f20cbf6020674689266124f9cb9f5723d045045dd4f4b6644076a00b66",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT ip, COUNT(*) AS invalid_count\nFROM logs\nWHERE\n  (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) != 3\n  OR EXISTS (\n    SELECT 1\n    FROM (\n      SELECT 0 AS idx UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3\n    ) AS positions\n    WHERE\n      (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) = 3\n      AND (\n        (LENGTH(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END\n        ) > 1\n        AND SUBSTR(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END, 1, 1) = '0')\n        OR CAST(\n          CASE positions.idx\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\n          END AS INTEGER\n        ) > 255\n      )\n  )\nGROUP BY ip\nORDER BY invalid_count DESC, ip DESC;",
+      "code_sha256": "f4769028bdcb05baa4cf15fc86f500963ff98ab8af4df12a35fae879d691fdad",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "21 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "997fa13451798c3e984bf5901823e2e461a7fdf85e8aa99e23e4b589044be007",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "16e66c39f5a2224cc63a8e424388735706b07b3f0479f93ac52322d5cadca283",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "accepted": [
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "0.0.0.0",
+                200
+              ],
+              [
+                2,
+                "255.255.255.255",
+                200
+              ],
+              [
+                3,
+                "01.2.3.4",
+                404
+              ],
+              [
+                4,
+                "1.2.3.4.5",
+                500
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": [
+          [
+            "1.2.3.4.5",
+            1
+          ],
+          [
+            "01.2.3.4",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "10.0.0.1",
+                200
+              ],
+              [
+                2,
+                "10.0.0.1",
+                200
+              ],
+              [
+                3,
+                "10.0.0.1",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "1.2.3.4",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "1.2.3",
+                200
+              ],
+              [
+                2,
+                "1.2.3.4.5",
+                200
+              ],
+              [
+                3,
+                "1.2.3.4.5.6",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": [
+          [
+            "1.2.3.4.5.6",
+            1
+          ],
+          [
+            "1.2.3.4.5",
+            1
+          ],
+          [
+            "1.2.3",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "192.168.1.1",
+                200
+              ],
+              [
+                2,
+                "8.8.8.8",
+                200
+              ],
+              [
+                3,
+                "127.0.0.1",
+                200
+              ],
+              [
+                4,
+                "0.0.0.0",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "256.256.256.256",
+                500
+              ],
+              [
+                2,
+                "256.256.256.256",
+                500
+              ],
+              [
+                3,
+                "256.256.256.256",
+                500
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": [
+          [
+            "256.256.256.256",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "1.2.3.4",
+                200
+              ],
+              [
+                2,
+                "1.2.3.4",
+                200
+              ],
+              [
+                3,
+                "1.2.3.4",
+                200
+              ],
+              [
+                4,
+                "1.2.3.4",
+                200
+              ],
+              [
+                5,
+                "1.2.3.4",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "192.168.1.1",
+                200
+              ],
+              [
+                2,
+                "192.168.1.1",
+                200
+              ],
+              [
+                3,
+                "192.168.1.1",
+                200
+              ],
+              [
+                4,
+                "192.168.1.1",
+                200
+              ],
+              [
+                5,
+                "192.168.1.1",
+                200
+              ],
+              [
+                6,
+                "192.168.1.1",
+                200
+              ],
+              [
+                7,
+                "192.168.1.1",
+                200
+              ],
+              [
+                8,
+                "192.168.1.1",
+                200
+              ],
+              [
+                9,
+                "192.168.1.1",
+                200
+              ],
+              [
+                10,
+                "192.168.1.1",
+                200
+              ],
+              [
+                11,
+                "256.1.1.1",
+                200
+              ],
+              [
+                12,
+                "256.1.1.1",
+                200
+              ],
+              [
+                13,
+                "256.1.1.1",
+                200
+              ],
+              [
+                14,
+                "256.1.1.1",
+                200
+              ],
+              [
+                15,
+                "256.1.1.1",
+                200
+              ],
+              [
+                16,
+                "256.1.1.1",
+                200
+              ],
+              [
+                17,
+                "256.1.1.1",
+                200
+              ],
+              [
+                18,
+                "256.1.1.1",
+                200
+              ],
+              [
+                19,
+                "256.1.1.1",
+                200
+              ],
+              [
+                20,
+                "256.1.1.1",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": [
+          [
+            "256.1.1.1",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "0.0.0.0",
+                200
+              ],
+              [
+                2,
+                "00.0.0.0",
+                200
+              ],
+              [
+                3,
+                "255.255.255.255",
+                200
+              ],
+              [
+                4,
+                "256.0.0.0",
+                200
+              ],
+              [
+                5,
+                "1.2.3.4",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "ip",
+          "invalid_count"
+        ],
+        "rows": [
+          [
+            "256.0.0.0",
+            1
+          ],
+          [
+            "00.0.0.0",
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T08:31:48.914524+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "c1a9235f1f6358866f458fbb4e3580cd7bf08219bb2cc72a850da8e2ae646fed",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1152,
+        "completion_tokens": 225,
+        "total_tokens": 1377,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 896
+      },
+      "content_chars": 825,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 1344.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1340,
+      "response_sha256": "805719b50450d318a62960f7146961cb9fb8b41dc8f49279011edf3d582a917b",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"93ef5248-fb6c-44e8-86ae-d528b25ff0c6\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225912,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    logs = data[\\\"tables\\\"][\\\"logs\\\"]\\n    cols = logs[\\\"columns\\\"]\\n    rows = logs[\\\"rows\\\"]\\n    ip_idx = cols.index(\\\"ip\\\")\\n\\n    def is_valid(ip):\\n        parts = ip.split(\\\".\\\")\\n        if len(parts) != 4:\\n            return False\\n        for p in parts:\\n            if not p.isdigit():\\n                return False\\n            if len(p) > 1 and p[0] == \\\"0\\\":\\n                return False\\n            if int(p) > 255:\\n                return False\\n        return True\\n\\n    counts = {}\\n    for row in rows:\\n        ip = row[ip_idx]\\n        if not is_valid(ip):\\n            counts[ip] = counts.get(ip, 0) + 1\\n\\n    result_rows = [[ip, cnt] for ip, cnt in counts.items()]\\n    result_rows.sort(key=lambda x: (x[1], x[0]), reverse=True)\\n\\n    return {\\\"columns\\\": [\\\"ip\\\", \\\"invalid_count\\\"], \\\"rows\\\": result_rows}\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1152,\n    \"completion_tokens\": 225,\n    \"total_tokens\": 1377,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 896\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T08:31:50.886736+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "415ca66e3658feb966af9a50a88468986f80332feec0fb6478049c15f038357c",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1220,
+        "completion_tokens": 831,
+        "total_tokens": 2051,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 964
+      },
+      "content_chars": 2030,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 2844.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 2533,
+      "response_sha256": "3e1c748a3502be638b5559c0bbc802fce5224e886e8b8343412af5578e4bc62f",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"968cbbd1-8d0c-4147-8948-f70cb24a7029\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225914,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nSELECT ip, COUNT(*) AS invalid_count\\nFROM logs\\nWHERE\\n  (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) != 3\\n  OR EXISTS (\\n    SELECT 1\\n    FROM (\\n      SELECT 0 AS idx UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3\\n    ) AS positions\\n    WHERE\\n      (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) = 3\\n      AND (\\n        (LENGTH(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(REVERSE(ip), '.') + 2)\\n          END\\n        ) > 1\\n        AND SUBSTR(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(REVERSE(ip), '.') + 2)\\n          END, 1, 1) = '0')\\n        OR CAST(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(REVERSE(ip), '.') + 2)\\n          END AS INTEGER\\n        ) > 255\\n      )\\n  )\\nGROUP BY ip\\nORDER BY invalid_count DESC, ip DESC;\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1220,\n    \"completion_tokens\": 831,\n    \"total_tokens\": 2051,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 964\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T08:31:54.819684+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "c6887c7db306d1734d973808008cad58d87347f733057bb9b75d12a4b7f5edf6",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2214,
+        "completion_tokens": 875,
+        "total_tokens": 3089,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 1062
+      },
+      "content_chars": 2115,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 2703.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 2619,
+      "response_sha256": "5bfd15e171630fe59def3ed05fa3875fdba4b2701ff9bcddca33b9db5b00d9d2",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"ef88f0b3-516b-4cbe-84b4-9020c880a023\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225918,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT ip, COUNT(*) AS invalid_count\\nFROM logs\\nWHERE\\n  (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) != 3\\n  OR EXISTS (\\n    SELECT 1\\n    FROM (\\n      SELECT 0 AS idx UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3\\n    ) AS positions\\n    WHERE\\n      (LENGTH(ip) - LENGTH(REPLACE(ip, '.', ''))) = 3\\n      AND (\\n        (LENGTH(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\\n          END\\n        ) > 1\\n        AND SUBSTR(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\\n          END, 1, 1) = '0')\\n        OR CAST(\\n          CASE positions.idx\\n            WHEN 0 THEN SUBSTR(ip, 1, INSTR(ip, '.') - 1)\\n            WHEN 1 THEN SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), 1, INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') - 1)\\n            WHEN 2 THEN SUBSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), 1, INSTR(SUBSTR(SUBSTR(ip, INSTR(ip, '.') + 1), INSTR(SUBSTR(ip, INSTR(ip, '.') + 1), '.') + 1), '.') - 1)\\n            ELSE SUBSTR(ip, LENGTH(ip) - INSTR(SUBSTR(ip, LENGTH(ip) - INSTR(ip, '.') + 1), '.') + 2)\\n          END AS INTEGER\\n        ) > 255\\n      )\\n  )\\nGROUP BY ip\\nORDER BY invalid_count DESC, ip DESC;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 2214,\n    \"completion_tokens\": 875,\n    \"total_tokens\": 3089,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1152\n    },\n    \"prompt_cache_hit_tokens\": 1152,\n    \"prompt_cache_miss_tokens\": 1062\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "validator",
+      "started_at": "2026-10-17T08:31:58.099784+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.2,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "37aacc66e681bff4e2add7f51bd0c50d968fe7f4d037931674cdc733d78b8c95",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1156,
+        "completion_tokens": 398,
+        "total_tokens": 1554,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 772
+      },
+      "content_chars": 1567,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 1796.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 2114,
+      "response_sha256": "cf8fe4fa7d2621383cc3ed929e7d868d67133abe4b15bab4fa1d2626b042ee74",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"6e9ab53a-4d05-490b-856a-525575ad8eba\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225922,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict) -> bool:\\n    if not isinstance(data, dict):\\n        return False\\n    if set(data.keys()) != {\\\"tables\\\"}:\\n        return False\\n    tables = data[\\\"tables\\\"]\\n    if not isinstance(tables, dict):\\n        return False\\n    if set(tables.keys()) != {\\\"logs\\\"}:\\n        return False\\n    logs = tables[\\\"logs\\\"]\\n    if not isinstance(logs, dict):\\n        return False\\n    if set(logs.keys()) != {\\\"columns\\\", \\\"rows\\\", \\\"types\\\"}:\\n        return False\\n\\n    columns = logs[\\\"columns\\\"]\\n    rows = logs[\\\"rows\\\"]\\n    types = logs[\\\"types\\\"]\\n\\n    if not isinstance(columns, list) or not isinstance(rows, list) or not isinstance(types, list):\\n        return False\\n    if columns != [\\\"log_id\\\", \\\"ip\\\", \\\"status_code\\\"]:\\n        return False\\n    if types != [\\\"INTEGER\\\", \\\"TEXT\\\", \\\"INTEGER\\\"]:\\n        return False\\n    if len(columns) != 3 or len(types) != 3:\\n        return False\\n\\n    seen_ids = set()\\n    for row in rows:\\n        if not isinstance(row, list) or len(row) != 3:\\n            return False\\n        log_id, ip, status_code = row\\n\\n        # log_id: INTEGER, not bool\\n        if isinstance(log_id, bool) or not isinstance(log_id, int):\\n            return False\\n        # ip: TEXT (string), not bool\\n        if isinstance(ip, bool) or not isinstance(ip, str):\\n            return False\\n        # status_code: INTEGER, not bool\\n        if isinstance(status_code, bool) or not isinstance(status_code, int):\\n            return False\\n\\n        # log_id is unique key\\n        if log_id in seen_ids:\\n            return False\\n        seen_ids.add(log_id)\\n\\n    return True\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1156,\n    \"completion_tokens\": 398,\n    \"total_tokens\": 1554,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 772\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "test_inputs",
+      "started_at": "2026-10-17T08:32:00.541298+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.7,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "a6935a815382327710a3185f5ac596677d60d445453406bad68af7de847f4192",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1157,
+        "completion_tokens": 1168,
+        "total_tokens": 2325,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 773
+      },
+      "content_chars": 2723,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 4547.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 3631,
+      "response_sha256": "26466c2a937f2b01f1f35a344c242d37b5f86bc5b1c6678bafffc6a1522fa44b",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"36cdf09c-c738-4f70-bb48-6a4707500db6\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225924,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"0.0.0.0\\\",200],[2,\\\"255.255.255.255\\\",200],[3,\\\"1.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.2.3.4.5\\\",200],[2,\\\"1.2.3\\\",200],[3,\\\"1.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"01.2.3.4\\\",200],[2,\\\"1.02.3.4\\\",200],[3,\\\"1.2.03.4\\\",200],[4,\\\"1.2.3.04\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"256.0.0.1\\\",200],[2,\\\"1.256.0.1\\\",200],[3,\\\"1.1.256.1\\\",200],[4,\\\"1.1.1.256\\\",200],[5,\\\"999.999.999.999\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1.1\\\",404],[3,\\\"1.1.1.1\\\",500],[4,\\\"2.2.2.2\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1\\\",200],[3,\\\"1.1.1.1.1\\\",200],[4,\\\"256.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1.1\\\",200],[3,\\\"1.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"255.0.0.1\\\",200],[2,\\\"0.255.0.1\\\",200],[3,\\\"0.0.255.0\\\",200],[4,\\\"0.0.0.255\\\",200],[5,\\\"000.0.0.0\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1.01\\\",200],[3,\\\"1.1.1.001\\\",200],[4,\\\"1.1.1.10\\\",200],[5,\\\"1.1.1.100\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[i,\\\"10.0.0.\\\"+str(i%256),200] for i in range(1,21)],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"scale\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1\\\",200],[3,\\\"1.1.1.1.1\\\",200],[4,\\\"256.0.0.1\\\",200],[5,\\\"01.1.1.1\\\",200],[6,\\\"1.1.1.1\\\",200],[7,\\\"1.1.1\\\",200],[8,\\\"1.1.1.1.1\\\",200],[9,\\\"256.0.0.1\\\",200],[10,\\\"01.1.1.1\\\",200],[11,\\\"1.1.1.1\\\",200],[12,\\\"1.1.1\\\",200],[13,\\\"1.1.1.1.1\\\",200],[14,\\\"256.0.0.1\\\",200],[15,\\\"01.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1157,\n    \"completion_tokens\": 1168,\n    \"total_tokens\": 2325,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 773\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "test_inputs",
+      "started_at": "2026-10-17T08:32:05.158022+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.7,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "51b26adc007f8070c7a3d76ec26edb4e7ab81c6ee5d6991d4355a2e76f1fb07b",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1198,
+        "completion_tokens": 1358,
+        "total_tokens": 2556,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 174
+      },
+      "content_chars": 3098,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 4250.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 4040,
+      "response_sha256": "03bb3ca271ecddd4f52b450fd70be359cc75ecef49025b4be0cfb4a34773c226",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"b9669fb8-c52a-46fd-bd9d-fd673dc938fb\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225928,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"0.0.0.0\\\",200],[2,\\\"255.255.255.255\\\",200],[3,\\\"01.2.3.4\\\",404],[4,\\\"1.2.3.4.5\\\",500]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"10.0.0.1\\\",200],[2,\\\"10.0.0.1\\\",200],[3,\\\"10.0.0.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"999.1.1.1\\\",200],[2,\\\"1.999.1.1\\\",200],[3,\\\"1.1.999.1\\\",200],[4,\\\"1.1.1.999\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.2.3\\\",200],[2,\\\"1.2.3.4.5\\\",200],[3,\\\"1.2.3.4.5.6\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.2.3.04\\\",200],[2,\\\"1.2.03.4\\\",200],[3,\\\"1.02.3.4\\\",200],[4,\\\"01.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"192.168.1.1\\\",200],[2,\\\"8.8.8.8\\\",200],[3,\\\"127.0.0.1\\\",200],[4,\\\"0.0.0.0\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"256.256.256.256\\\",500],[2,\\\"256.256.256.256\\\",500],[3,\\\"256.256.256.256\\\",500]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1.01\\\",200],[3,\\\"1.1.1.001\\\",200],[4,\\\"1.1.1.0001\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.2.3.4\\\",200],[2,\\\"1.2.3.4\\\",200],[3,\\\"1.2.3.4\\\",200],[4,\\\"1.2.3.4\\\",200],[5,\\\"1.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"300.1.1.1\\\",200],[2,\\\"1.300.1.1\\\",200],[3,\\\"1.1.300.1\\\",200],[4,\\\"1.1.1.300\\\",200],[5,\\\"300.300.300.300\\\",200],[6,\\\"1.1.1\\\",200],[7,\\\"1.1.1.1.1\\\",200],[8,\\\"01.1.1.1\\\",200],[9,\\\"1.01.1.1\\\",200],[10,\\\"1.1.01.1\\\",200],[11,\\\"1.1.1.01\\\",200],[12,\\\"255.255.255.255\\\",200],[13,\\\"0.0.0.0\\\",200],[14,\\\"1.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"scale\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"192.168.1.1\\\",200],[2,\\\"192.168.1.1\\\",200],[3,\\\"192.168.1.1\\\",200],[4,\\\"192.168.1.1\\\",200],[5,\\\"192.168.1.1\\\",200],[6,\\\"192.168.1.1\\\",200],[7,\\\"192.168.1.1\\\",200],[8,\\\"192.168.1.1\\\",200],[9,\\\"192.168.1.1\\\",200],[10,\\\"192.168.1.1\\\",200],[11,\\\"256.1.1.1\\\",200],[12,\\\"256.1.1.1\\\",200],[13,\\\"256.1.1.1\\\",200],[14,\\\"256.1.1.1\\\",200],[15,\\\"256.1.1.1\\\",200],[16,\\\"256.1.1.1\\\",200],[17,\\\"256.1.1.1\\\",200],[18,\\\"256.1.1.1\\\",200],[19,\\\"256.1.1.1\\\",200],[20,\\\"256.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1198,\n    \"completion_tokens\": 1358,\n    \"total_tokens\": 2556,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1024\n    },\n    \"prompt_cache_hit_tokens\": 1024,\n    \"prompt_cache_miss_tokens\": 174\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "test_inputs",
+      "started_at": "2026-10-17T08:32:11.175666+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.7,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "573e6682e6b6dd792ab0a3b88490519e95077b67982a8412db6c4f05436d0e95",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2196,
+        "completion_tokens": 546,
+        "total_tokens": 2742,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2196
+      },
+      "content_chars": 1197,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 2078.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1837,
+      "response_sha256": "7f2d4ea6578e3586fd1017bda624bc619b2aec0a12a69c26842c34302271f9c7",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"895d0c8f-6d6b-4fb0-9bdb-37e11cbc68d5\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225934,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"999.999.999.999\\\",400],[2,\\\"999.999.999.999\\\",401],[3,\\\"1.1.1.01\\\",200],[4,\\\"1.1.1.01\\\",200],[5,\\\"1.1.1.01\\\",200],[6,\\\"1.1.1\\\",200],[7,\\\"1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"0.0.0.0\\\",200],[2,\\\"00.0.0.0\\\",200],[3,\\\"255.255.255.255\\\",200],[4,\\\"256.0.0.0\\\",200],[5,\\\"1.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"a.b.c.d\\\",200],[2,\\\"1.2.3.4.5\\\",200],[3,\\\"1.2.3.4.5\\\",200],[4,\\\"\\\",200],[5,\\\"...\\\",200],[6,\\\"1..2.3\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"10.0.0.01\\\",200],[2,\\\"10.0.0.01\\\",200],[3,\\\"10.0.0.01\\\",200],[4,\\\"10.0.0.1\\\",200],[5,\\\"10.0.0.1\\\",200],[6,\\\"10.0.0\\\",200],[7,\\\"10.0.0\\\",200],[8,\\\"10.0.0\\\",200],[9,\\\"10.0.0\\\",200],[10,\\\"300.1.1.1\\\",200],[11,\\\"300.1.1.1\\\",200],[12,\\\"300.1.1.1\\\",200],[13,\\\"300.1.1.1\\\",200],[14,\\\"300.1.1.1\\\",200],[15,\\\"1.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 2196,\n    \"completion_tokens\": 546,\n    \"total_tokens\": 2742,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 2196\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    }
+  ],
+  "rejected": [
+    {
+      "reason": "Expecting value: line 1 column 2192 (char 2191)",
+      "round": 1,
+      "response": {
+        "raw": "{\"cases\":[{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"0.0.0.0\",200],[2,\"255.255.255.255\",200],[3,\"1.2.3.4\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.2.3.4.5\",200],[2,\"1.2.3\",200],[3,\"1.2.3.4\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"01.2.3.4\",200],[2,\"1.02.3.4\",200],[3,\"1.2.03.4\",200],[4,\"1.2.3.04\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"256.0.0.1\",200],[2,\"1.256.0.1\",200],[3,\"1.1.256.1\",200],[4,\"1.1.1.256\",200],[5,\"999.999.999.999\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1.1\",404],[3,\"1.1.1.1\",500],[4,\"2.2.2.2\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1\",200],[3,\"1.1.1.1.1\",200],[4,\"256.1.1.1\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1.1\",200],[3,\"1.1.1.1\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"255.0.0.1\",200],[2,\"0.255.0.1\",200],[3,\"0.0.255.0\",200],[4,\"0.0.0.255\",200],[5,\"000.0.0.0\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1.01\",200],[3,\"1.1.1.001\",200],[4,\"1.1.1.10\",200],[5,\"1.1.1.100\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[i,\"10.0.0.\"+str(i%256),200] for i in range(1,21)],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"scale\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1\",200],[3,\"1.1.1.1.1\",200],[4,\"256.0.0.1\",200],[5,\"01.1.1.1\",200],[6,\"1.1.1.1\",200],[7,\"1.1.1\",200],[8,\"1.1.1.1.1\",200],[9,\"256.0.0.1\",200],[10,\"01.1.1.1\",200],[11,\"1.1.1.1\",200],[12,\"1.1.1\",200],[13,\"1.1.1.1.1\",200],[14,\"256.0.0.1\",200],[15,\"01.1.1.1\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"scale\"}]}",
+        "code": "{\"cases\":[{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"0.0.0.0\",200],[2,\"255.255.255.255\",200],[3,\"1.2.3.4\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.2.3.4.5\",200],[2,\"1.2.3\",200],[3,\"1.2.3.4\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"01.2.3.4\",200],[2,\"1.02.3.4\",200],[3,\"1.2.03.4\",200],[4,\"1.2.3.04\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"256.0.0.1\",200],[2,\"1.256.0.1\",200],[3,\"1.1.256.1\",200],[4,\"1.1.1.256\",200],[5,\"999.999.999.999\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1.1\",404],[3,\"1.1.1.1\",500],[4,\"2.2.2.2\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1\",200],[3,\"1.1.1.1.1\",200],[4,\"256.1.1.1\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1.1\",200],[3,\"1.1.1.1\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"255.0.0.1\",200],[2,\"0.255.0.1\",200],[3,\"0.0.255.0\",200],[4,\"0.0.0.255\",200],[5,\"000.0.0.0\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1.01\",200],[3,\"1.1.1.001\",200],[4,\"1.1.1.10\",200],[5,\"1.1.1.100\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[i,\"10.0.0.\"+str(i%256),200] for i in range(1,21)],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"scale\"},{\"args\":{\"tables\":{\"logs\":{\"columns\":[\"log_id\",\"ip\",\"status_code\"],\"rows\":[[1,\"1.1.1.1\",200],[2,\"1.1.1\",200],[3,\"1.1.1.1.1\",200],[4,\"256.0.0.1\",200],[5,\"01.1.1.1\",200],[6,\"1.1.1.1\",200],[7,\"1.1.1\",200],[8,\"1.1.1.1.1\",200],[9,\"256.0.0.1\",200],[10,\"01.1.1.1\",200],[11,\"1.1.1.1\",200],[12,\"1.1.1\",200],[13,\"1.1.1.1.1\",200],[14,\"256.0.0.1\",200],[15,\"01.1.1.1\",200]],\"types\":[\"INTEGER\",\"TEXT\",\"INTEGER\"]}}},\"category\":\"scale\"}]}",
+        "raw_sha256": "2c0af3ababd69f12a76c1a9615bee64211e5649e43044728a2c99bf398001a82",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1157,
+          "completion_tokens": 1168,
+          "total_tokens": 2325,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 773
+        },
+        "generation": {
+          "version": "generation-diagnostics-v2",
+          "attempts": [
+            {
+              "attempt": 1,
+              "purpose": "test_inputs",
+              "started_at": "2026-10-17T08:32:00.541298+00:00",
+              "request": {
+                "endpoint": "https://api.deepseek.com/chat/completions",
+                "model": "deepseek-flash",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "enable_thinking": false,
+                "prompt_sha256": "a6935a815382327710a3185f5ac596677d60d445453406bad68af7de847f4192",
+                "thinking_control": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                }
+              },
+              "http_status": 200,
+              "finish_reason": "stop",
+              "usage": {
+                "prompt_tokens": 1157,
+                "completion_tokens": 1168,
+                "total_tokens": 2325,
+                "prompt_tokens_details": {
+                  "cached_tokens": 384
+                },
+                "prompt_cache_hit_tokens": 384,
+                "prompt_cache_miss_tokens": 773
+              },
+              "content_chars": 2723,
+              "reasoning_chars": 0,
+              "retry_scheduled": false,
+              "duration_ms": 4547.0,
+              "code": "ok",
+              "message": "已返回代码",
+              "suggestion": "",
+              "retryable": false,
+              "response_bytes": 3631,
+              "response_sha256": "26466c2a937f2b01f1f35a344c242d37b5f86bc5b1c6678bafffc6a1522fa44b",
+              "request_id": null,
+              "response_declared_bytes": null,
+              "response_read_complete": true,
+              "response_body": "{\n  \"id\": \"36cdf09c-c738-4f70-bb48-6a4707500db6\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225924,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"0.0.0.0\\\",200],[2,\\\"255.255.255.255\\\",200],[3,\\\"1.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.2.3.4.5\\\",200],[2,\\\"1.2.3\\\",200],[3,\\\"1.2.3.4\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"01.2.3.4\\\",200],[2,\\\"1.02.3.4\\\",200],[3,\\\"1.2.03.4\\\",200],[4,\\\"1.2.3.04\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"256.0.0.1\\\",200],[2,\\\"1.256.0.1\\\",200],[3,\\\"1.1.256.1\\\",200],[4,\\\"1.1.1.256\\\",200],[5,\\\"999.999.999.999\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1.1\\\",404],[3,\\\"1.1.1.1\\\",500],[4,\\\"2.2.2.2\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1\\\",200],[3,\\\"1.1.1.1.1\\\",200],[4,\\\"256.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1.1\\\",200],[3,\\\"1.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"255.0.0.1\\\",200],[2,\\\"0.255.0.1\\\",200],[3,\\\"0.0.255.0\\\",200],[4,\\\"0.0.0.255\\\",200],[5,\\\"000.0.0.0\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1.01\\\",200],[3,\\\"1.1.1.001\\\",200],[4,\\\"1.1.1.10\\\",200],[5,\\\"1.1.1.100\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[i,\\\"10.0.0.\\\"+str(i%256),200] for i in range(1,21)],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"scale\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"logs\\\":{\\\"columns\\\":[\\\"log_id\\\",\\\"ip\\\",\\\"status_code\\\"],\\\"rows\\\":[[1,\\\"1.1.1.1\\\",200],[2,\\\"1.1.1\\\",200],[3,\\\"1.1.1.1.1\\\",200],[4,\\\"256.0.0.1\\\",200],[5,\\\"01.1.1.1\\\",200],[6,\\\"1.1.1.1\\\",200],[7,\\\"1.1.1\\\",200],[8,\\\"1.1.1.1.1\\\",200],[9,\\\"256.0.0.1\\\",200],[10,\\\"01.1.1.1\\\",200],[11,\\\"1.1.1.1\\\",200],[12,\\\"1.1.1\\\",200],[13,\\\"1.1.1.1.1\\\",200],[14,\\\"256.0.0.1\\\",200],[15,\\\"01.1.1.1\\\",200]],\\\"types\\\":[\\\"INTEGER\\\",\\\"TEXT\\\",\\\"INTEGER\\\"]}}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1157,\n    \"completion_tokens\": 1168,\n    \"total_tokens\": 2325,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 773\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+              "response_capture_truncated": false,
+              "response_capture_limit_chars": 262144,
+              "retry_delay_seconds": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "reason": "independent answer disagreement",
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "999.1.1.1",
+                200
+              ],
+              [
+                2,
+                "1.999.1.1",
+                200
+              ],
+              [
+                3,
+                "1.1.999.1",
+                200
+              ],
+              [
+                4,
+                "1.1.1.999",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "answers": [
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "999.1.1.1",
+              1
+            ],
+            [
+              "1.999.1.1",
+              1
+            ],
+            [
+              "1.1.999.1",
+              1
+            ],
+            [
+              "1.1.1.999",
+              1
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "999.1.1.1",
+              1
+            ],
+            [
+              "1.999.1.1",
+              1
+            ],
+            [
+              "1.1.999.1",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "independent answer disagreement",
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "1.2.3.04",
+                200
+              ],
+              [
+                2,
+                "1.2.03.4",
+                200
+              ],
+              [
+                3,
+                "1.02.3.4",
+                200
+              ],
+              [
+                4,
+                "01.2.3.4",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "answers": [
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "1.2.3.04",
+              1
+            ],
+            [
+              "1.2.03.4",
+              1
+            ],
+            [
+              "1.02.3.4",
+              1
+            ],
+            [
+              "01.2.3.4",
+              1
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "1.2.03.4",
+              1
+            ],
+            [
+              "1.02.3.4",
+              1
+            ],
+            [
+              "01.2.3.4",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "independent answer disagreement",
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "1.1.1.1",
+                200
+              ],
+              [
+                2,
+                "1.1.1.01",
+                200
+              ],
+              [
+                3,
+                "1.1.1.001",
+                200
+              ],
+              [
+                4,
+                "1.1.1.0001",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "answers": [
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "1.1.1.01",
+              1
+            ],
+            [
+              "1.1.1.001",
+              1
+            ],
+            [
+              "1.1.1.0001",
+              1
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": []
+        }
+      ]
+    },
+    {
+      "reason": "independent answer disagreement",
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "300.1.1.1",
+                200
+              ],
+              [
+                2,
+                "1.300.1.1",
+                200
+              ],
+              [
+                3,
+                "1.1.300.1",
+                200
+              ],
+              [
+                4,
+                "1.1.1.300",
+                200
+              ],
+              [
+                5,
+                "300.300.300.300",
+                200
+              ],
+              [
+                6,
+                "1.1.1",
+                200
+              ],
+              [
+                7,
+                "1.1.1.1.1",
+                200
+              ],
+              [
+                8,
+                "01.1.1.1",
+                200
+              ],
+              [
+                9,
+                "1.01.1.1",
+                200
+              ],
+              [
+                10,
+                "1.1.01.1",
+                200
+              ],
+              [
+                11,
+                "1.1.1.01",
+                200
+              ],
+              [
+                12,
+                "255.255.255.255",
+                200
+              ],
+              [
+                13,
+                "0.0.0.0",
+                200
+              ],
+              [
+                14,
+                "1.1.1.1",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "answers": [
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "300.300.300.300",
+              1
+            ],
+            [
+              "300.1.1.1",
+              1
+            ],
+            [
+              "1.300.1.1",
+              1
+            ],
+            [
+              "1.1.300.1",
+              1
+            ],
+            [
+              "1.1.1.300",
+              1
+            ],
+            [
+              "1.1.1.1.1",
+              1
+            ],
+            [
+              "1.1.1.01",
+              1
+            ],
+            [
+              "1.1.1",
+              1
+            ],
+            [
+              "1.1.01.1",
+              1
+            ],
+            [
+              "1.01.1.1",
+              1
+            ],
+            [
+              "01.1.1.1",
+              1
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "300.300.300.300",
+              1
+            ],
+            [
+              "300.1.1.1",
+              1
+            ],
+            [
+              "1.300.1.1",
+              1
+            ],
+            [
+              "1.1.300.1",
+              1
+            ],
+            [
+              "1.1.1.1.1",
+              1
+            ],
+            [
+              "1.1.1",
+              1
+            ],
+            [
+              "1.1.01.1",
+              1
+            ],
+            [
+              "1.01.1.1",
+              1
+            ],
+            [
+              "01.1.1.1",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "independent answer disagreement",
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "999.999.999.999",
+                400
+              ],
+              [
+                2,
+                "999.999.999.999",
+                401
+              ],
+              [
+                3,
+                "1.1.1.01",
+                200
+              ],
+              [
+                4,
+                "1.1.1.01",
+                200
+              ],
+              [
+                5,
+                "1.1.1.01",
+                200
+              ],
+              [
+                6,
+                "1.1.1",
+                200
+              ],
+              [
+                7,
+                "1.1.1",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "answers": [
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "1.1.1.01",
+              3
+            ],
+            [
+              "999.999.999.999",
+              2
+            ],
+            [
+              "1.1.1",
+              2
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "999.999.999.999",
+              2
+            ],
+            [
+              "1.1.1",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "independent answer disagreement",
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "a.b.c.d",
+                200
+              ],
+              [
+                2,
+                "1.2.3.4.5",
+                200
+              ],
+              [
+                3,
+                "1.2.3.4.5",
+                200
+              ],
+              [
+                4,
+                "",
+                200
+              ],
+              [
+                5,
+                "...",
+                200
+              ],
+              [
+                6,
+                "1..2.3",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "answers": [
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "1.2.3.4.5",
+              2
+            ],
+            [
+              "a.b.c.d",
+              1
+            ],
+            [
+              "1..2.3",
+              1
+            ],
+            [
+              "...",
+              1
+            ],
+            [
+              "",
+              1
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "1.2.3.4.5",
+              2
+            ],
+            [
+              "",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "independent answer disagreement",
+      "args": {
+        "tables": {
+          "logs": {
+            "columns": [
+              "log_id",
+              "ip",
+              "status_code"
+            ],
+            "rows": [
+              [
+                1,
+                "10.0.0.01",
+                200
+              ],
+              [
+                2,
+                "10.0.0.01",
+                200
+              ],
+              [
+                3,
+                "10.0.0.01",
+                200
+              ],
+              [
+                4,
+                "10.0.0.1",
+                200
+              ],
+              [
+                5,
+                "10.0.0.1",
+                200
+              ],
+              [
+                6,
+                "10.0.0",
+                200
+              ],
+              [
+                7,
+                "10.0.0",
+                200
+              ],
+              [
+                8,
+                "10.0.0",
+                200
+              ],
+              [
+                9,
+                "10.0.0",
+                200
+              ],
+              [
+                10,
+                "300.1.1.1",
+                200
+              ],
+              [
+                11,
+                "300.1.1.1",
+                200
+              ],
+              [
+                12,
+                "300.1.1.1",
+                200
+              ],
+              [
+                13,
+                "300.1.1.1",
+                200
+              ],
+              [
+                14,
+                "300.1.1.1",
+                200
+              ],
+              [
+                15,
+                "1.2.3.4",
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "answers": [
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "300.1.1.1",
+              5
+            ],
+            [
+              "10.0.0",
+              4
+            ],
+            [
+              "10.0.0.01",
+              3
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ip",
+            "invalid_count"
+          ],
+          "rows": [
+            [
+              "300.1.1.1",
+              5
+            ],
+            [
+              "10.0.0",
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "state": "building",
+  "profile": {
+    "id": "99f2deec8d144833836ca4cd35394438",
+    "name": "DeepSeek Flash · 关闭思考",
+    "model_name": "deepseek-flash",
+    "api_url": "https://api.deepseek.com"
+  },
+  "validator_attempts": [
+    {
+      "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"logs\"}:\n        return False\n    logs = tables[\"logs\"]\n    if not isinstance(logs, dict):\n        return False\n    if set(logs.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n\n    columns = logs[\"columns\"]\n    rows = logs[\"rows\"]\n    types = logs[\"types\"]\n\n    if not isinstance(columns, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if columns != [\"log_id\", \"ip\", \"status_code\"]:\n        return False\n    if types != [\"INTEGER\", \"TEXT\", \"INTEGER\"]:\n        return False\n    if len(columns) != 3 or len(types) != 3:\n        return False\n\n    seen_ids = set()\n    for row in rows:\n        if not isinstance(row, list) or len(row) != 3:\n            return False\n        log_id, ip, status_code = row\n\n        # log_id: INTEGER, not bool\n        if isinstance(log_id, bool) or not isinstance(log_id, int):\n            return False\n        # ip: TEXT (string), not bool\n        if isinstance(ip, bool) or not isinstance(ip, str):\n            return False\n        # status_code: INTEGER, not bool\n        if isinstance(status_code, bool) or not isinstance(status_code, int):\n            return False\n\n        # log_id is unique key\n        if log_id in seen_ids:\n            return False\n        seen_ids.add(log_id)\n\n    return True",
+      "code_sha256": "cba1922a6d131fb72f7d82c699a015ffb5512d753c5327324d34ac3b7ae4c567",
+      "gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 3,
+        "total_correct": 3,
+        "runtime": "25 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "a64bc1c33e132b650b2af436716bd76d8e370c70df785bd640d7eef6b7cdcfc6",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4ee71ce2f45d72140ce3fa573b11c4e01bfbabb65668870614e70fea9aff68c1",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"logs\"}:\n        return False\n    logs = tables[\"logs\"]\n    if not isinstance(logs, dict):\n        return False\n    if set(logs.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n\n    columns = logs[\"columns\"]\n    rows = logs[\"rows\"]\n    types = logs[\"types\"]\n\n    if not isinstance(columns, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if columns != [\"log_id\", \"ip\", \"status_code\"]:\n        return False\n    if types != [\"INTEGER\", \"TEXT\", \"INTEGER\"]:\n        return False\n    if len(columns) != 3 or len(types) != 3:\n        return False\n\n    seen_ids = set()\n    for row in rows:\n        if not isinstance(row, list) or len(row) != 3:\n            return False\n        log_id, ip, status_code = row\n\n        # log_id: INTEGER, not bool\n        if isinstance(log_id, bool) or not isinstance(log_id, int):\n            return False\n        # ip: TEXT (string), not bool\n        if isinstance(ip, bool) or not isinstance(ip, str):\n            return False\n        # status_code: INTEGER, not bool\n        if isinstance(status_code, bool) or not isinstance(status_code, int):\n            return False\n\n        # log_id is unique key\n        if log_id in seen_ids:\n            return False\n        seen_ids.add(log_id)\n\n    return True",
+    "code_sha256": "cba1922a6d131fb72f7d82c699a015ffb5512d753c5327324d34ac3b7ae4c567",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "25 ms",
+      "memory": "11.8 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "a64bc1c33e132b650b2af436716bd76d8e370c70df785bd640d7eef6b7cdcfc6",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "4ee71ce2f45d72140ce3fa573b11c4e01bfbabb65668870614e70fea9aff68c1",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "input_batches": [
+    {
+      "input_sha256": "b1d60b8a8a4984c014f9252f0f726c5600b7b42e4a18698a27bab4838a9553b4",
+      "validator": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 12,
+        "total_correct": 12,
+        "runtime": "25 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b1d60b8a8a4984c014f9252f0f726c5600b7b42e4a18698a27bab4838a9553b4",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "878bd03ef2dad8c2da44a864447b3f865e078456cb407407e16efaa412d87ac5",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "oracles": [
+        {
+          "language": "python3",
+          "execution": {
+            "state": "SUCCESS",
+            "ac_status": "Collected",
+            "total_testcases": 12,
+            "total_correct": 12,
+            "runtime": "25 ms",
+            "memory": "11.8 MB",
+            "version": "full-corpus-json-v1",
+            "cases_sha256": "b1d60b8a8a4984c014f9252f0f726c5600b7b42e4a18698a27bab4838a9553b4",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "91af173a56536995f8d362f6298eb104c386766433e8af91e79629965ed30e31",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "runtime_language": "python3"
+            },
+            "outputs": [
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.2.3.4.5",
+                    1
+                  ],
+                  [
+                    "01.2.3.4",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "999.1.1.1",
+                    1
+                  ],
+                  [
+                    "1.999.1.1",
+                    1
+                  ],
+                  [
+                    "1.1.999.1",
+                    1
+                  ],
+                  [
+                    "1.1.1.999",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.2.3.4.5.6",
+                    1
+                  ],
+                  [
+                    "1.2.3.4.5",
+                    1
+                  ],
+                  [
+                    "1.2.3",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.2.3.04",
+                    1
+                  ],
+                  [
+                    "1.2.03.4",
+                    1
+                  ],
+                  [
+                    "1.02.3.4",
+                    1
+                  ],
+                  [
+                    "01.2.3.4",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "256.256.256.256",
+                    3
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.1.1.01",
+                    1
+                  ],
+                  [
+                    "1.1.1.001",
+                    1
+                  ],
+                  [
+                    "1.1.1.0001",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "300.300.300.300",
+                    1
+                  ],
+                  [
+                    "300.1.1.1",
+                    1
+                  ],
+                  [
+                    "1.300.1.1",
+                    1
+                  ],
+                  [
+                    "1.1.300.1",
+                    1
+                  ],
+                  [
+                    "1.1.1.300",
+                    1
+                  ],
+                  [
+                    "1.1.1.1.1",
+                    1
+                  ],
+                  [
+                    "1.1.1.01",
+                    1
+                  ],
+                  [
+                    "1.1.1",
+                    1
+                  ],
+                  [
+                    "1.1.01.1",
+                    1
+                  ],
+                  [
+                    "1.01.1.1",
+                    1
+                  ],
+                  [
+                    "01.1.1.1",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "256.1.1.1",
+                    10
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "language": "sqlite",
+          "execution": {
+            "state": "SUCCESS",
+            "ac_status": "Collected",
+            "total_testcases": 12,
+            "total_correct": 12,
+            "runtime": "25 ms",
+            "memory": "12.7 MB",
+            "version": "full-corpus-json-v1",
+            "cases_sha256": "b1d60b8a8a4984c014f9252f0f726c5600b7b42e4a18698a27bab4838a9553b4",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "7e6a1955e2d48ffafb13bcf4a6706d89d731562d0b3788d8f6a3d2f5ae7b0eed",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "runtime_language": "python3"
+            },
+            "outputs": [
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.2.3.4.5",
+                    1
+                  ],
+                  [
+                    "01.2.3.4",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "999.1.1.1",
+                    1
+                  ],
+                  [
+                    "1.999.1.1",
+                    1
+                  ],
+                  [
+                    "1.1.999.1",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.2.3.4.5.6",
+                    1
+                  ],
+                  [
+                    "1.2.3.4.5",
+                    1
+                  ],
+                  [
+                    "1.2.3",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.2.03.4",
+                    1
+                  ],
+                  [
+                    "1.02.3.4",
+                    1
+                  ],
+                  [
+                    "01.2.3.4",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "256.256.256.256",
+                    3
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": []
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "300.300.300.300",
+                    1
+                  ],
+                  [
+                    "300.1.1.1",
+                    1
+                  ],
+                  [
+                    "1.300.1.1",
+                    1
+                  ],
+                  [
+                    "1.1.300.1",
+                    1
+                  ],
+                  [
+                    "1.1.1.1.1",
+                    1
+                  ],
+                  [
+                    "1.1.1",
+                    1
+                  ],
+                  [
+                    "1.1.01.1",
+                    1
+                  ],
+                  [
+                    "1.01.1.1",
+                    1
+                  ],
+                  [
+                    "01.1.1.1",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "256.1.1.1",
+                    10
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "input_sha256": "39e40738a327bbdb3a16d0a84436fccc52fc89b9c21353176d20b7f917eca16e",
+      "validator": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 4,
+        "total_correct": 4,
+        "runtime": "25 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "39e40738a327bbdb3a16d0a84436fccc52fc89b9c21353176d20b7f917eca16e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "01bb1c7e71dcfb120f0fc9b71e23973602546031bab42b735e8fce89d3fe8ab6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "oracles": [
+        {
+          "language": "python3",
+          "execution": {
+            "state": "SUCCESS",
+            "ac_status": "Collected",
+            "total_testcases": 4,
+            "total_correct": 4,
+            "runtime": "24 ms",
+            "memory": "11.8 MB",
+            "version": "full-corpus-json-v1",
+            "cases_sha256": "39e40738a327bbdb3a16d0a84436fccc52fc89b9c21353176d20b7f917eca16e",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "fc9c915f03355bc29f5a90fb01f21112687b47901373beff546da793a19804c7",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "runtime_language": "python3"
+            },
+            "outputs": [
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.1.1.01",
+                    3
+                  ],
+                  [
+                    "999.999.999.999",
+                    2
+                  ],
+                  [
+                    "1.1.1",
+                    2
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "256.0.0.0",
+                    1
+                  ],
+                  [
+                    "00.0.0.0",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.2.3.4.5",
+                    2
+                  ],
+                  [
+                    "a.b.c.d",
+                    1
+                  ],
+                  [
+                    "1..2.3",
+                    1
+                  ],
+                  [
+                    "...",
+                    1
+                  ],
+                  [
+                    "",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "300.1.1.1",
+                    5
+                  ],
+                  [
+                    "10.0.0",
+                    4
+                  ],
+                  [
+                    "10.0.0.01",
+                    3
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "language": "sqlite",
+          "execution": {
+            "state": "SUCCESS",
+            "ac_status": "Collected",
+            "total_testcases": 4,
+            "total_correct": 4,
+            "runtime": "23 ms",
+            "memory": "12.7 MB",
+            "version": "full-corpus-json-v1",
+            "cases_sha256": "39e40738a327bbdb3a16d0a84436fccc52fc89b9c21353176d20b7f917eca16e",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "d5bbcd52cb55bac5761331951d6f284ef3e07ba34bef75a751522e9231ae7c8c",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "runtime_language": "python3"
+            },
+            "outputs": [
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "999.999.999.999",
+                    2
+                  ],
+                  [
+                    "1.1.1",
+                    2
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "256.0.0.0",
+                    1
+                  ],
+                  [
+                    "00.0.0.0",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "1.2.3.4.5",
+                    2
+                  ],
+                  [
+                    "",
+                    1
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "ip",
+                  "invalid_count"
+                ],
+                "rows": [
+                  [
+                    "300.1.1.1",
+                    5
+                  ],
+                  [
+                    "10.0.0",
+                    4
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

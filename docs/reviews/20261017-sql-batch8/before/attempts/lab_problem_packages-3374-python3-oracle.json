@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    table = data[\"tables\"][\"user_content\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    ci = cols.index(\"content_id\")\n    ti = cols.index(\"content_text\")\n\n    def convert(text):\n        res = []\n        cap_next = True\n        for ch in text:\n            if ch == ' ':\n                res.append(ch)\n                cap_next = True\n            elif ch == '-':\n                res.append(ch)\n                cap_next = True\n            else:\n                if cap_next:\n                    res.append(ch.upper())\n                    cap_next = False\n                else:\n                    res.append(ch.lower())\n        return ''.join(res)\n\n    out_rows = []\n    for r in rows:\n        cid = r[ci]\n        orig = r[ti]\n        out_rows.append([cid, orig, convert(orig)])\n\n    return {\n        \"columns\": [\"content_id\", \"original_text\", \"converted_text\"],\n        \"rows\": out_rows\n    }\n```",
+    "code": "def solve(data: dict):\n    table = data[\"tables\"][\"user_content\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    ci = cols.index(\"content_id\")\n    ti = cols.index(\"content_text\")\n\n    def convert(text):\n        res = []\n        cap_next = True\n        for ch in text:\n            if ch == ' ':\n                res.append(ch)\n                cap_next = True\n            elif ch == '-':\n                res.append(ch)\n                cap_next = True\n            else:\n                if cap_next:\n                    res.append(ch.upper())\n                    cap_next = False\n                else:\n                    res.append(ch.lower())\n        return ''.join(res)\n\n    out_rows = []\n    for r in rows:\n        cid = r[ci]\n        orig = r[ti]\n        out_rows.append([cid, orig, convert(orig)])\n\n    return {\n        \"columns\": [\"content_id\", \"original_text\", \"converted_text\"],\n        \"rows\": out_rows\n    }",
+    "raw_sha256": "4850dae507ba474a4bbef3fb7dd9b585854bf04d2d600a8914c2b5f2a929ef86",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1163,
+      "completion_tokens": 214,
+      "total_tokens": 1377,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 907
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:28:33.726052+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "dc09329424881da952526a4760aabc992b021993c8d47157a3a1985782dc2ab8",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1163,
+            "completion_tokens": 214,
+            "total_tokens": 1377,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 907
+          },
+          "content_chars": 937,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1218.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1458,
+          "response_sha256": "274a0f08a2f581e84e9caf8fa4f6ced37668149e10e4ec02206825599c83cbbe",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"01c50036-492a-4009-8521-eb58f9cafac9\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225717,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"user_content\\\"]\\n    cols = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    ci = cols.index(\\\"content_id\\\")\\n    ti = cols.index(\\\"content_text\\\")\\n\\n    def convert(text):\\n        res = []\\n        cap_next = True\\n        for ch in text:\\n            if ch == ' ':\\n                res.append(ch)\\n                cap_next = True\\n            elif ch == '-':\\n                res.append(ch)\\n                cap_next = True\\n            else:\\n                if cap_next:\\n                    res.append(ch.upper())\\n                    cap_next = False\\n                else:\\n                    res.append(ch.lower())\\n        return ''.join(res)\\n\\n    out_rows = []\\n    for r in rows:\\n        cid = r[ci]\\n        orig = r[ti]\\n        out_rows.append([cid, orig, convert(orig)])\\n\\n    return {\\n        \\\"columns\\\": [\\\"content_id\\\", \\\"original_text\\\", \\\"converted_text\\\"],\\n        \\\"rows\\\": out_rows\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1163,\n    \"completion_tokens\": 214,\n    \"total_tokens\": 1377,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 907\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

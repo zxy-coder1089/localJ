@@ -1,0 +1,2550 @@
+{
+  "scope": "all_catalog_database_public_schema_instantiation_only",
+  "runtime": {
+    "version": "native-mysql-isolated-v2",
+    "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+    "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+    "mysql_version": "8.0.36",
+    "client": "PyMySQL 1.1.2",
+    "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+    "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+    "network": "none",
+    "transport": "docker_exec_loopback_socketpair",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "collation": "utf8mb4_0900_ai_ci",
+    "query_budget_seconds": 5,
+    "div_precision_increment": 4,
+    "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+    "schema_policy": "statement_type_families_explicit_keys_v1",
+    "limits": [
+      "finite_tests_not_proof",
+      "unspecified_varchar_lengths_and_decimal_precision_inferred",
+      "leetcode_server_configuration_not_verified"
+    ]
+  },
+  "notice": "Actual DDL and public input insertion only. SELECT 1 is a transport fixture, not a solution or a functional correctness gate. Unspecified type widths/precision remain inferred.",
+  "checks": [
+    {
+      "qid": 175,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Person",
+          "ddl": "CREATE TABLE `Person` (`personId` INT,`lastName` VARCHAR(255),`firstName` VARCHAR(255),PRIMARY KEY (`personId`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "lastName: unspecified text/enum width uses VARCHAR(255)",
+            "firstName: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Address",
+          "ddl": "CREATE TABLE `Address` (`addressId` INT,`personId` INT,`city` VARCHAR(255),`state` VARCHAR(255),PRIMARY KEY (`addressId`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "city: unspecified text/enum width uses VARCHAR(255)",
+            "state: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 176,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 176,
+      "case_index": 1,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 177,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 177,
+      "case_index": 1,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 178,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Scores",
+          "ddl": "CREATE TABLE `Scores` (`id` INT,`score` DECIMAL(38,10),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "DECIMAL(38,10)"
+          ],
+          "limits": [
+            "score: unspecified decimal precision uses DECIMAL(38,10)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 180,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Logs",
+          "ddl": "CREATE TABLE `Logs` (`id` INT,`num` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "num: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 181,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`name` VARCHAR(255),`salary` INT,`managerId` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 182,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Person",
+          "ddl": "CREATE TABLE `Person` (`id` INT,`email` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "email: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 183,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Customers",
+          "ddl": "CREATE TABLE `Customers` (`id` INT,`name` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Orders",
+          "ddl": "CREATE TABLE `Orders` (`id` INT,`customerId` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 184,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`name` VARCHAR(255),`salary` INT,`departmentId` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Department",
+          "ddl": "CREATE TABLE `Department` (`id` INT,`name` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 185,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`name` VARCHAR(255),`salary` INT,`departmentId` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Department",
+          "ddl": "CREATE TABLE `Department` (`id` INT,`name` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 196,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Person",
+          "ddl": "CREATE TABLE `Person` (`id` INT,`email` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "email: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 197,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Weather",
+          "ddl": "CREATE TABLE `Weather` (`id` INT,`recordDate` DATE,`temperature` INT)",
+          "column_types": [
+            "INT",
+            "DATE",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 262,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Trips",
+          "ddl": "CREATE TABLE `Trips` (`id` INT,`client_id` INT,`driver_id` INT,`city_id` INT,`status` VARCHAR(255),`request_at` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT",
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "status: unspecified text/enum width uses VARCHAR(255)",
+            "request_at: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`users_id` INT,`banned` VARCHAR(255),`role` VARCHAR(255),PRIMARY KEY (`users_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "banned: unspecified text/enum width uses VARCHAR(255)",
+            "role: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 511,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Activity",
+          "ddl": "CREATE TABLE `Activity` (`player_id` INT,`device_id` INT,`event_date` DATE,`games_played` INT,PRIMARY KEY (`player_id`,`event_date`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 550,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Activity",
+          "ddl": "CREATE TABLE `Activity` (`player_id` INT,`device_id` INT,`event_date` DATE,`games_played` INT,PRIMARY KEY (`player_id`,`event_date`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 570,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`name` VARCHAR(255),`department` VARCHAR(255),`managerId` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)",
+            "department: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 577,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`empId` INT,`name` VARCHAR(255),`supervisor` INT,`salary` INT)",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Bonus",
+          "ddl": "CREATE TABLE `Bonus` (`empId` INT,`bonus` INT)",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 584,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Customer",
+          "ddl": "CREATE TABLE `Customer` (`id` INT,`name` VARCHAR(255),`referee_id` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 585,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Insurance",
+          "ddl": "CREATE TABLE `Insurance` (`pid` INT,`tiv_2015` FLOAT,`tiv_2016` FLOAT,`lat` FLOAT,`lon` FLOAT,PRIMARY KEY (`pid`))",
+          "column_types": [
+            "INT",
+            "FLOAT",
+            "FLOAT",
+            "FLOAT",
+            "FLOAT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 586,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Orders",
+          "ddl": "CREATE TABLE `Orders` (`order_number` INT,`customer_number` INT,PRIMARY KEY (`order_number`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 595,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "World",
+          "ddl": "CREATE TABLE `World` (`name` VARCHAR(255),`continent` VARCHAR(255),`area` INT,`population` INT,`gdp` BIGINT,PRIMARY KEY (`name`))",
+          "column_types": [
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "INT",
+            "INT",
+            "BIGINT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)",
+            "continent: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 596,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Courses",
+          "ddl": "CREATE TABLE `Courses` (`student` VARCHAR(255),`class` VARCHAR(255),PRIMARY KEY (`student`,`class`))",
+          "column_types": [
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "student: unspecified text/enum width uses VARCHAR(255)",
+            "class: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 601,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Stadium",
+          "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+          "column_types": [
+            "INT",
+            "DATE",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 602,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "RequestAccepted",
+          "ddl": "CREATE TABLE `RequestAccepted` (`requester_id` INT,`accepter_id` INT,`accept_date` DATE,PRIMARY KEY (`requester_id`,`accepter_id`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE"
+          ],
+          "limits": [],
+          "normalized_date_cells": 4
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 607,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "SalesPerson",
+          "ddl": "CREATE TABLE `SalesPerson` (`sales_id` INT,`name` VARCHAR(255),`salary` INT,`commission_rate` INT,`hire_date` DATE,PRIMARY KEY (`sales_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT",
+            "DATE"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 5
+        },
+        {
+          "table": "Company",
+          "ddl": "CREATE TABLE `Company` (`com_id` INT,`name` VARCHAR(255),`city` VARCHAR(255),PRIMARY KEY (`com_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)",
+            "city: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Orders",
+          "ddl": "CREATE TABLE `Orders` (`order_id` INT,`order_date` DATE,`com_id` INT,`sales_id` INT,`amount` INT,PRIMARY KEY (`order_id`))",
+          "column_types": [
+            "INT",
+            "DATE",
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 4
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 608,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Tree",
+          "ddl": "CREATE TABLE `Tree` (`id` INT,`p_id` INT)",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 608,
+      "case_index": 1,
+      "schema": [
+        {
+          "table": "Tree",
+          "ddl": "CREATE TABLE `Tree` (`id` INT,`p_id` INT)",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 610,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Triangle",
+          "ddl": "CREATE TABLE `Triangle` (`x` INT,`y` INT,`z` INT,PRIMARY KEY (`x`,`y`,`z`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 619,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "MyNumbers",
+          "ddl": "CREATE TABLE `MyNumbers` (`num` INT)",
+          "column_types": [
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 619,
+      "case_index": 1,
+      "schema": [
+        {
+          "table": "MyNumbers",
+          "ddl": "CREATE TABLE `MyNumbers` (`num` INT)",
+          "column_types": [
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 620,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Cinema",
+          "ddl": "CREATE TABLE `Cinema` (`id` INT,`movie` VARCHAR(255),`description` VARCHAR(255),`rating` FLOAT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "FLOAT"
+          ],
+          "limits": [
+            "movie: unspecified text/enum width uses VARCHAR(255)",
+            "description: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 626,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Seat",
+          "ddl": "CREATE TABLE `Seat` (`id` INT,`student` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "student: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 627,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Salary",
+          "ddl": "CREATE TABLE `Salary` (`id` INT,`name` VARCHAR(255),`sex` ENUM('m','f'),`salary` INT,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "ENUM('m','f')",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1045,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Customer",
+          "ddl": "CREATE TABLE `Customer` (`customer_id` INT,`product_key` INT)",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Product",
+          "ddl": "CREATE TABLE `Product` (`product_key` INT,PRIMARY KEY (`product_key`))",
+          "column_types": [
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1050,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "ActorDirector",
+          "ddl": "CREATE TABLE `ActorDirector` (`actor_id` INT,`director_id` INT,`timestamp` INT,PRIMARY KEY (`timestamp`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1068,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Sales",
+          "ddl": "CREATE TABLE `Sales` (`sale_id` INT,`product_id` INT,`year` INT,`quantity` INT,`price` INT,PRIMARY KEY (`sale_id`,`year`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Product",
+          "ddl": "CREATE TABLE `Product` (`product_id` INT,`product_name` VARCHAR(255),PRIMARY KEY (`product_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "product_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1070,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Sales",
+          "ddl": "CREATE TABLE `Sales` (`sale_id` INT,`product_id` INT,`year` INT,`quantity` INT,`price` INT,PRIMARY KEY (`sale_id`,`year`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1075,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Project",
+          "ddl": "CREATE TABLE `Project` (`project_id` INT,`employee_id` INT,PRIMARY KEY (`project_id`,`employee_id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`name` VARCHAR(255),`experience_years` INT,PRIMARY KEY (`employee_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1084,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Product",
+          "ddl": "CREATE TABLE `Product` (`product_id` INT,`product_name` VARCHAR(255),`unit_price` INT,PRIMARY KEY (`product_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "product_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Sales",
+          "ddl": "CREATE TABLE `Sales` (`seller_id` INT,`product_id` INT,`buyer_id` INT,`sale_date` DATE,`quantity` INT,`price` INT)",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT",
+            "DATE",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1141,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Activity",
+          "ddl": "CREATE TABLE `Activity` (`user_id` INT,`session_id` INT,`activity_date` DATE,`activity_type` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "activity_type: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1148,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Views",
+          "ddl": "CREATE TABLE `Views` (`article_id` INT,`author_id` INT,`viewer_id` INT,`view_date` DATE)",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT",
+            "DATE"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1158,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`user_id` INT,`join_date` DATE,`favorite_brand` VARCHAR(255),PRIMARY KEY (`user_id`))",
+          "column_types": [
+            "INT",
+            "DATE",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "favorite_brand: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Orders",
+          "ddl": "CREATE TABLE `Orders` (`order_id` INT,`order_date` DATE,`item_id` INT,`buyer_id` INT,`seller_id` INT,PRIMARY KEY (`order_id`))",
+          "column_types": [
+            "INT",
+            "DATE",
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Items",
+          "ddl": "CREATE TABLE `Items` (`item_id` INT,`item_brand` VARCHAR(255),PRIMARY KEY (`item_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "item_brand: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1164,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Products",
+          "ddl": "CREATE TABLE `Products` (`product_id` INT,`new_price` INT,`change_date` DATE,PRIMARY KEY (`product_id`,`change_date`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1174,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Delivery",
+          "ddl": "CREATE TABLE `Delivery` (`delivery_id` INT,`customer_id` INT,`order_date` DATE,`customer_pref_delivery_date` DATE)",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "DATE"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1179,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Department",
+          "ddl": "CREATE TABLE `Department` (`id` INT,`revenue` INT,`month` VARCHAR(255),PRIMARY KEY (`id`,`month`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "month: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1193,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Transactions",
+          "ddl": "CREATE TABLE `Transactions` (`id` INT,`country` VARCHAR(255),`state` VARCHAR(255),`amount` INT,`trans_date` DATE,PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "INT",
+            "DATE"
+          ],
+          "limits": [
+            "country: unspecified text/enum width uses VARCHAR(255)",
+            "state: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1204,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Queue",
+          "ddl": "CREATE TABLE `Queue` (`person_id` INT,`person_name` VARCHAR(255),`weight` INT,`turn` INT)",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "person_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1211,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Queries",
+          "ddl": "CREATE TABLE `Queries` (`query_name` VARCHAR(255),`result` VARCHAR(255),`position` INT,`rating` INT)",
+          "column_types": [
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "query_name: unspecified text/enum width uses VARCHAR(255)",
+            "result: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1251,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Prices",
+          "ddl": "CREATE TABLE `Prices` (`product_id` INT,`start_date` DATE,`end_date` DATE,`price` INT,PRIMARY KEY (`product_id`,`start_date`,`end_date`))",
+          "column_types": [
+            "INT",
+            "DATE",
+            "DATE",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "UnitsSold",
+          "ddl": "CREATE TABLE `UnitsSold` (`product_id` INT,`purchase_date` DATE,`units` INT)",
+          "column_types": [
+            "INT",
+            "DATE",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1280,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Students",
+          "ddl": "CREATE TABLE `Students` (`student_id` INT,`student_name` VARCHAR(255),PRIMARY KEY (`student_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "student_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Subjects",
+          "ddl": "CREATE TABLE `Subjects` (`subject_name` VARCHAR(255),PRIMARY KEY (`subject_name`))",
+          "column_types": [
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "subject_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Examinations",
+          "ddl": "CREATE TABLE `Examinations` (`student_id` INT,`subject_name` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "subject_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1321,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Customer",
+          "ddl": "CREATE TABLE `Customer` (`customer_id` INT,`name` VARCHAR(255),`visited_on` DATE,`amount` INT,PRIMARY KEY (`customer_id`,`visited_on`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "DATE",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1327,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Products",
+          "ddl": "CREATE TABLE `Products` (`product_id` INT,`product_name` VARCHAR(255),`product_category` VARCHAR(255),PRIMARY KEY (`product_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "product_name: unspecified text/enum width uses VARCHAR(255)",
+            "product_category: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Orders",
+          "ddl": "CREATE TABLE `Orders` (`product_id` INT,`order_date` DATE,`unit` INT)",
+          "column_types": [
+            "INT",
+            "DATE",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1341,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Movies",
+          "ddl": "CREATE TABLE `Movies` (`movie_id` INT,`title` VARCHAR(255),PRIMARY KEY (`movie_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "title: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "MovieRating",
+          "ddl": "CREATE TABLE `MovieRating` (`movie_id` INT,`user_id` INT,`rating` INT,`created_at` DATE,PRIMARY KEY (`movie_id`,`user_id`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT",
+            "DATE"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1378,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employees",
+          "ddl": "CREATE TABLE `Employees` (`id` INT,`name` VARCHAR(255),PRIMARY KEY (`id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "EmployeeUNI",
+          "ddl": "CREATE TABLE `EmployeeUNI` (`id` INT,`unique_id` INT,PRIMARY KEY (`id`,`unique_id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1393,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Stocks",
+          "ddl": "CREATE TABLE `Stocks` (`stock_name` VARCHAR(255),`operation` VARCHAR(255),`operation_day` INT,`price` INT,PRIMARY KEY (`stock_name`,`operation_day`))",
+          "column_types": [
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "stock_name: unspecified text/enum width uses VARCHAR(255)",
+            "operation: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1407,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`id` INT,`name` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Rides",
+          "ddl": "CREATE TABLE `Rides` (`id` INT,`user_id` INT,`distance` INT)",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1484,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Activities",
+          "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+          "column_types": [
+            "DATE",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "product: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1517,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),`mail` VARCHAR(255),PRIMARY KEY (`user_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)",
+            "mail: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1527,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Patients",
+          "ddl": "CREATE TABLE `Patients` (`patient_id` INT,`patient_name` VARCHAR(255),`conditions` VARCHAR(255),PRIMARY KEY (`patient_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "patient_name: unspecified text/enum width uses VARCHAR(255)",
+            "conditions: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1581,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Visits",
+          "ddl": "CREATE TABLE `Visits` (`visit_id` INT,`customer_id` INT)",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Transactions",
+          "ddl": "CREATE TABLE `Transactions` (`transaction_id` INT,`visit_id` INT,`amount` INT)",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1587,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`account` INT,`name` VARCHAR(255),PRIMARY KEY (`account`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Transactions",
+          "ddl": "CREATE TABLE `Transactions` (`trans_id` INT,`account` INT,`amount` INT,`transacted_on` DATE,PRIMARY KEY (`trans_id`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT",
+            "DATE"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1633,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`user_id` INT,`user_name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "user_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Register",
+          "ddl": "CREATE TABLE `Register` (`contest_id` INT,`user_id` INT,PRIMARY KEY (`contest_id`,`user_id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1661,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Activity",
+          "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "VARCHAR(255)",
+            "FLOAT"
+          ],
+          "limits": [
+            "activity_type: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1667,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`user_id` INT,`name` VARCHAR(255),PRIMARY KEY (`user_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1683,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Tweets",
+          "ddl": "CREATE TABLE `Tweets` (`tweet_id` INT,`content` VARCHAR(255),PRIMARY KEY (`tweet_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "content: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1693,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "DailySales",
+          "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+          "column_types": [
+            "DATE",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "make_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 10
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1729,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Followers",
+          "ddl": "CREATE TABLE `Followers` (`user_id` INT,`follower_id` INT,PRIMARY KEY (`user_id`,`follower_id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1731,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employees",
+          "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`reports_to` INT,`age` INT)",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1731,
+      "case_index": 1,
+      "schema": [
+        {
+          "table": "Employees",
+          "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`reports_to` INT,`age` INT)",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1741,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employees",
+          "ddl": "CREATE TABLE `Employees` (`emp_id` INT,`event_day` DATE,`in_time` INT,`out_time` INT,PRIMARY KEY (`emp_id`,`event_day`,`in_time`))",
+          "column_types": [
+            "INT",
+            "DATE",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1757,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Products",
+          "ddl": "CREATE TABLE `Products` (`product_id` INT,`low_fats` VARCHAR(255),`recyclable` VARCHAR(255),PRIMARY KEY (`product_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "low_fats: unspecified text/enum width uses VARCHAR(255)",
+            "recyclable: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1789,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1795,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Products",
+          "ddl": "CREATE TABLE `Products` (`product_id` INT,`store1` INT,`store2` INT,`store3` INT,PRIMARY KEY (`product_id`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1873,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employees",
+          "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1890,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Logins",
+          "ddl": "CREATE TABLE `Logins` (`user_id` INT,`time_stamp` DATETIME,PRIMARY KEY (`user_id`,`time_stamp`))",
+          "column_types": [
+            "INT",
+            "DATETIME"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1907,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Accounts",
+          "ddl": "CREATE TABLE `Accounts` (`account_id` INT,`income` INT,PRIMARY KEY (`account_id`))",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1934,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Signups",
+          "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+          "column_types": [
+            "INT",
+            "DATETIME"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Confirmations",
+          "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+          "column_types": [
+            "INT",
+            "DATETIME",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "action: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1965,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employees",
+          "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "Salaries",
+          "ddl": "CREATE TABLE `Salaries` (`employee_id` INT,`salary` INT)",
+          "column_types": [
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 1978,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employees",
+          "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`manager_id` INT,`salary` INT,PRIMARY KEY (`employee_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 2356,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Teacher",
+          "ddl": "CREATE TABLE `Teacher` (`teacher_id` INT,`subject_id` INT,`dept_id` INT,PRIMARY KEY (`subject_id`,`dept_id`))",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3220,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "transactions",
+          "ddl": "CREATE TABLE `transactions` (`transaction_id` INT,`amount` INT,`transaction_date` DATE)",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3374,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "user_content",
+          "ddl": "CREATE TABLE `user_content` (`content_id` INT,`content_text` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "content_text: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3421,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Scores",
+          "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "subject: unspecified text/enum width uses VARCHAR(255)",
+            "exam_date: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3436,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "email: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3451,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "logs",
+          "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "ip: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3465,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "products",
+          "ddl": "CREATE TABLE `products` (`product_id` INT,`product_name` VARCHAR(255),`description` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "product_name: unspecified text/enum width uses VARCHAR(255)",
+            "description: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3475,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Samples",
+          "ddl": "CREATE TABLE `Samples` (`sample_id` INT,`dna_sequence` VARCHAR(255),`species` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "dna_sequence: unspecified text/enum width uses VARCHAR(255)",
+            "species: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3482,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "Employees",
+          "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`employee_name` VARCHAR(255),`manager_id` INT,`salary` INT,`department` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "employee_name: unspecified text/enum width uses VARCHAR(255)",
+            "department: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3497,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "UserActivity",
+          "ddl": "CREATE TABLE `UserActivity` (`user_id` INT,`activity_date` DATE,`activity_type` VARCHAR(255),`activity_duration` INT)",
+          "column_types": [
+            "INT",
+            "DATE",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "activity_type: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3521,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "ProductPurchases",
+          "ddl": "CREATE TABLE `ProductPurchases` (`user_id` INT,`product_id` INT,`quantity` INT)",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "ProductInfo",
+          "ddl": "CREATE TABLE `ProductInfo` (`product_id` INT,`category` VARCHAR(255),`price` DECIMAL(38,10),PRIMARY KEY (`product_id`))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "DECIMAL(38,10)"
+          ],
+          "limits": [
+            "category: unspecified text/enum width uses VARCHAR(255)",
+            "price: unspecified decimal precision uses DECIMAL(38,10)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3554,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "ProductPurchases",
+          "ddl": "CREATE TABLE `ProductPurchases` (`user_id` INT,`product_id` INT,`quantity` INT)",
+          "column_types": [
+            "INT",
+            "INT",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "ProductInfo",
+          "ddl": "CREATE TABLE `ProductInfo` (`product_id` INT,`category` VARCHAR(255),`price` DECIMAL(38,10))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "DECIMAL(38,10)"
+          ],
+          "limits": [
+            "category: unspecified text/enum width uses VARCHAR(255)",
+            "price: unspecified decimal precision uses DECIMAL(38,10)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3564,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "sales",
+          "ddl": "CREATE TABLE `sales` (`sale_id` INT,`product_id` INT,`sale_date` DATE,`quantity` INT,`price` DECIMAL(38,10))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "INT",
+            "DECIMAL(38,10)"
+          ],
+          "limits": [
+            "price: unspecified decimal precision uses DECIMAL(38,10)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "products",
+          "ddl": "CREATE TABLE `products` (`product_id` INT,`product_name` VARCHAR(255),`category` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "product_name: unspecified text/enum width uses VARCHAR(255)",
+            "category: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3570,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "library_books",
+          "ddl": "CREATE TABLE `library_books` (`book_id` INT,`title` VARCHAR(255),`author` VARCHAR(255),`genre` VARCHAR(255),`publication_year` INT,`total_copies` INT)",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "title: unspecified text/enum width uses VARCHAR(255)",
+            "author: unspecified text/enum width uses VARCHAR(255)",
+            "genre: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "borrowing_records",
+          "ddl": "CREATE TABLE `borrowing_records` (`record_id` INT,`book_id` INT,`borrower_name` VARCHAR(255),`borrow_date` DATE,`return_date` DATE)",
+          "column_types": [
+            "INT",
+            "INT",
+            "VARCHAR(255)",
+            "DATE",
+            "DATE"
+          ],
+          "limits": [
+            "borrower_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3580,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "employees",
+          "ddl": "CREATE TABLE `employees` (`employee_id` INT,`name` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "performance_reviews",
+          "ddl": "CREATE TABLE `performance_reviews` (`review_id` INT,`employee_id` INT,`review_date` DATE,`rating` INT)",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "INT"
+          ],
+          "limits": [],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3586,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "patients",
+          "ddl": "CREATE TABLE `patients` (`patient_id` INT,`patient_name` VARCHAR(255),`age` INT)",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "patient_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "covid_tests",
+          "ddl": "CREATE TABLE `covid_tests` (`test_id` INT,`patient_id` INT,`test_date` DATE,`result` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "result: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3601,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "drivers",
+          "ddl": "CREATE TABLE `drivers` (`driver_id` INT,`driver_name` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "driver_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "trips",
+          "ddl": "CREATE TABLE `trips` (`trip_id` INT,`driver_id` INT,`trip_date` DATE,`distance_km` DECIMAL(38,10),`fuel_consumed` DECIMAL(38,10))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "DECIMAL(38,10)",
+            "DECIMAL(38,10)"
+          ],
+          "limits": [
+            "distance_km: unspecified decimal precision uses DECIMAL(38,10)",
+            "fuel_consumed: unspecified decimal precision uses DECIMAL(38,10)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3611,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "employees",
+          "ddl": "CREATE TABLE `employees` (`employee_id` INT,`employee_name` VARCHAR(255),`department` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "employee_name: unspecified text/enum width uses VARCHAR(255)",
+            "department: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "meetings",
+          "ddl": "CREATE TABLE `meetings` (`meeting_id` INT,`employee_id` INT,`meeting_date` DATE,`meeting_type` VARCHAR(255),`duration_hours` DECIMAL(38,10))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "VARCHAR(255)",
+            "DECIMAL(38,10)"
+          ],
+          "limits": [
+            "meeting_type: unspecified text/enum width uses VARCHAR(255)",
+            "duration_hours: unspecified decimal precision uses DECIMAL(38,10)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3617,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "students",
+          "ddl": "CREATE TABLE `students` (`student_id` INT,`student_name` VARCHAR(255),`major` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "student_name: unspecified text/enum width uses VARCHAR(255)",
+            "major: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "study_sessions",
+          "ddl": "CREATE TABLE `study_sessions` (`session_id` INT,`student_id` INT,`subject` VARCHAR(255),`session_date` DATE,`hours_studied` DECIMAL(38,10))",
+          "column_types": [
+            "INT",
+            "INT",
+            "VARCHAR(255)",
+            "DATE",
+            "DECIMAL(38,10)"
+          ],
+          "limits": [
+            "subject: unspecified text/enum width uses VARCHAR(255)",
+            "hours_studied: unspecified decimal precision uses DECIMAL(38,10)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3626,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "stores",
+          "ddl": "CREATE TABLE `stores` (`store_id` INT,`store_name` VARCHAR(255),`location` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "store_name: unspecified text/enum width uses VARCHAR(255)",
+            "location: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "inventory",
+          "ddl": "CREATE TABLE `inventory` (`inventory_id` INT,`store_id` INT,`product_name` VARCHAR(255),`quantity` INT,`price` DECIMAL(38,10))",
+          "column_types": [
+            "INT",
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "DECIMAL(38,10)"
+          ],
+          "limits": [
+            "product_name: unspecified text/enum width uses VARCHAR(255)",
+            "price: unspecified decimal precision uses DECIMAL(38,10)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3642,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "books",
+          "ddl": "CREATE TABLE `books` (`book_id` INT,`title` VARCHAR(255),`author` VARCHAR(255),`genre` VARCHAR(255),`pages` INT)",
+          "column_types": [
+            "INT",
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "VARCHAR(255)",
+            "INT"
+          ],
+          "limits": [
+            "title: unspecified text/enum width uses VARCHAR(255)",
+            "author: unspecified text/enum width uses VARCHAR(255)",
+            "genre: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        },
+        {
+          "table": "reading_sessions",
+          "ddl": "CREATE TABLE `reading_sessions` (`session_id` INT,`book_id` INT,`reader_name` VARCHAR(255),`pages_read` INT,`session_rating` INT)",
+          "column_types": [
+            "INT",
+            "INT",
+            "VARCHAR(255)",
+            "INT",
+            "INT"
+          ],
+          "limits": [
+            "reader_name: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 3657,
+      "case_index": 0,
+      "schema": [
+        {
+          "table": "customer_transactions",
+          "ddl": "CREATE TABLE `customer_transactions` (`transaction_id` INT,`customer_id` INT,`transaction_date` DATE,`amount` DECIMAL(38,10),`transaction_type` VARCHAR(255))",
+          "column_types": [
+            "INT",
+            "INT",
+            "DATE",
+            "DECIMAL(38,10)",
+            "VARCHAR(255)"
+          ],
+          "limits": [
+            "amount: unspecified decimal precision uses DECIMAL(38,10)",
+            "transaction_type: unspecified text/enum width uses VARCHAR(255)"
+          ],
+          "normalized_date_cells": 0
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "verified_container_isolation": {
+    "network": "none",
+    "read_only_rootfs": true,
+    "user": "999:999",
+    "cap_drop": [
+      "ALL"
+    ],
+    "memory_bytes": 805306368,
+    "nano_cpus": 1000000000,
+    "host_binds": [],
+    "published_ports": {},
+    "mount_types": []
+  },
+  "problem_count": 98,
+  "public_input_count": 103
+}

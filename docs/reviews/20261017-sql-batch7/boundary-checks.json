@@ -1,0 +1,6540 @@
+{
+  "scope": "legal_boundary_diagnosis_no_automatic_publication",
+  "checks": [
+    {
+      "qid": 1683,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "1929b21f3d37625e3e825ad7c24d20041bbb9bd71ba50196d6ba1fc074001d85",
+      "cases_sha256": "9c1122d1504867b4fdf17e8470313f3d72c7fc025e2ab2b3478fb0ebd2403902",
+      "input": {
+        "tables": {
+          "Tweets": {
+            "columns": [
+              "tweet_id",
+              "content"
+            ],
+            "rows": [
+              [
+                1,
+                "AAAAAAAAAAAAAAA"
+              ],
+              [
+                2,
+                "BBBBBBBBBBBBBBBB"
+              ],
+              [
+                3,
+                "!!!!!!!!!!!!!!!!"
+              ],
+              [
+                4,
+                "a a a a a a a a "
+              ],
+              [
+                5,
+                ""
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "tweet_id"
+        ],
+        "rows": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "44 ms",
+        "memory": "11.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "9c1122d1504867b4fdf17e8470313f3d72c7fc025e2ab2b3478fb0ebd2403902",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "cee459afd6407982cfbdca7026b43aa40d42a6b91db44a4fbfb077bfc011e885",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1683,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "dd3f89e4d414bcdca38d0f8c1a9ed6bf6b1f491072ed7c2587ee282cf1c93666",
+      "cases_sha256": "9c1122d1504867b4fdf17e8470313f3d72c7fc025e2ab2b3478fb0ebd2403902",
+      "input": {
+        "tables": {
+          "Tweets": {
+            "columns": [
+              "tweet_id",
+              "content"
+            ],
+            "rows": [
+              [
+                1,
+                "AAAAAAAAAAAAAAA"
+              ],
+              [
+                2,
+                "BBBBBBBBBBBBBBBB"
+              ],
+              [
+                3,
+                "!!!!!!!!!!!!!!!!"
+              ],
+              [
+                4,
+                "a a a a a a a a "
+              ],
+              [
+                5,
+                ""
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "tweet_id"
+        ],
+        "rows": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "33 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "9c1122d1504867b4fdf17e8470313f3d72c7fc025e2ab2b3478fb0ebd2403902",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "0136bf058f8a68e60feee29347975629fe7179f84b7fc6084ff674a78d525004",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1683,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "ffb25b1df509249755f1d73b2793102c53053105e4947c01a90239068eb282b1",
+      "cases_sha256": "25f635a64557eab9877fe0ab2e3f13d3187ca2f179b8309399a996e8a2d55340",
+      "input": {
+        "tables": {
+          "Tweets": {
+            "columns": [
+              "tweet_id",
+              "content"
+            ],
+            "rows": [
+              [
+                1,
+                "AAAAAAAAAAAAAAA"
+              ],
+              [
+                2,
+                "BBBBBBBBBBBBBBBB"
+              ],
+              [
+                3,
+                "!!!!!!!!!!!!!!!!"
+              ],
+              [
+                4,
+                "a a a a a a a a "
+              ],
+              [
+                5,
+                ""
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "47 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "25f635a64557eab9877fe0ab2e3f13d3187ca2f179b8309399a996e8a2d55340",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "147aa4106318145cbb1e2fcd0439ccff9435a7562cc75090ea8cdf6dc2f133a3",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1683,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "f7d5d56f42e4802930bb4f3906a4efcf291db30178f1fc43c2851efd22970b76",
+      "cases_sha256": "9c1122d1504867b4fdf17e8470313f3d72c7fc025e2ab2b3478fb0ebd2403902",
+      "input": {
+        "tables": {
+          "Tweets": {
+            "columns": [
+              "tweet_id",
+              "content"
+            ],
+            "rows": [
+              [
+                1,
+                "AAAAAAAAAAAAAAA"
+              ],
+              [
+                2,
+                "BBBBBBBBBBBBBBBB"
+              ],
+              [
+                3,
+                "!!!!!!!!!!!!!!!!"
+              ],
+              [
+                4,
+                "a a a a a a a a "
+              ],
+              [
+                5,
+                ""
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "tweet_id"
+        ],
+        "rows": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "9c1122d1504867b4fdf17e8470313f3d72c7fc025e2ab2b3478fb0ebd2403902",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "f7d5d56f42e4802930bb4f3906a4efcf291db30178f1fc43c2851efd22970b76",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "tweet_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Tweets",
+                  "ddl": "CREATE TABLE `Tweets` (`tweet_id` INT,`content` VARCHAR(255),PRIMARY KEY (`tweet_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "content: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 2.6545999862719327,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1693,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "36bf192aec043cca105dc383367b73916f23dd191402251f600aa70812418fe7",
+      "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+      "input": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                2
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                2,
+                2
+              ],
+              [
+                "2020-03-01",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "beta",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            "alpha",
+            2,
+            2
+          ],
+          [
+            "2020-03-01",
+            "alpha",
+            1,
+            1
+          ],
+          [
+            "2020-02-29",
+            "beta",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "41 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "0cf0ebe3d1eefb2ef3b7ea0db578b38593b937dd10a095a45c14bbd176f261bf",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1693,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "9ac4f450b97b9eff98c33a122a081ef62e34100cc89a9ebea2625dceefc3f10d",
+      "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+      "input": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                2
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                2,
+                2
+              ],
+              [
+                "2020-03-01",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "beta",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            "alpha",
+            2,
+            2
+          ],
+          [
+            "2020-03-01",
+            "alpha",
+            1,
+            1
+          ],
+          [
+            "2020-02-29",
+            "beta",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "41 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b16fd6df7328850e13519b8f54c4748c4433cd9bb043df9e6b908482d284eba2",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1693,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "2064afb205a90c163c477923a569b50d8f1cfab0e0b1d06e83dc087455bca7f5",
+      "cases_sha256": "f814d4d8650e1f074b483abd12e3957f2a781f7e4c9e424b0141364acd5a8eb6",
+      "input": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                2
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                2,
+                2
+              ],
+              [
+                "2020-03-01",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "beta",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "59 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f814d4d8650e1f074b483abd12e3957f2a781f7e4c9e424b0141364acd5a8eb6",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "0834458f42157d2e5d264d4b8b3078b6b9a6bcc0c8483453290e6c3a6100be76",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1729,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "0c1390541eba987d38211622b494dc4acf67391f769f6d7746d218ca0b6e2c28",
+      "cases_sha256": "16d90b5467f519831a57c8e890f41729d59a9bdaa81b6f76b85f81ab926b99d2",
+      "input": {
+        "tables": {
+          "Followers": {
+            "columns": [
+              "user_id",
+              "follower_id"
+            ],
+            "rows": [
+              [
+                9,
+                1
+              ],
+              [
+                9,
+                2
+              ],
+              [
+                9,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "user_id",
+          "followers_count"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            9,
+            3
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "64 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "16d90b5467f519831a57c8e890f41729d59a9bdaa81b6f76b85f81ab926b99d2",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "41c8d7d9d8d62260d82336fa1b9bdb986a104f53660b77a227a5a0fed4ed6ade",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1729,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "a40c0c9bad629ce2dca44ddf36de6fdfed4854734e3f4e170214426c2eb23fad",
+      "cases_sha256": "16d90b5467f519831a57c8e890f41729d59a9bdaa81b6f76b85f81ab926b99d2",
+      "input": {
+        "tables": {
+          "Followers": {
+            "columns": [
+              "user_id",
+              "follower_id"
+            ],
+            "rows": [
+              [
+                9,
+                1
+              ],
+              [
+                9,
+                2
+              ],
+              [
+                9,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "user_id",
+          "followers_count"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            9,
+            3
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "41 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "16d90b5467f519831a57c8e890f41729d59a9bdaa81b6f76b85f81ab926b99d2",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "dbae8802d48fd678442512335b78bffa138a3e70adc85b7d34aadeb9f9a93ef6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1729,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "9fcd11cc0c978f0f405562d4385acb42f881b5976fe7a21c4fb3eb39de99e6a1",
+      "cases_sha256": "bd8ca54177b00d4764c7af10ea2f6baf2657788866047b1f1881fc12469d669a",
+      "input": {
+        "tables": {
+          "Followers": {
+            "columns": [
+              "user_id",
+              "follower_id"
+            ],
+            "rows": [
+              [
+                9,
+                1
+              ],
+              [
+                9,
+                2
+              ],
+              [
+                9,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "48 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "bd8ca54177b00d4764c7af10ea2f6baf2657788866047b1f1881fc12469d669a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "29d3f8588481d8cca55fde343ed1c0aad987af673978c01ecec8fc22c715ae6f",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1729,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "a40c0c9bad629ce2dca44ddf36de6fdfed4854734e3f4e170214426c2eb23fad",
+      "cases_sha256": "16d90b5467f519831a57c8e890f41729d59a9bdaa81b6f76b85f81ab926b99d2",
+      "input": {
+        "tables": {
+          "Followers": {
+            "columns": [
+              "user_id",
+              "follower_id"
+            ],
+            "rows": [
+              [
+                9,
+                1
+              ],
+              [
+                9,
+                2
+              ],
+              [
+                9,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "user_id",
+          "followers_count"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            9,
+            3
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "16d90b5467f519831a57c8e890f41729d59a9bdaa81b6f76b85f81ab926b99d2",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "a40c0c9bad629ce2dca44ddf36de6fdfed4854734e3f4e170214426c2eb23fad",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "followers_count",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Followers",
+                  "ddl": "CREATE TABLE `Followers` (`user_id` INT,`follower_id` INT,PRIMARY KEY (`user_id`,`follower_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 2.777900022920221,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1731,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "0442ae172b53ac1b16bac7ad035b30a5c35c0757418e2b50cebeed3ff0638e7d",
+      "cases_sha256": "69de2c548dbc6814d548982e640eaca76cf1a520e6f49983a0c7f75b6d785d27",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "reports_to",
+              "age"
+            ],
+            "rows": [
+              [
+                10,
+                "ManagerA",
+                null,
+                60
+              ],
+              [
+                2,
+                "ReportA",
+                10,
+                30
+              ],
+              [
+                3,
+                "ReportB",
+                10,
+                31
+              ],
+              [
+                20,
+                "ManagerB",
+                null,
+                61
+              ],
+              [
+                4,
+                "ReportC",
+                20,
+                34
+              ],
+              [
+                5,
+                "ReportD",
+                20,
+                35
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "name",
+          "reports_count",
+          "average_age"
+        ],
+        "rows": [
+          [
+            10,
+            "ManagerA",
+            2,
+            31
+          ],
+          [
+            20,
+            "ManagerB",
+            2,
+            35
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "43 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "69de2c548dbc6814d548982e640eaca76cf1a520e6f49983a0c7f75b6d785d27",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "e41d6f1a488957afc94cf751492e52c92e63f72e52d42bb5f223d3b09e38bb93",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1731,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "12bf1769898e06e9ff2918df5cd8ae10d6f6ae4bef58320852b15d55e8091ed1",
+      "cases_sha256": "69de2c548dbc6814d548982e640eaca76cf1a520e6f49983a0c7f75b6d785d27",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "reports_to",
+              "age"
+            ],
+            "rows": [
+              [
+                10,
+                "ManagerA",
+                null,
+                60
+              ],
+              [
+                2,
+                "ReportA",
+                10,
+                30
+              ],
+              [
+                3,
+                "ReportB",
+                10,
+                31
+              ],
+              [
+                20,
+                "ManagerB",
+                null,
+                61
+              ],
+              [
+                4,
+                "ReportC",
+                20,
+                34
+              ],
+              [
+                5,
+                "ReportD",
+                20,
+                35
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "name",
+          "reports_count",
+          "average_age"
+        ],
+        "rows": [
+          [
+            10,
+            "ManagerA",
+            2,
+            31
+          ],
+          [
+            20,
+            "ManagerB",
+            2,
+            35
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "47 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "69de2c548dbc6814d548982e640eaca76cf1a520e6f49983a0c7f75b6d785d27",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "58335faee768f6e2ae8a92b73b1ded6d173fe047242f1be715bd867d6ab5203e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1731,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "7f87d86d6d475b52e6d5a22085a8592804507fdedb63f5dcd1d3227529df7b6d",
+      "cases_sha256": "fe189b8e2e742cf636ca2abdf05db5e54c51a65b23d4c67fa8f6648716edfa66",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "reports_to",
+              "age"
+            ],
+            "rows": [
+              [
+                10,
+                "ManagerA",
+                null,
+                60
+              ],
+              [
+                2,
+                "ReportA",
+                10,
+                30
+              ],
+              [
+                3,
+                "ReportB",
+                10,
+                31
+              ],
+              [
+                20,
+                "ManagerB",
+                null,
+                61
+              ],
+              [
+                4,
+                "ReportC",
+                20,
+                34
+              ],
+              [
+                5,
+                "ReportD",
+                20,
+                35
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "63 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "fe189b8e2e742cf636ca2abdf05db5e54c51a65b23d4c67fa8f6648716edfa66",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "644898ac76ce289bb0a558c6b9d08a172f72778e9eab33ada1b363187d3b31e4",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1731,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "d0be94f37dbd000010607de91a306bbe1e28d01cc31aaa3bdabfc67f40ba6a69",
+      "cases_sha256": "69de2c548dbc6814d548982e640eaca76cf1a520e6f49983a0c7f75b6d785d27",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "reports_to",
+              "age"
+            ],
+            "rows": [
+              [
+                10,
+                "ManagerA",
+                null,
+                60
+              ],
+              [
+                2,
+                "ReportA",
+                10,
+                30
+              ],
+              [
+                3,
+                "ReportB",
+                10,
+                31
+              ],
+              [
+                20,
+                "ManagerB",
+                null,
+                61
+              ],
+              [
+                4,
+                "ReportC",
+                20,
+                34
+              ],
+              [
+                5,
+                "ReportD",
+                20,
+                35
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "name",
+          "reports_count",
+          "average_age"
+        ],
+        "rows": [
+          [
+            10,
+            "ManagerA",
+            2,
+            31
+          ],
+          [
+            20,
+            "ManagerB",
+            2,
+            35
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "69de2c548dbc6814d548982e640eaca76cf1a520e6f49983a0c7f75b6d785d27",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "d0be94f37dbd000010607de91a306bbe1e28d01cc31aaa3bdabfc67f40ba6a69",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "reports_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "average_age",
+                  "mysql_type": 246,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 12,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`reports_to` INT,`age` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 3.0635000148322433,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1741,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "b0cdd12fd2180cbf056d726845770150f3fbe79799d69c27a518217a27dc6fdd",
+      "cases_sha256": "53ac324a8bc8213fcbafb5ee08aabb2dcf8ef0a60c640e228619cc4b7212c53f",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "emp_id",
+              "event_day",
+              "in_time",
+              "out_time"
+            ],
+            "rows": [
+              [
+                1,
+                "2020-02-29",
+                1,
+                30
+              ],
+              [
+                1,
+                "2020-02-29",
+                31,
+                1440
+              ],
+              [
+                2,
+                "2020-02-29",
+                1,
+                1440
+              ],
+              [
+                1,
+                "2020-03-01",
+                1,
+                2
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "day",
+          "emp_id",
+          "total_time"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            1,
+            1438
+          ],
+          [
+            "2020-02-29",
+            2,
+            1439
+          ],
+          [
+            "2020-03-01",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "43 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "53ac324a8bc8213fcbafb5ee08aabb2dcf8ef0a60c640e228619cc4b7212c53f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "7f85e0bd3dfda3708d6372edf42a0fc726c778476ec837d57656272e0716c5b5",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1741,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "64cc8e8b7e2d0ea37dfa19824a591e4e17adc22edc8c0fc227a50aa355a51f5d",
+      "cases_sha256": "53ac324a8bc8213fcbafb5ee08aabb2dcf8ef0a60c640e228619cc4b7212c53f",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "emp_id",
+              "event_day",
+              "in_time",
+              "out_time"
+            ],
+            "rows": [
+              [
+                1,
+                "2020-02-29",
+                1,
+                30
+              ],
+              [
+                1,
+                "2020-02-29",
+                31,
+                1440
+              ],
+              [
+                2,
+                "2020-02-29",
+                1,
+                1440
+              ],
+              [
+                1,
+                "2020-03-01",
+                1,
+                2
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "day",
+          "emp_id",
+          "total_time"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            1,
+            1438
+          ],
+          [
+            "2020-02-29",
+            2,
+            1439
+          ],
+          [
+            "2020-03-01",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "38 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "53ac324a8bc8213fcbafb5ee08aabb2dcf8ef0a60c640e228619cc4b7212c53f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "93e0a50aa95ca9ff2dda048648c9dd4fa2c0bd576b744e316fa30e626d36951c",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1741,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "fb764464ece31d8151b25ff78e7f0e4250eac057694a9c0648a755ea9c83576c",
+      "cases_sha256": "f4a356c7124458df333ae84ef6cb9eef28a0ed577e786a3512af91257458a099",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "emp_id",
+              "event_day",
+              "in_time",
+              "out_time"
+            ],
+            "rows": [
+              [
+                1,
+                "2020-02-29",
+                1,
+                30
+              ],
+              [
+                1,
+                "2020-02-29",
+                31,
+                1440
+              ],
+              [
+                2,
+                "2020-02-29",
+                1,
+                1440
+              ],
+              [
+                1,
+                "2020-03-01",
+                1,
+                2
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "47 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f4a356c7124458df333ae84ef6cb9eef28a0ed577e786a3512af91257458a099",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "82af7b3e4de3008f33e78bc14573651cbc2c0bc11d1e4e3e72d5f46b91d36421",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1741,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "85c6b2a3258fa6703fc461442f8cefc2a2d9ffd09151f653f09cab5f147dae68",
+      "cases_sha256": "53ac324a8bc8213fcbafb5ee08aabb2dcf8ef0a60c640e228619cc4b7212c53f",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "emp_id",
+              "event_day",
+              "in_time",
+              "out_time"
+            ],
+            "rows": [
+              [
+                1,
+                "2020-02-29",
+                1,
+                30
+              ],
+              [
+                1,
+                "2020-02-29",
+                31,
+                1440
+              ],
+              [
+                2,
+                "2020-02-29",
+                1,
+                1440
+              ],
+              [
+                1,
+                "2020-03-01",
+                1,
+                2
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "day",
+          "emp_id",
+          "total_time"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            1,
+            1438
+          ],
+          [
+            "2020-02-29",
+            2,
+            1439
+          ],
+          [
+            "2020-03-01",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "4 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "53ac324a8bc8213fcbafb5ee08aabb2dcf8ef0a60c640e228619cc4b7212c53f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "85c6b2a3258fa6703fc461442f8cefc2a2d9ffd09151f653f09cab5f147dae68",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "day",
+                  "mysql_type": 10,
+                  "flags": 4225,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "emp_id",
+                  "mysql_type": 3,
+                  "flags": 4097,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "total_time",
+                  "mysql_type": 246,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 34,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`emp_id` INT,`event_day` DATE,`in_time` INT,`out_time` INT,PRIMARY KEY (`emp_id`,`event_day`,`in_time`))",
+                  "column_types": [
+                    "INT",
+                    "DATE",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 4.099699988728389,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1757,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "f3c4f23c470d64e47a4f6a1399b081cd8255d0b210e9bdeb4b5c632538d1bf08",
+      "cases_sha256": "1c5c38efc3fa4bf1c8c149d8dd75cf2824a779267ca0d8fe1ad57a878ce5cc98",
+      "input": {
+        "tables": {
+          "Products": {
+            "columns": [
+              "product_id",
+              "low_fats",
+              "recyclable"
+            ],
+            "rows": [
+              [
+                1,
+                "Y",
+                "Y"
+              ],
+              [
+                2,
+                "Y",
+                "N"
+              ],
+              [
+                3,
+                "N",
+                "Y"
+              ],
+              [
+                4,
+                "N",
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "product_id"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "55 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "1c5c38efc3fa4bf1c8c149d8dd75cf2824a779267ca0d8fe1ad57a878ce5cc98",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "0b8e2a00b6b031739ddb1cf96748b71c8cce7029bc0842d6ca921bee211eb1df",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1757,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "bfedd7126c3c47fdc6a65af0c5c38882a12085dd8526691ec907398b7d9db803",
+      "cases_sha256": "1c5c38efc3fa4bf1c8c149d8dd75cf2824a779267ca0d8fe1ad57a878ce5cc98",
+      "input": {
+        "tables": {
+          "Products": {
+            "columns": [
+              "product_id",
+              "low_fats",
+              "recyclable"
+            ],
+            "rows": [
+              [
+                1,
+                "Y",
+                "Y"
+              ],
+              [
+                2,
+                "Y",
+                "N"
+              ],
+              [
+                3,
+                "N",
+                "Y"
+              ],
+              [
+                4,
+                "N",
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "product_id"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "41 ms",
+        "memory": "12.2 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "1c5c38efc3fa4bf1c8c149d8dd75cf2824a779267ca0d8fe1ad57a878ce5cc98",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "0122b65eea474e7b164599aa0969cfa4df5898a0f59c1e63b10041abc31a120a",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1757,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "8e2654f085a30b4562340a5ca3794d4ea1bbeeed791a33d3ce122a0fe7071dd2",
+      "cases_sha256": "23845a20c01c8cc72e9dfbf9e73e3fde1fc005330b12725f33b7b83a06a3095a",
+      "input": {
+        "tables": {
+          "Products": {
+            "columns": [
+              "product_id",
+              "low_fats",
+              "recyclable"
+            ],
+            "rows": [
+              [
+                1,
+                "Y",
+                "Y"
+              ],
+              [
+                2,
+                "Y",
+                "N"
+              ],
+              [
+                3,
+                "N",
+                "Y"
+              ],
+              [
+                4,
+                "N",
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "50 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "23845a20c01c8cc72e9dfbf9e73e3fde1fc005330b12725f33b7b83a06a3095a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b24f9fe0fbe1ac965b215b1761bd2e30998ded9c230e15bcab5e60ccc25d9a3e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1757,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "bfedd7126c3c47fdc6a65af0c5c38882a12085dd8526691ec907398b7d9db803",
+      "cases_sha256": "1c5c38efc3fa4bf1c8c149d8dd75cf2824a779267ca0d8fe1ad57a878ce5cc98",
+      "input": {
+        "tables": {
+          "Products": {
+            "columns": [
+              "product_id",
+              "low_fats",
+              "recyclable"
+            ],
+            "rows": [
+              [
+                1,
+                "Y",
+                "Y"
+              ],
+              [
+                2,
+                "Y",
+                "N"
+              ],
+              [
+                3,
+                "N",
+                "Y"
+              ],
+              [
+                4,
+                "N",
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "product_id"
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "1c5c38efc3fa4bf1c8c149d8dd75cf2824a779267ca0d8fe1ad57a878ce5cc98",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "bfedd7126c3c47fdc6a65af0c5c38882a12085dd8526691ec907398b7d9db803",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "product_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Products",
+                  "ddl": "CREATE TABLE `Products` (`product_id` INT,`low_fats` VARCHAR(255),`recyclable` VARCHAR(255),PRIMARY KEY (`product_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "low_fats: unspecified text/enum width uses VARCHAR(255)",
+                    "recyclable: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 2.871200005756691,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "25253c83fce978f9c08cd82a0517d20b96f9820dd9ff2ae705c89f6fc6116d84",
+      "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "40 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c8a8e1e7d24f6f42cddc6fc8a9fe815067ebcd3f114fae961a639cc3816f5d49",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "97415cef9a3e1b5e9d52dd6e312fb3ce148988b5f99b8be717f7e821772e7bf5",
+      "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "38 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "04cb2ca33eb44f9cd76828008a1c29bc80cf70b9d9ba6a269e067efa9f33f4cd",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "c233ff875045d18f799458d5b7f083d986207b478fbe4f1eda4b99eadbbac7d4",
+      "cases_sha256": "fbc4a2d67bf13141790c5ba7be1a55d4f9e4df1764108e6b37d6dfef3b478b95",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "48 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "fbc4a2d67bf13141790c5ba7be1a55d4f9e4df1764108e6b37d6dfef3b478b95",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4ad70e61d569b035727b7d647c5d61c4c51dbb7328476cccae7a9d5bb74398e6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "b6fa1facebc063c71491e5e1d5256874673ff5cd0c9440df4456a8d02f32cc36",
+      "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "4 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "b6fa1facebc063c71491e5e1d5256874673ff5cd0c9440df4456a8d02f32cc36",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 4.442700010258704,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1795,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "96a6598f36238f7d0bc875860dc1a2f7d7fb452e1f543db6ae8e07bd76d2009b",
+      "cases_sha256": "6de8bf2a3525638e0502dd16869df39dfa34d3d9d3dcf3da571d77baab7f1417",
+      "input": {
+        "tables": {
+          "Products": {
+            "columns": [
+              "product_id",
+              "store1",
+              "store2",
+              "store3"
+            ],
+            "rows": [
+              [
+                1,
+                0,
+                null,
+                1
+              ],
+              [
+                2,
+                null,
+                0,
+                null
+              ],
+              [
+                3,
+                null,
+                null,
+                null
+              ],
+              [
+                4,
+                7,
+                0,
+                7
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "product_id",
+          "store",
+          "price"
+        ],
+        "rows": [
+          [
+            1,
+            "store1",
+            0
+          ],
+          [
+            1,
+            "store3",
+            1
+          ],
+          [
+            2,
+            "store2",
+            0
+          ],
+          [
+            4,
+            "store1",
+            7
+          ],
+          [
+            4,
+            "store2",
+            0
+          ],
+          [
+            4,
+            "store3",
+            7
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "44 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "6de8bf2a3525638e0502dd16869df39dfa34d3d9d3dcf3da571d77baab7f1417",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "21f1cf7963cf7121d9ede5fc4bf982e0ba8b3298ff50d0bf00b4761fd77c5600",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1795,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "282ea799db4f9996f0e39563b6cad0d7c693c1b1c5e8d2b4d6d5df957292d3a3",
+      "cases_sha256": "6de8bf2a3525638e0502dd16869df39dfa34d3d9d3dcf3da571d77baab7f1417",
+      "input": {
+        "tables": {
+          "Products": {
+            "columns": [
+              "product_id",
+              "store1",
+              "store2",
+              "store3"
+            ],
+            "rows": [
+              [
+                1,
+                0,
+                null,
+                1
+              ],
+              [
+                2,
+                null,
+                0,
+                null
+              ],
+              [
+                3,
+                null,
+                null,
+                null
+              ],
+              [
+                4,
+                7,
+                0,
+                7
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "product_id",
+          "store",
+          "price"
+        ],
+        "rows": [
+          [
+            1,
+            "store1",
+            0
+          ],
+          [
+            1,
+            "store3",
+            1
+          ],
+          [
+            2,
+            "store2",
+            0
+          ],
+          [
+            4,
+            "store1",
+            7
+          ],
+          [
+            4,
+            "store2",
+            0
+          ],
+          [
+            4,
+            "store3",
+            7
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "40 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "6de8bf2a3525638e0502dd16869df39dfa34d3d9d3dcf3da571d77baab7f1417",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "19093f040ac98d56d449918b3f7ebd3a7996b2a66d3c54a52eb7a888d26678ce",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1795,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "601631b97e9bc33b0b610fb7d5dfb69ca1ed68b22c32a74c36b80eb4a4940961",
+      "cases_sha256": "f47edd0298618c4d6a7498a89a5567463e1c33382ae07f37946b1846de5037ca",
+      "input": {
+        "tables": {
+          "Products": {
+            "columns": [
+              "product_id",
+              "store1",
+              "store2",
+              "store3"
+            ],
+            "rows": [
+              [
+                1,
+                0,
+                null,
+                1
+              ],
+              [
+                2,
+                null,
+                0,
+                null
+              ],
+              [
+                3,
+                null,
+                null,
+                null
+              ],
+              [
+                4,
+                7,
+                0,
+                7
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "51 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f47edd0298618c4d6a7498a89a5567463e1c33382ae07f37946b1846de5037ca",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "74c162d66206d498663253dba063f72fe0185bbf5f519dc061c3b894ff7b6060",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1795,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "7ac00640ffd4a941266b29c4ee0c9f9d05bee4660935435116a442521169babf",
+      "cases_sha256": "6de8bf2a3525638e0502dd16869df39dfa34d3d9d3dcf3da571d77baab7f1417",
+      "input": {
+        "tables": {
+          "Products": {
+            "columns": [
+              "product_id",
+              "store1",
+              "store2",
+              "store3"
+            ],
+            "rows": [
+              [
+                1,
+                0,
+                null,
+                1
+              ],
+              [
+                2,
+                null,
+                0,
+                null
+              ],
+              [
+                3,
+                null,
+                null,
+                null
+              ],
+              [
+                4,
+                7,
+                0,
+                7
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "product_id",
+          "store",
+          "price"
+        ],
+        "rows": [
+          [
+            1,
+            "store1",
+            0
+          ],
+          [
+            1,
+            "store3",
+            1
+          ],
+          [
+            2,
+            "store2",
+            0
+          ],
+          [
+            4,
+            "store1",
+            7
+          ],
+          [
+            4,
+            "store2",
+            0
+          ],
+          [
+            4,
+            "store3",
+            7
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "6de8bf2a3525638e0502dd16869df39dfa34d3d9d3dcf3da571d77baab7f1417",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "7ac00640ffd4a941266b29c4ee0c9f9d05bee4660935435116a442521169babf",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "product_id",
+                  "mysql_type": 3,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "store",
+                  "mysql_type": 253,
+                  "flags": 1,
+                  "charset": 255,
+                  "length": 24,
+                  "scale": 0
+                },
+                {
+                  "name": "price",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Products",
+                  "ddl": "CREATE TABLE `Products` (`product_id` INT,`store1` INT,`store2` INT,`store3` INT,PRIMARY KEY (`product_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 3.3919999841600657,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1873,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "dfc87859aa8aa2b3bb58b8dc7adb0d0f698d4b1642d97e2c049b981b224d5f2e",
+      "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "mario",
+                100
+              ],
+              [
+                2,
+                "Alice",
+                200
+              ],
+              [
+                3,
+                "Mary",
+                300
+              ],
+              [
+                5,
+                "M",
+                400
+              ],
+              [
+                7,
+                "Bob",
+                0
+              ],
+              [
+                9,
+                "Zed",
+                900
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "bonus"
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            9,
+            900
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "48 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "3a963288f4917787368470ec7e2bdf12b95e94d7234369c9452de978e98fd176",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1873,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "1934cfc7bb368764c62a27fac2bfff69b15c0cf2a92053ecfc04e84306cc9626",
+      "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "mario",
+                100
+              ],
+              [
+                2,
+                "Alice",
+                200
+              ],
+              [
+                3,
+                "Mary",
+                300
+              ],
+              [
+                5,
+                "M",
+                400
+              ],
+              [
+                7,
+                "Bob",
+                0
+              ],
+              [
+                9,
+                "Zed",
+                900
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "bonus"
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            9,
+            900
+          ]
+        ]
+      },
+      "passed": false,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "33 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f016b474c83ca75caaeafbe8d37f7ae8e055e229d28defdaaf9d2f87a45fbf11",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "host JSON comparison failed\n",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "observed": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "44 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f016b474c83ca75caaeafbe8d37f7ae8e055e229d28defdaaf9d2f87a45fbf11",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": [
+          {
+            "columns": [
+              "employee_id",
+              "bonus"
+            ],
+            "rows": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                9,
+                900
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "qid": 1873,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "f510a958e48e89d3cfe488b5f2e814b12bcdfb1bff1138dae63596a98bc58677",
+      "cases_sha256": "f2d71aa413369e46a75d4055a878cb69121318cdcd07372b45204bc1991a9302",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "mario",
+                100
+              ],
+              [
+                2,
+                "Alice",
+                200
+              ],
+              [
+                3,
+                "Mary",
+                300
+              ],
+              [
+                5,
+                "M",
+                400
+              ],
+              [
+                7,
+                "Bob",
+                0
+              ],
+              [
+                9,
+                "Zed",
+                900
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "49 ms",
+        "memory": "11.9 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f2d71aa413369e46a75d4055a878cb69121318cdcd07372b45204bc1991a9302",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f992dfa87f6532f92969e761b79d63777a6035e5bb1779a1fc4c7656edb9da39",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1873,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "1934cfc7bb368764c62a27fac2bfff69b15c0cf2a92053ecfc04e84306cc9626",
+      "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "mario",
+                100
+              ],
+              [
+                2,
+                "Alice",
+                200
+              ],
+              [
+                3,
+                "Mary",
+                300
+              ],
+              [
+                5,
+                "M",
+                400
+              ],
+              [
+                7,
+                "Bob",
+                0
+              ],
+              [
+                9,
+                "Zed",
+                900
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "bonus"
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            9,
+            900
+          ]
+        ]
+      },
+      "passed": false,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "3 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "1934cfc7bb368764c62a27fac2bfff69b15c0cf2a92053ecfc04e84306cc9626",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "host JSON comparison failed",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 2.9617000254802406,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "observed": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "2 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "1934cfc7bb368764c62a27fac2bfff69b15c0cf2a92053ecfc04e84306cc9626",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 2.3046999995131046,
+          "expected_answers_entered_database": false
+        },
+        "outputs": [
+          {
+            "columns": [
+              "employee_id",
+              "bonus"
+            ],
+            "rows": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                9,
+                900
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "qid": 1890,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "427d9390162d1a08f5868e4cd493e026b556bfcc2bc1c72cf515bc53baba21cd",
+      "cases_sha256": "415edbf41efe01409b475b1f3496a9bd4d3543c8660785b46625b8b83563891a",
+      "input": {
+        "tables": {
+          "Logins": {
+            "columns": [
+              "user_id",
+              "time_stamp"
+            ],
+            "rows": [
+              [
+                1,
+                "2019-12-31 23:59:59"
+              ],
+              [
+                1,
+                "2020-01-01 00:00:00"
+              ],
+              [
+                1,
+                "2020-12-31 23:59:59"
+              ],
+              [
+                1,
+                "2021-01-01 00:00:00"
+              ],
+              [
+                2,
+                "2019-12-31 23:59:59"
+              ],
+              [
+                3,
+                "2020-02-29 12:34:56"
+              ],
+              [
+                3,
+                "2020-12-31 18:00:00"
+              ],
+              [
+                4,
+                "2021-01-01 00:00:00"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "user_id",
+          "last_stamp"
+        ],
+        "rows": [
+          [
+            1,
+            "2020-12-31 23:59:59"
+          ],
+          [
+            3,
+            "2020-12-31 18:00:00"
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "41 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "415edbf41efe01409b475b1f3496a9bd4d3543c8660785b46625b8b83563891a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f2b0f302dc8b8de6f8ba446349cfc9f8799aa49095fd2efae69f089c16e76012",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1890,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "49d880fe5606ed325e3168735cc7a5abb695283bf6ed6fe3059ba3390ddb9f9d",
+      "cases_sha256": "415edbf41efe01409b475b1f3496a9bd4d3543c8660785b46625b8b83563891a",
+      "input": {
+        "tables": {
+          "Logins": {
+            "columns": [
+              "user_id",
+              "time_stamp"
+            ],
+            "rows": [
+              [
+                1,
+                "2019-12-31 23:59:59"
+              ],
+              [
+                1,
+                "2020-01-01 00:00:00"
+              ],
+              [
+                1,
+                "2020-12-31 23:59:59"
+              ],
+              [
+                1,
+                "2021-01-01 00:00:00"
+              ],
+              [
+                2,
+                "2019-12-31 23:59:59"
+              ],
+              [
+                3,
+                "2020-02-29 12:34:56"
+              ],
+              [
+                3,
+                "2020-12-31 18:00:00"
+              ],
+              [
+                4,
+                "2021-01-01 00:00:00"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "user_id",
+          "last_stamp"
+        ],
+        "rows": [
+          [
+            1,
+            "2020-12-31 23:59:59"
+          ],
+          [
+            3,
+            "2020-12-31 18:00:00"
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "43 ms",
+        "memory": "12.2 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "415edbf41efe01409b475b1f3496a9bd4d3543c8660785b46625b8b83563891a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c6c476da8c0c4c4efcf8c6a1218b041bddfc74ae3e758e5a5b78d20ba58c9030",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1890,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "c8a8af22013f521f3f54b7168a314ac0b35a7a1301b5e95cd3b3546baa25cb46",
+      "cases_sha256": "6ef62b962368bf64ca36e74298505a92df8318c0c28d8adb4dbe25861532b899",
+      "input": {
+        "tables": {
+          "Logins": {
+            "columns": [
+              "user_id",
+              "time_stamp"
+            ],
+            "rows": [
+              [
+                1,
+                "2019-12-31 23:59:59"
+              ],
+              [
+                1,
+                "2020-01-01 00:00:00"
+              ],
+              [
+                1,
+                "2020-12-31 23:59:59"
+              ],
+              [
+                1,
+                "2021-01-01 00:00:00"
+              ],
+              [
+                2,
+                "2019-12-31 23:59:59"
+              ],
+              [
+                3,
+                "2020-02-29 12:34:56"
+              ],
+              [
+                3,
+                "2020-12-31 18:00:00"
+              ],
+              [
+                4,
+                "2021-01-01 00:00:00"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "58 ms",
+        "memory": "12.1 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "6ef62b962368bf64ca36e74298505a92df8318c0c28d8adb4dbe25861532b899",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "e49e6663d7964d8d77aae23e0111b44ecc786b7ba4378f58a78757b0d29d23ec",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1890,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "49d880fe5606ed325e3168735cc7a5abb695283bf6ed6fe3059ba3390ddb9f9d",
+      "cases_sha256": "415edbf41efe01409b475b1f3496a9bd4d3543c8660785b46625b8b83563891a",
+      "input": {
+        "tables": {
+          "Logins": {
+            "columns": [
+              "user_id",
+              "time_stamp"
+            ],
+            "rows": [
+              [
+                1,
+                "2019-12-31 23:59:59"
+              ],
+              [
+                1,
+                "2020-01-01 00:00:00"
+              ],
+              [
+                1,
+                "2020-12-31 23:59:59"
+              ],
+              [
+                1,
+                "2021-01-01 00:00:00"
+              ],
+              [
+                2,
+                "2019-12-31 23:59:59"
+              ],
+              [
+                3,
+                "2020-02-29 12:34:56"
+              ],
+              [
+                3,
+                "2020-12-31 18:00:00"
+              ],
+              [
+                4,
+                "2021-01-01 00:00:00"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "user_id",
+          "last_stamp"
+        ],
+        "rows": [
+          [
+            1,
+            "2020-12-31 23:59:59"
+          ],
+          [
+            3,
+            "2020-12-31 18:00:00"
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "415edbf41efe01409b475b1f3496a9bd4d3543c8660785b46625b8b83563891a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "49d880fe5606ed325e3168735cc7a5abb695283bf6ed6fe3059ba3390ddb9f9d",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "last_stamp",
+                  "mysql_type": 12,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 76,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Logins",
+                  "ddl": "CREATE TABLE `Logins` (`user_id` INT,`time_stamp` DATETIME,PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 2.5419000012334436,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1693,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "8bb903133b23644fd3f4f6076c052f96e4fb26ad715ffdbd33a570da995b1c7a",
+      "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+      "input": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                2
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                2,
+                2
+              ],
+              [
+                "2020-03-01",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "beta",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            "alpha",
+            2,
+            2
+          ],
+          [
+            "2020-03-01",
+            "alpha",
+            1,
+            1
+          ],
+          [
+            "2020-02-29",
+            "beta",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "38 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ac4f6b4b9f76e19b328494d6ca8edd5dbd52e795c39621501c4ee111923da12c",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false,
+            "date_profile": "declared-date-canonical-iso-calendar-v1"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1693,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "434c64fa0f074e27178bdcfa14eb57258a60d3c3757f528836ecee4061840991",
+      "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+      "input": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                2
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                2,
+                2
+              ],
+              [
+                "2020-03-01",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "beta",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            "alpha",
+            2,
+            2
+          ],
+          [
+            "2020-03-01",
+            "alpha",
+            1,
+            1
+          ],
+          [
+            "2020-02-29",
+            "beta",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "35 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4595c03620bf64e4c77a68e65c159874c276aa54ea0ffe0036429df4a80c4f47",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false,
+            "date_profile": "declared-date-canonical-iso-calendar-v1"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1693,
+      "role": "published_answer_oracle",
+      "language": "mysql",
+      "source_sha256": "434c64fa0f074e27178bdcfa14eb57258a60d3c3757f528836ecee4061840991",
+      "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+      "input": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                2
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                2,
+                2
+              ],
+              [
+                "2020-03-01",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "beta",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            "alpha",
+            2,
+            2
+          ],
+          [
+            "2020-03-01",
+            "alpha",
+            1,
+            1
+          ],
+          [
+            "2020-02-29",
+            "beta",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "11 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "434c64fa0f074e27178bdcfa14eb57258a60d3c3757f528836ecee4061840991",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false,
+            "date_profile": "declared-date-canonical-iso-calendar-v1"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 11.06759998947382,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1693,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "434c64fa0f074e27178bdcfa14eb57258a60d3c3757f528836ecee4061840991",
+      "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+      "input": {
+        "tables": {
+          "DailySales": {
+            "columns": [
+              "date_id",
+              "make_name",
+              "lead_id",
+              "partner_id"
+            ],
+            "rows": [
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                1,
+                2
+              ],
+              [
+                "2020-02-29",
+                "alpha",
+                2,
+                2
+              ],
+              [
+                "2020-03-01",
+                "alpha",
+                1,
+                1
+              ],
+              [
+                "2020-02-29",
+                "beta",
+                1,
+                1
+              ]
+            ],
+            "types": [
+              "TEXT",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "date_id",
+          "make_name",
+          "unique_leads",
+          "unique_partners"
+        ],
+        "rows": [
+          [
+            "2020-02-29",
+            "alpha",
+            2,
+            2
+          ],
+          [
+            "2020-03-01",
+            "alpha",
+            1,
+            1
+          ],
+          [
+            "2020-02-29",
+            "beta",
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "4 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "c1369f61436a3488cdce1a0e513b25ac87253d79ba3299d861a0fa0ad4b9cc74",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "434c64fa0f074e27178bdcfa14eb57258a60d3c3757f528836ecee4061840991",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false,
+            "date_profile": "declared-date-canonical-iso-calendar-v1"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 4.267600015737116,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "5647387c31e83c721b40a63807d88de786863db54e44f1340ee42812e63f6958",
+      "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "44 ms",
+        "memory": "11.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "5d21433dd81cfd5846101b4c90c4f08962fba963baa04dfeee95cafc411384a9",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "39733c6d8b582678a92cc5a222cfae86c7e67a1ad8ffedb09a2837893ab92f61",
+      "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "38 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "57894a2966b7c122c442eba04aad934708d6c0d3ad490d44ebba06095c95945d",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_answer_oracle",
+      "language": "mysql",
+      "source_sha256": "39733c6d8b582678a92cc5a222cfae86c7e67a1ad8ffedb09a2837893ab92f61",
+      "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "4 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "39733c6d8b582678a92cc5a222cfae86c7e67a1ad8ffedb09a2837893ab92f61",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 3.9631999970879406,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_constraint_validator",
+      "language": "python3",
+      "source_sha256": "a638e05120ed27aba4ea79db57cfb5ac872f7417ec57e526f0dbb0e05229df96",
+      "cases_sha256": "fbc4a2d67bf13141790c5ba7be1a55d4f9e4df1764108e6b37d6dfef3b478b95",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "46 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "fbc4a2d67bf13141790c5ba7be1a55d4f9e4df1764108e6b37d6dfef3b478b95",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "67d18cd25e07e44289e32846299d720ef0029a942fc7dcc947a4259558b10617",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "39733c6d8b582678a92cc5a222cfae86c7e67a1ad8ffedb09a2837893ab92f61",
+      "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+      "input": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ],
+              [
+                2,
+                20,
+                "Y"
+              ],
+              [
+                2,
+                21,
+                "N"
+              ],
+              [
+                3,
+                30,
+                "N"
+              ],
+              [
+                3,
+                31,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            31
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "4 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "90cb5167d79e23fc5707e0d6615cc7dafc9b36f0f104d7c0be69e8e770afe5d8",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "39733c6d8b582678a92cc5a222cfae86c7e67a1ad8ffedb09a2837893ab92f61",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 3.5985000140499324,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1873,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "384d715c9a7aa91b629e1660c53d6dc228096d952bdf96a9b6603852c63f499d",
+      "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "mario",
+                100
+              ],
+              [
+                2,
+                "Alice",
+                200
+              ],
+              [
+                3,
+                "Mary",
+                300
+              ],
+              [
+                5,
+                "M",
+                400
+              ],
+              [
+                7,
+                "Bob",
+                0
+              ],
+              [
+                9,
+                "Zed",
+                900
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "bonus"
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            9,
+            900
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "60 ms",
+        "memory": "11.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ea09362bdc6e90b3cddbbb638b599e5f32f307f805fa1a98058f43da3c9ba1f3",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1873,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "721c117d795e636f42333589365d47e45c8b12238d490c725b8671fdcbba3ff3",
+      "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "mario",
+                100
+              ],
+              [
+                2,
+                "Alice",
+                200
+              ],
+              [
+                3,
+                "Mary",
+                300
+              ],
+              [
+                5,
+                "M",
+                400
+              ],
+              [
+                7,
+                "Bob",
+                0
+              ],
+              [
+                9,
+                "Zed",
+                900
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "bonus"
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            9,
+            900
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "56 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "da9be194850c87dd75924d71ab54619c142326100aacbec218a39b5ddafc850c",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1873,
+      "role": "published_answer_oracle",
+      "language": "mysql",
+      "source_sha256": "5edbd2ee5707721df24486a355edd63e738886f5a2808a2fd60b461f4179e3db",
+      "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "mario",
+                100
+              ],
+              [
+                2,
+                "Alice",
+                200
+              ],
+              [
+                3,
+                "Mary",
+                300
+              ],
+              [
+                5,
+                "M",
+                400
+              ],
+              [
+                7,
+                "Bob",
+                0
+              ],
+              [
+                9,
+                "Zed",
+                900
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "bonus"
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            9,
+            900
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "4 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "5edbd2ee5707721df24486a355edd63e738886f5a2808a2fd60b461f4179e3db",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 3.8480000221170485,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1873,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "5edbd2ee5707721df24486a355edd63e738886f5a2808a2fd60b461f4179e3db",
+      "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+      "input": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "mario",
+                100
+              ],
+              [
+                2,
+                "Alice",
+                200
+              ],
+              [
+                3,
+                "Mary",
+                300
+              ],
+              [
+                5,
+                "M",
+                400
+              ],
+              [
+                7,
+                "Bob",
+                0
+              ],
+              [
+                9,
+                "Zed",
+                900
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id",
+          "bonus"
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            9,
+            900
+          ]
+        ]
+      },
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "4 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "5b73b5a82ec2eb502746622a79775ed3629a84e621ec4dcfddc7471781696ff7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "5edbd2ee5707721df24486a355edd63e738886f5a2808a2fd60b461f4179e3db",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 3.642399999080226,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    }
+  ]
+}

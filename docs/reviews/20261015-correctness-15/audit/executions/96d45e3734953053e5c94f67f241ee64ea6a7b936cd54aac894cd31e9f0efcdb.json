@@ -1,0 +1,37 @@
+{
+  "key": "96d45e3734953053e5c94f67f241ee64ea6a7b936cd54aac894cd31e9f0efcdb",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Wrong Answer",
+    "total_testcases": 1,
+    "total_correct": 0,
+    "runtime": "2 ms",
+    "runtime_percentile": 0.0,
+    "memory": "10.1 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 1014,
+      "lang": "cpp",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_correctness_1t0eglo8\\1014_C++_1.txt",
+      "error": "host output comparison failed\n",
+      "asan_required": true,
+      "asan_status": "not_applicable",
+      "output_protocol": 1,
+      "dropped_unrepresentable": 0,
+      "execution_supervisor": 2,
+      "timing": {
+        "runtime_ms": 2.357549999942421,
+        "memory_mb": 10.0703125,
+        "wall_ms": 1278.4207000004244,
+        "source": "isolated_supervisor",
+        "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+      }
+    },
+    "version": "full-corpus-executed-v2",
+    "cases_sha256": "0cb7ef270f7b12eafd08952eaf34882922665297c4b4ebacfcdcc51f50fd747e",
+    "correctness_order": "frozen_corpus_order"
+  },
+  "result_sha256": "1a64101f3a224cc092c6975b1d847157eea1fb6c5d09093b858efe970df5bedc"
+}

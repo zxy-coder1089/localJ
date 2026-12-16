@@ -1,0 +1,221 @@
+{
+  "service": {
+    "build_id": "0d4ff9d3be27d34e75d7d68d8aed6e58568c4a38c32508b3f509f100526c4a00"
+  },
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "agrees": 6914,
+    "same_neg": 121,
+    "false_ac": 70,
+    "false_wa": 43,
+    "no_lc": 20,
+    "tp": 4196,
+    "fn": 43,
+    "fp": 70,
+    "tn": 2839,
+    "exact_agree_rate": 0.9672635702294348,
+    "binary_agree_rate": 0.9841913822048125,
+    "miss_rate": 0.02406325197662427,
+    "false_reject_rate": 0.010143901863647086,
+    "rejected_but_lc_accepted_rate": 0.014920194309507287,
+    "miss_rate_applicable": true,
+    "false_reject_rate_applicable": true
+  },
+  "judge_closure": {
+    "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+    "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+    "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+    "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+    "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+    "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+    "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+    "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+    "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+    "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+    "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+    "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+    "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+    "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+    "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+    "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+    "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+    "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+    "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+    "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+    "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+    "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+  },
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "catalog_counts": {
+    "total": 2944,
+    "ready": 200,
+    "historical": 100,
+    "extension": 100,
+    "generated_ready": 15,
+    "can_generate_tests": 15
+  },
+  "qids": [
+    3,
+    7,
+    12,
+    20,
+    33,
+    41,
+    91,
+    125,
+    128,
+    172,
+    231,
+    263,
+    292,
+    509,
+    1014
+  ],
+  "jobs_sha256": "f13cf01b1b5a989670e7ab16b40470f04d2d1ec4a841efa30146a925948531bb",
+  "corpus": {
+    "3": {
+      "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+      "generated_sha256": "4efbc329d64d3785951bf21c0c3b9e4bf51a0c5c60520ff265cab6541ca57a6d",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 33
+    },
+    "7": {
+      "cases_sha256": "5872441689a874986f9b12f0382f4c6dab2d25488cf2c5aee2f33d0e60c6df62",
+      "generated_sha256": "a45d6d7964e5c08ff8bf0669525ad72ecd865e39527e060e719edc9417e4634e",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "12": {
+      "cases_sha256": "9a750d363f1eb1b1d4bd1bd89a295fb34762a3d18b936f9fd55ebac565f7512c",
+      "generated_sha256": "3850e73d5a89c56b43ab8f88662664d6f3881c762b1ea572eaf96916b9bf68df",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "20": {
+      "cases_sha256": "208d5cdf302afd169ece852b86bab78765f3a8714b3b424bf819a93f4b72ee2b",
+      "generated_sha256": "4d9211962645d097477582bd26e8bb0fefc6c8e0ac05bd0e467cd26c431ddf57",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 35
+    },
+    "33": {
+      "cases_sha256": "5cfeca581499754db3c5956d507ac4f427e8cad387c784b4ecc885e3a3c4800c",
+      "generated_sha256": "7888409594091ab6f3bb8a53bc9e2a5cec7428e03d9375630ec519f21429ba16",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "41": {
+      "cases_sha256": "dc9e52ba37223977984fe583366618f4d8be5fa2c505f8607af6b6ec3a2177eb",
+      "generated_sha256": "c1adbe4d011fab742324b75be96a99437e6a6adab03b9234bc9cbe72c6a18b59",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "91": {
+      "cases_sha256": "9c37c879c4df350780985b9933c02e6a9446cb38dedf366319064ef68e7152e0",
+      "generated_sha256": "32e5a69a83b450a84f67566347cfa5f2e4fe1ec6feb6bd36106fb1163e60d4ed",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "125": {
+      "cases_sha256": "accda42cd319da450664e525a70afef509290ce4cd7540b2127c452ced568a5e",
+      "generated_sha256": "07ab11953b4a3d786fa1dda013fe072236f24b051bf81ddd7039b0a0fec494e9",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "128": {
+      "cases_sha256": "a0c0575bd6da862fc9efceb74a5fe4f057969bb2f549e92d6d4a1069539a2049",
+      "generated_sha256": "eb92fba70f880a5e1699e245471a46d010a81d84f04e5353a95765e83a067f6e",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "172": {
+      "cases_sha256": "1cb42d03802ec720a55326efe6ffd647fdf3cd8043b8d19913628219d3e6c52e",
+      "generated_sha256": "78bea1ca7cb78d7a892c5ecd80ceaa4f3ba1bf942a7d158d3c10930cdabf9b33",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "231": {
+      "cases_sha256": "054cfe43a7775bb00a9dd7b8bfaa35ccf5f7c907e1ec5484288f95c7c4bf0703",
+      "generated_sha256": "70b6cbd72d86e346a8391a86e8ae7804e11cedff105c83734ba6718e62a1726e",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "263": {
+      "cases_sha256": "db4de36103bd92f32c1ba1512a6f5997dda753e6da9e0b20ac90391507d4f72d",
+      "generated_sha256": "35d102b3888626248f758c7ebf0c25e637b15728a2680fbbb22dd500608076ea",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "292": {
+      "cases_sha256": "721a17e0c3bddb0a76d665b1c620eabab6ae6ba292c9f9f2671b08c365e8da98",
+      "generated_sha256": "5eae1f133b6c46cd10b03cb5505c75f58172c3cbee0eb2b273bbedc53f48c1b8",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "509": {
+      "cases_sha256": "32e01f48216e13be73782c1a018eafb27542e9a0e41082bfe0b338d6e1734ec1",
+      "generated_sha256": "3511338f2aca14c3fc3cb4a61bd0724633ef1c0de283021d3abb6ede29462ab9",
+      "languages": [
+        "python3",
+        "cpp"
+      ],
+      "count": 15
+    },
+    "1014": {
+      "cases_sha256": "6df66f5607de16d5c561401b7af68d05d33229b23957c47292a63192a737a6b9",
+      "generated_sha256": "3cff87e51d868bd847adb51bb3774b5e4997cc9c043852101a83cff7bb4148c0",
+      "languages": [
+        "python3",
+        "c",
+        "cpp",
+        "csharp",
+        "java",
+        "javascript",
+        "golang",
+        "rust"
+      ],
+      "count": 47
+    }
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "checked_at": "2026-10-17T03:03:43.068469+00:00",
+  "status": "progress_full_goal_not_complete",
+  "service_url": "http://127.0.0.1:8090/lab",
+  "served_build": {
+    "build_id": "e5f6fc231746443ee7b30d9964fb9e4c39f4bb70eda931ab524afad3ca230f3b"
+  },
+  "worker_health": "ready",
+  "active_lab_jobs": [],
+  "catalog_counts": {
+    "total": 2944,
+    "ready": 200,
+    "historical": 100,
+    "extension": 100,
+    "generated_ready": 15,
+    "can_generate_tests": 15,
+    "can_generate": 2944,
+    "protocol_ready": 20,
+    "independent_package_ready": 52
+  },
+  "sql_packages": [
+    {
+      "qid": 175,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "1b0691760d2cbcde033193778bcb0d5d1e612d1c175fa1a69259ff39257ace0e"
+    },
+    {
+      "qid": 176,
+      "generated_count": 12,
+      "case_count": 14,
+      "package_sha256": "33572acdbc52cdcb3e6ad516edb04b2dfa1d6c9fe1eb69125c2c6e2ba4c41bad"
+    },
+    {
+      "qid": 177,
+      "generated_count": 12,
+      "case_count": 14,
+      "package_sha256": "d636e62d9b441222d34b3973d811685fa162489b53d7ba385d300a3042e0d2cf"
+    },
+    {
+      "qid": 178,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "4e6ce43bc8dba777ec98d0484b88b48316518bbd172a397544634431a85c40d3"
+    },
+    {
+      "qid": 180,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "c46aeb47ee5c37b9d8031173e349beec30c8d0430860c2fc597ebf5208ce52f8"
+    },
+    {
+      "qid": 181,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "9b30f1cd6d8a7bdf9332e0d5d30faf39f0ebad8b3365ab0f63fe22c10a3926c0"
+    },
+    {
+      "qid": 182,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "abd3419bb716d8c851b4e67d5f6769be482f84f846df4c81328885ba30dcfab4"
+    },
+    {
+      "qid": 183,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "5b76ddd5611caca5347eefded066bf9b32305c8adb84da058e5e3b9ef479af3c"
+    },
+    {
+      "qid": 184,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "ed403fd4b99c29db80286abe113ed6bdac45e598c6581060dcdf9c746bee95f9"
+    },
+    {
+      "qid": 185,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "8c9ad12510a278101c2985668f17f7a5fb13d0c03b465c3be95cec20623f7e6f"
+    },
+    {
+      "qid": 196,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "2db445ba1a2f5ef60f725f41b3312f0872130f639654039de1e256cf0e6e5479"
+    },
+    {
+      "qid": 197,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "7e90523176e5bb398fff0494aca3e2d321dc581c421c625a8ae27eb19bd73d6d"
+    },
+    {
+      "qid": 262,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "b7688310fd004f458421fd4b0e67ef64016c60f56164e23a95af5599ed994684"
+    },
+    {
+      "qid": 511,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "e52d8f391525bb4e408af119af50b4da0a251503d5ada00b6896b9590f1916bf"
+    },
+    {
+      "qid": 550,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "705acbea032f11c4bb70b3c80a04d3b6efaca954822b2b6682e6e5fd87901b53"
+    },
+    {
+      "qid": 570,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "7e585660f83170716c6d01b3754b29309be8a469cbefadb5428fe8bda6dc3beb"
+    },
+    {
+      "qid": 577,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "44ae8fd87a3c64c3d604ea6cf16201e9071c00dbc79e20c37c07f53d84d6fec4"
+    },
+    {
+      "qid": 584,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "c9cbb90bed1212b45879de44fdc3d3e12049cb4714e102d5cd081c4050c9a119"
+    },
+    {
+      "qid": 585,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "80d8480d885c3139589862c5206c47719eb0a7a38c7dcfcb152260fa9564abe2"
+    },
+    {
+      "qid": 586,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "375705165842a61e77894f05196aa250d70f7bc4ae5824126e124313d8938bd3"
+    },
+    {
+      "qid": 595,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "6787b7e86a247327fb302d11aa3d3de8c5cb90dd57bf646dae142f47be502ed6"
+    },
+    {
+      "qid": 596,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "5905d08f2ed5bb94df9a62b823d2eb7c09e075eb2f335f195128cebff3ea621b"
+    },
+    {
+      "qid": 601,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "4518afff2cf2d975cd2344cdf47abb3b99745561440f18fa4b05daedb5e9d74f"
+    },
+    {
+      "qid": 602,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "2d41df30204c697e23910cf856c21bb7eb6482a52fe1ce7bab4bd1b88c468abe"
+    },
+    {
+      "qid": 607,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "032b91fb5a4fddf654b60719573227253b08ab6c0192b5c67f353bf1760dd947"
+    },
+    {
+      "qid": 608,
+      "generated_count": 12,
+      "case_count": 14,
+      "package_sha256": "3f5e23c4f9f5bfdfb98b18ce3b0d054eb4ca310586573aaae6a93184e47fd5d2"
+    },
+    {
+      "qid": 610,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "0b3f184165a068d2b7ae6e28da0a56f8e938d455143acffe9506a524c24be7e6"
+    },
+    {
+      "qid": 619,
+      "generated_count": 12,
+      "case_count": 14,
+      "package_sha256": "7c969a22e420ca2840a275af07adad9dfc07aa59fc796913cee473b1c9287cee"
+    },
+    {
+      "qid": 620,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "2c0b83903041a781be2d649218582c34a3a9eaac0ac737631938728d5cbaa544"
+    },
+    {
+      "qid": 626,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "398004bf9d798147f2c2b575bf22baf156637a7fb2d58527132c45dccd740f16"
+    },
+    {
+      "qid": 627,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "526a063379aed66dc3c5ffa01a4c2d193ba165357b5eaf6b708eda7118247672"
+    },
+    {
+      "qid": 1045,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "aa0b4c64c3d8fbfe1d2239e81281bfcbdbd5078efe0bf6ebbf3f63e082af80a5"
+    },
+    {
+      "qid": 1050,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "20d7e027e0d51e1f46a610ed7c7f937ae6be1a5bd2996fbb7b018792ed1c0021"
+    },
+    {
+      "qid": 1068,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "741234390e7616d1fd5e4fc62ba080880329549924f52538eedce3d66ad31933"
+    },
+    {
+      "qid": 1070,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "e1dbdc758fa90746639aa4ceab3c9aa3b5f12e718d4aa9ca61c4ac361f94217d"
+    },
+    {
+      "qid": 1075,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "3f065d2ad1a6e028d7c6e4e17c9dc8b2fc2037f6ad1df9551b9e32ee9ebe8520"
+    },
+    {
+      "qid": 1084,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "df28ae059c0f99b6bbf9c7b177eb6c1812d751b53be3733ef147efcb9e77b20e"
+    },
+    {
+      "qid": 1141,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "30b59f7b1d815f44172fb73c7ad89c59cc0d57480deda807592c35105924995c"
+    },
+    {
+      "qid": 1148,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "190a8a90de6f02fb3f2ff6a805d0cbe60bd33650c91e0368a752c954a2f57875"
+    },
+    {
+      "qid": 1158,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "c2448cdbf6c457728eb15bd1d9b263c7c48fff1cd13598e330d3a0ed6e08bed4"
+    },
+    {
+      "qid": 1164,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "9d867051ca36f9c5a59918571c54a71129ba5b891154c026de10437f6a181f10"
+    },
+    {
+      "qid": 1174,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "206a5cbb6058f17409c2aa9f552df4abb79008a39f5602216e7ab1b854b49f5a"
+    },
+    {
+      "qid": 1179,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "72dc576077326f4d9125a5db8472c1002bf4579eca52af0a157a2aa2e364900c"
+    },
+    {
+      "qid": 1193,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "91c1a63c3453a6159bffd4a1b175d13f34266883608518adbcabc14cb53ee43e"
+    },
+    {
+      "qid": 1204,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "ac4e68d63850015898b2d45ad96b56d38c91e710a74fba2c29bf11addca49305"
+    },
+    {
+      "qid": 1211,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "00b50e0750b506ca4e26ffa38d9a05178d587d6f12b3bae05b4f53c02206f76b"
+    },
+    {
+      "qid": 1251,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "bce86cff71ba0ca6df6e0b972a26d8a3dd144e744db4ecd9765a423c06a2e342"
+    },
+    {
+      "qid": 1280,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "83ae67ddab8d3d57c32b647f387fd665060fbec3c3640c3d16c4bdd6e851285d"
+    },
+    {
+      "qid": 1321,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "4f998211879e4d48473af8d0307dab517ab36a8e63a683aaf91f0ba5bebf9764"
+    },
+    {
+      "qid": 1327,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "f4225239beeb44e980f8606f8e71417a7cc1e0ace857d58a9e315ca53443a6d7"
+    },
+    {
+      "qid": 1341,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "4cd43d07faf06ab8162fbbe8cb2c2433ad1141fa2f6dccdd801b87a785437e5e"
+    },
+    {
+      "qid": 1378,
+      "generated_count": 12,
+      "case_count": 13,
+      "package_sha256": "60bdfac8195f95799eb0a695737c3b8380f837c44a014cbcd8ac5e961fa287cd"
+    }
+  ],
+  "sql_extra_inputs": 624,
+  "sql_inputs_with_public_examples": 680,
+  "inspected_problem_language_pairs": 96,
+  "total_generation_language_pairs": 23752,
+  "mysql_public_schema_audit": {
+    "problems": 98,
+    "inputs": 103,
+    "scope": "actual_DDL_and_public_input_insertion_only_not_functional_correctness"
+  },
+  "replays": {
+    "20261017-mysql\\frozen-replay-final.json": {
+      "checked_candidates": 4,
+      "excluded_invalidated_groups": 0,
+      "excluded_ungraded_groups": 0
+    },
+    "20261017-sql-batch5\\current-replay-final.json": {
+      "checked_candidates": 13,
+      "excluded_invalidated_groups": 2,
+      "excluded_ungraded_groups": 1
+    },
+    "20261017-sql-batch5\\behavior-replay-final.json": {
+      "checked_candidates": 2,
+      "excluded_invalidated_groups": 0,
+      "excluded_ungraded_groups": 0
+    },
+    "20261017-sql-batch5\\legacy-replay-final.json": {
+      "checked_candidates": 19,
+      "excluded_invalidated_groups": 0,
+      "excluded_ungraded_groups": 0
+    }
+  },
+  "full_regressions": 379,
+  "formal_closure_files": 25,
+  "formal_source_closure_unchanged": true,
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "agrees": 6914,
+    "same_neg": 121,
+    "false_ac": 70,
+    "false_wa": 43,
+    "no_lc": 20,
+    "tp": 4196,
+    "fn": 43,
+    "fp": 70,
+    "tn": 2839,
+    "exact_agree_rate": 0.9672635702294348,
+    "binary_agree_rate": 0.9841913822048125,
+    "miss_rate": 0.02406325197662427,
+    "false_reject_rate": 0.010143901863647086,
+    "rejected_but_lc_accepted_rate": 0.014920194309507287,
+    "miss_rate_applicable": true,
+    "false_reject_rate_applicable": true
+  },
+  "original_batch5_api_result_sha256": "1c2001e6f5e98afd4f381a520c6808a89b64a33787cab3c995d8abbb28388e3f",
+  "original_batch5_stored_result_sha256": "256e89571d1cc3c3e711b584bb8edbd77e388cd46687d84788f779595269ea8f",
+  "original_batch5_api_result_unchanged": true,
+  "original_batch5_stored_result_matches_snapshot_without_readonly_derived_advice": true,
+  "fingerprint_label_correction": "Earlier reports called the 1c2001... API snapshot hash raw; it includes two read-only derived selection_advice fields. The stored result hashes to 256e8957..., and equals the original snapshot after removing those derived view-only fields. Historical evidence files were not rewritten.",
+  "source_contract_admission": {
+    "version": "known-sql-public-corrections-v1",
+    "qids": [
+      180,
+      1179
+    ],
+    "scope": "known_invalid_frozen_contracts_retained_but_cannot_issue_new_verdicts",
+    "actual_historical_contracts_checked": 2,
+    "explicit_migration_implementation": "pending"
+  },
+  "behavior_semantics_version": "code-mue-table-contract-v2",
+  "limits": [
+    "not_all_2944_problem_language_pairs_verified",
+    "unreviewed_constraints_and_oracles_can_share_errors",
+    "full_mysql_collation_precision_and_dataframe_semantics_not_established",
+    "arbitrary_callbacks_and_equal_deadlines_limited",
+    "original_candidate_resume_ui_and_explicit_source_contract_migration_pending",
+    "finite_AC_or_schema_checks_do_not_establish_enterprise_grade_or_LeetCode_equivalence"
+  ]
+}

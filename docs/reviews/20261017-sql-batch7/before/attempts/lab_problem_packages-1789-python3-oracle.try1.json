@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    table = data[\"tables\"][\"Employee\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    ei = cols.index(\"employee_id\")\n    di = cols.index(\"department_id\")\n    pi = cols.index(\"primary_flag\")\n\n    by_emp = {}\n    for row in rows:\n        emp = row[ei]\n        dept = row[di]\n        flag = row[pi]\n        by_emp.setdefault(emp, []).append((dept, flag))\n\n    result_rows = []\n    for emp in sorted(by_emp):\n        entries = by_emp[emp]\n        if len(entries) == 1:\n            result_rows.append([emp, entries[0][0]])\n        else:\n            for dept, flag in entries:\n                if flag == \"Y\":\n                    result_rows.append([emp, dept])\n                    break\n\n    return {\n        \"columns\": [\"employee_id\", \"department_id\"],\n        \"rows\": result_rows,\n    }\n```",
+    "code": "def solve(data: dict):\n    table = data[\"tables\"][\"Employee\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    ei = cols.index(\"employee_id\")\n    di = cols.index(\"department_id\")\n    pi = cols.index(\"primary_flag\")\n\n    by_emp = {}\n    for row in rows:\n        emp = row[ei]\n        dept = row[di]\n        flag = row[pi]\n        by_emp.setdefault(emp, []).append((dept, flag))\n\n    result_rows = []\n    for emp in sorted(by_emp):\n        entries = by_emp[emp]\n        if len(entries) == 1:\n            result_rows.append([emp, entries[0][0]])\n        else:\n            for dept, flag in entries:\n                if flag == \"Y\":\n                    result_rows.append([emp, dept])\n                    break\n\n    return {\n        \"columns\": [\"employee_id\", \"department_id\"],\n        \"rows\": result_rows,\n    }",
+    "raw_sha256": "15d33071a8151c6ad6012682902f08a45447dfc3ef4fc24c2f437216cb7292c5",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1103,
+      "completion_tokens": 216,
+      "total_tokens": 1319,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 847
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T07:23:20.968812+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "5e24bfb1f9ddaf4baee9bd0e5d0bdf4c538f2e022535e8293eef1b1ef33f30a3",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1103,
+            "completion_tokens": 216,
+            "total_tokens": 1319,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 847
+          },
+          "content_chars": 829,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1141.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1347,
+          "response_sha256": "f175f9a3c9b34533612bb47d329829db335cc3871df0a787a5086a4dfb3f8651",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"fae57972-e462-47a5-924d-6014e1226663\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221804,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"Employee\\\"]\\n    cols = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    ei = cols.index(\\\"employee_id\\\")\\n    di = cols.index(\\\"department_id\\\")\\n    pi = cols.index(\\\"primary_flag\\\")\\n\\n    by_emp = {}\\n    for row in rows:\\n        emp = row[ei]\\n        dept = row[di]\\n        flag = row[pi]\\n        by_emp.setdefault(emp, []).append((dept, flag))\\n\\n    result_rows = []\\n    for emp in sorted(by_emp):\\n        entries = by_emp[emp]\\n        if len(entries) == 1:\\n            result_rows.append([emp, entries[0][0]])\\n        else:\\n            for dept, flag in entries:\\n                if flag == \\\"Y\\\":\\n                    result_rows.append([emp, dept])\\n                    break\\n\\n    return {\\n        \\\"columns\\\": [\\\"employee_id\\\", \\\"department_id\\\"],\\n        \\\"rows\\\": result_rows,\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1103,\n    \"completion_tokens\": 216,\n    \"total_tokens\": 1319,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 847\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

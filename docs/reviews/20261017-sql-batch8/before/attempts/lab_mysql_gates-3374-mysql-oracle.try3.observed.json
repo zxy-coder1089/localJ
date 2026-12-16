@@ -1,0 +1,142 @@
+{
+  "state": "SUCCESS",
+  "ac_status": "Collected",
+  "total_testcases": 1,
+  "total_correct": 1,
+  "runtime": "3 ms",
+  "memory": "",
+  "version": "full-corpus-mysql-v1",
+  "cases_sha256": "2edc147985ad0acbc5d5d5c12ce00008f8ffa447346034dafebe248eff10b83a",
+  "correctness_order": "frozen_corpus_order",
+  "_meta": {
+    "runtime_language": "mysql",
+    "execution_environment": {
+      "version": "native-mysql-isolated-v2",
+      "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "mysql_version": "8.0.36",
+      "client": "PyMySQL 1.1.2",
+      "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+      "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+      "network": "none",
+      "transport": "docker_exec_loopback_socketpair",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "collation": "utf8mb4_0900_ai_ci",
+      "query_budget_seconds": 5,
+      "div_precision_increment": 4,
+      "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+      "schema_policy": "statement_type_families_explicit_keys_v1",
+      "limits": [
+        "finite_tests_not_proof",
+        "unspecified_varchar_lengths_and_decimal_precision_inferred",
+        "leetcode_server_configuration_not_verified"
+      ],
+      "verified_isolation": {
+        "network": "none",
+        "read_only_rootfs": true,
+        "user": "999:999",
+        "cap_drop": [
+          "ALL"
+        ],
+        "memory_bytes": 805306368,
+        "nano_cpus": 1000000000,
+        "host_binds": [],
+        "published_ports": {},
+        "mount_types": []
+      }
+    },
+    "driver_version": "native-mysql-isolated-v2",
+    "driver_sha256": "beaaf0a48530d2e9d10dcd7b739a9be1b9a313c630170ebd998722e2d7e655d0",
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "mysql",
+      "mutation": false
+    },
+    "error": "",
+    "asan_required": false,
+    "column_metadata": [
+      {
+        "case": 0,
+        "fields": [
+          {
+            "name": "content_id",
+            "mysql_type": 3,
+            "flags": 0,
+            "charset": 63,
+            "length": 11,
+            "scale": 0
+          },
+          {
+            "name": "original_text",
+            "mysql_type": 253,
+            "flags": 0,
+            "charset": 255,
+            "length": 1020,
+            "scale": 0
+          },
+          {
+            "name": "converted_text",
+            "mysql_type": 251,
+            "flags": 0,
+            "charset": 255,
+            "length": 67108864,
+            "scale": 31
+          }
+        ]
+      }
+    ],
+    "input_schemas": [
+      {
+        "case": 0,
+        "tables": [
+          {
+            "table": "user_content",
+            "ddl": "CREATE TABLE `user_content` (`content_id` INT,`content_text` VARCHAR(255))",
+            "column_types": [
+              "INT",
+              "VARCHAR(255)"
+            ],
+            "limits": [
+              "content_text: unspecified text/enum width uses VARCHAR(255)"
+            ],
+            "normalized_date_cells": 0
+          }
+        ]
+      }
+    ],
+    "query_runtime_ms": 2.672700007678941,
+    "expected_answers_entered_database": false
+  },
+  "outputs": [
+    {
+      "columns": [
+        "content_id",
+        "original_text",
+        "converted_text"
+      ],
+      "rows": [
+        [
+          1,
+          "hello world of SQL",
+          "hello world of sql"
+        ],
+        [
+          2,
+          "the QUICK-brown fox",
+          "the quick-brown fox"
+        ],
+        [
+          3,
+          "modern-day DATA science",
+          "modern-day data science"
+        ],
+        [
+          4,
+          "web-based FRONT-end development",
+          "web-based front-end development"
+        ]
+      ]
+    }
+  ]
+}

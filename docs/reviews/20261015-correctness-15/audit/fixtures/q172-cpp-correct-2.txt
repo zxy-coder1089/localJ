@@ -1,0 +1,8 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Solution { public:
+int trailingZeroes(int n) { return evaluate(n); }
+int evaluate(int n) {
+int total=0;long long power=5;while(power<=n){total+=n/power;power*=5;}return total;
+}
+};

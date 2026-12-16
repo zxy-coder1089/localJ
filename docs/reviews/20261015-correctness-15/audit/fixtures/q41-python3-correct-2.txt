@@ -1,0 +1,11 @@
+from typing import List
+
+class Solution:
+    def firstMissingPositive(self, nums: List[int]):
+        return self._evaluate(nums)
+    def _evaluate(self, nums: List[int]):
+        seen = set(nums)
+        missing = 1
+        while missing in seen:
+            missing += 1
+        return missing

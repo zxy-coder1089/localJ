@@ -1,0 +1,3771 @@
+{
+  "id": "97baa86ffdda44b0a8ac830c524ccb42",
+  "title": "原生 MySQL 翻译入口验收 · candidate · q601",
+  "state": "failed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      601
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "task": "trans",
+    "source_language": "mysql",
+    "num_candidates": 1,
+    "probe_count": 4,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12,
+    "source_mode": "candidate",
+    "source_candidates": {
+      "601": {
+        "job_id": "033c31c4b320426aa0d1a5b8fb5e4800",
+        "candidate_id": "601-99f2deec8d144833836ca4cd35394438-mysql-1"
+      }
+    },
+    "source_snapshots": {
+      "601": {
+        "job_id": "033c31c4b320426aa0d1a5b8fb5e4800",
+        "job_title": "原生 MySQL 生成与完整复判验收（601、627）",
+        "candidate_id": "601-99f2deec8d144833836ca4cd35394438-mysql-1",
+        "candidate_index": 1,
+        "qid": 601,
+        "language": "mysql",
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "code": "SELECT DISTINCT s1.id, s1.visit_date, s1.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\n   OR s1.id >= 2 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id + 1) >= 100\n   OR s1.id >= 3 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 2) >= 100\nORDER BY s1.visit_date;",
+        "code_sha256": "15766afd3612cd79ed9d6d30fa3c10040ab896b6536a21e1f1c87ad8720a35d8",
+        "origin": "saved_candidate",
+        "interface": "mysql",
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 601,
+          "description_sha256": "a01cd7e621d9d4a8c93bdfb38cb94abef8f88c880bca5054b4de33b76376c908",
+          "descriptor": {
+            "qid": 601,
+            "kind": "database",
+            "official": [
+              {
+                "args": {
+                  "tables": {
+                    "Stadium": {
+                      "columns": [
+                        "id",
+                        "visit_date",
+                        "people"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "2017-01-01",
+                          10
+                        ],
+                        [
+                          2,
+                          "2017-01-02",
+                          109
+                        ],
+                        [
+                          3,
+                          "2017-01-03",
+                          150
+                        ],
+                        [
+                          4,
+                          "2017-01-04",
+                          99
+                        ],
+                        [
+                          5,
+                          "2017-01-05",
+                          145
+                        ],
+                        [
+                          6,
+                          "2017-01-06",
+                          1455
+                        ],
+                        [
+                          7,
+                          "2017-01-07",
+                          199
+                        ],
+                        [
+                          8,
+                          "2017-01-09",
+                          188
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "TEXT",
+                        "INTEGER"
+                      ]
+                    }
+                  }
+                },
+                "expected": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      5,
+                      "2017-01-05",
+                      145
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      1455
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      199
+                    ],
+                    [
+                      8,
+                      "2017-01-09",
+                      188
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "table",
+              "unordered_rows": false,
+              "dialect": "sqlite",
+              "mutation": false
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "386b37664c201968d43dc9b25edbadb83ce996be6356e16cddf30c8648b568dd"
+        },
+        "snapshot_sha256": "4d9eedcaeb3d46cb84ea6caa442abef3bc5282dc517ab87f32c375fcd1772742"
+      }
+    }
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 601,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "python3",
+        "interface": "portable-json-functions-v1",
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 601,
+          "description_sha256": "a01cd7e621d9d4a8c93bdfb38cb94abef8f88c880bca5054b4de33b76376c908",
+          "descriptor": {
+            "qid": 601,
+            "kind": "database",
+            "official": [
+              {
+                "args": {
+                  "tables": {
+                    "Stadium": {
+                      "columns": [
+                        "id",
+                        "visit_date",
+                        "people"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "2017-01-01",
+                          10
+                        ],
+                        [
+                          2,
+                          "2017-01-02",
+                          109
+                        ],
+                        [
+                          3,
+                          "2017-01-03",
+                          150
+                        ],
+                        [
+                          4,
+                          "2017-01-04",
+                          99
+                        ],
+                        [
+                          5,
+                          "2017-01-05",
+                          145
+                        ],
+                        [
+                          6,
+                          "2017-01-06",
+                          1455
+                        ],
+                        [
+                          7,
+                          "2017-01-07",
+                          199
+                        ],
+                        [
+                          8,
+                          "2017-01-09",
+                          188
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "TEXT",
+                        "INTEGER"
+                      ]
+                    }
+                  }
+                },
+                "expected": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      5,
+                      "2017-01-05",
+                      145
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      1455
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      199
+                    ],
+                    [
+                      8,
+                      "2017-01-09",
+                      188
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "table",
+              "unordered_rows": false,
+              "dialect": "sqlite",
+              "mutation": false
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "386b37664c201968d43dc9b25edbadb83ce996be6356e16cddf30c8648b568dd"
+        },
+        "candidates": [
+          {
+            "id": "601-99f2deec8d144833836ca4cd35394438-python3-1",
+            "index": 1,
+            "code": "def solve(data: dict):\n    stadium = data[\"tables\"][\"Stadium\"]\n    columns = stadium[\"columns\"]\n    rows = stadium[\"rows\"]\n    idx = {c: i for i, c in enumerate(columns)}\n    id_i = idx[\"id\"]\n    date_i = idx[\"visit_date\"]\n    people_i = idx[\"people\"]\n\n    records = []\n    for r in rows:\n        records.append((r[id_i], r[date_i], r[people_i]))\n\n    by_id = {r[0]: r for r in records}\n\n    result = []\n    for r in records:\n        rid = r[0]\n        ok = False\n        # triple starting at rid\n        if all(rid + k in by_id and by_id[rid + k][2] >= 100 for k in (0, 1, 2)):\n            ok = True\n        # triple centered at rid\n        if not ok and rid - 1 in by_id and rid + 1 in by_id:\n            if by_id[rid - 1][2] >= 100 and r[2] >= 100 and by_id[rid + 1][2] >= 100:\n                ok = True\n        # triple ending at rid\n        if not ok and rid - 1 in by_id and rid - 2 in by_id:\n            if by_id[rid - 1][2] >= 100 and by_id[rid - 2][2] >= 100 and r[2] >= 100:\n                ok = True\n        if ok:\n            result.append(r)\n\n    result.sort(key=lambda x: x[1])\n    return {\n        \"columns\": [\"id\", \"visit_date\", \"people\"],\n        \"rows\": [[r[0], r[1], r[2]] for r in result],\n    }",
+            "raw": "```python\ndef solve(data: dict):\n    stadium = data[\"tables\"][\"Stadium\"]\n    columns = stadium[\"columns\"]\n    rows = stadium[\"rows\"]\n    idx = {c: i for i, c in enumerate(columns)}\n    id_i = idx[\"id\"]\n    date_i = idx[\"visit_date\"]\n    people_i = idx[\"people\"]\n\n    records = []\n    for r in rows:\n        records.append((r[id_i], r[date_i], r[people_i]))\n\n    by_id = {r[0]: r for r in records}\n\n    result = []\n    for r in records:\n        rid = r[0]\n        ok = False\n        # triple starting at rid\n        if all(rid + k in by_id and by_id[rid + k][2] >= 100 for k in (0, 1, 2)):\n            ok = True\n        # triple centered at rid\n        if not ok and rid - 1 in by_id and rid + 1 in by_id:\n            if by_id[rid - 1][2] >= 100 and r[2] >= 100 and by_id[rid + 1][2] >= 100:\n                ok = True\n        # triple ending at rid\n        if not ok and rid - 1 in by_id and rid - 2 in by_id:\n            if by_id[rid - 1][2] >= 100 and by_id[rid - 2][2] >= 100 and r[2] >= 100:\n                ok = True\n        if ok:\n            result.append(r)\n\n    result.sort(key=lambda x: x[1])\n    return {\n        \"columns\": [\"id\", \"visit_date\", \"people\"],\n        \"rows\": [[r[0], r[1], r[2]] for r in result],\n    }\n```",
+            "code_sha256": "38275bc78383cf429f30b0366de19f088464cc742529ab95411eabbedf24827b",
+            "outcomes": [],
+            "verdict": null,
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-17T01:38:48.059719+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "d4a4cf63a0270cb7270fec1fd355af01acd24085e300e392729234b2173b538b",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 1426,
+                    "completion_tokens": 391,
+                    "total_tokens": 1817,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    },
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 1426
+                  },
+                  "content_chars": 1229,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 1718.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 1752,
+                  "response_sha256": "6f06f8e5a10e63b71504170961f6c5a0eefd7146dcbbb05b4189eaab067fa1ae",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"109492aa-bcc2-48ff-9e01-011f730c2b0c\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792201131,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    stadium = data[\\\"tables\\\"][\\\"Stadium\\\"]\\n    columns = stadium[\\\"columns\\\"]\\n    rows = stadium[\\\"rows\\\"]\\n    idx = {c: i for i, c in enumerate(columns)}\\n    id_i = idx[\\\"id\\\"]\\n    date_i = idx[\\\"visit_date\\\"]\\n    people_i = idx[\\\"people\\\"]\\n\\n    records = []\\n    for r in rows:\\n        records.append((r[id_i], r[date_i], r[people_i]))\\n\\n    by_id = {r[0]: r for r in records}\\n\\n    result = []\\n    for r in records:\\n        rid = r[0]\\n        ok = False\\n        # triple starting at rid\\n        if all(rid + k in by_id and by_id[rid + k][2] >= 100 for k in (0, 1, 2)):\\n            ok = True\\n        # triple centered at rid\\n        if not ok and rid - 1 in by_id and rid + 1 in by_id:\\n            if by_id[rid - 1][2] >= 100 and r[2] >= 100 and by_id[rid + 1][2] >= 100:\\n                ok = True\\n        # triple ending at rid\\n        if not ok and rid - 1 in by_id and rid - 2 in by_id:\\n            if by_id[rid - 1][2] >= 100 and by_id[rid - 2][2] >= 100 and r[2] >= 100:\\n                ok = True\\n        if ok:\\n            result.append(r)\\n\\n    result.sort(key=lambda x: x[1])\\n    return {\\n        \\\"columns\\\": [\\\"id\\\", \\\"visit_date\\\", \\\"people\\\"],\\n        \\\"rows\\\": [[r[0], r[1], r[2]] for r in result],\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1426,\n    \"completion_tokens\": 391,\n    \"total_tokens\": 1817,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 1426\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "dc65db9d2ccec7e04b0d812112b8418cdb74eb1c78984bdd2112c568c16e45d4",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 1426,
+              "completion_tokens": 391,
+              "total_tokens": 1817,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 1426
+            },
+            "prompt_sha256": "d4a4cf63a0270cb7270fec1fd355af01acd24085e300e392729234b2173b538b",
+            "timing": {
+              "generation_ms": 1736.1582000012277,
+              "probe_ms": 0.0,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 0.0,
+              "full_corpus_ms": 0.0
+            }
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": null,
+          "reason": "至少需要两个候选",
+          "sample_count": 1
+        },
+        "validation_count": 0,
+        "corpus_count": 0,
+        "probe_count": 0,
+        "correctness_evidence": {
+          "state": "not_audited",
+          "profile_version": "full-corpus-json-v1",
+          "case_count": 0,
+          "cases_sha256": ""
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "preparing",
+          "notice": "正在准备独立本地判题证据。"
+        },
+        "source_language": "mysql",
+        "source_code": "SELECT DISTINCT s1.id, s1.visit_date, s1.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\n   OR s1.id >= 2 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id + 1) >= 100\n   OR s1.id >= 3 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 2) >= 100\nORDER BY s1.visit_date;",
+        "source_sha256": "15766afd3612cd79ed9d6d30fa3c10040ab896b6536a21e1f1c87ad8720a35d8",
+        "source_snapshot": {
+          "job_id": "033c31c4b320426aa0d1a5b8fb5e4800",
+          "job_title": "原生 MySQL 生成与完整复判验收（601、627）",
+          "candidate_id": "601-99f2deec8d144833836ca4cd35394438-mysql-1",
+          "candidate_index": 1,
+          "qid": 601,
+          "language": "mysql",
+          "model_id": "99f2deec8d144833836ca4cd35394438",
+          "model_name": "DeepSeek Flash · 关闭思考",
+          "code": "SELECT DISTINCT s1.id, s1.visit_date, s1.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\n   OR s1.id >= 2 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id + 1) >= 100\n   OR s1.id >= 3 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 2) >= 100\nORDER BY s1.visit_date;",
+          "code_sha256": "15766afd3612cd79ed9d6d30fa3c10040ab896b6536a21e1f1c87ad8720a35d8",
+          "origin": "saved_candidate",
+          "interface": "mysql",
+          "input_contract": {
+            "version": "source-io-contract-v1",
+            "qid": 601,
+            "description_sha256": "a01cd7e621d9d4a8c93bdfb38cb94abef8f88c880bca5054b4de33b76376c908",
+            "descriptor": {
+              "qid": 601,
+              "kind": "database",
+              "official": [
+                {
+                  "args": {
+                    "tables": {
+                      "Stadium": {
+                        "columns": [
+                          "id",
+                          "visit_date",
+                          "people"
+                        ],
+                        "rows": [
+                          [
+                            1,
+                            "2017-01-01",
+                            10
+                          ],
+                          [
+                            2,
+                            "2017-01-02",
+                            109
+                          ],
+                          [
+                            3,
+                            "2017-01-03",
+                            150
+                          ],
+                          [
+                            4,
+                            "2017-01-04",
+                            99
+                          ],
+                          [
+                            5,
+                            "2017-01-05",
+                            145
+                          ],
+                          [
+                            6,
+                            "2017-01-06",
+                            1455
+                          ],
+                          [
+                            7,
+                            "2017-01-07",
+                            199
+                          ],
+                          [
+                            8,
+                            "2017-01-09",
+                            188
+                          ]
+                        ],
+                        "types": [
+                          "INTEGER",
+                          "TEXT",
+                          "INTEGER"
+                        ]
+                      }
+                    }
+                  },
+                  "expected": {
+                    "columns": [
+                      "id",
+                      "visit_date",
+                      "people"
+                    ],
+                    "rows": [
+                      [
+                        5,
+                        "2017-01-05",
+                        145
+                      ],
+                      [
+                        6,
+                        "2017-01-06",
+                        1455
+                      ],
+                      [
+                        7,
+                        "2017-01-07",
+                        199
+                      ],
+                      [
+                        8,
+                        "2017-01-09",
+                        188
+                      ]
+                    ]
+                  },
+                  "origin": "official_example"
+                }
+              ],
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+              "warnings": []
+            },
+            "provenance": "frozen_at_generation",
+            "sha256": "386b37664c201968d43dc9b25edbadb83ce996be6356e16cddf30c8648b568dd"
+          },
+          "snapshot_sha256": "4d9eedcaeb3d46cb84ea6caa442abef3bc5282dc517ab87f32c375fcd1772742"
+        },
+        "prompt": "Translate the supplied generated source program to the target language. Preserve its algorithm and behavior; do not silently repair it or replace it with a reference solution.\nUse the MAIN task input/output contract and all its guarantees. Follow-up questions do not expand the legal input domain or change the required answer. This does not authorize repairing a source program during translation.\nTarget language: Python3.\nImplement def solve(data: dict): returning a JSON value. Standard Python libraries are available. No main or input/output code.\nThis platform uses a standalone JSON function interface, including for linked lists, trees and design classes. Use the serialization convention below rather than an implicit LeetCode runner. Preserve required algorithmic complexity.\nInput data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.\nPublic serialized examples:\n[{\"args\": {\"tables\": {\"Stadium\": {\"columns\": [\"id\", \"visit_date\", \"people\"], \"rows\": [[1, \"2017-01-01\", 10], [2, \"2017-01-02\", 109], [3, \"2017-01-03\", 150], [4, \"2017-01-04\", 99], [5, \"2017-01-05\", 145], [6, \"2017-01-06\", 1455], [7, \"2017-01-07\", 199], [8, \"2017-01-09\", 188]], \"types\": [\"INTEGER\", \"TEXT\", \"INTEGER\"]}}}, \"expected\": {\"columns\": [\"id\", \"visit_date\", \"people\"], \"rows\": [[5, \"2017-01-05\", 145], [6, \"2017-01-06\", 1455], [7, \"2017-01-07\", 199], [8, \"2017-01-09\", 188]]}, \"origin\": \"official_example\"}]\nProblem:\nTable: Stadium\n\n+---------------+---------+\n| Column Name   | Type    |\n+---------------+---------+\n| id            | int     |\n| visit_date    | date    |\n| people        | int     |\n+---------------+---------+\nvisit_date is the column with unique values for this table.\nEach row of this table contains the visit date and visit id to the stadium with the number of people during the visit.\nAs the id increases, the date increases as well.\n\nWrite a solution to display the records with three or more rows with consecutive id's, and the number of people is greater than or equal to 100 for each.\nReturn the result table ordered by visit_date in ascending order.\nThe result format is in the following example.\n\nExample 1:\n\nInput: \nStadium table:\n+------+------------+-----------+\n| id   | visit_date | people    |\n+------+------------+-----------+\n| 1    | 2017-01-01 | 10        |\n| 2    | 2017-01-02 | 109       |\n| 3    | 2017-01-03 | 150       |\n| 4    | 2017-01-04 | 99        |\n| 5    | 2017-01-05 | 145       |\n| 6    | 2017-01-06 | 1455      |\n| 7    | 2017-01-07 | 199       |\n| 8    | 2017-01-09 | 188       |\n+------+------------+-----------+\nOutput: \n+------+------------+-----------+\n| id   | visit_date | people    |\n+------+------------+-----------+\n| 5    | 2017-01-05 | 145       |\n| 6    | 2017-01-06 | 1455      |\n| 7    | 2017-01-07 | 199       |\n| 8    | 2017-01-09 | 188       |\n+------+------------+-----------+\nExplanation: \nThe four rows with ids 5, 6, 7, and 8 have consecutive ids and each of them has >= 100 people attended. Note that row 8 was included even though the visit_date was not the next day after row 7.\nThe rows with ids 2 and 3 are not included because we need at least three consecutive ids.\nSource language: SQL (MySQL 8.0)\nSource interface: mysql\nSource code:\nSELECT DISTINCT s1.id, s1.visit_date, s1.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\n   OR s1.id >= 2 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id + 1) >= 100\n   OR s1.id >= 3 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 2) >= 100\nORDER BY s1.visit_date;",
+        "judging_state": "incomplete",
+        "judging_error": "MySQL infrastructure: Error response from daemon: No such image: mysql@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964\n",
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "incomplete",
+          "candidate_id": null,
+          "candidate_index": null,
+          "eligible_count": 0,
+          "rejected": [],
+          "behavior_center_id": null,
+          "same_as_behavior_center": null,
+          "validation_count": 0,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "至少需要两个候选才能比较行为中心；单份代码的判题结果仍可查看。",
+          "provenance": "derived_from_saved_evidence"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [],
+    "inputs": [
+      {
+        "qid": 601,
+        "full_corpus": [
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      10
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      109
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      150
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      99
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      145
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      1455
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      199
+                    ],
+                    [
+                      8,
+                      "2017-01-09",
+                      188
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  5,
+                  "2017-01-05",
+                  145
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  1455
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  199
+                ],
+                [
+                  8,
+                  "2017-01-09",
+                  188
+                ]
+              ]
+            },
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      99
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      99
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      99
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      99
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ],
+                    [
+                      9,
+                      "2017-01-09",
+                      100
+                    ],
+                    [
+                      10,
+                      "2017-01-10",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ],
+                [
+                  9,
+                  "2017-01-09",
+                  100
+                ],
+                [
+                  10,
+                  "2017-01-10",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ],
+                    [
+                      9,
+                      "2017-01-09",
+                      100
+                    ],
+                    [
+                      10,
+                      "2017-01-10",
+                      100
+                    ],
+                    [
+                      11,
+                      "2017-01-11",
+                      100
+                    ],
+                    [
+                      12,
+                      "2017-01-12",
+                      100
+                    ],
+                    [
+                      13,
+                      "2017-01-13",
+                      100
+                    ],
+                    [
+                      14,
+                      "2017-01-14",
+                      100
+                    ],
+                    [
+                      15,
+                      "2017-01-15",
+                      100
+                    ],
+                    [
+                      16,
+                      "2017-01-16",
+                      100
+                    ],
+                    [
+                      17,
+                      "2017-01-17",
+                      100
+                    ],
+                    [
+                      18,
+                      "2017-01-18",
+                      100
+                    ],
+                    [
+                      19,
+                      "2017-01-19",
+                      100
+                    ],
+                    [
+                      20,
+                      "2017-01-20",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ],
+                [
+                  9,
+                  "2017-01-09",
+                  100
+                ],
+                [
+                  10,
+                  "2017-01-10",
+                  100
+                ],
+                [
+                  11,
+                  "2017-01-11",
+                  100
+                ],
+                [
+                  12,
+                  "2017-01-12",
+                  100
+                ],
+                [
+                  13,
+                  "2017-01-13",
+                  100
+                ],
+                [
+                  14,
+                  "2017-01-14",
+                  100
+                ],
+                [
+                  15,
+                  "2017-01-15",
+                  100
+                ],
+                [
+                  16,
+                  "2017-01-16",
+                  100
+                ],
+                [
+                  17,
+                  "2017-01-17",
+                  100
+                ],
+                [
+                  18,
+                  "2017-01-18",
+                  100
+                ],
+                [
+                  19,
+                  "2017-01-19",
+                  100
+                ],
+                [
+                  20,
+                  "2017-01-20",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ],
+                    [
+                      9,
+                      "2017-01-09",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ],
+                [
+                  9,
+                  "2017-01-09",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ],
+                    [
+                      9,
+                      "2017-01-09",
+                      100
+                    ],
+                    [
+                      10,
+                      "2017-01-10",
+                      100
+                    ],
+                    [
+                      11,
+                      "2017-01-11",
+                      100
+                    ],
+                    [
+                      12,
+                      "2017-01-12",
+                      100
+                    ],
+                    [
+                      13,
+                      "2017-01-13",
+                      100
+                    ],
+                    [
+                      14,
+                      "2017-01-14",
+                      100
+                    ],
+                    [
+                      15,
+                      "2017-01-15",
+                      100
+                    ],
+                    [
+                      16,
+                      "2017-01-16",
+                      100
+                    ],
+                    [
+                      17,
+                      "2017-01-17",
+                      100
+                    ],
+                    [
+                      18,
+                      "2017-01-18",
+                      100
+                    ],
+                    [
+                      19,
+                      "2017-01-19",
+                      100
+                    ],
+                    [
+                      20,
+                      "2017-01-20",
+                      100
+                    ],
+                    [
+                      21,
+                      "2017-01-21",
+                      100
+                    ],
+                    [
+                      22,
+                      "2017-01-22",
+                      100
+                    ],
+                    [
+                      23,
+                      "2017-01-23",
+                      100
+                    ],
+                    [
+                      24,
+                      "2017-01-24",
+                      100
+                    ],
+                    [
+                      25,
+                      "2017-01-25",
+                      100
+                    ],
+                    [
+                      26,
+                      "2017-01-26",
+                      100
+                    ],
+                    [
+                      27,
+                      "2017-01-27",
+                      100
+                    ],
+                    [
+                      28,
+                      "2017-01-28",
+                      100
+                    ],
+                    [
+                      29,
+                      "2017-01-29",
+                      100
+                    ],
+                    [
+                      30,
+                      "2017-01-30",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ],
+                [
+                  9,
+                  "2017-01-09",
+                  100
+                ],
+                [
+                  10,
+                  "2017-01-10",
+                  100
+                ],
+                [
+                  11,
+                  "2017-01-11",
+                  100
+                ],
+                [
+                  12,
+                  "2017-01-12",
+                  100
+                ],
+                [
+                  13,
+                  "2017-01-13",
+                  100
+                ],
+                [
+                  14,
+                  "2017-01-14",
+                  100
+                ],
+                [
+                  15,
+                  "2017-01-15",
+                  100
+                ],
+                [
+                  16,
+                  "2017-01-16",
+                  100
+                ],
+                [
+                  17,
+                  "2017-01-17",
+                  100
+                ],
+                [
+                  18,
+                  "2017-01-18",
+                  100
+                ],
+                [
+                  19,
+                  "2017-01-19",
+                  100
+                ],
+                [
+                  20,
+                  "2017-01-20",
+                  100
+                ],
+                [
+                  21,
+                  "2017-01-21",
+                  100
+                ],
+                [
+                  22,
+                  "2017-01-22",
+                  100
+                ],
+                [
+                  23,
+                  "2017-01-23",
+                  100
+                ],
+                [
+                  24,
+                  "2017-01-24",
+                  100
+                ],
+                [
+                  25,
+                  "2017-01-25",
+                  100
+                ],
+                [
+                  26,
+                  "2017-01-26",
+                  100
+                ],
+                [
+                  27,
+                  "2017-01-27",
+                  100
+                ],
+                [
+                  28,
+                  "2017-01-28",
+                  100
+                ],
+                [
+                  29,
+                  "2017-01-29",
+                  100
+                ],
+                [
+                  30,
+                  "2017-01-30",
+                  100
+                ]
+              ]
+            }
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      10
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      109
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      150
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      99
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      145
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      1455
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      199
+                    ],
+                    [
+                      8,
+                      "2017-01-09",
+                      188
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ],
+                    [
+                      9,
+                      "2017-01-09",
+                      100
+                    ],
+                    [
+                      10,
+                      "2017-01-10",
+                      100
+                    ],
+                    [
+                      11,
+                      "2017-01-11",
+                      100
+                    ],
+                    [
+                      12,
+                      "2017-01-12",
+                      100
+                    ],
+                    [
+                      13,
+                      "2017-01-13",
+                      100
+                    ],
+                    [
+                      14,
+                      "2017-01-14",
+                      100
+                    ],
+                    [
+                      15,
+                      "2017-01-15",
+                      100
+                    ],
+                    [
+                      16,
+                      "2017-01-16",
+                      100
+                    ],
+                    [
+                      17,
+                      "2017-01-17",
+                      100
+                    ],
+                    [
+                      18,
+                      "2017-01-18",
+                      100
+                    ],
+                    [
+                      19,
+                      "2017-01-19",
+                      100
+                    ],
+                    [
+                      20,
+                      "2017-01-20",
+                      100
+                    ],
+                    [
+                      21,
+                      "2017-01-21",
+                      100
+                    ],
+                    [
+                      22,
+                      "2017-01-22",
+                      100
+                    ],
+                    [
+                      23,
+                      "2017-01-23",
+                      100
+                    ],
+                    [
+                      24,
+                      "2017-01-24",
+                      100
+                    ],
+                    [
+                      25,
+                      "2017-01-25",
+                      100
+                    ],
+                    [
+                      26,
+                      "2017-01-26",
+                      100
+                    ],
+                    [
+                      27,
+                      "2017-01-27",
+                      100
+                    ],
+                    [
+                      28,
+                      "2017-01-28",
+                      100
+                    ],
+                    [
+                      29,
+                      "2017-01-29",
+                      100
+                    ],
+                    [
+                      30,
+                      "2017-01-30",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ],
+                    [
+                      9,
+                      "2017-01-09",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ],
+                    [
+                      9,
+                      "2017-01-09",
+                      100
+                    ],
+                    [
+                      10,
+                      "2017-01-10",
+                      100
+                    ],
+                    [
+                      11,
+                      "2017-01-11",
+                      100
+                    ],
+                    [
+                      12,
+                      "2017-01-12",
+                      100
+                    ],
+                    [
+                      13,
+                      "2017-01-13",
+                      100
+                    ],
+                    [
+                      14,
+                      "2017-01-14",
+                      100
+                    ],
+                    [
+                      15,
+                      "2017-01-15",
+                      100
+                    ],
+                    [
+                      16,
+                      "2017-01-16",
+                      100
+                    ],
+                    [
+                      17,
+                      "2017-01-17",
+                      100
+                    ],
+                    [
+                      18,
+                      "2017-01-18",
+                      100
+                    ],
+                    [
+                      19,
+                      "2017-01-19",
+                      100
+                    ],
+                    [
+                      20,
+                      "2017-01-20",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "probe_sha256": "1c19f599bc3d9d51a01dfd3da514822631ddecb69688fa14fb73abb1be56a155",
+        "validation": [
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      99
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ],
+                    [
+                      9,
+                      "2017-01-09",
+                      100
+                    ],
+                    [
+                      10,
+                      "2017-01-10",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ],
+                [
+                  9,
+                  "2017-01-09",
+                  100
+                ],
+                [
+                  10,
+                  "2017-01-10",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      99
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ],
+                    [
+                      8,
+                      "2017-01-08",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ],
+                [
+                  8,
+                  "2017-01-08",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      99
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      99
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Stadium": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2017-01-01",
+                      100
+                    ],
+                    [
+                      2,
+                      "2017-01-02",
+                      100
+                    ],
+                    [
+                      3,
+                      "2017-01-03",
+                      100
+                    ],
+                    [
+                      4,
+                      "2017-01-04",
+                      100
+                    ],
+                    [
+                      5,
+                      "2017-01-05",
+                      100
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      100
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      100
+                    ]
+                  ],
+                  "types": [
+                    "INTEGER",
+                    "TEXT",
+                    "INTEGER"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "id",
+                "visit_date",
+                "people"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2017-01-01",
+                  100
+                ],
+                [
+                  2,
+                  "2017-01-02",
+                  100
+                ],
+                [
+                  3,
+                  "2017-01-03",
+                  100
+                ],
+                [
+                  4,
+                  "2017-01-04",
+                  100
+                ],
+                [
+                  5,
+                  "2017-01-05",
+                  100
+                ],
+                [
+                  6,
+                  "2017-01-06",
+                  100
+                ],
+                [
+                  7,
+                  "2017-01-07",
+                  100
+                ]
+              ]
+            }
+          }
+        ],
+        "validation_count": 9,
+        "validation_sha256": "42b837912b825f1d49ddc8b2986c5ecde46bf02dbc0ccc167ac80fa94f6cf1ed",
+        "package_sha256": "4f387de01783e20db1a3e9ddfcfe618e3eca5c4c11caf4434387320b9089e2e9",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": false,
+          "dialect": "sqlite",
+          "mutation": false
+        },
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 601,
+          "description_sha256": "a01cd7e621d9d4a8c93bdfb38cb94abef8f88c880bca5054b4de33b76376c908",
+          "descriptor": {
+            "qid": 601,
+            "kind": "database",
+            "official": [
+              {
+                "args": {
+                  "tables": {
+                    "Stadium": {
+                      "columns": [
+                        "id",
+                        "visit_date",
+                        "people"
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "2017-01-01",
+                          10
+                        ],
+                        [
+                          2,
+                          "2017-01-02",
+                          109
+                        ],
+                        [
+                          3,
+                          "2017-01-03",
+                          150
+                        ],
+                        [
+                          4,
+                          "2017-01-04",
+                          99
+                        ],
+                        [
+                          5,
+                          "2017-01-05",
+                          145
+                        ],
+                        [
+                          6,
+                          "2017-01-06",
+                          1455
+                        ],
+                        [
+                          7,
+                          "2017-01-07",
+                          199
+                        ],
+                        [
+                          8,
+                          "2017-01-09",
+                          188
+                        ]
+                      ],
+                      "types": [
+                        "INTEGER",
+                        "TEXT",
+                        "INTEGER"
+                      ]
+                    }
+                  }
+                },
+                "expected": {
+                  "columns": [
+                    "id",
+                    "visit_date",
+                    "people"
+                  ],
+                  "rows": [
+                    [
+                      5,
+                      "2017-01-05",
+                      145
+                    ],
+                    [
+                      6,
+                      "2017-01-06",
+                      1455
+                    ],
+                    [
+                      7,
+                      "2017-01-07",
+                      199
+                    ],
+                    [
+                      8,
+                      "2017-01-09",
+                      188
+                    ]
+                  ]
+                },
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "table",
+              "unordered_rows": false,
+              "dialect": "sqlite",
+              "mutation": false
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "386b37664c201968d43dc9b25edbadb83ce996be6356e16cddf30c8648b568dd"
+        },
+        "selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 4,
+          "actual_probe_count": 4,
+          "unique_legal_input_count": 13,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 4,
+          "validation_count": 9,
+          "features_available": 11,
+          "features_covered": 11,
+          "selected": [
+            {
+              "input_sha256": "55f730b9cd9bb4743fa1773c5c3d46ee8c730fea078fe16be9a20ed8b83e1ccd",
+              "features": [
+                "length:tables.Stadium.columns:1",
+                "length:tables.Stadium.rows:1",
+                "length:tables.Stadium.types:1",
+                "structure:tables.Stadium.columns:unique",
+                "structure:tables.Stadium.rows:nested",
+                "structure:tables.Stadium.rows:regular_rows",
+                "structure:tables.Stadium.types:duplicates",
+                "value:tables.Stadium.rows:magnitude:4",
+                "value:tables.Stadium.rows:positive"
+              ],
+              "new_features": [
+                "length:tables.Stadium.columns:1",
+                "length:tables.Stadium.rows:1",
+                "length:tables.Stadium.types:1",
+                "structure:tables.Stadium.columns:unique",
+                "structure:tables.Stadium.rows:nested",
+                "structure:tables.Stadium.rows:regular_rows",
+                "structure:tables.Stadium.types:duplicates",
+                "value:tables.Stadium.rows:magnitude:4",
+                "value:tables.Stadium.rows:positive"
+              ]
+            },
+            {
+              "input_sha256": "0736831d5c9e3cd30dbdd1d38774d359c972930842f19f911a6b8523374ae31f",
+              "features": [
+                "length:tables.Stadium.columns:1",
+                "length:tables.Stadium.rows:2",
+                "length:tables.Stadium.types:1",
+                "structure:tables.Stadium.columns:unique",
+                "structure:tables.Stadium.rows:nested",
+                "structure:tables.Stadium.rows:regular_rows",
+                "structure:tables.Stadium.types:duplicates",
+                "value:tables.Stadium.rows:magnitude:3",
+                "value:tables.Stadium.rows:positive"
+              ],
+              "new_features": [
+                "length:tables.Stadium.rows:2",
+                "value:tables.Stadium.rows:magnitude:3"
+              ]
+            },
+            {
+              "input_sha256": "07bf7980c7c8632c20781cc40850f5dd0f8b4915e9c06433717dd7ecf3f316ff",
+              "features": [
+                "length:tables.Stadium.columns:1",
+                "length:tables.Stadium.rows:1",
+                "length:tables.Stadium.types:1",
+                "structure:tables.Stadium.columns:unique",
+                "structure:tables.Stadium.rows:nested",
+                "structure:tables.Stadium.rows:regular_rows",
+                "structure:tables.Stadium.types:duplicates",
+                "value:tables.Stadium.rows:magnitude:3",
+                "value:tables.Stadium.rows:positive"
+              ],
+              "new_features": []
+            },
+            {
+              "input_sha256": "2d0af44c4592abe348569c1439f3111b0d143fab8e58e60880f03e070c402096",
+              "features": [
+                "length:tables.Stadium.columns:1",
+                "length:tables.Stadium.rows:2",
+                "length:tables.Stadium.types:1",
+                "structure:tables.Stadium.columns:unique",
+                "structure:tables.Stadium.rows:nested",
+                "structure:tables.Stadium.rows:regular_rows",
+                "structure:tables.Stadium.types:duplicates",
+                "value:tables.Stadium.rows:magnitude:3",
+                "value:tables.Stadium.rows:positive"
+              ],
+              "new_features": []
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "sqlite"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ],
+          "execution_protocol": null
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [
+      {
+        "phase": "mysql_reference_gate",
+        "context": {
+          "qid": 601,
+          "language": "mysql"
+        },
+        "code": "execution_incomplete",
+        "message": "MySQL infrastructure: Error response from daemon: No such image: mysql@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964\n",
+        "suggestion": "已有代码和断点保留；核对失败阶段后可复制任务重试。",
+        "retryable": false,
+        "attempt_count": 0
+      }
+    ],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 1736.1582000012277,
+        "probe_ms": 0.0,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 0.0,
+        "full_corpus_ms": 0.0
+      },
+      "wall_ms": 2104.6089000010397
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 12,
+      "events": [
+        {
+          "qid": 601,
+          "stage": "reused_verified_corpus"
+        }
+      ],
+      "questions": [
+        {
+          "qid": 601,
+          "state": "verified",
+          "generated_count": 12,
+          "evidence_level": "executed_oracle_agreement",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          601
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "trans",
+        "source_language": "mysql",
+        "num_candidates": 1,
+        "probe_count": 4,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 12,
+        "source_mode": "candidate",
+        "source_candidates": {
+          "601": {
+            "job_id": "033c31c4b320426aa0d1a5b8fb5e4800",
+            "candidate_id": "601-99f2deec8d144833836ca4cd35394438-mysql-1"
+          }
+        },
+        "source_snapshots": {
+          "601": {
+            "job_id": "033c31c4b320426aa0d1a5b8fb5e4800",
+            "job_title": "原生 MySQL 生成与完整复判验收（601、627）",
+            "candidate_id": "601-99f2deec8d144833836ca4cd35394438-mysql-1",
+            "candidate_index": 1,
+            "qid": 601,
+            "language": "mysql",
+            "model_id": "99f2deec8d144833836ca4cd35394438",
+            "model_name": "DeepSeek Flash · 关闭思考",
+            "code": "SELECT DISTINCT s1.id, s1.visit_date, s1.people\nFROM Stadium s1\nJOIN Stadium s2 ON s2.id = s1.id + 1\nJOIN Stadium s3 ON s3.id = s1.id + 2\nWHERE s1.people >= 100 AND s2.people >= 100 AND s3.people >= 100\n   OR s1.id >= 2 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id + 1) >= 100\n   OR s1.id >= 3 AND s1.people >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 1) >= 100\n      AND (SELECT people FROM Stadium WHERE id = s1.id - 2) >= 100\nORDER BY s1.visit_date;",
+            "code_sha256": "15766afd3612cd79ed9d6d30fa3c10040ab896b6536a21e1f1c87ad8720a35d8",
+            "origin": "saved_candidate",
+            "interface": "mysql",
+            "input_contract": {
+              "version": "source-io-contract-v1",
+              "qid": 601,
+              "description_sha256": "a01cd7e621d9d4a8c93bdfb38cb94abef8f88c880bca5054b4de33b76376c908",
+              "descriptor": {
+                "qid": 601,
+                "kind": "database",
+                "official": [
+                  {
+                    "args": {
+                      "tables": {
+                        "Stadium": {
+                          "columns": [
+                            "id",
+                            "visit_date",
+                            "people"
+                          ],
+                          "rows": [
+                            [
+                              1,
+                              "2017-01-01",
+                              10
+                            ],
+                            [
+                              2,
+                              "2017-01-02",
+                              109
+                            ],
+                            [
+                              3,
+                              "2017-01-03",
+                              150
+                            ],
+                            [
+                              4,
+                              "2017-01-04",
+                              99
+                            ],
+                            [
+                              5,
+                              "2017-01-05",
+                              145
+                            ],
+                            [
+                              6,
+                              "2017-01-06",
+                              1455
+                            ],
+                            [
+                              7,
+                              "2017-01-07",
+                              199
+                            ],
+                            [
+                              8,
+                              "2017-01-09",
+                              188
+                            ]
+                          ],
+                          "types": [
+                            "INTEGER",
+                            "TEXT",
+                            "INTEGER"
+                          ]
+                        }
+                      }
+                    },
+                    "expected": {
+                      "columns": [
+                        "id",
+                        "visit_date",
+                        "people"
+                      ],
+                      "rows": [
+                        [
+                          5,
+                          "2017-01-05",
+                          145
+                        ],
+                        [
+                          6,
+                          "2017-01-06",
+                          1455
+                        ],
+                        [
+                          7,
+                          "2017-01-07",
+                          199
+                        ],
+                        [
+                          8,
+                          "2017-01-09",
+                          188
+                        ]
+                      ]
+                    },
+                    "origin": "official_example"
+                  }
+                ],
+                "comparison": {
+                  "mode": "table",
+                  "unordered_rows": false,
+                  "dialect": "sqlite",
+                  "mutation": false
+                },
+                "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. SQL uses an executable SQLite query with named :parameter inputs, rather than a MySQL stored-function definition. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution.",
+                "warnings": []
+              },
+              "provenance": "frozen_at_generation",
+              "sha256": "386b37664c201968d43dc9b25edbadb83ce996be6356e16cddf30c8648b568dd"
+            },
+            "snapshot_sha256": "4d9eedcaeb3d46cb84ea6caa442abef3bc5282dc517ab87f32c375fcd1772742"
+          }
+        }
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "cbde829275a2142ae832f9d3c344cd937815bd5e78c13ab523b7f481995f9e01",
+      "package_builder_sha256": "0620fc96e757dc00febe7883873bd66416b18bd1350b4c9bcc5de14c378cc40a",
+      "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+      "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "probe_selector_sha256": "04d5afc8c22dcd683a873a6f946aaa613d13be7440714f3a8ef1de064bf49450",
+      "workflow_sha256": "471d0a0d29300ba8e4d9e6630bd75a7b32d6a834fc9af2aeac46753f1eae832a",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    },
+    "failure": {
+      "phase": "mysql_reference_gate",
+      "context": {
+        "qid": 601,
+        "language": "mysql"
+      },
+      "code": "execution_incomplete",
+      "message": "MySQL infrastructure: Error response from daemon: No such image: mysql@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964\n",
+      "suggestion": "已有代码和断点保留；核对失败阶段后可复制任务重试。",
+      "retryable": false,
+      "attempt_count": 0
+    }
+  },
+  "progress": 50,
+  "stage": "部分流程未完成，已保留生成代码与证据",
+  "error": "MySQL infrastructure: Error response from daemon: No such image: mysql@sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964\n",
+  "created_at": "2026-10-17T01:38:47+00:00",
+  "updated_at": "2026-10-17T01:38:50+00:00"
+}

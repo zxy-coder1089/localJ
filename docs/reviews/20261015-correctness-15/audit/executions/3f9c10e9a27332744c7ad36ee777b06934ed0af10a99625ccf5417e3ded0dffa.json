@@ -1,0 +1,37 @@
+{
+  "key": "3f9c10e9a27332744c7ad36ee777b06934ed0af10a99625ccf5417e3ded0dffa",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 49,
+    "total_correct": 49,
+    "runtime": "16 ms",
+    "runtime_percentile": 0.0,
+    "memory": "14.2 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 1014,
+      "lang": "rust",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_correctness_vfswr9hy\\1014_Rust_1.txt",
+      "error": "",
+      "asan_required": false,
+      "asan_status": "not_applicable",
+      "output_protocol": 1,
+      "dropped_unrepresentable": 0,
+      "execution_supervisor": 2,
+      "timing": {
+        "runtime_ms": 16.15607999997337,
+        "memory_mb": 14.18359375,
+        "wall_ms": 1410.5804999999236,
+        "source": "isolated_supervisor",
+        "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+      }
+    },
+    "version": "full-corpus-executed-v2",
+    "cases_sha256": "797d0f4d11ae12d0247f8afd494da18c8b2a737c739f4e5cf09e10abe63267e4",
+    "correctness_order": "frozen_corpus_order"
+  },
+  "result_sha256": "b5c54104b950dbbee8d5f272cff92d5ee0b97118157cd8bd75181a4714ad33a5"
+}

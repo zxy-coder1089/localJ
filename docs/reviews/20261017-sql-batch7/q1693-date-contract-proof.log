@@ -1,0 +1,1 @@
+q1693 native DATE values match canonical ISO transport; original unpadded literal comparison was inconsistent

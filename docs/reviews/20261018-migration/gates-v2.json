@@ -1,0 +1,1392 @@
+{
+ "version": "migration-run-v1",
+ "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+ "manifest_sha256": "8d5925f368360d8aedadbe0c45a18cf6954200dfdb4759556228cb925c68c532",
+ "seed": 20261018,
+ "started_at": "2026-10-18T06:05:32+00:00",
+ "combinations": [
+  {
+   "qid": 2,
+   "language": "c",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 2,
+   "language": "cpp",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 2,
+   "language": "java",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 2,
+   "language": "javascript",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 2,
+   "language": "csharp",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 2,
+   "language": "golang",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 94,
+   "language": "c",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 94,
+   "language": "cpp",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 94,
+   "language": "java",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 94,
+   "language": "javascript",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 94,
+   "language": "golang",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'val=0' in # Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 117,
+   "language": "python3",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "unsupported problem: unsupported Python type 'int = 0': the harness handles int/float/str/bool/List[...]/Optional[...] only. Tree, linked-list, dict, set and tuple problems need a serializer that does not exist yet."
+  },
+  {
+   "qid": 117,
+   "language": "c",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "unsupported problem: unsupported Python type 'int = 0': the harness handles int/float/str/bool/List[...]/Optional[...] only. Tree, linked-list, dict, set and tuple problems need a serializer that does not exist yet."
+  },
+  {
+   "qid": 117,
+   "language": "cpp",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "unsupported problem: unsupported Python type 'int = 0': the harness handles int/float/str/bool/List[...]/Optional[...] only. Tree, linked-list, dict, set and tuple problems need a serializer that does not exist yet."
+  },
+  {
+   "qid": 117,
+   "language": "java",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "unsupported problem: unsupported Python type 'int = 0': the harness handles int/float/str/bool/List[...]/Optional[...] only. Tree, linked-list, dict, set and tuple problems need a serializer that does not exist yet."
+  },
+  {
+   "qid": 117,
+   "language": "javascript",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "unsupported problem: unsupported Python type 'int = 0': the harness handles int/float/str/bool/List[...]/Optional[...] only. Tree, linked-list, dict, set and tuple problems need a serializer that does not exist yet."
+  },
+  {
+   "qid": 117,
+   "language": "csharp",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "unsupported problem: unsupported Python type 'int = 0': the harness handles int/float/str/bool/List[...]/Optional[...] only. Tree, linked-list, dict, set and tuple problems need a serializer that does not exist yet."
+  },
+  {
+   "qid": 117,
+   "language": "golang",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "unsupported problem: unsupported Python type 'int = 0': the harness handles int/float/str/bool/List[...]/Optional[...] only. Tree, linked-list, dict, set and tuple problems need a serializer that does not exist yet."
+  },
+  {
+   "qid": 142,
+   "language": "c",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 142,
+   "language": "cpp",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 142,
+   "language": "java",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 142,
+   "language": "javascript",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 142,
+   "language": "golang",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 146,
+   "language": "python3",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": 0,
+   "error": "driver render failed: AssertionError: "
+  },
+  {
+   "qid": 146,
+   "language": "cpp",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": 0,
+   "error": "driver render failed: AssertionError: "
+  },
+  {
+   "qid": 146,
+   "language": "java",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": 0,
+   "error": "driver render failed: AssertionError: "
+  },
+  {
+   "qid": 160,
+   "language": "c",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 160,
+   "language": "cpp",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 160,
+   "language": "java",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 160,
+   "language": "javascript",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 160,
+   "language": "csharp",
+   "gate": "Compile Error",
+   "state": "INCOMPLETE",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": null,
+   "error": "driver render failed: ValueError: cannot parse param 'x' in # Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, "
+  },
+  {
+   "qid": 344,
+   "language": "c",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": 0,
+   "error": "unsupported problem: void plain output requires a mutation contract"
+  },
+  {
+   "qid": 344,
+   "language": "cpp",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": 0,
+   "error": "unsupported problem: void plain output requires a mutation contract"
+  },
+  {
+   "qid": 344,
+   "language": "java",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": 0,
+   "error": "unsupported problem: void plain output requires a mutation contract"
+  },
+  {
+   "qid": 344,
+   "language": "javascript",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": 0,
+   "error": "unsupported problem: Void/mutating plain methods require a distinct output contract"
+  },
+  {
+   "qid": 344,
+   "language": "golang",
+   "gate": "Compile Error",
+   "state": "UNSUPPORTED",
+   "correct": 0,
+   "total": 0,
+   "dropped_unrepresentable": 0,
+   "error": "unsupported problem: void plain output requires a mutation contract"
+  }
+ ],
+ "blocked": [
+  {
+   "qid": 2,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 94,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 94,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 94,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 117,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 142,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 142,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 142,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 146,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 146,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 146,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 146,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 146,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 160,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 160,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 160,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 184,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 184,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 184,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 184,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 184,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 184,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 184,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 184,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 193,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 193,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 193,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 193,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 193,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 193,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 193,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 193,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 262,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 262,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 262,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 262,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 262,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 262,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 262,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 262,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 344,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 344,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 344,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 511,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 511,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 511,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 511,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 511,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 511,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 511,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 511,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 570,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 570,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 570,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 570,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 570,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 570,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 570,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 570,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 607,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 607,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 607,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 607,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 607,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 607,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 607,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 607,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 619,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 619,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 619,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 619,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 619,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 619,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 619,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 619,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 620,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 620,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 620,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 620,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 620,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 620,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 620,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 620,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 626,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 626,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 626,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 626,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 626,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 626,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 626,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 626,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1084,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1084,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1084,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1084,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1084,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1084,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1084,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1084,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1141,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1141,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1141,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1141,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1141,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1141,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1141,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1141,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1148,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1148,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1148,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1148,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1148,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1148,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1148,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1148,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1158,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1158,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1158,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1158,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1158,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1158,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1158,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1158,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1204,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1204,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1204,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1204,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1204,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1204,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1204,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1204,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1211,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1211,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1211,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1211,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1211,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1211,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1211,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1211,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1378,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1378,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1378,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1378,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1378,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1378,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1378,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1378,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1527,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1527,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1527,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1527,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1527,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1527,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1527,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 1527,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2622,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2622,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2622,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2622,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2622,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2622,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2622,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2622,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2626,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2626,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2626,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2626,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2626,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2626,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2626,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2626,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2693,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2693,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2693,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2693,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2693,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2693,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2693,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2693,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2724,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2724,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2724,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2724,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2724,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2724,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2724,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 2724,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3554,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3554,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3554,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3554,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3554,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3554,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3554,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3554,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3564,
+   "language": "python3",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3564,
+   "language": "c",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3564,
+   "language": "cpp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3564,
+   "language": "java",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3564,
+   "language": "javascript",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3564,
+   "language": "csharp",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3564,
+   "language": "golang",
+   "reason": "no_independent_reference_for_language"
+  },
+  {
+   "qid": 3564,
+   "language": "rust",
+   "reason": "no_independent_reference_for_language"
+  }
+ ],
+ "updated_at": "2026-10-18T06:05:32+00:00"
+}

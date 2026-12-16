@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "def solve(data: dict):\n    tables = data.get(\"tables\", {})\n    dept = tables.get(\"Department\", {})\n    columns = dept.get(\"columns\", [])\n    rows = dept.get(\"rows\", [])\n\n    idx = {c: i for i, c in enumerate(columns)}\n    id_i = idx.get(\"id\")\n    rev_i = idx.get(\"revenue\")\n    mon_i = idx.get(\"month\")\n\n    months = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\",\n              \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]\n\n    out_cols = [\"id\"] + [m + \"_Revenue\" for m in months]\n\n    data_map = {}\n    for r in rows:\n        did = r[id_i]\n        mon = r[mon_i]\n        rev = r[rev_i]\n        if did not in data_map:\n            data_map[did] = {}\n        data_map[did][mon] = rev\n\n    out_rows = []\n    for did in sorted(data_map.keys()):\n        row = [did]\n        for m in months:\n            row.append(data_map[did].get(m, None))\n        out_rows.append(row)\n\n    return {\"columns\": out_cols, \"rows\": out_rows}",
+    "code": "def solve(data: dict):\n    tables = data.get(\"tables\", {})\n    dept = tables.get(\"Department\", {})\n    columns = dept.get(\"columns\", [])\n    rows = dept.get(\"rows\", [])\n\n    idx = {c: i for i, c in enumerate(columns)}\n    id_i = idx.get(\"id\")\n    rev_i = idx.get(\"revenue\")\n    mon_i = idx.get(\"month\")\n\n    months = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\",\n              \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]\n\n    out_cols = [\"id\"] + [m + \"_Revenue\" for m in months]\n\n    data_map = {}\n    for r in rows:\n        did = r[id_i]\n        mon = r[mon_i]\n        rev = r[rev_i]\n        if did not in data_map:\n            data_map[did] = {}\n        data_map[did][mon] = rev\n\n    out_rows = []\n    for did in sorted(data_map.keys()):\n        row = [did]\n        for m in months:\n            row.append(data_map[did].get(m, None))\n        out_rows.append(row)\n\n    return {\"columns\": out_cols, \"rows\": out_rows}",
+    "raw_sha256": "379fd946d46b926b2fb4fe1bff40ca140836329a431b3b33067355e7b8eb331d",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1542,
+      "completion_tokens": 276,
+      "total_tokens": 1818,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 518
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T01:56:48.738679+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "c20c276701e2374dac2867724870a4b41899debc17c839a29e1c69ff863f782a",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1542,
+            "completion_tokens": 276,
+            "total_tokens": 1818,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 518
+          },
+          "content_chars": 911,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1438.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1454,
+          "response_sha256": "9c98373157d29242ea5f52da2661cda093535d2bb32fbeef4b76585ac8c4a179",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"d4b26de8-0105-48a5-bfc1-afd518513021\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792202212,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"def solve(data: dict):\\n    tables = data.get(\\\"tables\\\", {})\\n    dept = tables.get(\\\"Department\\\", {})\\n    columns = dept.get(\\\"columns\\\", [])\\n    rows = dept.get(\\\"rows\\\", [])\\n\\n    idx = {c: i for i, c in enumerate(columns)}\\n    id_i = idx.get(\\\"id\\\")\\n    rev_i = idx.get(\\\"revenue\\\")\\n    mon_i = idx.get(\\\"month\\\")\\n\\n    months = [\\\"Jan\\\", \\\"Feb\\\", \\\"Mar\\\", \\\"Apr\\\", \\\"May\\\", \\\"Jun\\\",\\n              \\\"Jul\\\", \\\"Aug\\\", \\\"Sep\\\", \\\"Oct\\\", \\\"Nov\\\", \\\"Dec\\\"]\\n\\n    out_cols = [\\\"id\\\"] + [m + \\\"_Revenue\\\" for m in months]\\n\\n    data_map = {}\\n    for r in rows:\\n        did = r[id_i]\\n        mon = r[mon_i]\\n        rev = r[rev_i]\\n        if did not in data_map:\\n            data_map[did] = {}\\n        data_map[did][mon] = rev\\n\\n    out_rows = []\\n    for did in sorted(data_map.keys()):\\n        row = [did]\\n        for m in months:\\n            row.append(data_map[did].get(m, None))\\n        out_rows.append(row)\\n\\n    return {\\\"columns\\\": out_cols, \\\"rows\\\": out_rows}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1542,\n    \"completion_tokens\": 276,\n    \"total_tokens\": 1818,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1024\n    },\n    \"prompt_cache_hit_tokens\": 1024,\n    \"prompt_cache_miss_tokens\": 518\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

@@ -1,0 +1,2578 @@
+{
+ "version": "migration-live-v1",
+ "model": {
+  "id": "c6f33d2d685b46c783579830fb8e1ff4",
+  "name": "DeepSeek Flash",
+  "model_name": "deepseek-flash"
+ },
+ "manifest_sha256": "c14b09a3b899cf3656da225ebbb54dab2461a4ba251cd658df7229f8dd6eee46",
+ "started_at": "2026-10-18T07:12:44+00:00",
+ "combinations": [
+  {
+   "qid": 1931,
+   "language": "python3",
+   "job_id": "b38c17c115344de881fd5cce267171c9",
+   "state": "completed",
+   "seconds": 15.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "5d45eae76ba142a54dac6e229cb62a9658c7202b60c556ff96bf37d5879876d5",
+     "code_length": 1078
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "9c5b4bd601084c890feb313eabcaaa7815e2ca4f78c7a3d3c2c4d25ed93ee649",
+     "code_length": 1064
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 1931,
+   "language": "cpp",
+   "job_id": "39f3d598242e435781a83f329fca993b",
+   "state": "completed",
+   "seconds": 30.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "262b16f23cb7fb205791bf55728b23b88681db6cc07b51beb65e0ebd98257c16",
+     "code_length": 1801
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "4591ef9e531f3f22e1eb228f70f9462a05f3907d2f1d69348a30761fedaa79de",
+     "code_length": 1936
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 1931,
+   "language": "java",
+   "job_id": "678e0723ab7a425db6766bf3075256b1",
+   "state": "completed",
+   "seconds": 27.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "4460f03d6ad484d164de73b81b221475a3b3b461a9b483e8a73efb9a8aa0e6b1",
+     "code_length": 1642
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "b24e752a081d59904347d7efcf7a5dcad5877b7fb80530f1513ea4a86ff8d718",
+     "code_length": 1929
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 1931,
+   "language": "javascript",
+   "job_id": "7fb20c2cfb7b4e31a5f46133fa63611f",
+   "state": "completed",
+   "seconds": 18.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "c56ebe7bbfa9e71a5c0a14d63eeac5d4f732dac41046052abe0d358a50ebcdf3",
+     "code_length": 1524
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "86b1fb284184ef0efedc1e77a574f6b5b0ab3a4562a69011af4a6181f18b7da3",
+     "code_length": 1363
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 1931,
+   "language": "csharp",
+   "job_id": "ace881af9a0a4eecae1a7fa9c1e8edea",
+   "state": "completed",
+   "seconds": 46.2,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "1f897a638880eb2746fcaccc31445c9486caadbc23d2de68788894a6daa8c447",
+     "code_length": 2195
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "f872455f178ad1d2fef88b8f8fb30326869237102b42722597263147d56c0ace",
+     "code_length": 1950
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 1931,
+   "language": "golang",
+   "job_id": "257a18944c424abf83cc4cfa0147e19b",
+   "state": "completed",
+   "seconds": 79.0,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "f644d34ca0345218cd000adf26607bebf955cd134dd25ba7c538df07651bce93",
+     "code_length": 893
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "d9f8a4c056e7ce33a7c18669e168612c40c48e8b354867d8abb468596e0633d3",
+     "code_length": 1086
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 1931,
+   "language": "rust",
+   "job_id": "b43c0998323f48ca97df1ee39042ce49",
+   "state": "completed",
+   "seconds": 30.8,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "326acd4fd51d20242f9a581b73471ec8b1e839d6025d28c975c7171b73df4c85",
+     "code_length": 1834
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "8cd9cf52518d8c3efdb9692b0ef7da3699680c64309683af94b86b9013baa053",
+     "code_length": 1766
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3068,
+   "language": "python3",
+   "job_id": "8ccf189b1afa469ca4036a83dc9981a6",
+   "state": "completed",
+   "seconds": 21.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "989750e5761ce16732edad7e41d52512741a0ef6cfd67ee5b7eb70660380115f",
+     "code_length": 411
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "8a221bd8a391b350d0742a950a40b6875706e5f962cc7facae5c3931cffdd65c",
+     "code_length": 411
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3068,
+   "language": "c",
+   "job_id": "f6816d0fff984fcf8ec71fbc414c7a28",
+   "state": "completed",
+   "seconds": 39.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "c1f8ad2c09b980b329a223b3703275d6a15a66d3c1c867376eee20025849eb64",
+     "code_length": 673
+    },
+    {
+     "index": 2,
+     "ac_status": "Compile Error",
+     "correct": 0,
+     "total": 3,
+     "code_sha256": "5b30125069e548be663fe6c320048a1d26ac12d3a1cc4b66003d50eb2906e204",
+     "code_length": 938
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3068,
+   "language": "cpp",
+   "job_id": "dc9d916f0896411aa157d19575703f36",
+   "state": "completed",
+   "seconds": 39.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "2e855fa2cfee4f4fc64a66de92690cbed9752de7d786d29745fa2373af34a662",
+     "code_length": 726
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "7ed6d141197d0c9abe7754bac39f402986f3ed72a85fd71fbfa79356ffa95f6f",
+     "code_length": 1108
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3068,
+   "language": "java",
+   "job_id": "c4584bc963f84d8e93c2e77262ee9bba",
+   "state": "completed",
+   "seconds": 24.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "7ebfa933d3fa1a0c64b9595bcd376f0439d11d87af183187c5a8dfe4e6e809ff",
+     "code_length": 476
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "504b558e6774722e9b26a866e7a7bc54d2b563444b3926fc5e6aa2cb6a76a98e",
+     "code_length": 485
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3068,
+   "language": "javascript",
+   "job_id": "1b73bba0978042559683ff0b43bb417a",
+   "state": "completed",
+   "seconds": 18.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "860b397b0d5c6fe6969b9edac5c14ab16cb4bdecd633d4ac91f9eb05efaf995f",
+     "code_length": 822
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "0eb9855750493a4a34a0ba6f16838f780ccd1712991635f4cc8d819322da07d1",
+     "code_length": 455
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3068,
+   "language": "csharp",
+   "job_id": "75cac4083c244c6ab1294c662ed14c08",
+   "state": "completed",
+   "seconds": 54.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "4d221d6d2579b66662ea0bfd9098fa8e383c92110c79f1af7414e6b0303daee5",
+     "code_length": 657
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "fd17d530882bd68fa19b7560bf23aeca945e8ad71d7dd257480197bc54752598",
+     "code_length": 1016
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3068,
+   "language": "golang",
+   "job_id": "32af19d85c2d4b1198ab1cd9c6c09f06",
+   "state": "completed",
+   "seconds": 91.0,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "f23eeaff49c5eddadaaf76f6297002621cca1df7679101cfc65a4ef28bbd154a",
+     "code_length": 409
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "306e027b500c75dae6942e3d9261fb72c00edb4284c8719ce8f83a91edce54fb",
+     "code_length": 412
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3068,
+   "language": "rust",
+   "job_id": "2cffa5f28476400ab57ddb3133b2f40b",
+   "state": "completed",
+   "seconds": 42.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "a8d7124696a0ad2baccfd0e3b7df46651416148d7b2b63ee4f1fde8bb97f4dbd",
+     "code_length": 1053
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "a5ea8ca323731fa448a9fd623d0b5d257689af53fdf5ab6f856f095d8c5e9647",
+     "code_length": 605
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3201,
+   "language": "python3",
+   "job_id": "1c30ddcd7b9347c59794e37cb3f19d9d",
+   "state": "completed",
+   "seconds": 18.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "d76fb6d0fe7c7757b89a61522ad60a8f1910aa195b6b78f2068036ddf7cbd347",
+     "code_length": 382
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "979e4242965c70b6ada47e966d6f970b8d31b758bd866ac60925d93c6c587e50",
+     "code_length": 472
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3201,
+   "language": "c",
+   "job_id": "a8af043c8b71448493c92177e6ba1b54",
+   "state": "completed",
+   "seconds": 18.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "1544fca692a9a9130872c05eaa376728dcaec7b4821e4db2f368acbad8b19653",
+     "code_length": 427
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "466f0518f5fd1c65739bd19cb4b39c68727699024211d6a3d593115328057aad",
+     "code_length": 510
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3201,
+   "language": "cpp",
+   "job_id": "91392d428bf44288a119d235bc6bd11c",
+   "state": "completed",
+   "seconds": 27.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "1aa217e1c9291163c6f8afdf3d4d6373a12a6b12bf00bfe83780425f958ecece",
+     "code_length": 643
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "87393ef722e129b7e08629421955cc0e6c1d49b6e7c5342110640406828cf018",
+     "code_length": 516
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3201,
+   "language": "java",
+   "job_id": "213ae7f7c87646d986db8df3bc762e9a",
+   "state": "completed",
+   "seconds": 30.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "08a7787d399e421a0bff05ae7090d32e97ac5ebf89f7150223533ede6ca96699",
+     "code_length": 469
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "be6ace6e3761ca7adc73e1dea6f3bda85a14c8a2dfb18ce9e505c3855f9bc637",
+     "code_length": 537
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3201,
+   "language": "javascript",
+   "job_id": "bcf3ae43c74a404baa731ccf93617df3",
+   "state": "completed",
+   "seconds": 15.4,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "93d7501e6fe975b086446bd6bf64b25dd2c457fe95c3bfbd366e3413cfd0b14a",
+     "code_length": 367
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "5c5b32eddc59279ef7cb1cb4bd532b0471423a6b55c21b3fea6bf5524bac7a65",
+     "code_length": 542
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3201,
+   "language": "csharp",
+   "job_id": "3c6a9aa5c9ea46a8a1fb4f545611c859",
+   "state": "completed",
+   "seconds": 42.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "a023eb1c0a2f98093e58c329c02afe9cf5925e37024dd85de1e114d8515b3d7f",
+     "code_length": 610
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "d9d69b43e2b773ff342c8d82ae571ff27df790bd6d2733662a87e9c5eb9c93c1",
+     "code_length": 601
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3201,
+   "language": "golang",
+   "job_id": "1024478493c149d9836cf9f0ea1ca76c",
+   "state": "completed",
+   "seconds": 90.8,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "19055d57c1e9af38b0fdbd2af253dc03a19abb62488904c1b9d748f324956726",
+     "code_length": 469
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "cf19917767701b822dd248214a7e832ec903926d4101478939501fcac428cdd2",
+     "code_length": 490
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3201,
+   "language": "rust",
+   "job_id": "3aee6d12d27d4cfab99ac98074585b3c",
+   "state": "completed",
+   "seconds": 21.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "7fe25542be670e655bad892182b318d4dfb1c60e2f1b699c3f9c1c48180ee554",
+     "code_length": 525
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "375708c5c842d881187cdd0093d604c69044288fb6ea3bed3d30f4347934bfdf",
+     "code_length": 700
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3249,
+   "language": "python3",
+   "job_id": "9839e24ccc4c4ad1b9d6a7c754275e32",
+   "state": "completed",
+   "seconds": 18.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "949e69185448d3776608e59b91b84adc0c23f4dbb141c156026f89a761d63e44",
+     "code_length": 1077
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "7bb7e1c4f067b967d3016dabacd01656fad61843317f59f603c638a453516081",
+     "code_length": 1245
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3249,
+   "language": "c",
+   "job_id": "f9111ff8590c4e8d87b0cdda9e1c41a2",
+   "state": "completed",
+   "seconds": 24.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "f227d6f0fe3f51c58e21c8c1c2b26ff09c484e62356d79c48443d3f03724d4d1",
+     "code_length": 2261
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "6938b2c38410d7bb651c5c43b84e5ef7f554b0e2c3c91857d1d37991338c37c1",
+     "code_length": 1879
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3249,
+   "language": "cpp",
+   "job_id": "27c5dd5cf4c846c79ecbb07cc8d92f4b",
+   "state": "completed",
+   "seconds": 27.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "4a7e6dba898d31f876d27b3214d24e060f9be06552d4af7a0f909c103580e3a9",
+     "code_length": 1690
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "ee4f781bb3b944e80fbc4966406a520be1509c1b523263434a2d5e8b61752513",
+     "code_length": 1507
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3249,
+   "language": "java",
+   "job_id": "1b7049e4ec584c708ca8c611d300e523",
+   "state": "completed",
+   "seconds": 27.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "161a532b1442c46fbb2a54390b7f5d4f96643d1fc8a95fb10b46f45b413035f5",
+     "code_length": 1760
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "f148e0bafcfc9e42f376a9f136045bc30cadee341923066113424dbde224d506",
+     "code_length": 1562
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3249,
+   "language": "javascript",
+   "job_id": "ad2e79946ef843eeab57c7185cf02928",
+   "state": "completed",
+   "seconds": 15.4,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "577400a12bd5268f37f095482205fc67ac1f3f890699674c0d6799be5bab8cb3",
+     "code_length": 1247
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "3282650dcd00f00a37ff394e8252c9962b878c3b3b9f8fc15e254fd4a4b7d675",
+     "code_length": 1292
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3249,
+   "language": "csharp",
+   "job_id": "64eeac6caab4454e96ad2411adb87c32",
+   "state": "completed",
+   "seconds": 45.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "f95ea9938fef88b8cb7b83e3d23cb4afdebd9b8541bce39e37b354aa381d2415",
+     "code_length": 1671
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "66ea9fb0dafe10653eca56f47d76f7c4e548b31745bdb35828fe1d61d1ef218d",
+     "code_length": 1753
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3249,
+   "language": "golang",
+   "job_id": "0ddee3df6c1d46a5b42e814d44269372",
+   "state": "completed",
+   "seconds": 82.0,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "fbc487fe746323d16db857a67718d3b5dec6d9a362b23f994df7928a13d3ab45",
+     "code_length": 1036
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "f9e6f9c84d2a5a3b5018debea04dae79efeb051b24f9f774f884ecfd816fd3e5",
+     "code_length": 1002
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3249,
+   "language": "rust",
+   "job_id": "d44e9f59548d4321a2d74bb466d41f38",
+   "state": "completed",
+   "seconds": 24.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "7ebf3abe48fc2517798a79decc49a1a8e7fd01ed7b7866df511c352a1c6f1540",
+     "code_length": 1624
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "585534a315aa88a7ccf05db9d8602f1880d254643f8c1b4dddcc14f6804e4a5c",
+     "code_length": 1600
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3439,
+   "language": "python3",
+   "job_id": "9ae85dd184db4f418c4b19dadf7aca3b",
+   "state": "completed",
+   "seconds": 39.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "2ff71ab44ee32f1de10e5058310e7e04aa001c7caee5b6f69c22750193b46188",
+     "code_length": 580
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "a6e0b3be5bdee1f85b3f2f5356c40230a7f49eb197487f6d8a05650e9f9f75e2",
+     "code_length": 626
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3439,
+   "language": "cpp",
+   "job_id": "9ae4154a3a814eff81d5cef8d1f5cbf5",
+   "state": "completed",
+   "seconds": 33.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "7ec47072789cd3486749055c7e44fcac1e6486037ad1a129488e8785b720099a",
+     "code_length": 796
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "5c7d9b6eeb67795052896aedc4662cc3676f61d665c07c87dd4c8faabdbb0e89",
+     "code_length": 847
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 2081,
+   "language": "python3",
+   "job_id": "54a3ab74591a4dfebc5885cfd5c19ba4",
+   "state": "failed",
+   "seconds": 30.7,
+   "error": "推理内容用尽输出预算，未返回代码",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "259b16e32dbac13924f070326cfca91139d872c740fcb09a126df9b18a2e0894",
+     "code_length": 974
+    },
+    {
+     "index": 2,
+     "ac_status": null,
+     "correct": null,
+     "total": null,
+     "code_sha256": "",
+     "code_length": 0
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 2081,
+   "language": "c",
+   "job_id": "355a6f0f7bf04fc6a6caea051d9d14f1",
+   "state": "failed",
+   "seconds": 24.6,
+   "error": "推理内容用尽输出预算，未返回代码",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": null,
+     "correct": null,
+     "total": null,
+     "code_sha256": "",
+     "code_length": 0
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 2081,
+   "language": "cpp",
+   "job_id": "f477a4de0f7746cfa1255b58ca3dc9ea",
+   "state": "completed",
+   "seconds": 24.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "b77fbf7c5cb083fa55a5b7cfd42bbcf6ba39bbb256cee38a52d2690a0a466b40",
+     "code_length": 1161
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "aa9971a00e82bf9d3a6882a444e5d076c926e24d5c540f8e81f51d2ad25f311a",
+     "code_length": 1421
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 2081,
+   "language": "java",
+   "job_id": "d6fc8ebf76c14ade960ee5cb0a3e1539",
+   "state": "completed",
+   "seconds": 15.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "ed0604667e19d99b47c31f405412c854dd31ff0f47e909a7f49d10542765a651",
+     "code_length": 1368
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "8df0cd9760a250828db457ab52d6b953f9db44c08759b207e3aaab179d108127",
+     "code_length": 1199
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 2081,
+   "language": "javascript",
+   "job_id": "8cfb67b1b5cc4df287716333cfa54733",
+   "state": "completed",
+   "seconds": 9.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "3ead517167f44e6df8038b4506ce2a921dce89c26c7f7ea75705b7560940386e",
+     "code_length": 1218
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "2329c2eeddfe549ec5142b02ce1fa09382b23790e969efa95cef01b35a98b631",
+     "code_length": 1225
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 2081,
+   "language": "csharp",
+   "job_id": "90dc5ccf73eb4e4485abb029ce0aeed1",
+   "state": "failed",
+   "seconds": 9.8,
+   "error": "[WinError 5] 拒绝访问。: 'D:\\\\MCIBench-main\\\\local\\\\dashboard\\\\packages\\\\server\\\\data\\\\lab_artifacts\\\\artifact_tjvtfg9m' -> 'D:\\\\MCIBench-main\\\\local\\\\dashboard\\\\packages\\\\server\\\\data\\\\lab_artifacts\\\\7fee",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": null,
+     "correct": null,
+     "total": null,
+     "code_sha256": "28e83b3cced127b835bf29e298174d530d670bf66496471d99a68c4b8ba7a713",
+     "code_length": 1727
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 2081,
+   "language": "golang",
+   "job_id": "61fb6a94493943f8a7a46d50324aff05",
+   "state": "completed",
+   "seconds": 60.9,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "dd80e9f7e7faf7d6bd36b0a51f3ccccc526a8a4023b5686298fc96881a12f6ff",
+     "code_length": 1026
+    },
+    {
+     "index": 2,
+     "ac_status": "Wrong Answer",
+     "correct": 0,
+     "total": 3,
+     "code_sha256": "9f73c68195f6b33dc5242e4ebfcbbf7143d3f9378a739fd84ee31e7527bf80ad",
+     "code_length": 941
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 2081,
+   "language": "rust",
+   "job_id": "3b69f0fe37554338815b67eb23e3fd5f",
+   "state": "completed",
+   "seconds": 15.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "538a1302bd72de3f8b474cf53acd71fc83be777f983f1a7f195bd67d51335597",
+     "code_length": 1316
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "eaa4647d4443aaee22cf9d8d78c9cf3db4d75a8b66d9e2914c4c7a8eb9132669",
+     "code_length": 1344
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3130,
+   "language": "python3",
+   "job_id": "d1345bc2f1b7436ea84a7a39cd30cce9",
+   "state": "completed",
+   "seconds": 9.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "67cd6952c4cd1c72a1fc1050eeb262255671cca61c610b6b5c3de802626d1fab",
+     "code_length": 878
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "645b82e71cb752b422430ddc89c3ef45565cb4a4f54288ef615e9d99f78339c2",
+     "code_length": 834
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3130,
+   "language": "c",
+   "job_id": "c30090efaf8b4559919365bb8c4fb795",
+   "state": "completed",
+   "seconds": 12.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "25b222a7d2f5a1752744f661255426868d7afbc304dbe6a6ff8607074b601444",
+     "code_length": 1588
+    },
+    {
+     "index": 2,
+     "ac_status": "Wrong Answer",
+     "correct": 0,
+     "total": 3,
+     "code_sha256": "9b8b22fbfff42792268ac7991e7875eabcb663d781a45c125d9fef4fbac7301f",
+     "code_length": 2253
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3130,
+   "language": "cpp",
+   "job_id": "64e599bd7381494db16f8bb3dbe90c9d",
+   "state": "completed",
+   "seconds": 15.4,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 0,
+     "total": 3,
+     "code_sha256": "f788fca9f17a967d1cade6d4cafe509e88709ad3e719d6923843c971ac1d84cc",
+     "code_length": 1234
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "398e7f70c94d7a1ec3ed7aba72bf3af66dc1a042bc7d2c84bdda581783eb9445",
+     "code_length": 1373
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3130,
+   "language": "java",
+   "job_id": "0beefae697a6421cbba110962e0def76",
+   "state": "completed",
+   "seconds": 15.4,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "aa598a72b249b69d7b369fa1b8b9d42dd9b3c1e0dbc8fca2e930f0f0993feff1",
+     "code_length": 969
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "b5abc81c938a43f83cb7412afbd3d92ec8928a1f141c69bdd8bf425430b8ffa2",
+     "code_length": 874
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3130,
+   "language": "javascript",
+   "job_id": "fd22215ca4ee46d2bacd7feaa3b29ed2",
+   "state": "completed",
+   "seconds": 12.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 0,
+     "total": 3,
+     "code_sha256": "da079a5399dc904ed06d2b820babade4b4a3868aebed0760f21152f6a207b0be",
+     "code_length": 2276
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "6915c2f9df7a4b3354efa70318a5400535774c68c5b0b4ed6496c934f407ec3f",
+     "code_length": 924
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3130,
+   "language": "csharp",
+   "job_id": "47cba4a563e94a7da975bfe5ae82d086",
+   "state": "failed",
+   "seconds": 9.4,
+   "error": "[WinError 5] 拒绝访问。: 'D:\\\\MCIBench-main\\\\local\\\\dashboard\\\\packages\\\\server\\\\data\\\\lab_artifacts\\\\artifact_z4mn66oi' -> 'D:\\\\MCIBench-main\\\\local\\\\dashboard\\\\packages\\\\server\\\\data\\\\lab_artifacts\\\\1487",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": null,
+     "correct": null,
+     "total": null,
+     "code_sha256": "a4cfd09d770bdfe26af31767ffd404836609b87a0f1a5933e29236a9624452b4",
+     "code_length": 1254
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3130,
+   "language": "golang",
+   "job_id": "c6620c8f15464612af1f7509771f1bcf",
+   "state": "completed",
+   "seconds": 69.8,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "f7d41b01910ca5ba0ead967b6c7946bb9b3727d205b2680d02a2927f8bdd8804",
+     "code_length": 751
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "c6c2ed7fc85f6a867d7bbf559cd140cffe1e218b6b1db041d1a97116fd8ca645",
+     "code_length": 754
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3130,
+   "language": "rust",
+   "job_id": "f73b56b0dde84b3ba16975ef451473b4",
+   "state": "completed",
+   "seconds": 30.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "d35358e20721040f35970a1ed0dc66bb925309acd264cc02d00820b45c15ca37",
+     "code_length": 1732
+    },
+    {
+     "index": 2,
+     "ac_status": "Wrong Answer",
+     "correct": 0,
+     "total": 3,
+     "code_sha256": "e1488edd2dba607676cf51885bf7c3692cb26a219d80e49c13d530701c5faa6b",
+     "code_length": 12975
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3235,
+   "language": "python3",
+   "job_id": "30b7385ad6ec4e38886a19643fb3c525",
+   "state": "completed",
+   "seconds": 9.4,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 3,
+     "total": 4,
+     "code_sha256": "935957b3d72eeaf84082923933267e4098d25884b5b5e37a579587aff42f388c",
+     "code_length": 1329
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 4,
+     "total": 4,
+     "code_sha256": "b30ab0f8062e2a19ba4f7cf28062295e671d73df0548d7227ce51d634690d1aa",
+     "code_length": 1334
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3235,
+   "language": "c",
+   "job_id": "0dd4859b4af9416a88ab34753b849fd8",
+   "state": "completed",
+   "seconds": 12.4,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 1,
+     "total": 4,
+     "code_sha256": "e0d548b82215ebd37dc19576a8924da838d480a2f7f2606ff62a7081e52db556",
+     "code_length": 3087
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 4,
+     "total": 4,
+     "code_sha256": "b75b607159b556e1f4d0aa8581a68fde1d4d66bb70badcd95047c1765f700a3a",
+     "code_length": 2241
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3235,
+   "language": "cpp",
+   "job_id": "e71170255f564cd6bb35dea4a5633edd",
+   "state": "completed",
+   "seconds": 18.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 3,
+     "total": 4,
+     "code_sha256": "7db99069cb36be48616c75b7b47914b3642970cb23b417047a7e495013e193e1",
+     "code_length": 1665
+    },
+    {
+     "index": 2,
+     "ac_status": "Wrong Answer",
+     "correct": 1,
+     "total": 4,
+     "code_sha256": "a57fb883091df10df9dfe3b005c4f373d4f4a44d84f11ae9395a92b7b29e49a4",
+     "code_length": 3989
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3235,
+   "language": "java",
+   "job_id": "4dd6d021fcc348f1b8b30927cde8d4c6",
+   "state": "completed",
+   "seconds": 18.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 4,
+     "total": 4,
+     "code_sha256": "c1bf7faed492d47b7848b254a94a4ff8e5e48c9644eeb5177bb08c0d44d0f8aa",
+     "code_length": 1550
+    },
+    {
+     "index": 2,
+     "ac_status": "Wrong Answer",
+     "correct": 1,
+     "total": 4,
+     "code_sha256": "f06240b4b11d52cc5813e384896d033ff8b2d87c4ecee096ecf9e8224017f0c4",
+     "code_length": 2246
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3235,
+   "language": "javascript",
+   "job_id": "453c423cb5284beaa011bf948e37fba7",
+   "state": "completed",
+   "seconds": 15.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 1,
+     "total": 4,
+     "code_sha256": "9bf600730fee8d5f7172730db9ed139e496274b30f44744eb665439877a36153",
+     "code_length": 2753
+    },
+    {
+     "index": 2,
+     "ac_status": "Wrong Answer",
+     "correct": 3,
+     "total": 4,
+     "code_sha256": "4a54b84c77a1672e81afa3c705cca4efc61d9979089a309facc9a446a208e621",
+     "code_length": 1275
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3235,
+   "language": "csharp",
+   "job_id": "7978d87f20ec4047909a173c47c280cc",
+   "state": "failed",
+   "seconds": 33.8,
+   "error": "[WinError 5] 拒绝访问。: 'D:\\\\MCIBench-main\\\\local\\\\dashboard\\\\packages\\\\server\\\\data\\\\lab_artifacts\\\\artifact_72jko35e' -> 'D:\\\\MCIBench-main\\\\local\\\\dashboard\\\\packages\\\\server\\\\data\\\\lab_artifacts\\\\55c3",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 3,
+     "total": 4,
+     "code_sha256": "ea1864a0e23e9297bd44056922dbc6749a9ed73e49c9d210ecc9313b07d9c487",
+     "code_length": 1180
+    },
+    {
+     "index": 2,
+     "ac_status": null,
+     "correct": null,
+     "total": null,
+     "code_sha256": "a0e7d55ef8f47c1a8e28213dd1c04586187bd2bc8f4fda718a1781b9acd0ba35",
+     "code_length": 1721
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3235,
+   "language": "golang",
+   "job_id": "05593cfa1a8743cab9dbea3e89e89a08",
+   "state": "completed",
+   "seconds": 60.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 1,
+     "total": 4,
+     "code_sha256": "d7c038866008d87f4e39bca46ae337ee9edb2e60ad9e3ad95ef18588a78060bb",
+     "code_length": 1080
+    },
+    {
+     "index": 2,
+     "ac_status": "Wrong Answer",
+     "correct": 1,
+     "total": 4,
+     "code_sha256": "62516ad9259b278816295e609a9f598efc8580184c22ef6843a5d0433a79e5a3",
+     "code_length": 1352
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3235,
+   "language": "rust",
+   "job_id": "e4bbd80e99a344a28052d4eda753269e",
+   "state": "completed",
+   "seconds": 15.7,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Wrong Answer",
+     "correct": 1,
+     "total": 4,
+     "code_sha256": "a6173e6d8ee75f1eede7f2d6a7d556af7a9a5c51bbf59c87c43df807be200b84",
+     "code_length": 2104
+    },
+    {
+     "index": 2,
+     "ac_status": "Wrong Answer",
+     "correct": 1,
+     "total": 4,
+     "code_sha256": "b7685edd7589b1e7027fccffcc005183fd2a0308a03cc549ed96da82e3f38b65",
+     "code_length": 2417
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3439,
+   "language": "c",
+   "job_id": "9657e34a18a04b95acbcac1395a3ce67",
+   "state": "completed",
+   "seconds": 9.4,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "6c9e7e90972a369023ba7ee73f42a0948dffa1f9ee8040403a6f1938d22b28bc",
+     "code_length": 759
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "1d450040c74080af880ad68be2f8a2126c23086c736334faa050c0f97037d40d",
+     "code_length": 1070
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3439,
+   "language": "java",
+   "job_id": "289101899bfb4f59b24d123773ddd268",
+   "state": "completed",
+   "seconds": 15.5,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "79a6abeb0bbb00e41685f4ea59834e8ee008a452e136907f8b8a1cd001c29553",
+     "code_length": 684
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "9013ee3e775fa1713427b902f18cf3f9f6d84b488736ba3a042b4abe548d3b25",
+     "code_length": 666
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3439,
+   "language": "javascript",
+   "job_id": "c9b18e60f88d4cd1bd07bda2d9706262",
+   "state": "completed",
+   "seconds": 9.4,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "06c7f392497f3432c1c583d50e4aa7876c012d05ccf6ec3f509559e902841c63",
+     "code_length": 564
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "5451d078dafc22a121af3ca0ea34b341463505d1a3a5388b10654a3f0434ccab",
+     "code_length": 568
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3439,
+   "language": "csharp",
+   "job_id": "23c69e23ccb74b658ede42489bc72d18",
+   "state": "completed",
+   "seconds": 36.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "2b5ba4e8530a2b14b180e78dfd5c7addd0574dc2154b25d12084f9d1c4e92e42",
+     "code_length": 702
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "e35dc8bafb8f366f8a1983fbc774cb15aff290a4d2dd1dfe796ffb64006e9b5c",
+     "code_length": 674
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3439,
+   "language": "golang",
+   "job_id": "7f42d5145afd4276a88ccbe5bac49cb6",
+   "state": "completed",
+   "seconds": 63.8,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "2026c47b70c45978949c4aded8ba08a9df7ae09f16bc85bb08bcc5fb48e0ea52",
+     "code_length": 531
+    },
+    {
+     "index": 2,
+     "ac_status": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "code_sha256": "2ef24d0bfc32665925b9b44bc15e6136401138a45a5e876084cdd478cc55cc07",
+     "code_length": 535
+    }
+   ],
+   "answer_evidence": true
+  },
+  {
+   "qid": 3439,
+   "language": "rust",
+   "job_id": "a97ebd3de43a4566bd7bd5eae54ec4e1",
+   "state": "completed",
+   "seconds": 27.6,
+   "error": "",
+   "candidates": [
+    {
+     "index": 1,
+     "ac_status": "Compile Error",
+     "correct": 0,
+     "total": 3,
+     "code_sha256": "5b163535d90201239be58ec69e4adef4fe436dcb185f4f1bdf88782394dc5d73",
+     "code_length": 12494
+    },
+    {
+     "index": 2,
+     "ac_status": "Runtime Error",
+     "correct": 0,
+     "total": 3,
+     "code_sha256": "1782f790da486990cb202709ab3454a7cef4d6374881bab2ea44d44f75780c4b",
+     "code_length": 1368
+    }
+   ],
+   "answer_evidence": true
+  }
+ ],
+ "blocked": [
+  {
+   "qid": 1931,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2322,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2322,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2322,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2322,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2322,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2322,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2322,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2322,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2360,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2360,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2360,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2360,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2360,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2360,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2360,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2360,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2462,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2462,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2462,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2462,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2462,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2462,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2462,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2462,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2643,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2643,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2643,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2643,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2643,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2643,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2643,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2643,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2663,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2663,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2663,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2663,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2663,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2663,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2663,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2663,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2673,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2673,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2673,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2673,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2673,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2673,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2673,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2673,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2712,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2712,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2712,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2712,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2712,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2712,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2712,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2712,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2739,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2739,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2739,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2739,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2739,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2739,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2739,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2739,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2742,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2742,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2742,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2742,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2742,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2742,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2742,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2742,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2860,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2860,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2860,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2860,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2860,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2860,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2860,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 2860,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3033,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3033,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3033,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3033,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3033,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3033,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3033,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3033,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3067,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3067,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3067,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3067,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3067,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3067,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3067,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3067,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3159,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3159,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3159,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3159,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3159,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3159,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3159,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3159,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3162,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3162,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3162,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3162,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3162,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3162,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3162,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3162,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3191,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3191,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3191,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3191,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3191,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3191,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3191,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3191,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3216,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3216,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3216,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3216,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3216,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3216,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3216,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3216,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3250,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3250,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3250,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3250,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3250,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3250,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3250,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3250,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3280,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3280,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3280,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3280,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3280,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3280,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3280,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3280,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3307,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3307,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3307,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3307,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3307,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3307,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3307,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3307,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3335,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3335,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3335,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3335,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3335,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3335,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3335,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3335,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3372,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3372,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3372,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3372,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3372,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3372,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3372,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3372,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3392,
+   "language": "python3",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3392,
+   "language": "c",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3392,
+   "language": "cpp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3392,
+   "language": "java",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3392,
+   "language": "javascript",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3392,
+   "language": "csharp",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3392,
+   "language": "golang",
+   "reason": "language_not_admitted_for_this_problem"
+  },
+  {
+   "qid": 3392,
+   "language": "rust",
+   "reason": "language_not_admitted_for_this_problem"
+  }
+ ],
+ "updated_at": "2026-10-18T08:00:44+00:00",
+ "finished_at": "2026-10-18T08:00:44+00:00"
+}

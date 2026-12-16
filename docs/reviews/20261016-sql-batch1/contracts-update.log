@@ -1,0 +1,16 @@
+177 vary n without conflating a display heading with behavior Accepted PASS
+177 maximum salary is not the nth salary Wrong Answer PASS
+180 VARCHAR public values remain text Accepted PASS
+180 leading zeros distinguish text values Accepted PASS
+180 numeric cast cannot erase text identity Wrong Answer PASS
+196 DELETE returns final table without requiring result cursor Accepted PASS
+196 oracle collection retains the mutation execution configuration Collected PASS
+196 SELECT cannot masquerade as a successful mutation Runtime Error PASS
+196 DELETE RETURNING observes final table instead of returned deleted rows Accepted PASS
+196 UPDATE is not the required DELETE operation Runtime Error PASS
+176 query text is preserved without textual template substitution Accepted PASS
+627 UPDATE observes final table state Accepted PASS
+627 UPDATE RETURNING cannot substitute returned rows for final state Accepted PASS
+627 SELECT cannot masquerade as the required UPDATE Runtime Error PASS
+627 wrong sex updates are detected Wrong Answer PASS
+SQL contract failures: 0

@@ -1,0 +1,1240 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1517,
+  "binding": {
+    "qid": 1517,
+    "description_sha256": "4a9ce1be9278248c344eb1b1044fd5892a7ce728ada352700faadac967bf06fc",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "51565d02948f07fe3df5131d5eae53b4b934e2cd57360ec53b81722e44567e4b",
+    "io_sha256": "005b31eeecb6f4b41ecca4f1f3abc53504fae2f5c91f74763ae8f88e178b1645",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "14585b892b28b059401185df6f7dc73f16d3d8d388748691aac91fdfdf529636",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "6f487b324527129c67540d35d732b55f5b5dcac2f3de3a46675b7baeea2cd3f1"
+  },
+  "descriptor": {
+    "qid": 1517,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Users": {
+              "columns": [
+                "user_id",
+                "name",
+                "mail"
+              ],
+              "rows": [
+                [
+                  1,
+                  "Winston",
+                  "winston@leetcode.com"
+                ],
+                [
+                  2,
+                  "Jonathan",
+                  "jonathanisgreat"
+                ],
+                [
+                  3,
+                  "Annabelle",
+                  "bella-@leetcode.com"
+                ],
+                [
+                  4,
+                  "Sally",
+                  "sally.come@leetcode.com"
+                ],
+                [
+                  5,
+                  "Marwan",
+                  "quarz#2020@leetcode.com"
+                ],
+                [
+                  6,
+                  "David",
+                  "david69@gmail.com"
+                ],
+                [
+                  7,
+                  "Shapiro",
+                  ".shapo@leetcode.com"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "user_id",
+            "name",
+            "mail"
+          ],
+          "rows": [
+            [
+              1,
+              "Winston",
+              "winston@leetcode.com"
+            ],
+            [
+              3,
+              "Annabelle",
+              "bella-@leetcode.com"
+            ],
+            [
+              4,
+              "Sally",
+              "sally.come@leetcode.com"
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": true,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "rows": [
+              [
+                1,
+                "Winston",
+                "winston@leetcode.com"
+              ],
+              [
+                2,
+                "Jonathan",
+                "jonathanisgreat"
+              ],
+              [
+                3,
+                "Annabelle",
+                "bella-@leetcode.com"
+              ],
+              [
+                4,
+                "Sally",
+                "sally.come@leetcode.com"
+              ],
+              [
+                5,
+                "Marwan",
+                "quarz#2020@leetcode.com"
+              ],
+              [
+                6,
+                "David",
+                "david69@gmail.com"
+              ],
+              [
+                7,
+                "Shapiro",
+                ".shapo@leetcode.com"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "Winston",
+            "winston@leetcode.com"
+          ],
+          [
+            3,
+            "Annabelle",
+            "bella-@leetcode.com"
+          ],
+          [
+            4,
+            "Sally",
+            "sally.come@leetcode.com"
+          ]
+        ]
+      },
+      "origin": "official_example"
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "a@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "a@leetcode.com"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "a@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "b@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "a@leetcode.com"
+          ],
+          [
+            2,
+            "B",
+            "b@leetcode.com"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "A@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "Z9_.-@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "A@leetcode.com"
+          ],
+          [
+            2,
+            "B",
+            "Z9_.-@leetcode.com"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "1abc@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "_abc@leetcode.com"
+              ],
+              [
+                3,
+                "C",
+                "-abc@leetcode.com"
+              ],
+              [
+                4,
+                "D",
+                ".abc@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "abc@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "abc@leetcode.com"
+              ],
+              [
+                3,
+                "C",
+                "abc@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "abc@leetcode.com"
+          ],
+          [
+            2,
+            "B",
+            "abc@leetcode.com"
+          ],
+          [
+            3,
+            "C",
+            "abc@leetcode.com"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "abc@leetcode.com "
+              ],
+              [
+                2,
+                "B",
+                " abc@leetcode.com"
+              ],
+              [
+                3,
+                "C",
+                "abc@leet code.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "abc@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "abc@leetcode.co"
+              ],
+              [
+                3,
+                "C",
+                "abc@leetcode.comm"
+              ],
+              [
+                4,
+                "D",
+                "abc@LeetCode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "abc@leetcode.com"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "abc@@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "abc@leetcode@leetcode.com"
+              ],
+              [
+                3,
+                "C",
+                "abc@leetcode.com@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "abc@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "x_y.z-w9@leetcode.com"
+              ],
+              [
+                3,
+                "C",
+                "a.b.c@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "abc@leetcode.com"
+          ],
+          [
+            2,
+            "B",
+            "x_y.z-w9@leetcode.com"
+          ],
+          [
+            3,
+            "C",
+            "a.b.c@leetcode.com"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "abc@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                ""
+              ],
+              [
+                3,
+                "C",
+                "@leetcode.com"
+              ],
+              [
+                4,
+                "D",
+                "abc"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "abc@leetcode.com"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "a@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "b@leetcode.com"
+              ],
+              [
+                3,
+                "C",
+                "c@leetcode.com"
+              ],
+              [
+                4,
+                "D",
+                "d@leetcode.com"
+              ],
+              [
+                5,
+                "E",
+                "e@leetcode.com"
+              ],
+              [
+                6,
+                "F",
+                "f@leetcode.com"
+              ],
+              [
+                7,
+                "G",
+                "g@leetcode.com"
+              ],
+              [
+                8,
+                "H",
+                "h@leetcode.com"
+              ],
+              [
+                9,
+                "I",
+                "i@leetcode.com"
+              ],
+              [
+                10,
+                "J",
+                "j@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "a@leetcode.com"
+          ],
+          [
+            2,
+            "B",
+            "b@leetcode.com"
+          ],
+          [
+            3,
+            "C",
+            "c@leetcode.com"
+          ],
+          [
+            4,
+            "D",
+            "d@leetcode.com"
+          ],
+          [
+            5,
+            "E",
+            "e@leetcode.com"
+          ],
+          [
+            6,
+            "F",
+            "f@leetcode.com"
+          ],
+          [
+            7,
+            "G",
+            "g@leetcode.com"
+          ],
+          [
+            8,
+            "H",
+            "h@leetcode.com"
+          ],
+          [
+            9,
+            "I",
+            "i@leetcode.com"
+          ],
+          [
+            10,
+            "J",
+            "j@leetcode.com"
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "name",
+              "mail"
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "TEXT"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "a@leetcode.com"
+              ],
+              [
+                2,
+                "B",
+                "b#@leetcode.com"
+              ],
+              [
+                3,
+                "C",
+                "c@leetcode.com"
+              ],
+              [
+                4,
+                "D",
+                "d@leetcode.com"
+              ],
+              [
+                5,
+                "E",
+                "e@leetcode.com"
+              ],
+              [
+                6,
+                "F",
+                "f@leetcode.com"
+              ],
+              [
+                7,
+                "G",
+                "g@leetcode.com"
+              ],
+              [
+                8,
+                "H",
+                "h@leetcode.com"
+              ],
+              [
+                9,
+                "I",
+                "i@leetcode.com"
+              ],
+              [
+                10,
+                "J",
+                "j@leetcode.com"
+              ],
+              [
+                11,
+                "K",
+                "k@leetcode.com"
+              ],
+              [
+                12,
+                "L",
+                "l@leetcode.com"
+              ],
+              [
+                13,
+                "M",
+                "m@leetcode.com"
+              ],
+              [
+                14,
+                "N",
+                "n@leetcode.com"
+              ],
+              [
+                15,
+                "O",
+                "o@leetcode.com"
+              ],
+              [
+                16,
+                "P",
+                "p@leetcode.com"
+              ],
+              [
+                17,
+                "Q",
+                "q@leetcode.com"
+              ],
+              [
+                18,
+                "R",
+                "r@leetcode.com"
+              ],
+              [
+                19,
+                "S",
+                "s@leetcode.com"
+              ],
+              [
+                20,
+                "T",
+                "t@leetcode.com"
+              ]
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "user_id",
+          "name",
+          "mail"
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "a@leetcode.com"
+          ],
+          [
+            3,
+            "C",
+            "c@leetcode.com"
+          ],
+          [
+            4,
+            "D",
+            "d@leetcode.com"
+          ],
+          [
+            5,
+            "E",
+            "e@leetcode.com"
+          ],
+          [
+            6,
+            "F",
+            "f@leetcode.com"
+          ],
+          [
+            7,
+            "G",
+            "g@leetcode.com"
+          ],
+          [
+            8,
+            "H",
+            "h@leetcode.com"
+          ],
+          [
+            9,
+            "I",
+            "i@leetcode.com"
+          ],
+          [
+            10,
+            "J",
+            "j@leetcode.com"
+          ],
+          [
+            11,
+            "K",
+            "k@leetcode.com"
+          ],
+          [
+            12,
+            "L",
+            "l@leetcode.com"
+          ],
+          [
+            13,
+            "M",
+            "m@leetcode.com"
+          ],
+          [
+            14,
+            "N",
+            "n@leetcode.com"
+          ],
+          [
+            15,
+            "O",
+            "o@leetcode.com"
+          ],
+          [
+            16,
+            "P",
+            "p@leetcode.com"
+          ],
+          [
+            17,
+            "Q",
+            "q@leetcode.com"
+          ],
+          [
+            18,
+            "R",
+            "r@leetcode.com"
+          ],
+          [
+            19,
+            "S",
+            "s@leetcode.com"
+          ],
+          [
+            20,
+            "T",
+            "t@leetcode.com"
+          ]
+        ]
+      }
+    }
+  ],
+  "cases_sha256": "96fac556f6e6d4fd16799d9ef8a29eb8bc317a9d933b5606beb92175ced8fae2",
+  "comparison": {
+    "mode": "table",
+    "unordered_rows": true,
+    "dialect": "sqlite",
+    "mutation": false
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "import re\n\ndef solve(data: dict):\n    users = data[\"tables\"][\"Users\"]\n    cols = users[\"columns\"]\n    rows = users[\"rows\"]\n    \n    idx_id = cols.index(\"user_id\")\n    idx_name = cols.index(\"name\")\n    idx_mail = cols.index(\"mail\")\n    \n    pattern = re.compile(r'^[A-Za-z][A-Za-z0-9_.-]*@leetcode\\.com$')\n    \n    result_rows = []\n    for row in rows:\n        mail = row[idx_mail]\n        if isinstance(mail, str) and pattern.match(mail):\n            result_rows.append([row[idx_id], row[idx_name], row[idx_mail]])\n    \n    return {\"columns\": [\"user_id\", \"name\", \"mail\"], \"rows\": result_rows}",
+      "code_sha256": "b2ee711e1d18498931f353d26a50ee74427d3326d5408412c5c7beca44ccfc05",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "23 ms",
+        "memory": "11.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "43bb73c0827bf5c229c8ab7071e52589b756eec6f7e60bff4a8fb6bcc9cda022",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "55cd53db36ad66e33a8aab00d9fd514a516b4e4dafa96ecaa4b5a0befcff32c4",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT user_id, name, mail\nFROM Users\nWHERE mail REGEXP '^[A-Za-z][A-Za-z0-9_.-]*@leetcode\\.com$';",
+      "code_sha256": "0eb16fd595040df1cb33e25d50c54ace17a884b8b8f2fa397a649c0946d2582f",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "20 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "43bb73c0827bf5c229c8ab7071e52589b756eec6f7e60bff4a8fb6bcc9cda022",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "234d6bde46d1b7c55e7aefac91be98c9c7d8d26eda9659cb8ac5e6f582282020",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates": [
+    {
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "22 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "96fac556f6e6d4fd16799d9ef8a29eb8bc317a9d933b5606beb92175ced8fae2",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "32cad8574daa16da519c1de9de3839300e40e2699a1123f0114cf8dde297a105",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "23 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "96fac556f6e6d4fd16799d9ef8a29eb8bc317a9d933b5606beb92175ced8fae2",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "3f8dc5c2f7d5158aa8c70e8a6f370400d92772a06ffb5315143ff79eb7dd1cff",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates_passed": true,
+  "generated_count": 12,
+  "reference_languages": [
+    "python3",
+    "sqlite"
+  ],
+  "evidence_level": "executed_oracle_agreement",
+  "constraint_evidence": "model_proposed_validator",
+  "validator": {
+    "code": "import re\n\ndef solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"Users\"}:\n        return False\n    users = tables[\"Users\"]\n    if not isinstance(users, dict):\n        return False\n    if set(users.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    columns = users[\"columns\"]\n    rows = users[\"rows\"]\n    types = users[\"types\"]\n    if not isinstance(columns, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if columns != [\"user_id\", \"name\", \"mail\"]:\n        return False\n    if types != [\"INTEGER\", \"TEXT\", \"TEXT\"]:\n        return False\n    if len(columns) != 3 or len(types) != 3:\n        return False\n    seen_ids = set()\n    for row in rows:\n        if not isinstance(row, list) or len(row) != 3:\n            return False\n        uid, name, mail = row\n        # user_id: INTEGER, not bool\n        if isinstance(uid, bool) or not isinstance(uid, int):\n            return False\n        # name: TEXT (string)\n        if not isinstance(name, str):\n            return False\n        # mail: TEXT (string)\n        if not isinstance(mail, str):\n            return False\n        # primary key uniqueness\n        if uid in seen_ids:\n            return False\n        seen_ids.add(uid)\n    return True",
+    "code_sha256": "6e32d06772a1d5b8428e819ace655bcb987f0c474c23161fc4cccb66df7eba09",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "24 ms",
+      "memory": "11.9 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "1355264d6f7ab93d78f44ccdb299cd96aa98043e4a55d4e9d680f034059f3d55",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "b064e4997fe075e519f1a1ee2e148ff4f35f9659f38b6a521a29a5b8f042e4a8",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "leetcode_alignment": "not_measured",
+  "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors",
+    "model_proposed_constraints_not_manual_review"
+  ],
+  "package_sha256": "dfaedf0e095aa3f5a02212b11f160a665fc2c5779dfa3fc394e2bd05a677235c"
+}

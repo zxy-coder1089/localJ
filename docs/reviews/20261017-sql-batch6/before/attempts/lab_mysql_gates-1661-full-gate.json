@@ -1,0 +1,651 @@
+{
+  "binding": {
+    "qid": 1661,
+    "runtime": {
+      "version": "native-mysql-isolated-v2",
+      "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "mysql_version": "8.0.36",
+      "client": "PyMySQL 1.1.2",
+      "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+      "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+      "network": "none",
+      "transport": "docker_exec_loopback_socketpair",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "collation": "utf8mb4_0900_ai_ci",
+      "query_budget_seconds": 5,
+      "div_precision_increment": 4,
+      "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+      "schema_policy": "statement_type_families_explicit_keys_v1",
+      "limits": [
+        "finite_tests_not_proof",
+        "unspecified_varchar_lengths_and_decimal_precision_inferred",
+        "leetcode_server_configuration_not_verified"
+      ]
+    },
+    "descriptor_sha256": "56a374c1140e2b2abed28d024a87c4d4d37143043a156f3856b0ebb6fbd8fc6a",
+    "cases_sha256": "400bebeac024a24beaf99717a9acc2811c196066eaafd99b19843eb4516f5855",
+    "package_sha256": "a081a05a4511bcfe7af167408c18b9190484801927f9131e7d77e693c131bd2d",
+    "gate_builder_sha256": "3b404a78f765274a2b35e7713556716f466c426521b3698eb657a75452d83484",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1"
+  },
+  "oracle": {
+    "language": "mysql",
+    "code": "SELECT\n    machine_id,\n    ROUND(\n        SUM(CASE WHEN activity_type = 'end' THEN timestamp ELSE -timestamp END) / COUNT(DISTINCT process_id),\n        3\n    ) AS processing_time\nFROM Activity\nGROUP BY machine_id;",
+    "code_sha256": "a622927fcd5aa1f3fe117e8ba5330efc988f9b3464db78e6d2c38f18b9090d3c",
+    "origin": "independently_generated_oracle",
+    "reference_sha256": null,
+    "official_gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 1,
+      "total_correct": 1,
+      "runtime": "1 ms",
+      "memory": "",
+      "version": "full-corpus-mysql-v1",
+      "cases_sha256": "1b642c7acfa102be47641295276ba1f3f02b8c12e0e4ee614559de6374305cc1",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "runtime_language": "mysql",
+        "execution_environment": {
+          "version": "native-mysql-isolated-v2",
+          "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "mysql_version": "8.0.36",
+          "client": "PyMySQL 1.1.2",
+          "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+          "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+          "network": "none",
+          "transport": "docker_exec_loopback_socketpair",
+          "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+          "collation": "utf8mb4_0900_ai_ci",
+          "query_budget_seconds": 5,
+          "div_precision_increment": 4,
+          "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+          "schema_policy": "statement_type_families_explicit_keys_v1",
+          "limits": [
+            "finite_tests_not_proof",
+            "unspecified_varchar_lengths_and_decimal_precision_inferred",
+            "leetcode_server_configuration_not_verified"
+          ],
+          "verified_isolation": {
+            "network": "none",
+            "read_only_rootfs": true,
+            "user": "999:999",
+            "cap_drop": [
+              "ALL"
+            ],
+            "memory_bytes": 805306368,
+            "nano_cpus": 1000000000,
+            "host_binds": [],
+            "published_ports": {},
+            "mount_types": []
+          }
+        },
+        "driver_version": "native-mysql-isolated-v2",
+        "driver_sha256": "a622927fcd5aa1f3fe117e8ba5330efc988f9b3464db78e6d2c38f18b9090d3c",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": true,
+          "dialect": "mysql",
+          "mutation": false
+        },
+        "error": "",
+        "asan_required": false,
+        "column_metadata": [
+          {
+            "case": 0,
+            "fields": [
+              {
+                "name": "machine_id",
+                "mysql_type": 3,
+                "flags": 20483,
+                "charset": 63,
+                "length": 11,
+                "scale": 0
+              },
+              {
+                "name": "processing_time",
+                "mysql_type": 5,
+                "flags": 128,
+                "charset": 63,
+                "length": 23,
+                "scale": 31
+              }
+            ]
+          }
+        ],
+        "input_schemas": [
+          {
+            "case": 0,
+            "tables": [
+              {
+                "table": "Activity",
+                "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+                "column_types": [
+                  "INT",
+                  "INT",
+                  "VARCHAR(255)",
+                  "FLOAT"
+                ],
+                "limits": [
+                  "activity_type: unspecified text/enum width uses VARCHAR(255)"
+                ],
+                "normalized_date_cells": 0
+              }
+            ]
+          }
+        ],
+        "query_runtime_ms": 1.337599998805672,
+        "expected_answers_entered_database": false
+      },
+      "outputs": []
+    }
+  },
+  "verdict": {
+    "state": "SUCCESS",
+    "ac_status": "Wrong Answer",
+    "total_testcases": 13,
+    "total_correct": 10,
+    "runtime": "14 ms",
+    "memory": "",
+    "version": "full-corpus-mysql-v1",
+    "cases_sha256": "400bebeac024a24beaf99717a9acc2811c196066eaafd99b19843eb4516f5855",
+    "correctness_order": "frozen_corpus_order",
+    "_meta": {
+      "runtime_language": "mysql",
+      "execution_environment": {
+        "version": "native-mysql-isolated-v2",
+        "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "mysql_version": "8.0.36",
+        "client": "PyMySQL 1.1.2",
+        "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+        "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+        "network": "none",
+        "transport": "docker_exec_loopback_socketpair",
+        "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+        "collation": "utf8mb4_0900_ai_ci",
+        "query_budget_seconds": 5,
+        "div_precision_increment": 4,
+        "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+        "schema_policy": "statement_type_families_explicit_keys_v1",
+        "limits": [
+          "finite_tests_not_proof",
+          "unspecified_varchar_lengths_and_decimal_precision_inferred",
+          "leetcode_server_configuration_not_verified"
+        ],
+        "verified_isolation": {
+          "network": "none",
+          "read_only_rootfs": true,
+          "user": "999:999",
+          "cap_drop": [
+            "ALL"
+          ],
+          "memory_bytes": 805306368,
+          "nano_cpus": 1000000000,
+          "host_binds": [],
+          "published_ports": {},
+          "mount_types": []
+        }
+      },
+      "driver_version": "native-mysql-isolated-v2",
+      "driver_sha256": "a622927fcd5aa1f3fe117e8ba5330efc988f9b3464db78e6d2c38f18b9090d3c",
+      "comparison": {
+        "mode": "table",
+        "unordered_rows": true,
+        "dialect": "mysql",
+        "mutation": false
+      },
+      "error": "host JSON comparison failed",
+      "asan_required": false,
+      "column_metadata": [
+        {
+          "case": 0,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "fields": [
+            {
+              "name": "machine_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "processing_time",
+              "mysql_type": 5,
+              "flags": 128,
+              "charset": 63,
+              "length": 23,
+              "scale": 31
+            }
+          ]
+        }
+      ],
+      "input_schemas": [
+        {
+          "case": 0,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "tables": [
+            {
+              "table": "Activity",
+              "ddl": "CREATE TABLE `Activity` (`machine_id` INT,`process_id` INT,`activity_type` VARCHAR(255),`timestamp` FLOAT,PRIMARY KEY (`machine_id`,`process_id`,`activity_type`))",
+              "column_types": [
+                "INT",
+                "INT",
+                "VARCHAR(255)",
+                "FLOAT"
+              ],
+              "limits": [
+                "activity_type: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        }
+      ],
+      "query_runtime_ms": 13.503200010745786,
+      "expected_answers_entered_database": false
+    },
+    "outputs": []
+  }
+}

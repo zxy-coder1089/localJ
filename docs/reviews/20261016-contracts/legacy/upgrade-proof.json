@@ -1,0 +1,10 @@
+{
+  "original_job_id": "fe263dcfd719409387f11c3bb01bd0dd",
+  "cloned_job_id": "a00d942bee694beca0596bf7d084c382",
+  "original_had_contract": false,
+  "code_unchanged": true,
+  "original_job_unchanged": true,
+  "previous_snapshot_sha256": "e849dfb7b36d6fd5ebda87fbbf0c863d5f862141c832f91b552fd40d7c47faf2",
+  "contract_sha256": "8a9c5b99a8234f99db2edb97a255fdbed0b6b216a2c294fa20efcba2b76df479",
+  "provenance": "recovered_from_frozen_prompt"
+}

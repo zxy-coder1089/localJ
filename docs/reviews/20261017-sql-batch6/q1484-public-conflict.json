@@ -1,0 +1,359 @@
+{
+  "qid": 1484,
+  "scope": "public_example_spelling_conflict_not_hidden_correctness",
+  "statement_sha256": "d49fe9267c072b0ba337aaa0098a43719f7fd9d5dba1fb98796d9ee7b8d1d1db",
+  "parsed_original": {
+    "args": {
+      "tables": {
+        "Activities": {
+          "columns": [
+            "sell_date",
+            "product"
+          ],
+          "rows": [
+            [
+              "2020-05-30",
+              "Headphone"
+            ],
+            [
+              "2020-06-01",
+              "Pencil"
+            ],
+            [
+              "2020-06-02",
+              "Mask"
+            ],
+            [
+              "2020-05-30",
+              "Basketball"
+            ],
+            [
+              "2020-06-01",
+              "Bible"
+            ],
+            [
+              "2020-06-02",
+              "Mask"
+            ],
+            [
+              "2020-05-30",
+              "T-Shirt"
+            ]
+          ],
+          "types": [
+            "TEXT",
+            "TEXT"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "columns": [
+        "sell_date",
+        "num_sold",
+        "products"
+      ],
+      "rows": [
+        [
+          "2020-05-30",
+          3,
+          "Basketball,Headphone,T-shirt"
+        ],
+        [
+          "2020-06-01",
+          2,
+          "Bible,Pencil"
+        ],
+        [
+          "2020-06-02",
+          1,
+          "Mask"
+        ]
+      ]
+    },
+    "origin": "official_example"
+  },
+  "manual_expected": {
+    "columns": [
+      "sell_date",
+      "num_sold",
+      "products"
+    ],
+    "rows": [
+      [
+        "2020-05-30",
+        3,
+        "Basketball,Headphone,T-Shirt"
+      ],
+      [
+        "2020-06-01",
+        2,
+        "Bible,Pencil"
+      ],
+      [
+        "2020-06-02",
+        1,
+        "Mask"
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "language": "mysql",
+      "source": "SELECT sell_date,COUNT(DISTINCT product) AS num_sold,GROUP_CONCAT(DISTINCT product ORDER BY product SEPARATOR ',') AS products FROM Activities GROUP BY sell_date ORDER BY sell_date",
+      "source_sha256": "4a43fb0264c6d6d68dd1b5c854a56f4eca0640be6d5693ea7f7ec8cab046e34b",
+      "actual": {
+        "columns": [
+          "sell_date",
+          "num_sold",
+          "products"
+        ],
+        "rows": [
+          [
+            "2020-05-30",
+            3,
+            "Basketball,Headphone,T-Shirt"
+          ],
+          [
+            "2020-06-01",
+            2,
+            "Bible,Pencil"
+          ],
+          [
+            "2020-06-02",
+            1,
+            "Mask"
+          ]
+        ]
+      },
+      "agrees_with_independent_source_name_preservation": true,
+      "agrees_with_parsed_public": false,
+      "execution": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "2 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "ce884ae97aa17408d39dfd29cbe09a70221a720738610b44fa03e7d8ecba6280",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "4a43fb0264c6d6d68dd1b5c854a56f4eca0640be6d5693ea7f7ec8cab046e34b",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "sell_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "num_sold",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "products",
+                  "mysql_type": 251,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 16384,
+                  "scale": 31
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Activities",
+                  "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "product: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 1.9630000024335459,
+          "expected_answers_entered_database": false
+        },
+        "outputs": [
+          {
+            "columns": [
+              "sell_date",
+              "num_sold",
+              "products"
+            ],
+            "rows": [
+              [
+                "2020-05-30",
+                3,
+                "Basketball,Headphone,T-Shirt"
+              ],
+              [
+                "2020-06-01",
+                2,
+                "Bible,Pencil"
+              ],
+              [
+                "2020-06-02",
+                1,
+                "Mask"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "language": "sqlite",
+      "source": "SELECT sell_date,COUNT(product) AS num_sold,GROUP_CONCAT(product,',') AS products FROM (SELECT DISTINCT sell_date,product FROM Activities ORDER BY sell_date,product COLLATE NOCASE) GROUP BY sell_date ORDER BY sell_date",
+      "source_sha256": "af3b3b58c92294733368b2fa0528086184627c47c5e8ea458e76796da4f0a4e4",
+      "actual": {
+        "columns": [
+          "sell_date",
+          "num_sold",
+          "products"
+        ],
+        "rows": [
+          [
+            "2020-05-30",
+            3,
+            "Basketball,Headphone,T-Shirt"
+          ],
+          [
+            "2020-06-01",
+            2,
+            "Bible,Pencil"
+          ],
+          [
+            "2020-06-02",
+            1,
+            "Mask"
+          ]
+        ]
+      },
+      "agrees_with_independent_source_name_preservation": true,
+      "agrees_with_parsed_public": false,
+      "execution": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "21 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "ce884ae97aa17408d39dfd29cbe09a70221a720738610b44fa03e7d8ecba6280",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f7eb0950102e3841b2a4973d2cb8acf870ec5a67e66a6ee68ae64893dbf5f87b",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": [
+          {
+            "columns": [
+              "sell_date",
+              "num_sold",
+              "products"
+            ],
+            "rows": [
+              [
+                "2020-05-30",
+                3,
+                "Basketball,Headphone,T-Shirt"
+              ],
+              [
+                "2020-06-01",
+                2,
+                "Bible,Pencil"
+              ],
+              [
+                "2020-06-02",
+                1,
+                "Mask"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "proposed_correction": {
+    "from": "Basketball,Headphone,T-shirt",
+    "to": "Basketball,Headphone,T-Shirt",
+    "input_evidence": "T-Shirt",
+    "rule": "concatenating product names preserves their original spelling",
+    "not_yet_published": true
+  }
+}

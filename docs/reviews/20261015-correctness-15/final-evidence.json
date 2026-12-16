@@ -1,0 +1,586 @@
+{
+  "created_at": "2026-10-15T15:03:04.649636+00:00",
+  "build": {
+    "build_id": "2b1fd2a0ba8d1a4ea8f779254f6c931c6a8e2865b626478ad55ca4039f95308b"
+  },
+  "build_errors": [],
+  "formal_judge_closure_unchanged": true,
+  "historical_metrics_unchanged": true,
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "agrees": 6914,
+    "same_neg": 121,
+    "false_ac": 70,
+    "false_wa": 43,
+    "no_lc": 20,
+    "tp": 4196,
+    "fn": 43,
+    "fp": 70,
+    "tn": 2839,
+    "exact_agree_rate": 0.9672635702294348,
+    "binary_agree_rate": 0.9841913822048125,
+    "miss_rate": 0.02406325197662427,
+    "false_reject_rate": 0.010143901863647086,
+    "rejected_but_lc_accepted_rate": 0.014920194309507287,
+    "miss_rate_applicable": true,
+    "false_reject_rate_applicable": true
+  },
+  "audit_summary": {
+    "version": "functional-correctness-audit-v1",
+    "qids": [
+      3,
+      7,
+      12,
+      20,
+      33,
+      41,
+      91,
+      125,
+      128,
+      172,
+      231,
+      263,
+      292,
+      509,
+      1014
+    ],
+    "passed": true,
+    "incorrect_total": 60,
+    "killed": 60,
+    "survived": 0,
+    "pending": 0,
+    "correct_total": 60,
+    "correct_passed": 60,
+    "errors": [],
+    "questions": [
+      {
+        "qid": 3,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": {
+            "parameter": "s",
+            "max_length": 2000
+          },
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "printable_ascii",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 33,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 7,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 12,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 20,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 35,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 33,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 41,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 91,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": "signed_int32_answer"
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 125,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "printable_ascii",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 128,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 172,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 231,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 263,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 292,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 509,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": null,
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 15,
+          "outside_oracle_scope": 0
+        }
+      },
+      {
+        "qid": 1014,
+        "passed": true,
+        "summary": {
+          "incorrect_total": 4,
+          "verified_non_equivalent": 4,
+          "killed": 4,
+          "survived": 0,
+          "pending": 0,
+          "detection_rate": 1.0,
+          "correct_total": 4,
+          "correct_passed": 4
+        },
+        "scope": {
+          "independent_oracle": "reviewed-input-and-oracle-v1",
+          "oracle_limit": {
+            "parameter": "values",
+            "max_length": 1000
+          },
+          "limitations": [
+            "finite_regression_suite_not_correctness_probability",
+            "leetcode_alignment_not_measured"
+          ],
+          "input_subset": "reviewed_problem_constraints",
+          "answer_subset": null
+        },
+        "answer_checks": {
+          "oracle_checked": 43,
+          "outside_oracle_scope": 4
+        }
+      }
+    ],
+    "notice": "Detection of these reviewed faults is not a correctness probability or selection-policy accuracy."
+  },
+  "all_lab_corpora_unchanged": true,
+  "active_qids": [
+    3,
+    7,
+    12,
+    20,
+    33,
+    41,
+    91,
+    125,
+    128,
+    172,
+    231,
+    263,
+    292,
+    509,
+    1014
+  ],
+  "reference_gates": 36,
+  "outside_independent_oracle": {
+    "1014": 4
+  },
+  "tests": {
+    "lab_regressions": 123,
+    "formal_isolated_regressions": 142,
+    "frontend_typecheck_and_build": "passed",
+    "go_tests": "passed"
+  },
+  "live_model_job": {
+    "id": "9c533b50dbbd41e8a9f301ea09037c44",
+    "state": "completed",
+    "candidates": 4,
+    "profiles": [
+      "full-corpus-executed-v2",
+      "full-corpus-executed-v2"
+    ],
+    "full_verdicts": [
+      "Accepted",
+      "Accepted",
+      "Accepted",
+      "Accepted"
+    ],
+    "behavior_metrics_unchanged": true,
+    "export_equals_api": true
+  },
+  "repair_demo": {
+    "passed": true,
+    "qid": 20,
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "api_calls": 0,
+    "proposal_source": "repository_fixture",
+    "all_verdicts": "actual_docker_execution",
+    "before": {
+      "incorrect_total": 4,
+      "verified_non_equivalent": 4,
+      "killed": 2,
+      "survived": 2,
+      "pending": 0,
+      "detection_rate": 0.5,
+      "correct_total": 4,
+      "correct_passed": 4
+    },
+    "after": {
+      "incorrect_total": 4,
+      "verified_non_equivalent": 4,
+      "killed": 4,
+      "survived": 0,
+      "pending": 0,
+      "detection_rate": 1.0,
+      "correct_total": 4,
+      "correct_passed": 4
+    },
+    "added": 1,
+    "before_sha256": "dd410df9ce05681ba4bcf97ea8b6d9c7bb8bbb075136df667958f8bcd9581aea",
+    "after_sha256": "af7015277d55810ff33da6e8993a8dcc77fc084aa3b7838b43488812f485e2a3",
+    "live_corpus_unchanged": true
+  },
+  "ui": {
+    "english_evidence": "passed",
+    "chinese_evidence": "passed",
+    "historical_version_notice": "passed",
+    "json_download": "passed"
+  },
+  "limitations": [
+    "finite_fault_set_not_correctness_probability",
+    "leetcode_alignment_not_measured",
+    "selection_generalization_not_established",
+    "185_executable_problems_not_audited"
+  ],
+  "formal_artifact_acceptance": {
+    "command": "python -B -X utf8 -m local.tools.verify_release --artifacts-only",
+    "planned_model_slots_checked": 8768,
+    "verification_failures": 0,
+    "coverage": {
+      "planned": 7946,
+      "current": 7168,
+      "stale": 0,
+      "unverifiable": 778,
+      "missing": 0
+    }
+  }
+}

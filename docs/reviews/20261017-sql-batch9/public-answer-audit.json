@@ -1,0 +1,55 @@
+{
+  "scope": "public_examples_only",
+  "checks": [
+    {
+      "qid": 3465,
+      "input_sha256": "a6e2f3a813a751a025c473d3732a3d082a28b3a60b4926194a3af9bb8b31832b",
+      "passed": true
+    },
+    {
+      "qid": 3475,
+      "input_sha256": "3e87b60f23e868c0b34a8badc183b8d914114a6ca76cc4a1458e543455954882",
+      "passed": true
+    },
+    {
+      "qid": 3482,
+      "input_sha256": "ba620ff15d234d3203a7e844107081b0efb91fcc39ba2d100a563249b0b0f9fa",
+      "passed": true
+    },
+    {
+      "qid": 3497,
+      "input_sha256": "0695dd78e94e8a25d0be1e5eb483043a7d63b4239eb0f2738cd02a3797e1c209",
+      "passed": true
+    },
+    {
+      "qid": 3521,
+      "input_sha256": "1564063c21c8f3c71e199ee5375567958f91163a7aa8c7307b236c51f21cd003",
+      "passed": true
+    },
+    {
+      "qid": 3554,
+      "input_sha256": "ea75d07b19ee6364292eb0bc1b034677b630102daa8ca81c204a269b23a9d42e",
+      "passed": true
+    },
+    {
+      "qid": 3564,
+      "input_sha256": "3e608a8240ad026ca47cb450501749c1e901bdde56a8e840ce7f1e73fdb34798",
+      "passed": true
+    },
+    {
+      "qid": 3570,
+      "input_sha256": "ca7eb7ee61d374f65b4ff24fef6a2b197d3d8b9b7cb660beb2fff1916c958920",
+      "passed": true
+    },
+    {
+      "qid": 3580,
+      "input_sha256": "2326052be6971151ed789ca4be7ddf5d3a082eb895c101bf0b1a04eb1808791a",
+      "passed": true
+    },
+    {
+      "qid": 3586,
+      "input_sha256": "6305bd72cf1a16bb0d91315e80426648308edbb352e8dd6efde0e405bfa3a537",
+      "passed": true
+    }
+  ]
+}

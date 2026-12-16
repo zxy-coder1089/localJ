@@ -1,0 +1,60 @@
+q1484 完整判题验收：大小写敏感商品名与排序契约
+◎
+中文
+Completed
+Export JSON
+
+Evaluation completed
+
+Phase timing: preparation 0.0s · model calls 1.0s · probes 6.4s · independent validation 7.1s · sandbox concurrency 1
+
+Uncertainty compares candidate behavior only. New tasks check all local inputs, including probes and validation, while retaining separate validation results. Neither metric is a LeetCode verdict.
+Build supplementary tests
+
+Target per problem: 12 supplementary inputs · Verification complete
+
+The model generates inputs only. Independent algorithms compute answers, and reference solutions must pass before publication. Invalid inputs, conflicting answers, truncated responses and gate failures are rejected. Agreement with LeetCode hidden tests remains unverified.
+
+q1484：12 supplementary inputs verified
+
+Latest stage:Reusing verified supplementary tests
+
+q1484 · DeepSeek Flash · 关闭思考 · SQL (MySQL 8.0)
+Not audited in this iteration
+Grading profile: full-corpus-mysql-v1 · 13 test inputs · SHA 456c34c2aadf
+
+Detection rate describes reviewed faulty programs, not correctness probability. Local validation does not guarantee LeetCode acceptance or establish selection-policy accuracy.
+
+Behavior comparison follows the output contract for table headings and numeric representations; source compilation failures and actual result differences remain observable. code-mue-table-contract-v2
+
+Native SQL execution evidence
+
+Answer evidence：Cross-check of independently executed answer programs · Constraint evidence：Model-proposed constraint program; individual manual review pending
+
+Product names follow the existing case-sensitive portable contract. The native reference explicitly uses the same ordering; equivalence to the LC collation configuration has not been established.
+
+Behavioral uncertainty U
+Pending
+0 concentrated · 1 dispersed
+All local tests pass rate
+0.0%
+13 test inputs
+Pairwise behavior agreement
+Pending
+Compared on shared probes only
+Generated candidates
+1 / 1
+4 probe inputs
+
+At least two candidates required
+
+Insufficient selection evidence
+
+At least two candidates are needed to compare behavioral centers. A single candidate still has its own judging result.
+
+Advice uses local validation results, so these inputs cannot independently verify selection quality. LeetCode acceptance is not guaranteed.
+
+Coverage first · requested 4 / actual 4 probe inputs · 9 validation inputs · covered 8/8 observable input features (not complete test coverage)
+
+Candidate 1
+Wrong Answer

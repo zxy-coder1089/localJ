@@ -1,0 +1,877 @@
+{
+  "source": "WITH friend_counts AS (\n    SELECT id, COUNT(*) AS num\n    FROM (\n        SELECT requester_id AS id FROM RequestAccepted\n        UNION ALL\n        SELECT accepter_id AS id FROM RequestAccepted\n    )\n    GROUP BY id\n)\nSELECT id, num\nFROM friend_counts\nORDER BY num DESC\nLIMIT 1;",
+  "out": {
+    "state": "SUCCESS",
+    "ac_status": "Collected",
+    "total_testcases": 13,
+    "total_correct": 13,
+    "runtime": "22 ms",
+    "memory": "12.4 MB",
+    "version": "full-corpus-json-v1",
+    "cases_sha256": "9a70047d0791351c794b1957f1189b886b050bfd5362c366a3f5343a3b09f60e",
+    "correctness_order": "frozen_corpus_order",
+    "_meta": {
+      "driver_version": "portable-json-functions-v1",
+      "driver_sha256": "1b8d0fcab3455e9bd391ed6f7ab6a0feadb8ca809546414206b07de7aa32d683",
+      "asan_required": false,
+      "execution_supervisor": 2,
+      "error": "",
+      "comparison": {
+        "mode": "table",
+        "unordered_rows": false,
+        "dialect": "sqlite",
+        "mutation": false
+      },
+      "runtime_language": "python3"
+    },
+    "outputs": [
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            20,
+            3
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            100,
+            3
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            42,
+            2
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  "mismatches": [
+    {
+      "index": 1,
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                5,
+                6,
+                "2020/01/01"
+              ],
+              [
+                6,
+                7,
+                "2020/01/02"
+              ],
+              [
+                7,
+                8,
+                "2020/01/03"
+              ],
+              [
+                8,
+                5,
+                "2020/01/04"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            5,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ],
+              [
+                2,
+                3,
+                "2016/06/08"
+              ],
+              [
+                3,
+                1,
+                "2016/06/09"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                100,
+                200,
+                "2022/12/31"
+              ],
+              [
+                200,
+                300,
+                "2022/12/31"
+              ],
+              [
+                300,
+                100,
+                "2022/12/31"
+              ],
+              [
+                100,
+                400,
+                "2023/01/01"
+              ],
+              [
+                400,
+                200,
+                "2023/01/01"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            100,
+            3
+          ],
+          [
+            200,
+            3
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                42,
+                43,
+                "2020/02/02"
+              ],
+              [
+                43,
+                42,
+                "2020/02/03"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            42,
+            2
+          ],
+          [
+            43,
+            2
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            42,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ],
+              [
+                2,
+                3,
+                "2016/06/04"
+              ],
+              [
+                3,
+                4,
+                "2016/06/05"
+              ],
+              [
+                4,
+                5,
+                "2016/06/06"
+              ],
+              [
+                5,
+                6,
+                "2016/06/07"
+              ],
+              [
+                6,
+                7,
+                "2016/06/08"
+              ],
+              [
+                7,
+                8,
+                "2016/06/09"
+              ],
+              [
+                8,
+                9,
+                "2016/06/10"
+              ],
+              [
+                9,
+                10,
+                "2016/06/11"
+              ],
+              [
+                10,
+                11,
+                "2016/06/12"
+              ],
+              [
+                11,
+                12,
+                "2016/06/13"
+              ],
+              [
+                12,
+                13,
+                "2016/06/14"
+              ],
+              [
+                13,
+                14,
+                "2016/06/15"
+              ],
+              [
+                14,
+                15,
+                "2016/06/16"
+              ],
+              [
+                15,
+                16,
+                "2016/06/17"
+              ],
+              [
+                16,
+                17,
+                "2016/06/18"
+              ],
+              [
+                17,
+                18,
+                "2016/06/19"
+              ],
+              [
+                18,
+                19,
+                "2016/06/20"
+              ],
+              [
+                19,
+                20,
+                "2016/06/21"
+              ],
+              [
+                20,
+                1,
+                "2016/06/22"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            20,
+            2
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ],
+              [
+                2,
+                1,
+                "2016/06/04"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ],
+              [
+                2,
+                3,
+                "2016/06/04"
+              ],
+              [
+                3,
+                4,
+                "2016/06/05"
+              ],
+              [
+                4,
+                1,
+                "2016/06/06"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          "id",
+          "num"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  ]
+}

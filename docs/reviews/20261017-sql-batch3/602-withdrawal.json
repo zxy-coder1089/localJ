@@ -1,0 +1,9 @@
+{
+  "qid": 602,
+  "withdrawn_package_sha256": "1dbeda3e6000e11d7e29a92ff4f586f057026c295d4248ddb248e94b7fb55f4c",
+  "cases_sha256": "9a70047d0791351c794b1957f1189b886b050bfd5362c366a3f5343a3b09f60e",
+  "reason": "Model-generated supplementary inputs included ties, violating the main statement guarantee of a unique maximum. Follow-up behavior was incorrectly used as an oracle.",
+  "old_tasks_unchanged": true,
+  "archive": "D:\\MCIBench-main\\local\\dashboard\\packages\\server\\data\\lab_problem_packages\\archive\\602\\1dbeda3e6000e11d7e29a92ff4f586f057026c295d4248ddb248e94b7fb55f4c.withdrawn.json",
+  "replacement_pending": true
+}

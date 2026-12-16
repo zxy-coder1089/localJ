@@ -1,0 +1,24 @@
+test_corrupt_case_or_reference_binding_rejects_evidence (local.tests.test_lab_catalog.CatalogTests.test_corrupt_case_or_reference_binding_rejects_evidence) ... ok
+test_expanded_spec_and_disjoint_answer_blind_partition (local.tests.test_lab_catalog.CatalogTests.test_expanded_spec_and_disjoint_answer_blind_partition) ... ok
+test_expansion_preserves_historical_scope_and_reports_readiness (local.tests.test_lab_catalog.CatalogTests.test_expansion_preserves_historical_scope_and_reports_readiness) ... ok
+test_missing_and_stale_manifest_cannot_open_new_questions (local.tests.test_lab_catalog.CatalogTests.test_missing_and_stale_manifest_cannot_open_new_questions) ... ok
+test_protocol_evidence_is_separate_and_stale_evidence_is_hidden (local.tests.test_lab_catalog.CatalogTests.test_protocol_evidence_is_separate_and_stale_evidence_is_hidden) ... ok
+test_unverified_language_and_image_rejected_before_api_call (local.tests.test_lab_catalog.CatalogTests.test_unverified_language_and_image_rejected_before_api_call) ... ok
+test_all_public_examples_are_complete_and_bound_to_statement (local.tests.test_javascript_contracts.JavaScriptContracts.test_all_public_examples_are_complete_and_bound_to_statement) ... ok
+test_async_protocol_rejects_source_and_broken_traces (local.tests.test_javascript_contracts.JavaScriptContracts.test_async_protocol_rejects_source_and_broken_traces) ... ok
+test_callback_source_cannot_execute (local.tests.test_javascript_contracts.JavaScriptContracts.test_callback_source_cannot_execute) ... ok
+test_cancel_time_requires_same_example_evidence (local.tests.test_javascript_contracts.JavaScriptContracts.test_cancel_time_requires_same_example_evidence) ... ok
+test_equal_deadline_is_retained_as_pending_not_invented_answer (local.tests.test_javascript_contracts.JavaScriptContracts.test_equal_deadline_is_retained_as_pending_not_invented_answer) ... ok
+test_generated_inputs_keep_references_instead_of_expanding_them (local.tests.test_javascript_contracts.JavaScriptContracts.test_generated_inputs_keep_references_instead_of_expanding_them) ... ok
+test_generator_independent_algorithm_keeps_rejection_recovery (local.tests.test_javascript_contracts.JavaScriptContracts.test_generator_independent_algorithm_keeps_rejection_recovery) ... ok
+test_generator_keeps_catch_and_subsequent_yields (local.tests.test_javascript_contracts.JavaScriptContracts.test_generator_keeps_catch_and_subsequent_yields) ... ok
+test_independent_answers_follow_js_type_and_identity_rules (local.tests.test_javascript_contracts.JavaScriptContracts.test_independent_answers_follow_js_type_and_identity_rules) ... ok
+test_independent_python_answers_match_every_public_result (local.tests.test_javascript_contracts.JavaScriptContracts.test_independent_python_answers_match_every_public_result) ... ok
+test_memoize_identity_is_explicit (local.tests.test_javascript_contracts.JavaScriptContracts.test_memoize_identity_is_explicit) ... ok
+test_protocol_publication_requires_both_answers_and_keeps_checkpoint (local.tests.test_javascript_contracts.JavaScriptContracts.test_protocol_publication_requires_both_answers_and_keeps_checkpoint) ... ok
+test_unknown_problems_and_legacy_contracts_are_not_reinterpreted (local.tests.test_javascript_contracts.JavaScriptContracts.test_unknown_problems_and_legacy_contracts_are_not_reinterpreted) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 4.490s
+
+OK

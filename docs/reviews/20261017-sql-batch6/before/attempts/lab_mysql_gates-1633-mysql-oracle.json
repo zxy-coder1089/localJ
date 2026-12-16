@@ -1,0 +1,72 @@
+{
+  "language": "mysql",
+  "response": {
+    "raw": "```sql\nSELECT r.contest_id,\n       ROUND(COUNT(DISTINCT r.user_id) * 100.0 / (SELECT COUNT(*) FROM Users), 2) AS percentage\nFROM Register r\nGROUP BY r.contest_id\nORDER BY percentage DESC, r.contest_id ASC;\n```",
+    "code": "SELECT r.contest_id,\n       ROUND(COUNT(DISTINCT r.user_id) * 100.0 / (SELECT COUNT(*) FROM Users), 2) AS percentage\nFROM Register r\nGROUP BY r.contest_id\nORDER BY percentage DESC, r.contest_id ASC;",
+    "raw_sha256": "d12c66c0b2576950baad8e2dfea43b9c5b0287baaa8c7e34985ae7b9beb7e8e7",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1472,
+      "completion_tokens": 63,
+      "total_tokens": 1535,
+      "prompt_tokens_details": {
+        "cached_tokens": 1280
+      },
+      "prompt_cache_hit_tokens": 1280,
+      "prompt_cache_miss_tokens": 192
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T03:10:26.437359+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "f6b92f72956ba0f70ce213fc63fc29e2a22b5d269fc164350de3aaf7b4c8f1e6",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1472,
+            "completion_tokens": 63,
+            "total_tokens": 1535,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 192
+          },
+          "content_chars": 209,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 828.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 679,
+          "response_sha256": "ac8b89737f2aa257668df32d3c17040274021535acffe22fc21bbec5b8967689",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"84ba788d-e443-4c89-a3ca-2ae052c0ef3c\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792206630,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nSELECT r.contest_id,\\n       ROUND(COUNT(DISTINCT r.user_id) * 100.0 / (SELECT COUNT(*) FROM Users), 2) AS percentage\\nFROM Register r\\nGROUP BY r.contest_id\\nORDER BY percentage DESC, r.contest_id ASC;\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1472,\n    \"completion_tokens\": 63,\n    \"total_tokens\": 1535,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1280\n    },\n    \"prompt_cache_hit_tokens\": 1280,\n    \"prompt_cache_miss_tokens\": 192\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

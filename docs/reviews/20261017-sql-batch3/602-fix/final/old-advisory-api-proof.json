@@ -1,0 +1,15 @@
+{
+  "job_id": "84e5a7abba884093ab799aa43807ca86",
+  "evidence_advisories": [
+    {
+      "id": "q602-main-guarantee-20261017",
+      "qid": 602,
+      "cases_sha256": "9a70047d0791351c794b1957f1189b886b050bfd5362c366a3f5343a3b09f60e",
+      "reason_code": "main_unique_maximum_violated",
+      "report": "local/docs/reviews/20261017-sql-batch3/602-withdrawal.json",
+      "status": "invalidated_corpus",
+      "provenance": "derived_from_current_review_registry",
+      "stored_result_unchanged": true
+    }
+  ]
+}

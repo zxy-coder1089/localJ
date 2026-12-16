@@ -1,0 +1,37 @@
+{
+  "key": "dce88c97d22ad689cb72e73c267b6b38a039fc7c7c6acead9d25f650bfc3e7ba",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 17,
+    "total_correct": 17,
+    "runtime": "27 ms",
+    "runtime_percentile": 0.0,
+    "memory": "14.4 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 128,
+      "lang": "python3",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_correctness_sd_g2pjk\\128_Python3_1.txt",
+      "error": "",
+      "asan_required": false,
+      "asan_status": "not_applicable",
+      "output_protocol": 1,
+      "dropped_unrepresentable": 0,
+      "execution_supervisor": 2,
+      "timing": {
+        "runtime_ms": 27.081105999968713,
+        "memory_mb": 14.375,
+        "wall_ms": 484.94399999981397,
+        "source": "isolated_supervisor",
+        "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+      }
+    },
+    "version": "full-corpus-executed-v2",
+    "cases_sha256": "6e0b2ba0288c25844936d7ed5c91b7331c9fc053fdf0d4474c6785b8f83f52ef",
+    "correctness_order": "frozen_corpus_order"
+  },
+  "result_sha256": "b5d36cccecf0371a8c42fb3f80925bfa77bd5f6ac2a94ecfce4153e96e6f27a4"
+}

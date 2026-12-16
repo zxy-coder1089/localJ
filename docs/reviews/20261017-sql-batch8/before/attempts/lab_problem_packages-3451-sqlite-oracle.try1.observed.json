@@ -1,0 +1,26 @@
+{
+  "state": "SUCCESS",
+  "ac_status": "Runtime Error",
+  "total_testcases": 1,
+  "total_correct": 0,
+  "runtime": "21 ms",
+  "memory": "12.2 MB",
+  "version": "full-corpus-json-v1",
+  "cases_sha256": "997fa13451798c3e984bf5901823e2e461a7fdf85e8aa99e23e4b589044be007",
+  "correctness_order": "frozen_corpus_order",
+  "_meta": {
+    "driver_version": "portable-json-functions-v1",
+    "driver_sha256": "3ba98f9169e73f0ba82b7adfa31fae9294f0914cc3a0eedf50f05d6d9feb7dbd",
+    "asan_required": false,
+    "execution_supervisor": 2,
+    "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 44, in <module>\n    print(\"MCIBENCH_OUTPUT_V1 \"+json.dumps({\"case\":i,\"op\":0,\"value\":solve(data)},allow_nan=False),flush=True)\n                                                                    ^^^^^^^^^^^\n  File \"/w/driver.py\", line 32, in solve\n    cursor=db.execute(query,params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: no such function: REVERSE\n",
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "runtime_language": "python3"
+  },
+  "outputs": []
+}

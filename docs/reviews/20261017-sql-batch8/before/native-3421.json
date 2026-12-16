@@ -1,0 +1,969 @@
+{
+  "binding": {
+    "qid": 3421,
+    "runtime": {
+      "version": "native-mysql-isolated-v2",
+      "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "mysql_version": "8.0.36",
+      "client": "PyMySQL 1.1.2",
+      "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+      "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+      "network": "none",
+      "transport": "docker_exec_loopback_socketpair",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "collation": "utf8mb4_0900_ai_ci",
+      "query_budget_seconds": 5,
+      "div_precision_increment": 4,
+      "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+      "schema_policy": "statement_type_families_explicit_keys_v1",
+      "limits": [
+        "finite_tests_not_proof",
+        "unspecified_varchar_lengths_and_decimal_precision_inferred",
+        "leetcode_server_configuration_not_verified"
+      ]
+    },
+    "descriptor_sha256": "a98e784330d3cdcdc604db308f6bd0f870ba1b0d92b9657d702bb28c28528be9",
+    "cases_sha256": "06f554ec16fc63f16c06bd725ef9c8ea02cd116a822c27e333a77f8410f3f0df",
+    "package_sha256": "b4c54f86dfe9c035e92a4b94e7e430e6ec758278383ceaac0d7c0884382c2256",
+    "gate_builder_sha256": "f659cdba03e0440252aa0f8f8dd1f3d3eb5d79c3070ca475e7237a856b9614b5",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1"
+  },
+  "oracle": {
+    "language": "mysql",
+    "code": "SELECT\n    s1.student_id,\n    s1.subject,\n    s1.score AS first_score,\n    s2.score AS latest_score\nFROM Scores s1\nJOIN Scores s2\n    ON s1.student_id = s2.student_id\n    AND s1.subject = s2.subject\n    AND s1.exam_date < s2.exam_date\nWHERE s1.exam_date = (\n        SELECT MIN(s3.exam_date)\n        FROM Scores s3\n        WHERE s3.student_id = s1.student_id\n          AND s3.subject = s1.subject\n    )\n  AND s2.exam_date = (\n        SELECT MAX(s4.exam_date)\n        FROM Scores s4\n        WHERE s4.student_id = s2.student_id\n          AND s4.subject = s2.subject\n    )\n  AND s2.score > s1.score\nORDER BY s1.student_id, s1.subject;",
+    "code_sha256": "21462b02ed8c8ef6f3fbc120f8c9268b1147724c45ed1d0a13455be973f17472",
+    "origin": "independently_generated_oracle",
+    "reference_sha256": null,
+    "official_gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 1,
+      "total_correct": 1,
+      "runtime": "2 ms",
+      "memory": "",
+      "version": "full-corpus-mysql-v1",
+      "cases_sha256": "38d369d4d67a0ddd1bfb64cf0de3acedd528c04ef9a50ce176adc9233b6ec2c5",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "runtime_language": "mysql",
+        "execution_environment": {
+          "version": "native-mysql-isolated-v2",
+          "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "mysql_version": "8.0.36",
+          "client": "PyMySQL 1.1.2",
+          "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+          "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+          "network": "none",
+          "transport": "docker_exec_loopback_socketpair",
+          "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+          "collation": "utf8mb4_0900_ai_ci",
+          "query_budget_seconds": 5,
+          "div_precision_increment": 4,
+          "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+          "schema_policy": "statement_type_families_explicit_keys_v1",
+          "limits": [
+            "finite_tests_not_proof",
+            "unspecified_varchar_lengths_and_decimal_precision_inferred",
+            "leetcode_server_configuration_not_verified"
+          ],
+          "verified_isolation": {
+            "network": "none",
+            "read_only_rootfs": true,
+            "user": "999:999",
+            "cap_drop": [
+              "ALL"
+            ],
+            "memory_bytes": 805306368,
+            "nano_cpus": 1000000000,
+            "host_binds": [],
+            "published_ports": {},
+            "mount_types": []
+          }
+        },
+        "driver_version": "native-mysql-isolated-v2",
+        "driver_sha256": "21462b02ed8c8ef6f3fbc120f8c9268b1147724c45ed1d0a13455be973f17472",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": false,
+          "dialect": "mysql",
+          "mutation": false
+        },
+        "error": "",
+        "asan_required": false,
+        "column_metadata": [
+          {
+            "case": 0,
+            "fields": [
+              {
+                "name": "student_id",
+                "mysql_type": 3,
+                "flags": 20483,
+                "charset": 63,
+                "length": 11,
+                "scale": 0
+              },
+              {
+                "name": "subject",
+                "mysql_type": 253,
+                "flags": 20483,
+                "charset": 255,
+                "length": 1020,
+                "scale": 0
+              },
+              {
+                "name": "first_score",
+                "mysql_type": 3,
+                "flags": 0,
+                "charset": 63,
+                "length": 11,
+                "scale": 0
+              },
+              {
+                "name": "latest_score",
+                "mysql_type": 3,
+                "flags": 0,
+                "charset": 63,
+                "length": 11,
+                "scale": 0
+              }
+            ]
+          }
+        ],
+        "input_schemas": [
+          {
+            "case": 0,
+            "tables": [
+              {
+                "table": "Scores",
+                "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+                "column_types": [
+                  "INT",
+                  "VARCHAR(255)",
+                  "INT",
+                  "VARCHAR(255)"
+                ],
+                "limits": [
+                  "subject: unspecified text/enum width uses VARCHAR(255)",
+                  "exam_date: unspecified text/enum width uses VARCHAR(255)"
+                ],
+                "normalized_date_cells": 0
+              }
+            ]
+          }
+        ],
+        "query_runtime_ms": 2.4671000137459487,
+        "expected_answers_entered_database": false
+      },
+      "outputs": []
+    }
+  },
+  "verdict": {
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 13,
+    "total_correct": 13,
+    "runtime": "26 ms",
+    "memory": "",
+    "version": "full-corpus-mysql-v1",
+    "cases_sha256": "06f554ec16fc63f16c06bd725ef9c8ea02cd116a822c27e333a77f8410f3f0df",
+    "correctness_order": "frozen_corpus_order",
+    "_meta": {
+      "runtime_language": "mysql",
+      "execution_environment": {
+        "version": "native-mysql-isolated-v2",
+        "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "mysql_version": "8.0.36",
+        "client": "PyMySQL 1.1.2",
+        "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+        "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+        "network": "none",
+        "transport": "docker_exec_loopback_socketpair",
+        "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+        "collation": "utf8mb4_0900_ai_ci",
+        "query_budget_seconds": 5,
+        "div_precision_increment": 4,
+        "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+        "schema_policy": "statement_type_families_explicit_keys_v1",
+        "limits": [
+          "finite_tests_not_proof",
+          "unspecified_varchar_lengths_and_decimal_precision_inferred",
+          "leetcode_server_configuration_not_verified"
+        ],
+        "verified_isolation": {
+          "network": "none",
+          "read_only_rootfs": true,
+          "user": "999:999",
+          "cap_drop": [
+            "ALL"
+          ],
+          "memory_bytes": 805306368,
+          "nano_cpus": 1000000000,
+          "host_binds": [],
+          "published_ports": {},
+          "mount_types": []
+        }
+      },
+      "driver_version": "native-mysql-isolated-v2",
+      "driver_sha256": "21462b02ed8c8ef6f3fbc120f8c9268b1147724c45ed1d0a13455be973f17472",
+      "comparison": {
+        "mode": "table",
+        "unordered_rows": false,
+        "dialect": "mysql",
+        "mutation": false
+      },
+      "error": "",
+      "asan_required": false,
+      "column_metadata": [
+        {
+          "case": 0,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 20483,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 20483,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 20483,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 4097,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 4097,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 4097,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 4097,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 4097,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 4097,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 4097,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 4097,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 4097,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 4097,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 4097,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 4097,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 4097,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 4097,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 20483,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 20483,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "fields": [
+            {
+              "name": "student_id",
+              "mysql_type": 3,
+              "flags": 20483,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "subject",
+              "mysql_type": 253,
+              "flags": 20483,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            },
+            {
+              "name": "first_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "latest_score",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            }
+          ]
+        }
+      ],
+      "input_schemas": [
+        {
+          "case": 0,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ]
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "tables": [
+            {
+              "table": "Scores",
+              "ddl": "CREATE TABLE `Scores` (`student_id` INT,`subject` VARCHAR(255),`score` INT,`exam_date` VARCHAR(255),PRIMARY KEY (`student_id`,`subject`,`exam_date`))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)",
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "subject: unspecified text/enum width uses VARCHAR(255)",
+                "exam_date: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        }
+      ],
+      "query_runtime_ms": 26.41420002328232,
+      "expected_answers_entered_database": false
+    },
+    "outputs": []
+  },
+  "sha256": "02ecd067fe090ba53bd971b1f34f72ea326461cf4843af1f104f40a5faa2b2f7"
+}

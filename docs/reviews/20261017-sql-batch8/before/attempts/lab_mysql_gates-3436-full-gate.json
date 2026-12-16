@@ -1,0 +1,703 @@
+{
+  "binding": {
+    "qid": 3436,
+    "runtime": {
+      "version": "native-mysql-isolated-v2",
+      "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "mysql_version": "8.0.36",
+      "client": "PyMySQL 1.1.2",
+      "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+      "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+      "network": "none",
+      "transport": "docker_exec_loopback_socketpair",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "collation": "utf8mb4_0900_ai_ci",
+      "query_budget_seconds": 5,
+      "div_precision_increment": 4,
+      "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+      "schema_policy": "statement_type_families_explicit_keys_v1",
+      "limits": [
+        "finite_tests_not_proof",
+        "unspecified_varchar_lengths_and_decimal_precision_inferred",
+        "leetcode_server_configuration_not_verified"
+      ]
+    },
+    "descriptor_sha256": "7051cf5b8eeec549db998d08585ae5131f1053149c97e9f07142e1281d3f0b28",
+    "cases_sha256": "0ba68024304156ace5363eb3ba8a7e48235263d83f86b293c389fd8cf7f2d453",
+    "package_sha256": "a9a8839f77a1b5e9df6177f7c5fd60c11c20200a5b7c7ae9377a495de3d21ea0",
+    "gate_builder_sha256": "f659cdba03e0440252aa0f8f8dd1f3d3eb5d79c3070ca475e7237a856b9614b5",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1"
+  },
+  "oracle": {
+    "language": "mysql",
+    "code": "SELECT user_id, email\nFROM Users\nWHERE email REGEXP '^[A-Za-z0-9_]+@[A-Za-z]+\\\\.com$'\nORDER BY user_id ASC;",
+    "code_sha256": "c2912ab6d2dc6b25119f90ab5c661f4777490721d3df47105e3acbe1bf2d45c1",
+    "origin": "independently_generated_oracle",
+    "reference_sha256": null,
+    "official_gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 1,
+      "total_correct": 1,
+      "runtime": "4 ms",
+      "memory": "",
+      "version": "full-corpus-mysql-v1",
+      "cases_sha256": "d4f1868c53772fb62536b10b8fea891f0588388cdb0c1d27ad2cebc4b16881df",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "runtime_language": "mysql",
+        "execution_environment": {
+          "version": "native-mysql-isolated-v2",
+          "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "mysql_version": "8.0.36",
+          "client": "PyMySQL 1.1.2",
+          "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+          "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+          "network": "none",
+          "transport": "docker_exec_loopback_socketpair",
+          "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+          "collation": "utf8mb4_0900_ai_ci",
+          "query_budget_seconds": 5,
+          "div_precision_increment": 4,
+          "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+          "schema_policy": "statement_type_families_explicit_keys_v1",
+          "limits": [
+            "finite_tests_not_proof",
+            "unspecified_varchar_lengths_and_decimal_precision_inferred",
+            "leetcode_server_configuration_not_verified"
+          ],
+          "verified_isolation": {
+            "network": "none",
+            "read_only_rootfs": true,
+            "user": "999:999",
+            "cap_drop": [
+              "ALL"
+            ],
+            "memory_bytes": 805306368,
+            "nano_cpus": 1000000000,
+            "host_binds": [],
+            "published_ports": {},
+            "mount_types": []
+          }
+        },
+        "driver_version": "native-mysql-isolated-v2",
+        "driver_sha256": "c2912ab6d2dc6b25119f90ab5c661f4777490721d3df47105e3acbe1bf2d45c1",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": false,
+          "dialect": "mysql",
+          "mutation": false
+        },
+        "error": "",
+        "asan_required": false,
+        "column_metadata": [
+          {
+            "case": 0,
+            "fields": [
+              {
+                "name": "user_id",
+                "mysql_type": 3,
+                "flags": 0,
+                "charset": 63,
+                "length": 11,
+                "scale": 0
+              },
+              {
+                "name": "email",
+                "mysql_type": 253,
+                "flags": 0,
+                "charset": 255,
+                "length": 1020,
+                "scale": 0
+              }
+            ]
+          }
+        ],
+        "input_schemas": [
+          {
+            "case": 0,
+            "tables": [
+              {
+                "table": "Users",
+                "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                "column_types": [
+                  "INT",
+                  "VARCHAR(255)"
+                ],
+                "limits": [
+                  "email: unspecified text/enum width uses VARCHAR(255)"
+                ],
+                "normalized_date_cells": 0
+              }
+            ]
+          }
+        ],
+        "query_runtime_ms": 4.306399991037324,
+        "expected_answers_entered_database": false
+      },
+      "outputs": []
+    }
+  },
+  "verdict": {
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 13,
+    "total_correct": 13,
+    "runtime": "21 ms",
+    "memory": "",
+    "version": "full-corpus-mysql-v1",
+    "cases_sha256": "0ba68024304156ace5363eb3ba8a7e48235263d83f86b293c389fd8cf7f2d453",
+    "correctness_order": "frozen_corpus_order",
+    "_meta": {
+      "runtime_language": "mysql",
+      "execution_environment": {
+        "version": "native-mysql-isolated-v2",
+        "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "mysql_version": "8.0.36",
+        "client": "PyMySQL 1.1.2",
+        "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+        "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+        "network": "none",
+        "transport": "docker_exec_loopback_socketpair",
+        "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+        "collation": "utf8mb4_0900_ai_ci",
+        "query_budget_seconds": 5,
+        "div_precision_increment": 4,
+        "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+        "schema_policy": "statement_type_families_explicit_keys_v1",
+        "limits": [
+          "finite_tests_not_proof",
+          "unspecified_varchar_lengths_and_decimal_precision_inferred",
+          "leetcode_server_configuration_not_verified"
+        ],
+        "verified_isolation": {
+          "network": "none",
+          "read_only_rootfs": true,
+          "user": "999:999",
+          "cap_drop": [
+            "ALL"
+          ],
+          "memory_bytes": 805306368,
+          "nano_cpus": 1000000000,
+          "host_binds": [],
+          "published_ports": {},
+          "mount_types": []
+        }
+      },
+      "driver_version": "native-mysql-isolated-v2",
+      "driver_sha256": "c2912ab6d2dc6b25119f90ab5c661f4777490721d3df47105e3acbe1bf2d45c1",
+      "comparison": {
+        "mode": "table",
+        "unordered_rows": false,
+        "dialect": "mysql",
+        "mutation": false
+      },
+      "error": "",
+      "asan_required": false,
+      "column_metadata": [
+        {
+          "case": 0,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 0,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "email",
+              "mysql_type": 253,
+              "flags": 0,
+              "charset": 255,
+              "length": 1020,
+              "scale": 0
+            }
+          ]
+        }
+      ],
+      "input_schemas": [
+        {
+          "case": 0,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "tables": [
+            {
+              "table": "Users",
+              "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+              "column_types": [
+                "INT",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "email: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        }
+      ],
+      "query_runtime_ms": 20.642500050598755,
+      "expected_answers_entered_database": false
+    },
+    "outputs": []
+  }
+}

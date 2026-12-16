@@ -1,0 +1,83 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "checks": [
+    {
+      "job_id": "6710a2f73ddb483fbcc41e273b7c3693",
+      "qid": 1211,
+      "language": "python3",
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-1",
+      "source_sha256": "db1f093ee052153c7687b1ae56ca926c2a0f570eaeb12ce03a94c0b99985721a",
+      "cases_sha256": "cbb6b3913b198974592366bbc2cdd715d40dd804b8c7d88f97419a269b09f442",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "26 ms",
+        "memory": "12.1 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "cbb6b3913b198974592366bbc2cdd715d40dd804b8c7d88f97419a269b09f442",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "204e98422fc059f17c4964981fc2304805d7d6427428e0b140aa6462d2cf6759",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false,
+            "numeric_profile": "mysql-int-div4-avg8-positive-half-up2-v1"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "job_id": "6710a2f73ddb483fbcc41e273b7c3693",
+      "qid": 1211,
+      "language": "python3",
+      "candidate_id": "1211-99f2deec8d144833836ca4cd35394438-python3-2",
+      "source_sha256": "01c9556c6dbcf9159d8155a83858a4c08ca936d3fcdda41e98f88b990eebe705",
+      "cases_sha256": "cbb6b3913b198974592366bbc2cdd715d40dd804b8c7d88f97419a269b09f442",
+      "original_status": "Accepted",
+      "current_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "27 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "cbb6b3913b198974592366bbc2cdd715d40dd804b8c7d88f97419a269b09f442",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "8b6948d3307513e42367b467d2fca0b1adf44e0d1010a30c73ef17a9b71e3467",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false,
+            "numeric_profile": "mysql-int-div4-avg8-positive-half-up2-v1"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "ungraded_groups": [],
+  "invalidated_groups": []
+}

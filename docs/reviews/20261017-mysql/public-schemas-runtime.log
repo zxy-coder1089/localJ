@@ -1,0 +1,34 @@
+175 1 PUBLIC SCHEMA PASS
+176 2 PUBLIC SCHEMA PASS
+177 2 PUBLIC SCHEMA PASS
+178 1 PUBLIC SCHEMA PASS
+180 1 PUBLIC SCHEMA PASS
+181 1 PUBLIC SCHEMA PASS
+182 1 PUBLIC SCHEMA PASS
+183 1 PUBLIC SCHEMA PASS
+184 1 PUBLIC SCHEMA PASS
+185 1 PUBLIC SCHEMA PASS
+196 1 PUBLIC SCHEMA PASS
+197 1 PUBLIC SCHEMA PASS
+262 1 PUBLIC SCHEMA PASS
+511 1 PUBLIC SCHEMA PASS
+550 1 PUBLIC SCHEMA PASS
+570 1 PUBLIC SCHEMA PASS
+577 1 PUBLIC SCHEMA PASS
+584 1 PUBLIC SCHEMA PASS
+585 1 PUBLIC SCHEMA PASS
+586 1 PUBLIC SCHEMA PASS
+595 1 PUBLIC SCHEMA PASS
+596 1 PUBLIC SCHEMA PASS
+601 1 PUBLIC SCHEMA PASS
+602 1 PUBLIC SCHEMA PASS
+Traceback (most recent call last):
+  File "D:\MCIBench-main\local\tools\verify_mysql_public_schemas.py", line 38, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\MCIBench-main\local\tools\verify_mysql_public_schemas.py", line 28, in main
+    output=session.run_case('SELECT 1 AS schema_ready',case['args'],{'mode':'table'},len(report['checks']))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MCIBench-main\local\lab\mysql_runtime.py", line 342, in run_case
+    raise ValueError('Native MySQL input/schema initialization failed: '+str(error)[:700]) from None
+ValueError: Native MySQL input/schema initialization failed: (1292, "Incorrect date value: '4/1/2006' for column 'hire_date' at row 1")

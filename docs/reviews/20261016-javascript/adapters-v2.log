@@ -1,0 +1,75 @@
+2618 reviewed native fixture / all public examples Accepted PASS
+2618 native entry exception is observed Runtime Error PASS
+2618 completed wrong-output gate PASS
+2620 reviewed native fixture / all public examples Accepted PASS
+2620 native entry exception is observed Runtime Error PASS
+2620 completed wrong-output gate PASS
+2622 reviewed native fixture / all public examples Accepted PASS
+2622 native entry exception is observed Runtime Error PASS
+2622 completed wrong-output gate PASS
+2626 reviewed native fixture / all public examples Accepted PASS
+2626 native entry exception is observed Runtime Error PASS
+2626 completed wrong-output gate PASS
+2627 reviewed native fixture / all public examples Accepted PASS
+2627 native entry exception is observed Runtime Error PASS
+2627 completed wrong-output gate PASS
+2629 reviewed native fixture / all public examples Accepted PASS
+2629 native entry exception is observed Runtime Error PASS
+2629 completed wrong-output gate PASS
+2630 reviewed native fixture / all public examples Accepted PASS
+2630 native entry exception is observed Runtime Error PASS
+2630 completed wrong-output gate PASS
+2631 reviewed native fixture / all public examples Accepted PASS
+2631 native entry exception is observed Runtime Error PASS
+2631 completed wrong-output gate PASS
+2634 reviewed native fixture / all public examples Accepted PASS
+2634 native entry exception is observed Runtime Error PASS
+2634 completed wrong-output gate PASS
+2635 reviewed native fixture / all public examples Accepted PASS
+2635 native entry exception is observed Runtime Error PASS
+2635 completed wrong-output gate PASS
+2637 reviewed native fixture / all public examples Accepted PASS
+2637 native entry exception is observed Runtime Error PASS
+2637 completed wrong-output gate PASS
+2650 reviewed native fixture / all public examples Accepted PASS
+2650 native entry exception is observed Runtime Error PASS
+2650 completed wrong-output gate PASS
+2666 reviewed native fixture / all public examples Accepted PASS
+2666 native entry exception is observed Runtime Error PASS
+2666 completed wrong-output gate PASS
+2693 reviewed native fixture / all public examples Accepted PASS
+2693 native entry exception is observed Runtime Error PASS
+2693 completed wrong-output gate PASS
+2704 reviewed native fixture / all public examples Accepted PASS
+2704 native entry exception is observed Collected PASS
+2704 completed wrong-output gate PASS
+2715 reviewed native fixture / all public examples Accepted PASS
+2715 native entry exception is observed Runtime Error PASS
+2715 completed wrong-output gate PASS
+2721 reviewed native fixture / all public examples Accepted PASS
+2721 native entry exception is observed Runtime Error PASS
+2721 completed wrong-output gate PASS
+2723 reviewed native fixture / all public examples Accepted PASS
+2723 native entry exception is observed Runtime Error PASS
+2723 completed wrong-output gate PASS
+2724 reviewed native fixture / all public examples Accepted PASS
+2724 native entry exception is observed Runtime Error PASS
+2724 completed wrong-output gate PASS
+2725 reviewed native fixture / all public examples Accepted PASS
+2725 native entry exception is observed Runtime Error PASS
+2725 completed wrong-output gate PASS
+2630 JSON value equality must not merge distinct identities Wrong Answer PASS
+2666 returning cached first value instead of undefined is rejected Wrong Answer PASS
+2721 sequential promise execution violates elapsed time Wrong Answer PASS
+2650 uncaught cancellation cannot replace caught partial result Wrong Answer PASS
+2637 200 native microtasks do not advance virtual time Accepted PASS
+2704 same-object references compare by actual identity Accepted PASS
+2622 timer cache expires at exact deadline including zero duration Accepted PASS
+2622 timestamp cache agrees with timer cache at exact deadline Accepted PASS
+2627 same-time input event precedes the timer it cancels Accepted PASS
+2715 equal-time timeout was scheduled before cancellation Accepted PASS
+2725 cancellation precedes rescheduled equal-time interval Accepted PASS
+2721 earliest rejection wins even if later in input order Accepted PASS
+2650 caught cancellation resolves next yield and stops generator Accepted PASS
+2622 new Date shares the virtual clock Accepted PASS
+JavaScript adapter failures: 0; checks: 74

@@ -1,0 +1,857 @@
+{
+  "binding": {
+    "qid": 1934,
+    "runtime": {
+      "version": "native-mysql-isolated-v2",
+      "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "mysql_version": "8.0.36",
+      "client": "PyMySQL 1.1.2",
+      "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+      "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+      "network": "none",
+      "transport": "docker_exec_loopback_socketpair",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "collation": "utf8mb4_0900_ai_ci",
+      "query_budget_seconds": 5,
+      "div_precision_increment": 4,
+      "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+      "schema_policy": "statement_type_families_explicit_keys_v1",
+      "limits": [
+        "finite_tests_not_proof",
+        "unspecified_varchar_lengths_and_decimal_precision_inferred",
+        "leetcode_server_configuration_not_verified"
+      ]
+    },
+    "descriptor_sha256": "ffa4e708291276236f02c9b171162e65248d914c30a04ed9687127cc7b4d13d5",
+    "cases_sha256": "3cd811869d66a07d083e4be0dd1a7bb7facba5d9750bc18ec53b341462d446c8",
+    "package_sha256": "e3dad81fbc10210d7416470055db1ab4c14db2accf7b28cd2292da626bbd69b0",
+    "gate_builder_sha256": "f659cdba03e0440252aa0f8f8dd1f3d3eb5d79c3070ca475e7237a856b9614b5",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1"
+  },
+  "oracle": {
+    "language": "mysql",
+    "code": "SELECT\n    s.user_id,\n    ROUND(\n        COALESCE(\n            SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) / NULLIF(COUNT(c.user_id), 0),\n            0\n        ),\n        2\n    ) AS confirmation_rate\nFROM Signups s\nLEFT JOIN Confirmations c\n    ON s.user_id = c.user_id\nGROUP BY s.user_id;",
+    "code_sha256": "af81d102cec9f90f332e5d25fd13f0874aefe9673478c322f7c98c2c46b9b1f5",
+    "origin": "independently_generated_oracle",
+    "reference_sha256": null,
+    "official_gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 1,
+      "total_correct": 1,
+      "runtime": "27 ms",
+      "memory": "",
+      "version": "full-corpus-mysql-v1",
+      "cases_sha256": "199d0ee5fb4250f8c01e0596aa1ac8c09469c25a3ee463db436d70dbd4b75bfb",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "runtime_language": "mysql",
+        "execution_environment": {
+          "version": "native-mysql-isolated-v2",
+          "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "mysql_version": "8.0.36",
+          "client": "PyMySQL 1.1.2",
+          "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+          "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+          "network": "none",
+          "transport": "docker_exec_loopback_socketpair",
+          "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+          "collation": "utf8mb4_0900_ai_ci",
+          "query_budget_seconds": 5,
+          "div_precision_increment": 4,
+          "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+          "schema_policy": "statement_type_families_explicit_keys_v1",
+          "limits": [
+            "finite_tests_not_proof",
+            "unspecified_varchar_lengths_and_decimal_precision_inferred",
+            "leetcode_server_configuration_not_verified"
+          ],
+          "verified_isolation": {
+            "network": "none",
+            "read_only_rootfs": true,
+            "user": "999:999",
+            "cap_drop": [
+              "ALL"
+            ],
+            "memory_bytes": 805306368,
+            "nano_cpus": 1000000000,
+            "host_binds": [],
+            "published_ports": {},
+            "mount_types": []
+          }
+        },
+        "driver_version": "native-mysql-isolated-v2",
+        "driver_sha256": "af81d102cec9f90f332e5d25fd13f0874aefe9673478c322f7c98c2c46b9b1f5",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": true,
+          "dialect": "mysql",
+          "mutation": false
+        },
+        "error": "",
+        "asan_required": false,
+        "column_metadata": [
+          {
+            "case": 0,
+            "fields": [
+              {
+                "name": "user_id",
+                "mysql_type": 3,
+                "flags": 32768,
+                "charset": 63,
+                "length": 11,
+                "scale": 0
+              },
+              {
+                "name": "confirmation_rate",
+                "mysql_type": 246,
+                "flags": 129,
+                "charset": 63,
+                "length": 28,
+                "scale": 2
+              }
+            ]
+          }
+        ],
+        "input_schemas": [
+          {
+            "case": 0,
+            "tables": [
+              {
+                "table": "Signups",
+                "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                "column_types": [
+                  "INT",
+                  "DATETIME"
+                ],
+                "limits": [],
+                "normalized_date_cells": 0
+              },
+              {
+                "table": "Confirmations",
+                "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                "column_types": [
+                  "INT",
+                  "DATETIME",
+                  "VARCHAR(255)"
+                ],
+                "limits": [
+                  "action: unspecified text/enum width uses VARCHAR(255)"
+                ],
+                "normalized_date_cells": 0
+              }
+            ]
+          }
+        ],
+        "query_runtime_ms": 27.349799987860024,
+        "expected_answers_entered_database": false
+      },
+      "outputs": []
+    }
+  },
+  "verdict": {
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 13,
+    "total_correct": 13,
+    "runtime": "49 ms",
+    "memory": "",
+    "version": "full-corpus-mysql-v1",
+    "cases_sha256": "3cd811869d66a07d083e4be0dd1a7bb7facba5d9750bc18ec53b341462d446c8",
+    "correctness_order": "frozen_corpus_order",
+    "_meta": {
+      "runtime_language": "mysql",
+      "execution_environment": {
+        "version": "native-mysql-isolated-v2",
+        "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "mysql_version": "8.0.36",
+        "client": "PyMySQL 1.1.2",
+        "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+        "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+        "network": "none",
+        "transport": "docker_exec_loopback_socketpair",
+        "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+        "collation": "utf8mb4_0900_ai_ci",
+        "query_budget_seconds": 5,
+        "div_precision_increment": 4,
+        "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+        "schema_policy": "statement_type_families_explicit_keys_v1",
+        "limits": [
+          "finite_tests_not_proof",
+          "unspecified_varchar_lengths_and_decimal_precision_inferred",
+          "leetcode_server_configuration_not_verified"
+        ],
+        "verified_isolation": {
+          "network": "none",
+          "read_only_rootfs": true,
+          "user": "999:999",
+          "cap_drop": [
+            "ALL"
+          ],
+          "memory_bytes": 805306368,
+          "nano_cpus": 1000000000,
+          "host_binds": [],
+          "published_ports": {},
+          "mount_types": []
+        }
+      },
+      "driver_version": "native-mysql-isolated-v2",
+      "driver_sha256": "af81d102cec9f90f332e5d25fd13f0874aefe9673478c322f7c98c2c46b9b1f5",
+      "comparison": {
+        "mode": "table",
+        "unordered_rows": true,
+        "dialect": "mysql",
+        "mutation": false
+      },
+      "error": "",
+      "asan_required": false,
+      "column_metadata": [
+        {
+          "case": 0,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "fields": [
+            {
+              "name": "user_id",
+              "mysql_type": 3,
+              "flags": 32768,
+              "charset": 63,
+              "length": 11,
+              "scale": 0
+            },
+            {
+              "name": "confirmation_rate",
+              "mysql_type": 246,
+              "flags": 129,
+              "charset": 63,
+              "length": 28,
+              "scale": 2
+            }
+          ]
+        }
+      ],
+      "input_schemas": [
+        {
+          "case": 0,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ]
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "tables": [
+            {
+              "table": "Signups",
+              "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+              "column_types": [
+                "INT",
+                "DATETIME"
+              ],
+              "limits": [],
+              "normalized_date_cells": 0
+            },
+            {
+              "table": "Confirmations",
+              "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+              "column_types": [
+                "INT",
+                "DATETIME",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "action: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        }
+      ],
+      "query_runtime_ms": 49.365399958333,
+      "expected_answers_entered_database": false
+    },
+    "outputs": []
+  },
+  "sha256": "099c70403e5eb3f590909d2f945ddfa1f2fc31d70c58986beeb5a490b0fcb117"
+}

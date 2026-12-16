@@ -1,0 +1,45 @@
+{
+  "build": {
+    "build_id": "0d4ff9d3be27d34e75d7d68d8aed6e58568c4a38c32508b3f509f100526c4a00"
+  },
+  "served_build_issues": [],
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "agrees": 6914,
+    "same_neg": 121,
+    "false_ac": 70,
+    "false_wa": 43,
+    "no_lc": 20,
+    "tp": 4196,
+    "fn": 43,
+    "fp": 70,
+    "tn": 2839,
+    "exact_agree_rate": 0.9672635702294348,
+    "binary_agree_rate": 0.9841913822048125,
+    "miss_rate": 0.02406325197662427,
+    "false_reject_rate": 0.010143901863647086,
+    "rejected_but_lc_accepted_rate": 0.014920194309507287,
+    "miss_rate_applicable": true,
+    "false_reject_rate_applicable": true
+  },
+  "active_jobs": 0,
+  "ui_checks": [
+    "English first visit",
+    "Chinese switch and refresh persistence",
+    "All nine routes",
+    "New-task form preserves input on switch",
+    "Model form fields",
+    "Saved result and matrix bilingual explanations",
+    "English and Chinese chart labels",
+    "360px cover header fits",
+    "No browser console errors"
+  ],
+  "locale_checks": [
+    "Invalid preference defaults to en",
+    "Storage unavailable still allows switching",
+    "Reactive classification labels",
+    "Bilingual problem titles",
+    "Formatted and nested backend diagnostics"
+  ],
+  "note": "Historical task/model names, source code and raw API content retain original text. No model API calls or judge changes."
+}

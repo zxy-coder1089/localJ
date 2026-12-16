@@ -1,0 +1,1193 @@
+{
+  "id": "545b6490a8564966a3eb63ce0c9d10dc",
+  "title": "全题库流程验收 · probe-strategy",
+  "state": "completed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      3
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 2,
+    "probe_count": 4,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": false,
+    "testcase_count": 12
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 3,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "python3",
+        "interface": "leetcode_method",
+        "candidates": [
+          {
+            "id": "3-99f2deec8d144833836ca4cd35394438-python3-1",
+            "index": 1,
+            "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        best = 0\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            best = max(best, right - left + 1)\n        return best",
+            "raw": "```python\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        best = 0\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            best = max(best, right - left + 1)\n        return best\n```",
+            "code_sha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61",
+            "outcomes": [
+              {
+                "kind": "value",
+                "value": 0,
+                "semantic_key": "0",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": 3,
+                "semantic_key": "3",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": 1,
+                "semantic_key": "1",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": 2,
+                "semantic_key": "2",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 29,
+              "total_correct": 29,
+              "runtime": "26 ms",
+              "memory": "11.8 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "dfd9dba0a50fb91c18a2685e59be4fb4168591ab9dea6c8b0fc00b067bdab846",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-16T03:56:26.471941+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "d6970523aea4dae519c57e27ef73438e7dcd5c478ef45833fa4a1d48044519de",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 258,
+                    "completion_tokens": 99,
+                    "total_tokens": 357,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 124
+                    },
+                    "prompt_cache_hit_tokens": 124,
+                    "prompt_cache_miss_tokens": 134
+                  },
+                  "content_chars": 355,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 1187.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 827,
+                  "response_sha256": "f2423fe6d7cb02f74e992577f5997417cf03b74c532867552b16e48611a7694b",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"71e13e36-d318-484b-b4bf-ee0543f6a297\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792122989,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\nclass Solution:\\n    def lengthOfLongestSubstring(self, s: str) -> int:\\n        last = {}\\n        left = 0\\n        best = 0\\n        for right, ch in enumerate(s):\\n            if ch in last and last[ch] >= left:\\n                left = last[ch] + 1\\n            last[ch] = right\\n            best = max(best, right - left + 1)\\n        return best\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 258,\n    \"completion_tokens\": 99,\n    \"total_tokens\": 357,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 124\n    },\n    \"prompt_cache_hit_tokens\": 124,\n    \"prompt_cache_miss_tokens\": 134\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "f409c305f8be7c89b5ae7d6f93b5c1595cb47dcb61dd2a19525a81f92462f7cd",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 258,
+              "completion_tokens": 99,
+              "total_tokens": 357,
+              "prompt_tokens_details": {
+                "cached_tokens": 124
+              },
+              "prompt_cache_hit_tokens": 124,
+              "prompt_cache_miss_tokens": 134
+            },
+            "prompt_sha256": "d6970523aea4dae519c57e27ef73438e7dcd5c478ef45833fa4a1d48044519de",
+            "timing": {
+              "generation_ms": 1222.4626000024728,
+              "probe_ms": 530.9444999948028,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 480.03159999643685,
+              "full_corpus_ms": 594.0942000015639
+            },
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 4,
+              "total_correct": 4,
+              "runtime": "22 ms",
+              "memory": "11.4 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "cd487f7252aecda428080eff646389aed2944b181dbb5bb291fafe37c8b9781f",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "metamorphic": [],
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "runtime": "25 ms",
+              "memory": "12.1 MB",
+              "version": "full-corpus-executed-v2",
+              "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "qid": 3,
+              "lang": "python3",
+              "task": "gen",
+              "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\native_full_gkyue010\\3_Python3_1.txt",
+              "error": "",
+              "asan_required": false,
+              "asan_status": "not_applicable",
+              "output_protocol": 1,
+              "dropped_unrepresentable": 0,
+              "execution_supervisor": 2,
+              "timing": {
+                "runtime_ms": 25.317776999999708,
+                "memory_mb": 12.09765625,
+                "wall_ms": 496.58269999781623,
+                "source": "isolated_supervisor",
+                "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+              }
+            },
+            "corpus_passed": true,
+            "judging_state": "completed",
+            "centrality": 0.70710678,
+            "selected": true
+          },
+          {
+            "id": "3-99f2deec8d144833836ca4cd35394438-python3-2",
+            "index": 2,
+            "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        best = 0\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            best = max(best, right - left + 1)\n        return best",
+            "raw": "```python\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        best = 0\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            best = max(best, right - left + 1)\n        return best\n```",
+            "code_sha256": "2eb40dc6077c56c5c957ab8779f5da7feed82859e4b7f26d98f1eac927e2bb61",
+            "outcomes": [
+              {
+                "kind": "value",
+                "value": 0,
+                "semantic_key": "0",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": 3,
+                "semantic_key": "3",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": 1,
+                "semantic_key": "1",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": 2,
+                "semantic_key": "2",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 29,
+              "total_correct": 29,
+              "runtime": "25 ms",
+              "memory": "11.9 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "dfd9dba0a50fb91c18a2685e59be4fb4168591ab9dea6c8b0fc00b067bdab846",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-16T03:56:27.696871+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "d6970523aea4dae519c57e27ef73438e7dcd5c478ef45833fa4a1d48044519de",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 258,
+                    "completion_tokens": 99,
+                    "total_tokens": 357,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 124
+                    },
+                    "prompt_cache_hit_tokens": 124,
+                    "prompt_cache_miss_tokens": 134
+                  },
+                  "content_chars": 355,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 969.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 827,
+                  "response_sha256": "7c93363fc2a058d9eeebbeed3b0c376eae86e2169ea7af545ff8baecfddac372",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"1c64d599-e962-4a57-996f-dc0d355ab4ff\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792122990,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\nclass Solution:\\n    def lengthOfLongestSubstring(self, s: str) -> int:\\n        last = {}\\n        left = 0\\n        best = 0\\n        for right, ch in enumerate(s):\\n            if ch in last and last[ch] >= left:\\n                left = last[ch] + 1\\n            last[ch] = right\\n            best = max(best, right - left + 1)\\n        return best\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 258,\n    \"completion_tokens\": 99,\n    \"total_tokens\": 357,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 124\n    },\n    \"prompt_cache_hit_tokens\": 124,\n    \"prompt_cache_miss_tokens\": 134\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "f409c305f8be7c89b5ae7d6f93b5c1595cb47dcb61dd2a19525a81f92462f7cd",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 258,
+              "completion_tokens": 99,
+              "total_tokens": 357,
+              "prompt_tokens_details": {
+                "cached_tokens": 124
+              },
+              "prompt_cache_hit_tokens": 124,
+              "prompt_cache_miss_tokens": 134
+            },
+            "prompt_sha256": "d6970523aea4dae519c57e27ef73438e7dcd5c478ef45833fa4a1d48044519de",
+            "timing": {
+              "generation_ms": 984.1382000013255,
+              "probe_ms": 463.1188999992446,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 527.0657000000938,
+              "full_corpus_ms": 625.8993000010378
+            },
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 4,
+              "total_correct": 4,
+              "runtime": "29 ms",
+              "memory": "11.7 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "cd487f7252aecda428080eff646389aed2944b181dbb5bb291fafe37c8b9781f",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "metamorphic": [],
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 33,
+              "total_correct": 33,
+              "runtime": "27 ms",
+              "memory": "12.1 MB",
+              "version": "full-corpus-executed-v2",
+              "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "qid": 3,
+              "lang": "python3",
+              "task": "gen",
+              "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\native_full_l8njknuf\\3_Python3_1.txt",
+              "error": "",
+              "asan_required": false,
+              "asan_status": "not_applicable",
+              "output_protocol": 1,
+              "dropped_unrepresentable": 0,
+              "execution_supervisor": 2,
+              "timing": {
+                "runtime_ms": 26.929285999999664,
+                "memory_mb": 12.12890625,
+                "wall_ms": 529.6760000055656,
+                "source": "isolated_supervisor",
+                "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+              }
+            },
+            "corpus_passed": true,
+            "judging_state": "completed",
+            "centrality": 0.70710678,
+            "selected": false
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": 0.0,
+          "sample_count": 2,
+          "probe_count": 4,
+          "matrix": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "eigenvalues": [
+            0.0,
+            1.0
+          ],
+          "selected_candidate": "3-99f2deec8d144833836ca4cd35394438-python3-1",
+          "mean_pairwise_agreement": 1.0,
+          "behavior_groups": 1,
+          "outcome_counts": {
+            "value": 8
+          },
+          "interpretation": "低不确定性表示当前探测输入下行为集中，不代表代码正确"
+        },
+        "validation_count": 29,
+        "corpus_count": 33,
+        "probe_count": 4,
+        "correctness_evidence": {
+          "state": "verified",
+          "profile_version": "full-corpus-executed-v2",
+          "case_count": 33,
+          "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+          "leetcode_alignment": "not_measured",
+          "scope": {
+            "independent_oracle": "reviewed-input-and-oracle-v1",
+            "oracle_limit": {
+              "parameter": "s",
+              "max_length": 2000
+            },
+            "limitations": [
+              "finite_regression_suite_not_correctness_probability",
+              "leetcode_alignment_not_measured"
+            ],
+            "input_subset": "printable_ascii",
+            "answer_subset": null
+          },
+          "mutation_summary": {
+            "incorrect_total": 4,
+            "verified_non_equivalent": 4,
+            "killed": 4,
+            "survived": 0,
+            "pending": 0,
+            "detection_rate": 1.0,
+            "correct_total": 4,
+            "correct_passed": 4
+          },
+          "answer_checks": {
+            "oracle_checked": 33,
+            "outside_oracle_scope": 0
+          },
+          "reference_gate_count": 2,
+          "report_sha256": "6ef2c926fb6afb62843cfff929a715927096d4e24f1963c1f838ae2a2815e4d3",
+          "promoted": true
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "reviewed_independent_oracle",
+          "notice": "本地执行使用独立答案与冻结语料；未审查题目的约束程序和答案交叉检查仍可能存在共同错误。"
+        },
+        "prompt": "Implement the programming problem below.\nTarget language: Python3. Return only complete solution code matching the original target interface below. Do not add a main function or JSON solve wrapper. The platform supplies the standard task types and execution adapter. Preserve required algorithmic complexity.\nTarget interface:\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        \nProblem:\nGiven a string s, find the length of the longest substring without duplicate characters.\n\nExample 1:\n\nInput: s = \"abcabcbb\"\nOutput: 3\nExplanation: The answer is \"abc\", with the length of 3.\n\nExample 2:\n\nInput: s = \"bbbbb\"\nOutput: 1\nExplanation: The answer is \"b\", with the length of 1.\n\nExample 3:\n\nInput: s = \"pwwkew\"\nOutput: 3\nExplanation: The answer is \"wke\", with the length of 3.\nNotice that the answer must be a substring, \"pwke\" is a subsequence and not a substring.\n\nConstraints:\n\n0 <= s.length <= 5 * 104\ns consists of English letters, digits, symbols and spaces.",
+        "native_adapter": {
+          "kind": "deterministic",
+          "binding": {
+            "qid": 3,
+            "language": "python3",
+            "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+            "snippet_sha256": "d6021a52606c2773f03cd19ac25436eafe5394b21ae4b6208e4becd9e7acf53c",
+            "python_snippet_sha256": "d6021a52606c2773f03cd19ac25436eafe5394b21ae4b6208e4becd9e7acf53c",
+            "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+            "module_sha256": "75f7430fb2fc043a54579d3893c3c32cf969fa039a695987cc5097dd06c236e4",
+            "driver_sha256": "a243970ac257f0edb2553adc6d91269cfc6f11af2475f67f63feafb4a7ad5dc6",
+            "checker_sha256": "03fd45a77c6b08c6e93807f9270d47964ebb511cb214b9ba635c85b1b3329799",
+            "native_python_sha256": "bd1ba2d2abd8688df4ee3e6b5670cf56cfbea9e123f0ca3dce0fd1a855f6bf00",
+            "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d"
+          },
+          "qid": 3,
+          "language": "python3",
+          "passed": true,
+          "reference_sha256": "797c2b6c58ddba570d616ba6f56f5337ca7f3acc2ccc5e8951a1c0b63b8311b9",
+          "reference_origin": "repository_reference",
+          "reference_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Accepted",
+            "total_testcases": 33,
+            "total_correct": 33,
+            "runtime": "34 ms",
+            "memory": "11.9 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "c260055295d1aca27232b2b3b63838d3a6ae7b83ec52c181869e65e0541b1f90",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "adapter": "deterministic_existing_harness",
+              "driver_sha256": "dfd653933d97835faf4771c54d7c2a631862ef556ea973a41a0e39fada041a39",
+              "execution_supervisor": 2,
+              "error": "",
+              "asan_required": false,
+              "asan_status": "not_accepted"
+            },
+            "outputs": []
+          },
+          "receipt_sha256": "ab2230a2d4c3c7617cf2d11333166c4159d95be6a6c54f079e1b07fba28c094c"
+        },
+        "probe_selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 4,
+          "actual_probe_count": 4,
+          "unique_legal_input_count": 33,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 10,
+          "validation_count": 29,
+          "features_available": 9,
+          "features_covered": 8,
+          "selected": [
+            {
+              "input_sha256": "3d553af846cda95c7f52813323699f7f2946c54c95a5fe91bf4294464895cfb2",
+              "features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ],
+              "new_features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ]
+            },
+            {
+              "input_sha256": "48c06857daafe94e1a5c1aa9cb06fe40d53051d018019e16d27238c18cdb6dcc",
+              "features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ],
+              "new_features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ]
+            },
+            {
+              "input_sha256": "046569a36e3d67003295c87bf950eae7b33cd8816ce361392e69d55c3f7697b2",
+              "features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ],
+              "new_features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ]
+            },
+            {
+              "input_sha256": "59abc52accfc46122f67c85e05ff4c103be6c708e1c13cb27290007b975564c8",
+              "features": [
+                "length:s:2",
+                "structure:s:adjacent_repetition",
+                "structure:s:multiple_characters"
+              ],
+              "new_features": [
+                "length:s:2"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "reviewed_independent_oracle",
+          "constraint_evidence": null,
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": {
+            "max_length": 2000,
+            "outside_oracle_scope": 0
+          },
+          "limitations": null
+        },
+        "judging_state": "completed",
+        "local_pass_rate": 1.0,
+        "validation_pass_rate": 1.0,
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "recommended",
+          "candidate_id": "3-99f2deec8d144833836ca4cd35394438-python3-1",
+          "candidate_index": 1,
+          "eligible_count": 2,
+          "rejected": [],
+          "behavior_center_id": "3-99f2deec8d144833836ca4cd35394438-python3-1",
+          "same_as_behavior_center": true,
+          "validation_count": 29,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "先排除验证未通过或存在执行/生成风险的候选，再按原行为中心性选择；同分取原候选顺序。",
+          "provenance": "frozen_at_run"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [],
+    "inputs": [
+      {
+        "qid": 3,
+        "full_corpus": [
+          {
+            "args": {
+              "s": "abcabcbb"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "bbbbb"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "pwwkew"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": ""
+            },
+            "expected": 0
+          },
+          {
+            "args": {
+              "s": "a"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "aa"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "ab"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+            },
+            "expected": 62
+          },
+          {
+            "args": {
+              "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "!@#$%^&*()_+-=[]{}|;:',.<>/?`~"
+            },
+            "expected": 30
+          },
+          {
+            "args": {
+              "s": "abcdeafghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "zyxwvutsrqponmlkjihgfedcba"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "aA"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "Aa"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a1"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "1a"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a "
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": " a"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abca"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "abcda"
+            },
+            "expected": 4
+          },
+          {
+            "args": {
+              "s": "abcdae"
+            },
+            "expected": 5
+          },
+          {
+            "args": {
+              "s": "abcdefc"
+            },
+            "expected": 6
+          },
+          {
+            "args": {
+              "s": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! "
+            },
+            "expected": 4
+          },
+          {
+            "args": {
+              "s": "abba"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcdeaf"
+            },
+            "expected": 6
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789"
+            },
+            "expected": 36
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "s": ""
+            }
+          },
+          {
+            "args": {
+              "s": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc"
+            }
+          },
+          {
+            "args": {
+              "s": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "
+            }
+          },
+          {
+            "args": {
+              "s": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz"
+            }
+          }
+        ],
+        "probe_sha256": "fe556312bc99d3d2093b80270cbe87273c78ac64b748cb280f179956cde431dd",
+        "validation": [
+          {
+            "args": {
+              "s": "1a"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a1"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcdae"
+            },
+            "expected": 5
+          },
+          {
+            "args": {
+              "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "abcdeaf"
+            },
+            "expected": 6
+          },
+          {
+            "args": {
+              "s": "ab"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! a1! "
+            },
+            "expected": 4
+          },
+          {
+            "args": {
+              "s": "bbbbb"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "abba"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a "
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "abcda"
+            },
+            "expected": 4
+          },
+          {
+            "args": {
+              "s": "pwwkew"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+            },
+            "expected": 62
+          },
+          {
+            "args": {
+              "s": "abcabcbb"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789"
+            },
+            "expected": 36
+          },
+          {
+            "args": {
+              "s": "abcdeafghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "abcdefc"
+            },
+            "expected": 6
+          },
+          {
+            "args": {
+              "s": "abca"
+            },
+            "expected": 3
+          },
+          {
+            "args": {
+              "s": "!@#$%^&*()_+-=[]{}|;:',.<>/?`~"
+            },
+            "expected": 30
+          },
+          {
+            "args": {
+              "s": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "aA"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "a"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": "aa"
+            },
+            "expected": 1
+          },
+          {
+            "args": {
+              "s": " a"
+            },
+            "expected": 2
+          },
+          {
+            "args": {
+              "s": "zyxwvutsrqponmlkjihgfedcba"
+            },
+            "expected": 26
+          },
+          {
+            "args": {
+              "s": "Aa"
+            },
+            "expected": 2
+          }
+        ],
+        "validation_count": 29,
+        "validation_sha256": "dfd9dba0a50fb91c18a2685e59be4fb4168591ab9dea6c8b0fc00b067bdab846",
+        "package_sha256": null,
+        "comparison": {
+          "mode": "ordered"
+        },
+        "selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 4,
+          "actual_probe_count": 4,
+          "unique_legal_input_count": 33,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 10,
+          "validation_count": 29,
+          "features_available": 9,
+          "features_covered": 8,
+          "selected": [
+            {
+              "input_sha256": "3d553af846cda95c7f52813323699f7f2946c54c95a5fe91bf4294464895cfb2",
+              "features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ],
+              "new_features": [
+                "boundary:s:min_len",
+                "length:s:0"
+              ]
+            },
+            {
+              "input_sha256": "48c06857daafe94e1a5c1aa9cb06fe40d53051d018019e16d27238c18cdb6dcc",
+              "features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ],
+              "new_features": [
+                "length:s:3",
+                "structure:s:multiple_characters"
+              ]
+            },
+            {
+              "input_sha256": "046569a36e3d67003295c87bf950eae7b33cd8816ce361392e69d55c3f7697b2",
+              "features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ],
+              "new_features": [
+                "length:s:4",
+                "structure:s:adjacent_repetition",
+                "structure:s:one_character"
+              ]
+            },
+            {
+              "input_sha256": "59abc52accfc46122f67c85e05ff4c103be6c708e1c13cb27290007b975564c8",
+              "features": [
+                "length:s:2",
+                "structure:s:adjacent_repetition",
+                "structure:s:multiple_characters"
+              ],
+              "new_features": [
+                "length:s:2"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "reviewed_independent_oracle",
+          "constraint_evidence": null,
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": {
+            "max_length": 2000,
+            "outside_oracle_scope": 0
+          },
+          "limitations": null
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 2206.600800003798,
+        "probe_ms": 994.0633999940474,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 1007.0972999965306,
+        "full_corpus_ms": 1219.9935000026016
+      },
+      "wall_ms": 11660.167699999874
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 0,
+      "events": [],
+      "questions": [
+        {
+          "qid": 3,
+          "state": "verified",
+          "generated_count": 30,
+          "evidence_level": "reviewed_independent_oracle",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          3
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 2,
+        "probe_count": 4,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": false,
+        "testcase_count": 12
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "a2565e2e3e0a065813fbef7ff59118eff0d188ea86023a138595a9f4268a8fca",
+      "package_builder_sha256": "84642e1fb71b43b8b619e672037e641ce6bdabc21d92fcd4bbb9e91e17425ac6",
+      "driver_sha256": "a243970ac257f0edb2553adc6d91269cfc6f11af2475f67f63feafb4a7ad5dc6",
+      "checker_sha256": "03fd45a77c6b08c6e93807f9270d47964ebb511cb214b9ba635c85b1b3329799",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "probe_selector_sha256": "04d5afc8c22dcd683a873a6f946aaa613d13be7440714f3a8ef1de064bf49450",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    }
+  },
+  "progress": 100,
+  "stage": "评测完成",
+  "error": "",
+  "created_at": "2026-10-16T03:56:26+00:00",
+  "updated_at": "2026-10-16T03:56:38+00:00"
+}

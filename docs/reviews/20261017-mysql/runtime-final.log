@@ -1,0 +1,10 @@
+text_preserved Accepted PASS
+numeric_text_coercion_rejected Wrong Answer PASS
+syntax_failure Runtime Error PASS
+bounded_query_timeout Time Limit Exceeded PASS
+native_delete_join Accepted PASS
+select_cannot_impersonate_delete Runtime Error PASS
+native_update_enum Accepted PASS
+native_scalar_function Accepted PASS
+q601_unchanged_original Accepted PASS
+Native MySQL checks: 10 failures: 0

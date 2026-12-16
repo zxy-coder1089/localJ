@@ -1,0 +1,37 @@
+{
+  "key": "6a1f1a2c3d37d4ced39706b8b9f68cbe1ff1d61fa1adc64d3f659a46f528111b",
+  "result": {
+    "submit_id": 0,
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 49,
+    "total_correct": 49,
+    "runtime": "116 ms",
+    "runtime_percentile": 0.0,
+    "memory": "54.9 MB",
+    "memory_percentile": 0.0,
+    "_meta": {
+      "qid": 1014,
+      "lang": "javascript",
+      "task": "gen",
+      "code": "C:\\Users\\33740\\AppData\\Local\\Temp\\mci_correctness_s9d6v_wv\\1014_JavaScript_1.txt",
+      "error": "",
+      "asan_required": false,
+      "asan_status": "not_applicable",
+      "output_protocol": 1,
+      "dropped_unrepresentable": 0,
+      "execution_supervisor": 2,
+      "timing": {
+        "runtime_ms": 116.29895099986243,
+        "memory_mb": 54.94140625,
+        "wall_ms": 592.5595999979123,
+        "source": "isolated_supervisor",
+        "scope": "submission and output-driver execution; excludes compilation, host checking and ASan"
+      }
+    },
+    "version": "full-corpus-executed-v2",
+    "cases_sha256": "797d0f4d11ae12d0247f8afd494da18c8b2a737c739f4e5cf09e10abe63267e4",
+    "correctness_order": "frozen_corpus_order"
+  },
+  "result_sha256": "3be020d1f467dc1cafb189013729b8bc358bfd9193314ab86055ce316554e5fc"
+}

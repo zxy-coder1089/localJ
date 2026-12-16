@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    tables = data[\"tables\"]\n    users = tables[\"Users\"]\n    register = tables[\"Register\"]\n    \n    # Total number of users\n    total_users = len(users[\"rows\"])\n    \n    # Count distinct users per contest\n    contest_users = {}\n    for row in register[\"rows\"]:\n        contest_id = row[0]\n        user_id = row[1]\n        if contest_id not in contest_users:\n            contest_users[contest_id] = set()\n        contest_users[contest_id].add(user_id)\n    \n    result_rows = []\n    for contest_id, user_set in contest_users.items():\n        percentage = round(len(user_set) * 100.0 / total_users, 2)\n        result_rows.append([contest_id, percentage])\n    \n    # Sort by percentage descending, then contest_id ascending\n    result_rows.sort(key=lambda x: (-x[1], x[0]))\n    \n    return {\n        \"columns\": [\"contest_id\", \"percentage\"],\n        \"rows\": result_rows\n    }\n```",
+    "code": "def solve(data: dict):\n    tables = data[\"tables\"]\n    users = tables[\"Users\"]\n    register = tables[\"Register\"]\n    \n    # Total number of users\n    total_users = len(users[\"rows\"])\n    \n    # Count distinct users per contest\n    contest_users = {}\n    for row in register[\"rows\"]:\n        contest_id = row[0]\n        user_id = row[1]\n        if contest_id not in contest_users:\n            contest_users[contest_id] = set()\n        contest_users[contest_id].add(user_id)\n    \n    result_rows = []\n    for contest_id, user_set in contest_users.items():\n        percentage = round(len(user_set) * 100.0 / total_users, 2)\n        result_rows.append([contest_id, percentage])\n    \n    # Sort by percentage descending, then contest_id ascending\n    result_rows.sort(key=lambda x: (-x[1], x[0]))\n    \n    return {\n        \"columns\": [\"contest_id\", \"percentage\"],\n        \"rows\": result_rows\n    }",
+    "raw_sha256": "40fda8553b0a2a840a28d0d952dcdc4092f0138ce65e8cfbabcd43f5e56d6d25",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1273,
+      "completion_tokens": 221,
+      "total_tokens": 1494,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1017
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T03:10:12.446284+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "8c1c7c5d1c9273e9c3efa00df69602fbc3c35500e8363c1201829def439cb2d9",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1273,
+            "completion_tokens": 221,
+            "total_tokens": 1494,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 1017
+          },
+          "content_chars": 906,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1703.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1418,
+          "response_sha256": "7e70a17be26edb6d80e435ecb8392b83185f828036096379dbf3674c2f0018e2",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"79bb314c-9f4c-4f0e-9633-afbee4bff18d\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792206616,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    tables = data[\\\"tables\\\"]\\n    users = tables[\\\"Users\\\"]\\n    register = tables[\\\"Register\\\"]\\n    \\n    # Total number of users\\n    total_users = len(users[\\\"rows\\\"])\\n    \\n    # Count distinct users per contest\\n    contest_users = {}\\n    for row in register[\\\"rows\\\"]:\\n        contest_id = row[0]\\n        user_id = row[1]\\n        if contest_id not in contest_users:\\n            contest_users[contest_id] = set()\\n        contest_users[contest_id].add(user_id)\\n    \\n    result_rows = []\\n    for contest_id, user_set in contest_users.items():\\n        percentage = round(len(user_set) * 100.0 / total_users, 2)\\n        result_rows.append([contest_id, percentage])\\n    \\n    # Sort by percentage descending, then contest_id ascending\\n    result_rows.sort(key=lambda x: (-x[1], x[0]))\\n    \\n    return {\\n        \\\"columns\\\": [\\\"contest_id\\\", \\\"percentage\\\"],\\n        \\\"rows\\\": result_rows\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1273,\n    \"completion_tokens\": 221,\n    \"total_tokens\": 1494,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 1017\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

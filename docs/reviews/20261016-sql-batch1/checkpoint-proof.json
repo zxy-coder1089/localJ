@@ -1,0 +1,13 @@
+{
+  "job_id": "ac849284a5c346b48e42a40855860198",
+  "events": [
+    {
+      "qid": 511,
+      "stage": "requesting_test_inputs",
+      "round": 1,
+      "generated_count": 11,
+      "target": 12
+    }
+  ],
+  "final_generated_count": 12
+}

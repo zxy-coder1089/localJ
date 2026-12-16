@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Behavioural disagreement per model over 186 slots (13 problems $\times$ 2 languages; 5 candidates, 8 shared probes).}
+\label{tab:behaviour}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & $\bar{U}$ & $P(U{=}0)$ & $P(U{>}0.3)$ & Pass \\
+\midrule
+glm-4-plus & 0.088 & 73\% & 14\% & 91.8\% \\
+gpt-4o & 0.042 & 95\% & 5\% & 95.5\% \\
+qwen-plus & 0.036 & 82\% & 0\% & 93.6\% \\
+qwen3-coder-flash & 0.023 & 91\% & 5\% & 93.6\% \\
+deepseek-v4-pro & 0.015 & 95\% & 5\% & 99.0\% \\
+qwen3.7-plus & 0.010 & 95\% & 0\% & 98.2\% \\
+deepseek-v3.1 & 0.008 & 95\% & 0\% & 99.1\% \\
+deepseek-v4-flash & 0.000 & 100\% & 0\% & 100.0\% \\
+qwen3.8-max & 0.000 & 100\% & 0\% & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-10-16T17:03:40.639677+00:00",
+  "status": "progress_full_goal_not_complete",
+  "served_build": {
+    "build_id": "6313d17acd960f3e0d4f22b1f03340fc7c263c39bb38a47864c0f35d9d0e1014"
+  },
+  "catalog_counts": {
+    "total": 2944,
+    "ready": 200,
+    "historical": 100,
+    "extension": 100,
+    "generated_ready": 15,
+    "can_generate_tests": 15,
+    "can_generate": 2944,
+    "protocol_ready": 20,
+    "independent_package_ready": 42
+  },
+  "new_sql_workflows": 41,
+  "new_sql_candidate_statuses": {
+    "Accepted": 40,
+    "Runtime Error": 1
+  },
+  "model_generated_extra_inputs": 492,
+  "sql_cases_across_new_workflows": 537,
+  "new_frozen_replays": 43,
+  "legacy_frozen_replays": 19,
+  "replay_failures": 0,
+  "inspected_runtime_pairs": 82,
+  "formal_source_closure_unchanged": true,
+  "formal_closure_files": 25,
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "fp": 70,
+    "fn": 43
+  },
+  "full_regressions": 354,
+  "active_lab_jobs": [],
+  "q602": {
+    "invalid_old_corpus_not_quality_evidence": true,
+    "same_original_source_passed_13_legal_cases": true,
+    "raw_historical_result_preserved": true,
+    "bilingual_api_export_advisory_verified": true
+  },
+  "native_mysql": {
+    "implemented": false,
+    "image_pull_started": true,
+    "status": "pending_native_runtime_adapter"
+  },
+  "limits": [
+    "not_all_2944_problem_language_pairs_verified",
+    "sqlite_mysql_compatibility_not_established_q601_is_dialect_issue",
+    "model_proposed_constraints_and_oracles_can_share_errors",
+    "arbitrary_js_callbacks_equal_deadlines_and_full_dataframe_compatibility_limited",
+    "copy_retry_regenerates_candidate_original_candidate_resume_entrance_pending",
+    "old_invalidated_q602_excluded_from_quality_evidence"
+  ]
+}

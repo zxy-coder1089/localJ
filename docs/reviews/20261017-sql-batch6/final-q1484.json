@@ -1,0 +1,2858 @@
+{
+  "id": "c8bb9514742141f79f4ab13bd0b83832",
+  "title": "q1484 完整判题验收：大小写敏感商品名与排序契约",
+  "state": "completed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      1484
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "mysql"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 1,
+    "probe_count": 4,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 1484,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "mysql",
+        "behavior_semantics_version": "code-mue-table-contract-v2",
+        "interface": "mysql",
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 1484,
+          "description_sha256": "d49fe9267c072b0ba337aaa0098a43719f7fd9d5dba1fb98796d9ee7b8d1d1db",
+          "descriptor": {
+            "qid": 1484,
+            "kind": "database",
+            "official": [
+              {
+                "args": {
+                  "tables": {
+                    "Activities": {
+                      "columns": [
+                        "sell_date",
+                        "product"
+                      ],
+                      "rows": [
+                        [
+                          "2020-05-30",
+                          "Headphone"
+                        ],
+                        [
+                          "2020-06-01",
+                          "Pencil"
+                        ],
+                        [
+                          "2020-06-02",
+                          "Mask"
+                        ],
+                        [
+                          "2020-05-30",
+                          "Basketball"
+                        ],
+                        [
+                          "2020-06-01",
+                          "Bible"
+                        ],
+                        [
+                          "2020-06-02",
+                          "Mask"
+                        ],
+                        [
+                          "2020-05-30",
+                          "T-Shirt"
+                        ]
+                      ],
+                      "types": [
+                        "TEXT",
+                        "TEXT"
+                      ]
+                    }
+                  }
+                },
+                "expected": {
+                  "columns": [
+                    "sell_date",
+                    "num_sold",
+                    "products"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-30",
+                      3,
+                      "Basketball,Headphone,T-Shirt"
+                    ],
+                    [
+                      "2020-06-01",
+                      2,
+                      "Bible,Pencil"
+                    ],
+                    [
+                      "2020-06-02",
+                      1,
+                      "Mask"
+                    ]
+                  ]
+                },
+                "origin": "official_example_reviewed_spelling_correction",
+                "normalization_evidence": [
+                  {
+                    "rule": "concatenation_preserves_input_product_spelling",
+                    "statement_excerpt": "The sold products names for each date should be sorted lexicographically.",
+                    "original_expected": {
+                      "columns": [
+                        "sell_date",
+                        "num_sold",
+                        "products"
+                      ],
+                      "rows": [
+                        [
+                          "2020-05-30",
+                          3,
+                          "Basketball,Headphone,T-shirt"
+                        ],
+                        [
+                          "2020-06-01",
+                          2,
+                          "Bible,Pencil"
+                        ],
+                        [
+                          "2020-06-02",
+                          1,
+                          "Mask"
+                        ]
+                      ]
+                    },
+                    "input_spelling": "T-Shirt",
+                    "changed_cell": {
+                      "date": "2020-05-30",
+                      "from": "Basketball,Headphone,T-shirt",
+                      "to": "Basketball,Headphone,T-Shirt"
+                    }
+                  }
+                ]
+              }
+            ],
+            "comparison": {
+              "mode": "table",
+              "unordered_rows": false,
+              "dialect": "sqlite",
+              "mutation": false
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. q1484 reviewed public correction: the input product is T-Shirt. Concatenation preserves that exact spelling; the displayed T-shirt output is a recorded example typo, not permission to lowercase product names. ",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "8f71751881f9dc2b98755303d31c08a55cc766ccd46733bfe7b64745f6bb07ca"
+        },
+        "candidates": [
+          {
+            "id": "1484-99f2deec8d144833836ca4cd35394438-mysql-1",
+            "index": 1,
+            "code": "SELECT sell_date,\n       COUNT(DISTINCT product) AS num_sold,\n       GROUP_CONCAT(DISTINCT product ORDER BY product SEPARATOR ',') AS products\nFROM Activities\nGROUP BY sell_date\nORDER BY sell_date;",
+            "raw": "SELECT sell_date,\n       COUNT(DISTINCT product) AS num_sold,\n       GROUP_CONCAT(DISTINCT product ORDER BY product SEPARATOR ',') AS products\nFROM Activities\nGROUP BY sell_date\nORDER BY sell_date;",
+            "code_sha256": "72a3021fdd267590fb97f94e1372d6db8b2aeed2780159005a25b39b69cebda8",
+            "outcomes": [
+              {
+                "kind": "value",
+                "value": {
+                  "columns": [
+                    "sell_date",
+                    "num_sold",
+                    "products"
+                  ],
+                  "rows": [
+                    [
+                      "2020-10-01",
+                      20,
+                      "Alpha,Beta,Delta,Epsilon,Eta,Gamma,Iota,Kappa,Lambda,Mu,Nu,Omicron,Pi,Rho,Sigma,Tau,Theta,Upsilon,Xi,Zeta"
+                    ],
+                    [
+                      "2020-10-02",
+                      2,
+                      "Alpha,Omega"
+                    ]
+                  ]
+                },
+                "semantic_key": "{\"columns\":[\"sell_date\",\"num_sold\",\"products\"],\"rows\":[[\"2020-10-01\",20,\"Alpha,Beta,Delta,Epsilon,Eta,Gamma,Iota,Kappa,Lambda,Mu,Nu,Omicron,Pi,Rho,Sigma,Tau,Theta,Upsilon,Xi,Zeta\"],[\"2020-10-02\",2,\"Alpha,Omega\"]]}",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": {
+                  "columns": [
+                    "sell_date",
+                    "num_sold",
+                    "products"
+                  ],
+                  "rows": [
+                    [
+                      "2020-07-01",
+                      1,
+                      "Pear"
+                    ]
+                  ]
+                },
+                "semantic_key": "{\"columns\":[\"sell_date\",\"num_sold\",\"products\"],\"rows\":[[\"2020-07-01\",1,\"Pear\"]]}",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": {
+                  "columns": [
+                    "sell_date",
+                    "num_sold",
+                    "products"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-30",
+                      3,
+                      "Basketball,Headphone,T-Shirt"
+                    ],
+                    [
+                      "2020-06-01",
+                      2,
+                      "Bible,Pencil"
+                    ],
+                    [
+                      "2020-06-02",
+                      1,
+                      "Mask"
+                    ]
+                  ]
+                },
+                "semantic_key": "{\"columns\":[\"sell_date\",\"num_sold\",\"products\"],\"rows\":[[\"2020-05-30\",3,\"Basketball,Headphone,T-Shirt\"],[\"2020-06-01\",2,\"Bible,Pencil\"],[\"2020-06-02\",1,\"Mask\"]]}",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": {
+                  "columns": [
+                    "sell_date",
+                    "num_sold",
+                    "products"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-01",
+                      4,
+                      "X Y,X_Y,X-Y,XY"
+                    ]
+                  ]
+                },
+                "semantic_key": "{\"columns\":[\"sell_date\",\"num_sold\",\"products\"],\"rows\":[[\"2020-05-01\",4,\"X Y,X_Y,X-Y,XY\"]]}",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Wrong Answer",
+              "total_testcases": 9,
+              "total_correct": 3,
+              "runtime": "8 ms",
+              "memory": "",
+              "version": "full-corpus-mysql-v1",
+              "cases_sha256": "44bab8849713cc1178dc6138cef6ccbb12eac2bd46b15f2e67445c797e3c6bff",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-17T03:27:26.115122+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "c3fe510b87fc556f6dc0674c983c082bcf17945dda1ba4e2cfbbe77d45db76a8",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 1512,
+                    "completion_tokens": 48,
+                    "total_tokens": 1560,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 1280
+                    },
+                    "prompt_cache_hit_tokens": 1280,
+                    "prompt_cache_miss_tokens": 232
+                  },
+                  "content_chars": 197,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 1000.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 666,
+                  "response_sha256": "52a7d53cd34f75a641dfa3cb32496f47d96217e0bb6163f1360748e3163f49d1",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"73ad0bf0-f51c-45db-a43e-040d98cfc106\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792207649,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT sell_date,\\n       COUNT(DISTINCT product) AS num_sold,\\n       GROUP_CONCAT(DISTINCT product ORDER BY product SEPARATOR ',') AS products\\nFROM Activities\\nGROUP BY sell_date\\nORDER BY sell_date;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1512,\n    \"completion_tokens\": 48,\n    \"total_tokens\": 1560,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1280\n    },\n    \"prompt_cache_hit_tokens\": 1280,\n    \"prompt_cache_miss_tokens\": 232\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "72a3021fdd267590fb97f94e1372d6db8b2aeed2780159005a25b39b69cebda8",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 1512,
+              "completion_tokens": 48,
+              "total_tokens": 1560,
+              "prompt_tokens_details": {
+                "cached_tokens": 1280
+              },
+              "prompt_cache_hit_tokens": 1280,
+              "prompt_cache_miss_tokens": 232
+            },
+            "prompt_sha256": "c3fe510b87fc556f6dc0674c983c082bcf17945dda1ba4e2cfbbe77d45db76a8",
+            "timing": {
+              "generation_ms": 1025.1888999919174,
+              "probe_ms": 6360.968600012711,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 7101.178199998685,
+              "full_corpus_ms": 7287.581800002954
+            },
+            "validation_passed": false,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Wrong Answer",
+              "total_testcases": 4,
+              "total_correct": 3,
+              "runtime": "5 ms",
+              "memory": "",
+              "version": "full-corpus-mysql-v1",
+              "cases_sha256": "664917f94d002717f30a714c015e3acf3315b2068b709508dc610b7cd1818372",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "metamorphic": [],
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Wrong Answer",
+              "total_testcases": 13,
+              "total_correct": 5,
+              "runtime": "8 ms",
+              "memory": "",
+              "version": "full-corpus-mysql-v1",
+              "cases_sha256": "456c34c2aadf61b6077c1502ae6d18c9a2a37c0dafb0d77d1723672db0230400",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "runtime_language": "mysql",
+              "execution_environment": {
+                "version": "native-mysql-isolated-v2",
+                "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+                "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+                "mysql_version": "8.0.36",
+                "client": "PyMySQL 1.1.2",
+                "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+                "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+                "network": "none",
+                "transport": "docker_exec_loopback_socketpair",
+                "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+                "collation": "utf8mb4_0900_ai_ci",
+                "query_budget_seconds": 5,
+                "div_precision_increment": 4,
+                "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+                "schema_policy": "statement_type_families_explicit_keys_v1",
+                "limits": [
+                  "finite_tests_not_proof",
+                  "unspecified_varchar_lengths_and_decimal_precision_inferred",
+                  "leetcode_server_configuration_not_verified"
+                ],
+                "verified_isolation": {
+                  "network": "none",
+                  "read_only_rootfs": true,
+                  "user": "999:999",
+                  "cap_drop": [
+                    "ALL"
+                  ],
+                  "memory_bytes": 805306368,
+                  "nano_cpus": 1000000000,
+                  "host_binds": [],
+                  "published_ports": {},
+                  "mount_types": []
+                }
+              },
+              "driver_version": "native-mysql-isolated-v2",
+              "driver_sha256": "72a3021fdd267590fb97f94e1372d6db8b2aeed2780159005a25b39b69cebda8",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": false,
+                "dialect": "mysql",
+                "mutation": false
+              },
+              "error": "host JSON comparison failed",
+              "asan_required": false,
+              "column_metadata": [
+                {
+                  "case": 0,
+                  "fields": [
+                    {
+                      "name": "sell_date",
+                      "mysql_type": 10,
+                      "flags": 128,
+                      "charset": 63,
+                      "length": 10,
+                      "scale": 0
+                    },
+                    {
+                      "name": "num_sold",
+                      "mysql_type": 8,
+                      "flags": 129,
+                      "charset": 63,
+                      "length": 21,
+                      "scale": 0
+                    },
+                    {
+                      "name": "products",
+                      "mysql_type": 251,
+                      "flags": 0,
+                      "charset": 255,
+                      "length": 16384,
+                      "scale": 31
+                    }
+                  ]
+                },
+                {
+                  "case": 1,
+                  "fields": [
+                    {
+                      "name": "sell_date",
+                      "mysql_type": 10,
+                      "flags": 128,
+                      "charset": 63,
+                      "length": 10,
+                      "scale": 0
+                    },
+                    {
+                      "name": "num_sold",
+                      "mysql_type": 8,
+                      "flags": 129,
+                      "charset": 63,
+                      "length": 21,
+                      "scale": 0
+                    },
+                    {
+                      "name": "products",
+                      "mysql_type": 251,
+                      "flags": 0,
+                      "charset": 255,
+                      "length": 16384,
+                      "scale": 31
+                    }
+                  ]
+                },
+                {
+                  "case": 2,
+                  "fields": [
+                    {
+                      "name": "sell_date",
+                      "mysql_type": 10,
+                      "flags": 128,
+                      "charset": 63,
+                      "length": 10,
+                      "scale": 0
+                    },
+                    {
+                      "name": "num_sold",
+                      "mysql_type": 8,
+                      "flags": 129,
+                      "charset": 63,
+                      "length": 21,
+                      "scale": 0
+                    },
+                    {
+                      "name": "products",
+                      "mysql_type": 251,
+                      "flags": 0,
+                      "charset": 255,
+                      "length": 16384,
+                      "scale": 31
+                    }
+                  ]
+                },
+                {
+                  "case": 3,
+                  "fields": [
+                    {
+                      "name": "sell_date",
+                      "mysql_type": 10,
+                      "flags": 128,
+                      "charset": 63,
+                      "length": 10,
+                      "scale": 0
+                    },
+                    {
+                      "name": "num_sold",
+                      "mysql_type": 8,
+                      "flags": 129,
+                      "charset": 63,
+                      "length": 21,
+                      "scale": 0
+                    },
+                    {
+                      "name": "products",
+                      "mysql_type": 251,
+                      "flags": 0,
+                      "charset": 255,
+                      "length": 16384,
+                      "scale": 31
+                    }
+                  ]
+                },
+                {
+                  "case": 4,
+                  "fields": [
+                    {
+                      "name": "sell_date",
+                      "mysql_type": 10,
+                      "flags": 128,
+                      "charset": 63,
+                      "length": 10,
+                      "scale": 0
+                    },
+                    {
+                      "name": "num_sold",
+                      "mysql_type": 8,
+                      "flags": 129,
+                      "charset": 63,
+                      "length": 21,
+                      "scale": 0
+                    },
+                    {
+                      "name": "products",
+                      "mysql_type": 251,
+                      "flags": 0,
+                      "charset": 255,
+                      "length": 16384,
+                      "scale": 31
+                    }
+                  ]
+                },
+                {
+                  "case": 5,
+                  "fields": [
+                    {
+                      "name": "sell_date",
+                      "mysql_type": 10,
+                      "flags": 128,
+                      "charset": 63,
+                      "length": 10,
+                      "scale": 0
+                    },
+                    {
+                      "name": "num_sold",
+                      "mysql_type": 8,
+                      "flags": 129,
+                      "charset": 63,
+                      "length": 21,
+                      "scale": 0
+                    },
+                    {
+                      "name": "products",
+                      "mysql_type": 251,
+                      "flags": 0,
+                      "charset": 255,
+                      "length": 16384,
+                      "scale": 31
+                    }
+                  ]
+                }
+              ],
+              "input_schemas": [
+                {
+                  "case": 0,
+                  "tables": [
+                    {
+                      "table": "Activities",
+                      "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                      "column_types": [
+                        "DATE",
+                        "VARCHAR(255)"
+                      ],
+                      "limits": [
+                        "product: unspecified text/enum width uses VARCHAR(255)"
+                      ],
+                      "normalized_date_cells": 0
+                    }
+                  ]
+                },
+                {
+                  "case": 1,
+                  "tables": [
+                    {
+                      "table": "Activities",
+                      "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                      "column_types": [
+                        "DATE",
+                        "VARCHAR(255)"
+                      ],
+                      "limits": [
+                        "product: unspecified text/enum width uses VARCHAR(255)"
+                      ],
+                      "normalized_date_cells": 0
+                    }
+                  ]
+                },
+                {
+                  "case": 2,
+                  "tables": [
+                    {
+                      "table": "Activities",
+                      "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                      "column_types": [
+                        "DATE",
+                        "VARCHAR(255)"
+                      ],
+                      "limits": [
+                        "product: unspecified text/enum width uses VARCHAR(255)"
+                      ],
+                      "normalized_date_cells": 0
+                    }
+                  ]
+                },
+                {
+                  "case": 3,
+                  "tables": [
+                    {
+                      "table": "Activities",
+                      "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                      "column_types": [
+                        "DATE",
+                        "VARCHAR(255)"
+                      ],
+                      "limits": [
+                        "product: unspecified text/enum width uses VARCHAR(255)"
+                      ],
+                      "normalized_date_cells": 0
+                    }
+                  ]
+                },
+                {
+                  "case": 4,
+                  "tables": [
+                    {
+                      "table": "Activities",
+                      "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                      "column_types": [
+                        "DATE",
+                        "VARCHAR(255)"
+                      ],
+                      "limits": [
+                        "product: unspecified text/enum width uses VARCHAR(255)"
+                      ],
+                      "normalized_date_cells": 0
+                    }
+                  ]
+                },
+                {
+                  "case": 5,
+                  "tables": [
+                    {
+                      "table": "Activities",
+                      "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                      "column_types": [
+                        "DATE",
+                        "VARCHAR(255)"
+                      ],
+                      "limits": [
+                        "product: unspecified text/enum width uses VARCHAR(255)"
+                      ],
+                      "normalized_date_cells": 0
+                    }
+                  ]
+                }
+              ],
+              "query_runtime_ms": 7.980600028531626,
+              "expected_answers_entered_database": false
+            },
+            "corpus_passed": false,
+            "judging_state": "completed"
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": null,
+          "reason": "至少需要两个候选",
+          "sample_count": 1
+        },
+        "validation_count": 9,
+        "corpus_count": 13,
+        "probe_count": 4,
+        "correctness_evidence": {
+          "state": "not_audited",
+          "profile_version": "full-corpus-mysql-v1",
+          "case_count": 13,
+          "cases_sha256": "456c34c2aadf61b6077c1502ae6d18c9a2a37c0dafb0d77d1723672db0230400"
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "executed_oracle_agreement",
+          "notice": "本地执行使用独立答案与冻结语料；未审查题目的约束程序和答案交叉检查仍可能存在共同错误。"
+        },
+        "prompt": "Implement the programming problem below.\nUse the MAIN task input/output contract and all its guarantees. Follow-up questions do not expand the legal input domain or change the required answer. This does not authorize repairing a source program during translation.\nTarget language: SQL (MySQL 8.0).\nReturn only one executable native MySQL 8.0 SQL statement. Tables with the statement types and explicit primary keys are initialized by the platform. Do not create schema or embed test data. Scalar input parameters are session variables @parameter. For q177 use the native CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT interface; the platform calls it with the scalar n input. For mutation tasks return the required DELETE/UPDATE statement; the platform judges the final table.\nThis platform uses a standalone JSON function interface, including for linked lists, trees and design classes. Use the serialization convention below rather than an implicit LeetCode runner. Preserve required algorithmic complexity.\nInput data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. q1484 reviewed public correction: the input product is T-Shirt. Concatenation preserves that exact spelling; the displayed T-shirt output is a recorded example typo, not permission to lowercase product names. \nPublic serialized examples:\n[{\"args\": {\"tables\": {\"Activities\": {\"columns\": [\"sell_date\", \"product\"], \"rows\": [[\"2020-05-30\", \"Headphone\"], [\"2020-06-01\", \"Pencil\"], [\"2020-06-02\", \"Mask\"], [\"2020-05-30\", \"Basketball\"], [\"2020-06-01\", \"Bible\"], [\"2020-06-02\", \"Mask\"], [\"2020-05-30\", \"T-Shirt\"]], \"types\": [\"TEXT\", \"TEXT\"]}}}, \"expected\": {\"columns\": [\"sell_date\", \"num_sold\", \"products\"], \"rows\": [[\"2020-05-30\", 3, \"Basketball,Headphone,T-Shirt\"], [\"2020-06-01\", 2, \"Bible,Pencil\"], [\"2020-06-02\", 1, \"Mask\"]]}, \"origin\": \"official_example_reviewed_spelling_correction\", \"normalization_evidence\": [{\"rule\": \"concatenation_preserves_input_product_spelling\", \"statement_excerpt\": \"The sold products names for each date should be sorted lexicographically.\", \"original_expected\": {\"columns\": [\"sell_date\", \"num_sold\", \"products\"], \"rows\": [[\"2020-05-30\", 3, \"Basketball,Headphone,T-shirt\"], [\"2020-06-01\", 2, \"Bible,Pencil\"], [\"2020-06-02\", 1, \"Mask\"]]}, \"input_spelling\": \"T-Shirt\", \"changed_cell\": {\"date\": \"2020-05-30\", \"from\": \"Basketball,Headphone,T-shirt\", \"to\": \"Basketball,Headphone,T-Shirt\"}}]}]\nProblem:\nTable Activities:\n\n+-------------+---------+\n| Column Name | Type    |\n+-------------+---------+\n| sell_date   | date    |\n| product     | varchar |\n+-------------+---------+\nThere is no primary key (column with unique values) for this table. It may contain duplicates.\nEach row of this table contains the product name and the date it was sold in a market.\n\nWrite a solution to find for each date the number of different products sold and their names.\nThe sold products names for each date should be sorted lexicographically.\nReturn the result table ordered by sell_date.\nThe result format is in the following example.\n\nExample 1:\n\nInput: \nActivities table:\n+------------+------------+\n| sell_date  | product     |\n+------------+------------+\n| 2020-05-30 | Headphone  |\n| 2020-06-01 | Pencil     |\n| 2020-06-02 | Mask       |\n| 2020-05-30 | Basketball |\n| 2020-06-01 | Bible      |\n| 2020-06-02 | Mask       |\n| 2020-05-30 | T-Shirt    |\n+------------+------------+\nOutput: \n+------------+----------+------------------------------+\n| sell_date  | num_sold | products                     |\n+------------+----------+------------------------------+\n| 2020-05-30 | 3        | Basketball,Headphone,T-shirt |\n| 2020-06-01 | 2        | Bible,Pencil                 |\n| 2020-06-02 | 1        | Mask                         |\n+------------+----------+------------------------------+\nExplanation: \nFor 2020-05-30, Sold items were (Headphone, Basketball, T-shirt), we sort them lexicographically and separate them by a comma.\nFor 2020-06-01, Sold items were (Pencil, Bible), we sort them lexicographically and separate them by a comma.\nFor 2020-06-02, the Sold item is (Mask), we just return it.\nTarget SQL dialect contract (overrides any legacy or source-language SQL syntax note, while preserving its input/output shape and algorithm): Return only one executable native MySQL 8.0 SQL statement. Tables with the statement types and explicit primary keys are initialized by the platform. Do not create schema or embed test data. Scalar input parameters are session variables @parameter. For q177 use the native CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT interface; the platform calls it with the scalar n input. For mutation tasks return the required DELETE/UPDATE statement; the platform judges the final table.",
+        "sql_evidence": {
+          "dialect": "mysql",
+          "environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ]
+          },
+          "reference_source_sha256": "c5d0c841a19751c6492a4493ec77d85b80dd126a6858811ff8b4fe0b4320b3a1",
+          "gate_sha256": "978b7ce55531cb154620dac061688687569119a1d3ed9aeca4fd62dbc3a6bb82",
+          "reference_gate_status": "Accepted",
+          "reference_case_count": 13,
+          "cases_sha256": "456c34c2aadf61b6077c1502ae6d18c9a2a37c0dafb0d77d1723672db0230400",
+          "limitations": [
+            "finite_tests_not_proof",
+            "unspecified_varchar_lengths_and_decimal_precision_inferred",
+            "leetcode_server_configuration_not_verified"
+          ],
+          "reference_contract": {
+            "version": "portable-literal-product-collation-v1",
+            "collation": "utf8mb4_0900_bin",
+            "scope": "matches_existing_case_sensitive_portable_contract",
+            "leetcode_collation_equivalence": "not_established"
+          }
+        },
+        "probe_selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 4,
+          "actual_probe_count": 4,
+          "unique_legal_input_count": 13,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 4,
+          "validation_count": 9,
+          "features_available": 8,
+          "features_covered": 8,
+          "selected": [
+            {
+              "input_sha256": "37ab0f1472c9c54a83f7d1ae97cab6ae252675dd907f23084501c9d04e36ee4d",
+              "features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:2",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ],
+              "new_features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:2",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ]
+            },
+            {
+              "input_sha256": "27b328bc660d95edd59980d06b9f487fdff2e378e7b108406a939fc0185b6e2d",
+              "features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:1",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ],
+              "new_features": [
+                "length:tables.Activities.rows:1"
+              ]
+            },
+            {
+              "input_sha256": "3259f8d8c91db62ea6dba21a77a2d4b0f3f6af7a95413ca9dc125cd5632ec4d5",
+              "features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:1",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ],
+              "new_features": []
+            },
+            {
+              "input_sha256": "4ca49c5fd9c9d09ed719f101fcf67e91147901d49b9247fc8fa4d7f82efe0d9f",
+              "features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:1",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ],
+              "new_features": []
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "sqlite"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ],
+          "execution_protocol": null
+        },
+        "judging_state": "completed",
+        "local_pass_rate": 0.0,
+        "validation_pass_rate": 0.0,
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "incomplete",
+          "candidate_id": null,
+          "candidate_index": null,
+          "eligible_count": 0,
+          "rejected": [],
+          "behavior_center_id": null,
+          "same_as_behavior_center": null,
+          "validation_count": 9,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "至少需要两个候选才能比较行为中心；单份代码的判题结果仍可查看。",
+          "provenance": "frozen_at_run"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [],
+    "inputs": [
+      {
+        "qid": 1484,
+        "full_corpus": [
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-30",
+                      "Headphone"
+                    ],
+                    [
+                      "2020-06-01",
+                      "Pencil"
+                    ],
+                    [
+                      "2020-06-02",
+                      "Mask"
+                    ],
+                    [
+                      "2020-05-30",
+                      "Basketball"
+                    ],
+                    [
+                      "2020-06-01",
+                      "Bible"
+                    ],
+                    [
+                      "2020-06-02",
+                      "Mask"
+                    ],
+                    [
+                      "2020-05-30",
+                      "T-Shirt"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-05-30",
+                  3,
+                  "Basketball,Headphone,T-Shirt"
+                ],
+                [
+                  "2020-06-01",
+                  2,
+                  "Bible,Pencil"
+                ],
+                [
+                  "2020-06-02",
+                  1,
+                  "Mask"
+                ]
+              ]
+            },
+            "origin": "official_example_reviewed_spelling_correction",
+            "normalization_evidence": [
+              {
+                "rule": "concatenation_preserves_input_product_spelling",
+                "statement_excerpt": "The sold products names for each date should be sorted lexicographically.",
+                "original_expected": {
+                  "columns": [
+                    "sell_date",
+                    "num_sold",
+                    "products"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-30",
+                      3,
+                      "Basketball,Headphone,T-shirt"
+                    ],
+                    [
+                      "2020-06-01",
+                      2,
+                      "Bible,Pencil"
+                    ],
+                    [
+                      "2020-06-02",
+                      1,
+                      "Mask"
+                    ]
+                  ]
+                },
+                "input_spelling": "T-Shirt",
+                "changed_cell": {
+                  "date": "2020-05-30",
+                  "from": "Basketball,Headphone,T-shirt",
+                  "to": "Basketball,Headphone,T-Shirt"
+                }
+              }
+            ]
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-07-01",
+                      "Apple"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-07-01",
+                  1,
+                  "Apple"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-07-01",
+                      "Banana"
+                    ],
+                    [
+                      "2020-07-01",
+                      "Apple"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-07-01",
+                  2,
+                  "Apple,Banana"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-07-01",
+                      "Pear"
+                    ],
+                    [
+                      "2020-07-01",
+                      "Pear"
+                    ],
+                    [
+                      "2020-07-01",
+                      "Pear"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-07-01",
+                  1,
+                  "Pear"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-01-02",
+                      "Zebra"
+                    ],
+                    [
+                      "2020-01-01",
+                      "Yak"
+                    ],
+                    [
+                      "2020-01-02",
+                      "Ant"
+                    ],
+                    [
+                      "2020-01-01",
+                      "Bee"
+                    ],
+                    [
+                      "2020-01-03",
+                      "Cat"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-01-01",
+                  2,
+                  "Bee,Yak"
+                ],
+                [
+                  "2020-01-02",
+                  2,
+                  "Ant,Zebra"
+                ],
+                [
+                  "2020-01-03",
+                  1,
+                  "Cat"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2021-03-05",
+                      "a"
+                    ],
+                    [
+                      "2021-03-05",
+                      "B"
+                    ],
+                    [
+                      "2021-03-05",
+                      "A"
+                    ],
+                    [
+                      "2021-03-05",
+                      "b"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2021-03-05",
+                  4,
+                  "A,B,a,b"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-12-31",
+                      "Notebook"
+                    ],
+                    [
+                      "2020-12-31",
+                      "Pen"
+                    ],
+                    [
+                      "2021-01-01",
+                      "Pen"
+                    ],
+                    [
+                      "2021-01-01",
+                      "Notebook"
+                    ],
+                    [
+                      "2021-01-01",
+                      "Eraser"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-12-31",
+                  2,
+                  "Notebook,Pen"
+                ],
+                [
+                  "2021-01-01",
+                  3,
+                  "Eraser,Notebook,Pen"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-02-29",
+                      "Leap"
+                    ],
+                    [
+                      "2020-02-29",
+                      "Day"
+                    ],
+                    [
+                      "2020-03-01",
+                      "Day"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-02-29",
+                  2,
+                  "Day,Leap"
+                ],
+                [
+                  "2020-03-01",
+                  1,
+                  "Day"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-01",
+                      "X Y"
+                    ],
+                    [
+                      "2020-05-01",
+                      "X-Y"
+                    ],
+                    [
+                      "2020-05-01",
+                      "X_Y"
+                    ],
+                    [
+                      "2020-05-01",
+                      "XY"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-05-01",
+                  4,
+                  "X Y,X-Y,XY,X_Y"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-06-15",
+                      "Item10"
+                    ],
+                    [
+                      "2020-06-15",
+                      "Item2"
+                    ],
+                    [
+                      "2020-06-15",
+                      "Item1"
+                    ],
+                    [
+                      "2020-06-14",
+                      "Item1"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-06-14",
+                  1,
+                  "Item1"
+                ],
+                [
+                  "2020-06-15",
+                  3,
+                  "Item1,Item10,Item2"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-08-01",
+                      "Solo"
+                    ],
+                    [
+                      "2020-08-02",
+                      "Only"
+                    ],
+                    [
+                      "2020-08-03",
+                      "Single"
+                    ],
+                    [
+                      "2020-08-04",
+                      "Unique"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-08-01",
+                  1,
+                  "Solo"
+                ],
+                [
+                  "2020-08-02",
+                  1,
+                  "Only"
+                ],
+                [
+                  "2020-08-03",
+                  1,
+                  "Single"
+                ],
+                [
+                  "2020-08-04",
+                  1,
+                  "Unique"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-09-01",
+                      "P01"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P02"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P03"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P04"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P05"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P06"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P07"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P08"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P09"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P10"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q01"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q02"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q03"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q04"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q05"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-09-01",
+                  10,
+                  "P01,P02,P03,P04,P05,P06,P07,P08,P09,P10"
+                ],
+                [
+                  "2020-09-02",
+                  5,
+                  "Q01,Q02,Q03,Q04,Q05"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-10-01",
+                      "Alpha"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Beta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Gamma"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Delta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Epsilon"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Zeta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Eta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Theta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Iota"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Kappa"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Lambda"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Mu"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Nu"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Xi"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Omicron"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Pi"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Rho"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Sigma"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Tau"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Upsilon"
+                    ],
+                    [
+                      "2020-10-02",
+                      "Omega"
+                    ],
+                    [
+                      "2020-10-02",
+                      "Alpha"
+                    ],
+                    [
+                      "2020-10-02",
+                      "Omega"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-10-01",
+                  20,
+                  "Alpha,Beta,Delta,Epsilon,Eta,Gamma,Iota,Kappa,Lambda,Mu,Nu,Omicron,Pi,Rho,Sigma,Tau,Theta,Upsilon,Xi,Zeta"
+                ],
+                [
+                  "2020-10-02",
+                  2,
+                  "Alpha,Omega"
+                ]
+              ]
+            }
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-10-01",
+                      "Alpha"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Beta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Gamma"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Delta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Epsilon"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Zeta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Eta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Theta"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Iota"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Kappa"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Lambda"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Mu"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Nu"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Xi"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Omicron"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Pi"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Rho"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Sigma"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Tau"
+                    ],
+                    [
+                      "2020-10-01",
+                      "Upsilon"
+                    ],
+                    [
+                      "2020-10-02",
+                      "Omega"
+                    ],
+                    [
+                      "2020-10-02",
+                      "Alpha"
+                    ],
+                    [
+                      "2020-10-02",
+                      "Omega"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-07-01",
+                      "Pear"
+                    ],
+                    [
+                      "2020-07-01",
+                      "Pear"
+                    ],
+                    [
+                      "2020-07-01",
+                      "Pear"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-30",
+                      "Headphone"
+                    ],
+                    [
+                      "2020-06-01",
+                      "Pencil"
+                    ],
+                    [
+                      "2020-06-02",
+                      "Mask"
+                    ],
+                    [
+                      "2020-05-30",
+                      "Basketball"
+                    ],
+                    [
+                      "2020-06-01",
+                      "Bible"
+                    ],
+                    [
+                      "2020-06-02",
+                      "Mask"
+                    ],
+                    [
+                      "2020-05-30",
+                      "T-Shirt"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-01",
+                      "X Y"
+                    ],
+                    [
+                      "2020-05-01",
+                      "X-Y"
+                    ],
+                    [
+                      "2020-05-01",
+                      "X_Y"
+                    ],
+                    [
+                      "2020-05-01",
+                      "XY"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "probe_sha256": "d59f7f56e2ce39017541a2717e23e5159589210a5336f0cc173ba9b0aaf59b5d",
+        "validation": [
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-07-01",
+                      "Apple"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-07-01",
+                  1,
+                  "Apple"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-02-29",
+                      "Leap"
+                    ],
+                    [
+                      "2020-02-29",
+                      "Day"
+                    ],
+                    [
+                      "2020-03-01",
+                      "Day"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-02-29",
+                  2,
+                  "Day,Leap"
+                ],
+                [
+                  "2020-03-01",
+                  1,
+                  "Day"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-09-01",
+                      "P01"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P02"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P03"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P04"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P05"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P06"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P07"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P08"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P09"
+                    ],
+                    [
+                      "2020-09-01",
+                      "P10"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q01"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q02"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q03"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q04"
+                    ],
+                    [
+                      "2020-09-02",
+                      "Q05"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-09-01",
+                  10,
+                  "P01,P02,P03,P04,P05,P06,P07,P08,P09,P10"
+                ],
+                [
+                  "2020-09-02",
+                  5,
+                  "Q01,Q02,Q03,Q04,Q05"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2021-03-05",
+                      "a"
+                    ],
+                    [
+                      "2021-03-05",
+                      "B"
+                    ],
+                    [
+                      "2021-03-05",
+                      "A"
+                    ],
+                    [
+                      "2021-03-05",
+                      "b"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2021-03-05",
+                  4,
+                  "A,B,a,b"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-12-31",
+                      "Notebook"
+                    ],
+                    [
+                      "2020-12-31",
+                      "Pen"
+                    ],
+                    [
+                      "2021-01-01",
+                      "Pen"
+                    ],
+                    [
+                      "2021-01-01",
+                      "Notebook"
+                    ],
+                    [
+                      "2021-01-01",
+                      "Eraser"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-12-31",
+                  2,
+                  "Notebook,Pen"
+                ],
+                [
+                  "2021-01-01",
+                  3,
+                  "Eraser,Notebook,Pen"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-06-15",
+                      "Item10"
+                    ],
+                    [
+                      "2020-06-15",
+                      "Item2"
+                    ],
+                    [
+                      "2020-06-15",
+                      "Item1"
+                    ],
+                    [
+                      "2020-06-14",
+                      "Item1"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-06-14",
+                  1,
+                  "Item1"
+                ],
+                [
+                  "2020-06-15",
+                  3,
+                  "Item1,Item10,Item2"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-01-02",
+                      "Zebra"
+                    ],
+                    [
+                      "2020-01-01",
+                      "Yak"
+                    ],
+                    [
+                      "2020-01-02",
+                      "Ant"
+                    ],
+                    [
+                      "2020-01-01",
+                      "Bee"
+                    ],
+                    [
+                      "2020-01-03",
+                      "Cat"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-01-01",
+                  2,
+                  "Bee,Yak"
+                ],
+                [
+                  "2020-01-02",
+                  2,
+                  "Ant,Zebra"
+                ],
+                [
+                  "2020-01-03",
+                  1,
+                  "Cat"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-08-01",
+                      "Solo"
+                    ],
+                    [
+                      "2020-08-02",
+                      "Only"
+                    ],
+                    [
+                      "2020-08-03",
+                      "Single"
+                    ],
+                    [
+                      "2020-08-04",
+                      "Unique"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-08-01",
+                  1,
+                  "Solo"
+                ],
+                [
+                  "2020-08-02",
+                  1,
+                  "Only"
+                ],
+                [
+                  "2020-08-03",
+                  1,
+                  "Single"
+                ],
+                [
+                  "2020-08-04",
+                  1,
+                  "Unique"
+                ]
+              ]
+            }
+          },
+          {
+            "args": {
+              "tables": {
+                "Activities": {
+                  "columns": [
+                    "sell_date",
+                    "product"
+                  ],
+                  "rows": [
+                    [
+                      "2020-07-01",
+                      "Banana"
+                    ],
+                    [
+                      "2020-07-01",
+                      "Apple"
+                    ]
+                  ],
+                  "types": [
+                    "TEXT",
+                    "TEXT"
+                  ]
+                }
+              }
+            },
+            "origin": "model_input_independent_execution",
+            "expected": {
+              "columns": [
+                "sell_date",
+                "num_sold",
+                "products"
+              ],
+              "rows": [
+                [
+                  "2020-07-01",
+                  2,
+                  "Apple,Banana"
+                ]
+              ]
+            }
+          }
+        ],
+        "validation_count": 9,
+        "validation_sha256": "44bab8849713cc1178dc6138cef6ccbb12eac2bd46b15f2e67445c797e3c6bff",
+        "package_sha256": "78a0caa3c4200d2778222f8e9a439f653705b2d594908ce128258ee521cdb4c3",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": false,
+          "dialect": "sqlite",
+          "mutation": false
+        },
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 1484,
+          "description_sha256": "d49fe9267c072b0ba337aaa0098a43719f7fd9d5dba1fb98796d9ee7b8d1d1db",
+          "descriptor": {
+            "qid": 1484,
+            "kind": "database",
+            "official": [
+              {
+                "args": {
+                  "tables": {
+                    "Activities": {
+                      "columns": [
+                        "sell_date",
+                        "product"
+                      ],
+                      "rows": [
+                        [
+                          "2020-05-30",
+                          "Headphone"
+                        ],
+                        [
+                          "2020-06-01",
+                          "Pencil"
+                        ],
+                        [
+                          "2020-06-02",
+                          "Mask"
+                        ],
+                        [
+                          "2020-05-30",
+                          "Basketball"
+                        ],
+                        [
+                          "2020-06-01",
+                          "Bible"
+                        ],
+                        [
+                          "2020-06-02",
+                          "Mask"
+                        ],
+                        [
+                          "2020-05-30",
+                          "T-Shirt"
+                        ]
+                      ],
+                      "types": [
+                        "TEXT",
+                        "TEXT"
+                      ]
+                    }
+                  }
+                },
+                "expected": {
+                  "columns": [
+                    "sell_date",
+                    "num_sold",
+                    "products"
+                  ],
+                  "rows": [
+                    [
+                      "2020-05-30",
+                      3,
+                      "Basketball,Headphone,T-Shirt"
+                    ],
+                    [
+                      "2020-06-01",
+                      2,
+                      "Bible,Pencil"
+                    ],
+                    [
+                      "2020-06-02",
+                      1,
+                      "Mask"
+                    ]
+                  ]
+                },
+                "origin": "official_example_reviewed_spelling_correction",
+                "normalization_evidence": [
+                  {
+                    "rule": "concatenation_preserves_input_product_spelling",
+                    "statement_excerpt": "The sold products names for each date should be sorted lexicographically.",
+                    "original_expected": {
+                      "columns": [
+                        "sell_date",
+                        "num_sold",
+                        "products"
+                      ],
+                      "rows": [
+                        [
+                          "2020-05-30",
+                          3,
+                          "Basketball,Headphone,T-shirt"
+                        ],
+                        [
+                          "2020-06-01",
+                          2,
+                          "Bible,Pencil"
+                        ],
+                        [
+                          "2020-06-02",
+                          1,
+                          "Mask"
+                        ]
+                      ]
+                    },
+                    "input_spelling": "T-Shirt",
+                    "changed_cell": {
+                      "date": "2020-05-30",
+                      "from": "Basketball,Headphone,T-shirt",
+                      "to": "Basketball,Headphone,T-Shirt"
+                    }
+                  }
+                ]
+              }
+            ],
+            "comparison": {
+              "mode": "table",
+              "unordered_rows": false,
+              "dialect": "sqlite",
+              "mutation": false
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. q1484 reviewed public correction: the input product is T-Shirt. Concatenation preserves that exact spelling; the displayed T-shirt output is a recorded example typo, not permission to lowercase product names. ",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "8f71751881f9dc2b98755303d31c08a55cc766ccd46733bfe7b64745f6bb07ca"
+        },
+        "selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 4,
+          "actual_probe_count": 4,
+          "unique_legal_input_count": 13,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 4,
+          "validation_count": 9,
+          "features_available": 8,
+          "features_covered": 8,
+          "selected": [
+            {
+              "input_sha256": "37ab0f1472c9c54a83f7d1ae97cab6ae252675dd907f23084501c9d04e36ee4d",
+              "features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:2",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ],
+              "new_features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:2",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ]
+            },
+            {
+              "input_sha256": "27b328bc660d95edd59980d06b9f487fdff2e378e7b108406a939fc0185b6e2d",
+              "features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:1",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ],
+              "new_features": [
+                "length:tables.Activities.rows:1"
+              ]
+            },
+            {
+              "input_sha256": "3259f8d8c91db62ea6dba21a77a2d4b0f3f6af7a95413ca9dc125cd5632ec4d5",
+              "features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:1",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ],
+              "new_features": []
+            },
+            {
+              "input_sha256": "4ca49c5fd9c9d09ed719f101fcf67e91147901d49b9247fc8fa4d7f82efe0d9f",
+              "features": [
+                "length:tables.Activities.columns:1",
+                "length:tables.Activities.rows:1",
+                "length:tables.Activities.types:1",
+                "structure:tables.Activities.columns:unique",
+                "structure:tables.Activities.rows:nested",
+                "structure:tables.Activities.rows:regular_rows",
+                "structure:tables.Activities.types:all_equal"
+              ],
+              "new_features": []
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "sqlite"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ],
+          "execution_protocol": null
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "behavior_semantics_version": "code-mue-table-contract-v2",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 1025.1888999919174,
+        "probe_ms": 6360.968600012711,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 7101.178199998685,
+        "full_corpus_ms": 7287.581800002954
+      },
+      "wall_ms": 29440.11580001097
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 12,
+      "events": [
+        {
+          "qid": 1484,
+          "stage": "reused_verified_corpus"
+        }
+      ],
+      "questions": [
+        {
+          "qid": 1484,
+          "state": "verified",
+          "generated_count": 12,
+          "evidence_level": "executed_oracle_agreement",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          1484
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "mysql"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 1,
+        "probe_count": 4,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 12
+      },
+      "behavior_semantics_version": "code-mue-table-contract-v2",
+      "source_contract_review_version": "known-sql-public-and-numeric-corrections-v2",
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "8ca9fe8506203f80f2a7d523449615547081ddc1c701b9b725c5055a9913211a",
+      "package_builder_sha256": "d79d872fadbd7dc449a38122755012e80cc24624c58339faeb279ccc5719cc82",
+      "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+      "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "probe_selector_sha256": "04d5afc8c22dcd683a873a6f946aaa613d13be7440714f3a8ef1de064bf49450",
+      "workflow_sha256": "471d0a0d29300ba8e4d9e6630bd75a7b32d6a834fc9af2aeac46753f1eae832a",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+      "mysql_environment": {
+        "version": "native-mysql-isolated-v2",
+        "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "mysql_version": "8.0.36",
+        "client": "PyMySQL 1.1.2",
+        "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+        "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+        "network": "none",
+        "transport": "docker_exec_loopback_socketpair",
+        "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+        "collation": "utf8mb4_0900_ai_ci",
+        "query_budget_seconds": 5,
+        "div_precision_increment": 4,
+        "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+        "schema_policy": "statement_type_families_explicit_keys_v1",
+        "limits": [
+          "finite_tests_not_proof",
+          "unspecified_varchar_lengths_and_decimal_precision_inferred",
+          "leetcode_server_configuration_not_verified"
+        ]
+      }
+    }
+  },
+  "progress": 100,
+  "stage": "评测完成",
+  "error": "",
+  "created_at": "2026-10-17T03:27:25+00:00",
+  "updated_at": "2026-10-17T03:27:55+00:00"
+}

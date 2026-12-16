@@ -1,0 +1,1552 @@
+{
+  "id": "b9edd0df641d4c44b8ee9f0e6f6a10b4",
+  "title": "全题库流程验收 · next-pointer",
+  "state": "completed",
+  "spec": {
+    "workflow_version": "generate-translate-local-v1",
+    "qids": [
+      117
+    ],
+    "model_ids": [
+      "99f2deec8d144833836ca4cd35394438"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "task": "gen",
+    "source_language": "python3",
+    "num_candidates": 1,
+    "probe_count": 2,
+    "temperature": 0.7,
+    "probe_strategy": "balanced",
+    "metamorphic_checks": false,
+    "auto_testcases": true,
+    "testcase_count": 12
+  },
+  "result": {
+    "groups": [
+      {
+        "qid": 117,
+        "model_id": "99f2deec8d144833836ca4cd35394438",
+        "model_name": "DeepSeek Flash · 关闭思考",
+        "language": "python3",
+        "interface": "leetcode_method",
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 117,
+          "description_sha256": "ef7d8277bbf700a7d2186a30f36ad878f1944f2702bd8b83c7072c4e8e188874",
+          "descriptor": {
+            "qid": 117,
+            "kind": "algorithm",
+            "official": [
+              {
+                "args": {
+                  "root": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    null,
+                    7
+                  ]
+                },
+                "expected": [
+                  1,
+                  "#",
+                  2,
+                  3,
+                  "#",
+                  4,
+                  5,
+                  7,
+                  "#"
+                ],
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "root": []
+                },
+                "expected": [],
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "ordered"
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nThe serialized result follows ACTUAL next pointers at every tree level, with the string \"#\" after each level. Next pointers must refer to the actual adjacent nodes and terminate at None.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "fec3de2114cfc37e5b75900a5f53ceb294b67ed63fc5016e3501f2a08a3f39fc"
+        },
+        "candidates": [
+          {
+            "id": "117-99f2deec8d144833836ca4cd35394438-python3-1",
+            "index": 1,
+            "code": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val: int = 0, left: 'Node' = None, right: 'Node' = None, next: 'Node' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n        self.next = next\n\"\"\"\n\nclass Solution:\n    def connect(self, root: 'Node') -> 'Node':\n        if not root:\n            return root\n\n        leftmost = root\n        while leftmost:\n            head = None\n            prev = None\n            cur = leftmost\n            while cur:\n                for child in (cur.left, cur.right):\n                    if child:\n                        if prev:\n                            prev.next = child\n                        else:\n                            head = child\n                        prev = child\n                cur = cur.next\n            leftmost = head\n\n        return root",
+            "raw": "```python\n\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val: int = 0, left: 'Node' = None, right: 'Node' = None, next: 'Node' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n        self.next = next\n\"\"\"\n\nclass Solution:\n    def connect(self, root: 'Node') -> 'Node':\n        if not root:\n            return root\n\n        leftmost = root\n        while leftmost:\n            head = None\n            prev = None\n            cur = leftmost\n            while cur:\n                for child in (cur.left, cur.right):\n                    if child:\n                        if prev:\n                            prev.next = child\n                        else:\n                            head = child\n                        prev = child\n                cur = cur.next\n            leftmost = head\n\n        return root\n```",
+            "code_sha256": "bb63163af50c7aa805cc67a16885213b65f127babe9a69a4e02a6e80e1012ae0",
+            "outcomes": [
+              {
+                "kind": "value",
+                "value": [
+                  1,
+                  "#"
+                ],
+                "semantic_key": "[1,\"#\"]",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              },
+              {
+                "kind": "value",
+                "value": [
+                  -100,
+                  "#",
+                  100,
+                  -99,
+                  "#",
+                  99,
+                  -98,
+                  "#"
+                ],
+                "semantic_key": "[-100,\"#\",100,-99,\"#\",99,-98,\"#\"]",
+                "status": "Collected",
+                "runtime_ms": null,
+                "memory_mb": null
+              }
+            ],
+            "verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 12,
+              "total_correct": 12,
+              "runtime": "23 ms",
+              "memory": "11.8 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "72657aa225436c78bcded17fa658e05c99b1a265d9826da2fb173425eeaaef4d",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "generation_state": "succeeded",
+            "generation": {
+              "version": "generation-diagnostics-v2",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "purpose": "solution",
+                  "started_at": "2026-10-16T04:25:32.026315+00:00",
+                  "request": {
+                    "endpoint": "https://api.deepseek.com/chat/completions",
+                    "model": "deepseek-flash",
+                    "temperature": 0.7,
+                    "max_tokens": 8192,
+                    "enable_thinking": false,
+                    "prompt_sha256": "c2768f7f3f3aeacd13834d0d9b48b532f2619c197fd439ae7525f0a4a63b2a50",
+                    "thinking_control": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    }
+                  },
+                  "http_status": 200,
+                  "finish_reason": "stop",
+                  "usage": {
+                    "prompt_tokens": 428,
+                    "completion_tokens": 188,
+                    "total_tokens": 616,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    },
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 428
+                  },
+                  "content_chars": 865,
+                  "reasoning_chars": 0,
+                  "retry_scheduled": false,
+                  "duration_ms": 1438.0,
+                  "code": "ok",
+                  "message": "已返回代码",
+                  "suggestion": "",
+                  "retryable": false,
+                  "response_bytes": 1361,
+                  "response_sha256": "fd4ae55d452b216469c15b7cf9272303718401f75aadc8a2f36e9ddaf9aa11ef",
+                  "request_id": null,
+                  "response_declared_bytes": null,
+                  "response_read_complete": true,
+                  "response_body": "{\n  \"id\": \"825194df-7964-4f16-ab99-cf308d173928\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792124735,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\n\\\"\\\"\\\"\\n# Definition for a Node.\\nclass Node:\\n    def __init__(self, val: int = 0, left: 'Node' = None, right: 'Node' = None, next: 'Node' = None):\\n        self.val = val\\n        self.left = left\\n        self.right = right\\n        self.next = next\\n\\\"\\\"\\\"\\n\\nclass Solution:\\n    def connect(self, root: 'Node') -> 'Node':\\n        if not root:\\n            return root\\n\\n        leftmost = root\\n        while leftmost:\\n            head = None\\n            prev = None\\n            cur = leftmost\\n            while cur:\\n                for child in (cur.left, cur.right):\\n                    if child:\\n                        if prev:\\n                            prev.next = child\\n                        else:\\n                            head = child\\n                        prev = child\\n                cur = cur.next\\n            leftmost = head\\n\\n        return root\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 428,\n    \"completion_tokens\": 188,\n    \"total_tokens\": 616,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0\n    },\n    \"prompt_cache_hit_tokens\": 0,\n    \"prompt_cache_miss_tokens\": 428\n  },\n  \"system_fingerprint\": \"aeb56401ca74e127821c4f9126dcb669\"\n}",
+                  "response_capture_truncated": false,
+                  "response_capture_limit_chars": 262144,
+                  "retry_delay_seconds": null
+                }
+              ]
+            },
+            "raw_sha256": "f3e1ba9b6dd2861adb314340a7e936ec6bfce3c7fe396427e32d764ba4961171",
+            "finish_reason": "stop",
+            "usage": {
+              "prompt_tokens": 428,
+              "completion_tokens": 188,
+              "total_tokens": 616,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 428
+            },
+            "prompt_sha256": "c2768f7f3f3aeacd13834d0d9b48b532f2619c197fd439ae7525f0a4a63b2a50",
+            "timing": {
+              "generation_ms": 1447.7848000024096,
+              "probe_ms": 499.8307999994722,
+              "metamorphic_ms": 0.0,
+              "validation_ms": 477.047100001073,
+              "full_corpus_ms": 479.578099999344
+            },
+            "validation_passed": true,
+            "probe_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 2,
+              "total_correct": 2,
+              "runtime": "23 ms",
+              "memory": "12.0 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "4e014d8950695205a716fd0064be04ae32e885c7991cb7ad2a77cf2c5039fcdd",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "metamorphic": [],
+            "corpus_verdict": {
+              "state": "SUCCESS",
+              "ac_status": "Accepted",
+              "total_testcases": 14,
+              "total_correct": 14,
+              "runtime": "23 ms",
+              "memory": "11.8 MB",
+              "version": "full-corpus-native-v1",
+              "cases_sha256": "68ac428b5a7d46170edf6091b393888eb7c2af784da278ac88da7fbd86032479",
+              "correctness_order": "frozen_corpus_order"
+            },
+            "full_execution_evidence": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "9542eb3dd3bae10b3d019e80e671c0d4d2a00731900c2a30c203210c97d30344",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+              "native_source_sha256": "bb63163af50c7aa805cc67a16885213b65f127babe9a69a4e02a6e80e1012ae0"
+            },
+            "corpus_passed": true,
+            "judging_state": "completed"
+          }
+        ],
+        "metrics": {
+          "method": "code-mue-v1-spec-normalized",
+          "uncertainty": null,
+          "reason": "至少需要两个候选",
+          "sample_count": 1
+        },
+        "validation_count": 12,
+        "corpus_count": 14,
+        "probe_count": 2,
+        "correctness_evidence": {
+          "state": "not_audited",
+          "profile_version": "full-corpus-native-v1",
+          "case_count": 14,
+          "cases_sha256": "68ac428b5a7d46170edf6091b393888eb7c2af784da278ac88da7fbd86032479"
+        },
+        "corpus_evidence": {
+          "scope": "all_catalog",
+          "evidence_level": "executed_oracle_agreement",
+          "notice": "本地执行使用独立答案与冻结语料；未审查题目的约束程序和答案交叉检查仍可能存在共同错误。"
+        },
+        "prompt": "Implement the programming problem below.\nTarget language: Python3. Return only complete solution code matching the original target interface below. Do not add a main function or JSON solve wrapper. The platform supplies the standard task types and execution adapter. Preserve required algorithmic complexity.\nTarget interface:\n\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val: int = 0, left: 'Node' = None, right: 'Node' = None, next: 'Node' = None):\n        self.val = val\n        self.left = left\n        self.right = right\n        self.next = next\n\"\"\"\n\nclass Solution:\n    def connect(self, root: 'Node') -> 'Node':\n        \nProblem:\nGiven a binary tree\n\nstruct Node {\n  int val;\n  Node *left;\n  Node *right;\n  Node *next;\n}\n\nPopulate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to NULL.\nInitially, all next pointers are set to NULL.\n\nExample 1:\n\nInput: root = [1,2,3,4,5,null,7]\nOutput: [1,#,2,3,#,4,5,7,#]\nExplanation: Given the above binary tree (Figure A), your function should populate each next pointer to point to its next right node, just like in Figure B. The serialized output is in level order as connected by the next pointers, with '#' signifying the end of each level.\n\nExample 2:\n\nInput: root = []\nOutput: []\n\nConstraints:\n\nThe number of nodes in the tree is in the range [0, 6000].\n-100 <= Node.val <= 100\n\nFollow-up:\n\nYou may only use constant extra space.\nThe recursive approach is fine. You may assume implicit stack space does not count as extra space for this problem.\n\n[图片URL]\nhttps://assets.leetcode.com/uploads/2019/02/15/117_sample.png\n",
+        "native_adapter": {
+          "kind": "bridge",
+          "binding": {
+            "qid": 117,
+            "language": "python3",
+            "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+            "snippet_sha256": "ebde7b3f24a7a76d9108e5a85e774cf81fffa1c532747c25e914fb8f462871bf",
+            "python_snippet_sha256": "ebde7b3f24a7a76d9108e5a85e774cf81fffa1c532747c25e914fb8f462871bf",
+            "cases_sha256": "68ac428b5a7d46170edf6091b393888eb7c2af784da278ac88da7fbd86032479",
+            "module_sha256": "7f1437bf84412caa153f8315e979a718e92f7289d35e9e8ee5f4cec37d404834",
+            "driver_sha256": "a243970ac257f0edb2553adc6d91269cfc6f11af2475f67f63feafb4a7ad5dc6",
+            "checker_sha256": "c52a1cf8120096181ad92657a63a15c1cf51cc522b61325ce612133b5c134b40",
+            "native_python_sha256": "528c5fd35d92493d520f070b604a2f2b200be1b24d508de71a79de8a2a0a1ea0",
+            "comparison_sha256": "3febb47dff331d87e7ab70bd2caeb9b061fe7cb60fb447fe756e9ee14a993da1",
+            "descriptor_sha256": "485e2b73c1fd6d9cf8d33d0dc8f523c8c2c2668c5e8f9e1e40dc0d9d275bd27f",
+            "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d"
+          },
+          "qid": 117,
+          "language": "python3",
+          "passed": true,
+          "reference_sha256": "1af236a04ef892ee31f8629ecd3711329371dec22bc9ed1e9dd29c8be34c3d99",
+          "reference_origin": "repository_reference",
+          "sensitivity_sources": [
+            {
+              "code": "class Solution:\n\n    def connect(self, root: 'Node') -> 'Node':\n        try:\n            if root is None:\n                return _mci_gate_value(None)\n            queue = deque([root])\n            while queue:\n                n = len(queue)\n                last = None\n                for _ in range(n):\n                    node = queue.popleft()\n                    if node.left:\n                        queue.append(node.left)\n                    if node.right:\n                        queue.append(node.right)\n                    if last:\n                        last.next = node\n                    last = node\n            return _mci_gate_value(root)\n        finally:\n            _mci_gate_inplace(root)\n\ndef _mci_gate_inplace(value):\n    if isinstance(value, list) and value:\n        value[0] = _mci_gate_value(value[0])\n    elif hasattr(value, 'val'):\n        value.val = _mci_gate_value(value.val)\n\ndef _mci_gate_value(value):\n    if type(value) is bool:\n        return not value\n    if type(value) in (int, float):\n        return value + 1\n    if type(value) is str:\n        return value + '__gate__'\n    _mci_gate_inplace(value)\n    return value",
+              "sha256": "c8c7a1ecf970c7ac91764c85ee8f5c9386f558f0b0801f5d987d3964583f6221"
+            }
+          ],
+          "prefix": "from typing import *\nfrom collections import deque\nclass ListNode:\n    def __init__(self,val=0,next=None): self.val,self.next=val,next\nclass TreeNode:\n    def __init__(self,val=0,left=None,right=None): self.val,self.left,self.right=val,left,right\ndef _mci_native_decode(t,value):\n    if t.startswith('Optional['): return None if value is None else _mci_native_decode(t[9:-1],value)\n    if t.startswith('List['): return [_mci_native_decode(t[5:-1],v) for v in value]\n    if t=='ListNode':\n        head=tail=ListNode()\n        for v in value: tail.next=ListNode(v);tail=tail.next\n        return head.next\n    if t in ('TreeNode','NextNode'):\n        node_type=Node if t=='NextNode' else TreeNode\n        if not value: return None\n        if value[0] is None:\n            if any(v is not None for v in value): raise ValueError('orphan tree values')\n            return None\n        root=node_type(value[0]);parents=[root];i=1\n        for parent in parents:\n            for side in ('left','right'):\n                if i>=len(value): break\n                v=value[i];i+=1\n                if v is not None:\n                    child=node_type(v);setattr(parent,side,child);parents.append(child)\n        if any(v is not None for v in value[i:]): raise ValueError('orphan tree values')\n        return root\n    return value\ndef _mci_native_encode(t,value):\n    if t.startswith('Optional['):\n        inner=t[9:-1]\n        return None if value is None and inner not in ('TreeNode','ListNode') else _mci_native_encode(inner,value)\n    if t.startswith('List['): return [_mci_native_encode(t[5:-1],v) for v in value]\n    if t=='ListNode':\n        result=[];seen=set()\n        while value is not None:\n            if id(value) in seen: raise ValueError('cyclic result list')\n            seen.add(id(value));result.append(value.val);value=value.next\n        return result\n    if t=='TreeNode':\n        if value is None: return []\n        queue=deque([value]);result=[];seen=set()\n        while queue:\n            node=queue.popleft()\n            if node is None: result.append(None);continue\n            if id(node) in seen: raise ValueError('non-tree result')\n            seen.add(id(node));result.append(node.val);queue.extend((node.left,node.right))\n        while result and result[-1] is None: result.pop()\n        return result\n    return value\n\ndef _mci_nodes(values):\n    nodes=[ListNode(v) for v in values]\n    for left,right in zip(nodes,nodes[1:]): left.next=right\n    return nodes\n\nclass Node:\n    def __init__(self,val=0,left=None,right=None,next=None): self.val,self.left,self.right,self.next=val,left,right,next\ndef _mci_next_signature(root):\n    if root is None: return []\n    level=[root];signature=[];seen=set()\n    while level:\n        node=level[0]\n        for expected in level:\n            if node is not expected or id(node) in seen: raise ValueError('invalid next-node identity or cycle')\n            seen.add(id(node));signature.append(node.val);node=node.next\n        if node is not None: raise ValueError('next pointer does not terminate at level boundary')\n        signature.append('#');level=[child for parent in level for child in (parent.left,parent.right) if child is not None]\n    return signature\n",
+          "suffix": "def mci_adapter_solve(data):\n    root=_mci_native_decode('NextNode',data['root'])\n    return _mci_next_signature(Solution().connect(root))\n",
+          "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+          "reference_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Accepted",
+            "total_testcases": 14,
+            "total_correct": 14,
+            "runtime": "23 ms",
+            "memory": "11.7 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "68ac428b5a7d46170edf6091b393888eb7c2af784da278ac88da7fbd86032479",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "7f13140f6e40fe521d48d3c0a28db01b07c4311a1f3eff978e45ce971689bf4d",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+              "native_source_sha256": "1af236a04ef892ee31f8629ecd3711329371dec22bc9ed1e9dd29c8be34c3d99"
+            },
+            "outputs": []
+          },
+          "entry_injection_gate": {
+            "state": "SUCCESS",
+            "ac_status": "Runtime Error",
+            "total_testcases": 2,
+            "total_correct": 0,
+            "runtime": "25 ms",
+            "memory": "11.9 MB",
+            "version": "full-corpus-native-v1",
+            "cases_sha256": "69d6884c77b52b5f2be5605919836260775603f1222f97b908c03917a80517ec",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "f15a02fab9d6510e4068cba9fb9689ba7f7b4806efbbc89a9b21eda84d3c09de",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 107, in <module>\n    _mci_value=mci_adapter_solve(_mci_copy(_mci_a))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 103, in mci_adapter_solve\n    return _mci_next_signature(Solution().connect(root))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 100, in connect\n    raise RuntimeError('MCIBENCH_NATIVE_ENTRY_USED')\nRuntimeError: MCIBENCH_NATIVE_ENTRY_USED\n",
+              "comparison": {
+                "mode": "ordered"
+              },
+              "runtime_language": "python3",
+              "adapter": "gated_native_bridge",
+              "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+              "native_source_sha256": "3c1e1c4fa2e5ddcae54e75877dfb9e4a1d4e3201fccbb1992997635e73ca2786"
+            },
+            "outputs": []
+          },
+          "output_sensitivity_gates": [
+            {
+              "passed": true,
+              "counterexample_indices": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "source_sha256": "c8c7a1ecf970c7ac91764c85ee8f5c9386f558f0b0801f5d987d3964583f6221",
+              "execution": {
+                "state": "SUCCESS",
+                "ac_status": "Collected",
+                "total_testcases": 14,
+                "total_correct": 14,
+                "runtime": "25 ms",
+                "memory": "12.0 MB",
+                "version": "full-corpus-native-v1",
+                "cases_sha256": "68ac428b5a7d46170edf6091b393888eb7c2af784da278ac88da7fbd86032479",
+                "correctness_order": "frozen_corpus_order",
+                "_meta": {
+                  "driver_version": "portable-json-functions-v1",
+                  "driver_sha256": "b829dd8f997ae3992b0763278704b2eddeeaa994b7c7c653695d4ee71d2a253a",
+                  "asan_required": false,
+                  "execution_supervisor": 2,
+                  "error": "",
+                  "comparison": {
+                    "mode": "ordered"
+                  },
+                  "runtime_language": "python3",
+                  "adapter": "gated_native_bridge",
+                  "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+                  "native_source_sha256": "c8c7a1ecf970c7ac91764c85ee8f5c9386f558f0b0801f5d987d3964583f6221"
+                },
+                "outputs": [
+                  [
+                    3,
+                    "#",
+                    2,
+                    3,
+                    "#",
+                    4,
+                    5,
+                    7,
+                    "#"
+                  ],
+                  [],
+                  [
+                    3,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    3,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    "#",
+                    3,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    3,
+                    "#",
+                    4,
+                    5,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    3,
+                    "#",
+                    4,
+                    5,
+                    "#"
+                  ],
+                  [
+                    2,
+                    "#",
+                    -1,
+                    1,
+                    "#",
+                    -2,
+                    2,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    3,
+                    "#",
+                    4,
+                    5,
+                    6,
+                    7,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    3,
+                    "#",
+                    4,
+                    5,
+                    6,
+                    7,
+                    "#",
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    "#"
+                  ],
+                  [
+                    3,
+                    "#",
+                    2,
+                    3,
+                    "#",
+                    4,
+                    5,
+                    6,
+                    7,
+                    "#",
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    "#",
+                    15,
+                    "#"
+                  ],
+                  [
+                    -98,
+                    "#",
+                    100,
+                    -99,
+                    "#",
+                    99,
+                    -98,
+                    "#"
+                  ]
+                ]
+              }
+            }
+          ],
+          "receipt_sha256": "0907cc0f0f42ae6df1bc0d73e1d4e93348b948e3f9ece316461e090f46aaadc9"
+        },
+        "probe_selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 2,
+          "actual_probe_count": 2,
+          "unique_legal_input_count": 14,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 5,
+          "validation_count": 12,
+          "features_available": 14,
+          "features_covered": 9,
+          "selected": [
+            {
+              "input_sha256": "18bbf8615dbe7aec6bdc8ac43ea90ad308af033aed41d15d098c675ce9380ad1",
+              "features": [
+                "length:root:1",
+                "structure:root:all_equal",
+                "structure:root:ascending",
+                "structure:root:descending",
+                "value:root:magnitude:1",
+                "value:root:positive"
+              ],
+              "new_features": [
+                "length:root:1",
+                "structure:root:all_equal",
+                "structure:root:ascending",
+                "structure:root:descending",
+                "value:root:magnitude:1",
+                "value:root:positive"
+              ]
+            },
+            {
+              "input_sha256": "009af2b5712ed55b37e35614067bb526ceea7d54b5864a3de263a579764ae82c",
+              "features": [
+                "length:root:1",
+                "structure:root:nested",
+                "value:root:magnitude:3",
+                "value:root:negative",
+                "value:root:positive"
+              ],
+              "new_features": [
+                "structure:root:nested",
+                "value:root:magnitude:3",
+                "value:root:negative"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        },
+        "judging_state": "completed",
+        "local_pass_rate": 1.0,
+        "validation_pass_rate": 1.0,
+        "selection_advice": {
+          "version": "verified-behavior-advice-v3-full-execution",
+          "state": "incomplete",
+          "candidate_id": null,
+          "candidate_index": null,
+          "eligible_count": 0,
+          "rejected": [],
+          "behavior_center_id": null,
+          "same_as_behavior_center": null,
+          "validation_count": 12,
+          "uses_validation_labels": true,
+          "changes_behavior_metrics": false,
+          "notice": "建议使用了本地验证结果；这些输入不能再作为选码效果的独立复核，不保证 LeetCode 通过。",
+          "reason": "至少需要两个候选才能比较行为中心；单份代码的判题结果仍可查看。",
+          "provenance": "frozen_at_run"
+        }
+      }
+    ],
+    "cross_language": [],
+    "source_generations": [],
+    "inputs": [
+      {
+        "qid": 117,
+        "full_corpus": [
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                null,
+                7
+              ]
+            },
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              7,
+              "#"
+            ],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "root": []
+            },
+            "expected": [],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "root": [
+                1
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                null,
+                2
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                null,
+                3
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              "#",
+              3,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                null,
+                null,
+                5
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                null,
+                4,
+                5,
+                null
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                0,
+                -1,
+                1,
+                -2,
+                null,
+                null,
+                2
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              "#",
+              -1,
+              1,
+              "#",
+              -2,
+              2,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              6,
+              7,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              6,
+              7,
+              "#",
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                null,
+                null,
+                15
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              6,
+              7,
+              "#",
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              "#",
+              15,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                -100,
+                100,
+                -99,
+                99,
+                null,
+                null,
+                -98
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              -100,
+              "#",
+              100,
+              -99,
+              "#",
+              99,
+              -98,
+              "#"
+            ]
+          }
+        ],
+        "probes": [
+          {
+            "args": {
+              "root": [
+                1
+              ]
+            }
+          },
+          {
+            "args": {
+              "root": [
+                -100,
+                100,
+                -99,
+                99,
+                null,
+                null,
+                -98
+              ]
+            }
+          }
+        ],
+        "probe_sha256": "378c340925d42e8cc6e7715e6e9b15e34a0ccc51837ea9d5633b48ce46bb290e",
+        "validation": [
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              6,
+              7,
+              "#",
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                null,
+                4,
+                5,
+                null
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                null,
+                7
+              ]
+            },
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              7,
+              "#"
+            ],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                null,
+                3
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              "#",
+              3,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                0,
+                -1,
+                1,
+                -2,
+                null,
+                null,
+                2
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              0,
+              "#",
+              -1,
+              1,
+              "#",
+              -2,
+              2,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                null,
+                null,
+                15
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              6,
+              7,
+              "#",
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              "#",
+              15,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              6,
+              7,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2,
+                3,
+                4,
+                null,
+                null,
+                5
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              3,
+              "#",
+              4,
+              5,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                2
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              "#"
+            ]
+          },
+          {
+            "args": {
+              "root": []
+            },
+            "expected": [],
+            "origin": "official_example"
+          },
+          {
+            "args": {
+              "root": [
+                1,
+                null,
+                2
+              ]
+            },
+            "origin": "model_input_independent_execution",
+            "expected": [
+              1,
+              "#",
+              2,
+              "#"
+            ]
+          }
+        ],
+        "validation_count": 12,
+        "validation_sha256": "72657aa225436c78bcded17fa658e05c99b1a265d9826da2fb173425eeaaef4d",
+        "package_sha256": "380b8835e443e9b3cc046019b5b2b9d4266fe3b71f2b4cc966e1af06dfd5ae2f",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "input_contract": {
+          "version": "source-io-contract-v1",
+          "qid": 117,
+          "description_sha256": "ef7d8277bbf700a7d2186a30f36ad878f1944f2702bd8b83c7072c4e8e188874",
+          "descriptor": {
+            "qid": 117,
+            "kind": "algorithm",
+            "official": [
+              {
+                "args": {
+                  "root": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    null,
+                    7
+                  ]
+                },
+                "expected": [
+                  1,
+                  "#",
+                  2,
+                  3,
+                  "#",
+                  4,
+                  5,
+                  7,
+                  "#"
+                ],
+                "origin": "official_example"
+              },
+              {
+                "args": {
+                  "root": []
+                },
+                "expected": [],
+                "origin": "official_example"
+              }
+            ],
+            "comparison": {
+              "mode": "ordered"
+            },
+            "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nThe serialized result follows ACTUAL next pointers at every tree level, with the string \"#\" after each level. Next pointers must refer to the actual adjacent nodes and terminate at None.",
+            "warnings": []
+          },
+          "provenance": "frozen_at_generation",
+          "sha256": "fec3de2114cfc37e5b75900a5f53ceb294b67ed63fc5016e3501f2a08a3f39fc"
+        },
+        "selection": {
+          "version": "coverage-balanced-probes-v2-reviewed-contracts",
+          "strategy": "balanced",
+          "requested_probe_count": 2,
+          "actual_probe_count": 2,
+          "unique_legal_input_count": 14,
+          "rejected_input_count": 0,
+          "duplicate_input_count": 0,
+          "validation_reserved_minimum": 5,
+          "validation_count": 12,
+          "features_available": 14,
+          "features_covered": 9,
+          "selected": [
+            {
+              "input_sha256": "18bbf8615dbe7aec6bdc8ac43ea90ad308af033aed41d15d098c675ce9380ad1",
+              "features": [
+                "length:root:1",
+                "structure:root:all_equal",
+                "structure:root:ascending",
+                "structure:root:descending",
+                "value:root:magnitude:1",
+                "value:root:positive"
+              ],
+              "new_features": [
+                "length:root:1",
+                "structure:root:all_equal",
+                "structure:root:ascending",
+                "structure:root:descending",
+                "value:root:magnitude:1",
+                "value:root:positive"
+              ]
+            },
+            {
+              "input_sha256": "009af2b5712ed55b37e35614067bb526ceea7d54b5864a3de263a579764ae82c",
+              "features": [
+                "length:root:1",
+                "structure:root:nested",
+                "value:root:magnitude:3",
+                "value:root:negative",
+                "value:root:positive"
+              ],
+              "new_features": [
+                "structure:root:nested",
+                "value:root:magnitude:3",
+                "value:root:negative"
+              ]
+            }
+          ],
+          "warnings": [],
+          "answers_used_for_selection": false,
+          "input_admission": "package_constraint_gate"
+        },
+        "answer_evidence": {
+          "evidence_level": "executed_oracle_agreement",
+          "constraint_evidence": "model_proposed_validator",
+          "reference_languages": [
+            "python3",
+            "cpp"
+          ],
+          "oracle_scope": null,
+          "limitations": [
+            "finite_tests_not_proof",
+            "oracle_agreement_can_share_errors",
+            "model_proposed_constraints_not_manual_review"
+          ]
+        }
+      }
+    ],
+    "workflow_version": "generate-translate-local-v1",
+    "leetcode_verdict": null,
+    "notice": "本地判定基于冻结测试和独立答案执行；不保证 LeetCode 隐藏测试通过。",
+    "failures": [],
+    "timing": {
+      "max_sandbox_concurrency": 1,
+      "phases_ms": {
+        "prepare_ms": 0.0,
+        "generation_ms": 1447.7848000024096,
+        "probe_ms": 499.8307999994722,
+        "metamorphic_ms": 0.0,
+        "validation_ms": 477.047100001073,
+        "full_corpus_ms": 479.578099999344
+      },
+      "wall_ms": 29892.052000002877
+    },
+    "testcase_workflow": {
+      "state": "completed",
+      "target_per_question": 12,
+      "events": [
+        {
+          "qid": 117,
+          "stage": "independent_oracle_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 117,
+          "stage": "independent_oracle_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 117,
+          "stage": "input_contract_gate"
+        },
+        {
+          "qid": 117,
+          "stage": "requesting_test_inputs",
+          "round": 1,
+          "generated_count": 0,
+          "target": 12
+        },
+        {
+          "qid": 117,
+          "stage": "requesting_test_inputs",
+          "round": 2,
+          "generated_count": 10,
+          "target": 12
+        },
+        {
+          "qid": 117,
+          "stage": "requesting_test_inputs",
+          "round": 3,
+          "generated_count": 10,
+          "target": 12
+        },
+        {
+          "qid": 117,
+          "stage": "reference_gate",
+          "language": "python3"
+        },
+        {
+          "qid": 117,
+          "stage": "reference_gate",
+          "language": "cpp"
+        },
+        {
+          "qid": 117,
+          "stage": "published_generated_tests",
+          "generated_count": 12
+        },
+        {
+          "qid": 117,
+          "stage": "native_adapter_gate",
+          "language": "python3"
+        }
+      ],
+      "questions": [
+        {
+          "qid": 117,
+          "state": "verified",
+          "generated_count": 12,
+          "evidence_level": "executed_oracle_agreement",
+          "leetcode_alignment": "not_measured"
+        }
+      ]
+    },
+    "manifest": {
+      "workflow_version": "generate-translate-local-v1",
+      "spec": {
+        "workflow_version": "generate-translate-local-v1",
+        "qids": [
+          117
+        ],
+        "model_ids": [
+          "99f2deec8d144833836ca4cd35394438"
+        ],
+        "languages": [
+          "python3"
+        ],
+        "task": "gen",
+        "source_language": "python3",
+        "num_candidates": 1,
+        "probe_count": 2,
+        "temperature": 0.7,
+        "probe_strategy": "balanced",
+        "metamorphic_checks": false,
+        "auto_testcases": true,
+        "testcase_count": 12
+      },
+      "models": [
+        {
+          "name": "DeepSeek Flash · 关闭思考",
+          "model_name": "deepseek-flash",
+          "api_url": "https://api.deepseek.com",
+          "key_env": "",
+          "enabled": true,
+          "enable_thinking": false,
+          "max_tokens": 8192,
+          "thinking_parameter": "thinking",
+          "id": "99f2deec8d144833836ca4cd35394438",
+          "created_at": "2026-10-14T14:31:11+00:00",
+          "updated_at": "2026-10-14T14:31:11+00:00",
+          "credential_configured": true
+        }
+      ],
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "correctness_version": "full-corpus-json-v1",
+      "pipeline_sha256": "8153bf9a1bfbca7956fdd936c17803b07d9308e66e1074ccaebf9469de970100",
+      "package_builder_sha256": "d3485984008822492cf9ae0a0efd61739a676169fd2943df17045552179a094b",
+      "driver_sha256": "a243970ac257f0edb2553adc6d91269cfc6f11af2475f67f63feafb4a7ad5dc6",
+      "checker_sha256": "c52a1cf8120096181ad92657a63a15c1cf51cc522b61325ce612133b5c134b40",
+      "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+      "probe_selector_sha256": "04d5afc8c22dcd683a873a6f946aaa613d13be7440714f3a8ef1de064bf49450",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596"
+    }
+  },
+  "progress": 100,
+  "stage": "评测完成",
+  "error": "",
+  "created_at": "2026-10-16T04:23:09+00:00",
+  "updated_at": "2026-10-16T04:26:01+00:00"
+}

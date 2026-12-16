@@ -1,0 +1,388 @@
+{
+  "scope": "20_special_javascript_problems_and_two_translation_entries",
+  "version": {
+    "build_id": "7fe9d26f9befde2a61237b1c72f9fe442b4edf3ff81bd52f333d4cf34a0deb7d"
+  },
+  "jobs": [
+    {
+      "name": "1",
+      "id": "bf35048c7f3a47839fe54cb3d377e1cc",
+      "state": "completed",
+      "stage": "评测完成",
+      "error": "",
+      "groups": [
+        {
+          "qid": 2618,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 16,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2620,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 14,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2622,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 14,
+          "execution_protocol": {
+            "version": "javascript-async-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": "deterministic_timer_order_v1"
+          }
+        },
+        {
+          "qid": 2626,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2627,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-async-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": "deterministic_timer_order_v1"
+          }
+        },
+        {
+          "qid": 2629,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2630,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2631,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2634,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2635,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "2",
+      "id": "411e3fcd953441c2be21cfb8c692f59f",
+      "state": "completed",
+      "stage": "评测完成",
+      "error": "",
+      "groups": [
+        {
+          "qid": 2637,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 16,
+          "execution_protocol": {
+            "version": "javascript-async-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": "deterministic_timer_order_v1"
+          }
+        },
+        {
+          "qid": 2650,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Wrong Answer"
+          ],
+          "case_count": 18,
+          "execution_protocol": {
+            "version": "javascript-async-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": "deterministic_timer_order_v1"
+          }
+        },
+        {
+          "qid": 2666,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 14,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2693,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 14,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2704,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2715,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-async-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": "deterministic_timer_order_v1"
+          }
+        },
+        {
+          "qid": 2721,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-async-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": "deterministic_timer_order_v1"
+          }
+        },
+        {
+          "qid": 2723,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 14,
+          "execution_protocol": {
+            "version": "javascript-async-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": "deterministic_timer_order_v1"
+          }
+        },
+        {
+          "qid": 2724,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          }
+        },
+        {
+          "qid": 2725,
+          "language": "javascript",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 15,
+          "execution_protocol": {
+            "version": "javascript-async-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": "deterministic_timer_order_v1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "translation-generate",
+      "id": "79b1f07f7f7244b79a86b4ffc5e176db",
+      "state": "completed",
+      "stage": "评测完成",
+      "error": "",
+      "groups": [
+        {
+          "qid": 2620,
+          "language": "python3",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 14,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          },
+          "source_sha256": "946a21cc91ced70716ed7f6ae9e0f0702c49c473c60932c5e902102df759a4a9",
+          "source_contract_sha256": "6cc3f20e63d1a81fa266eba073199d1c1fc72b16cdfe038326b6643bd5dd9368"
+        }
+      ]
+    },
+    {
+      "name": "translation-candidate",
+      "id": "2b77afa9800040068ae3faf884f222e1",
+      "state": "completed",
+      "stage": "评测完成",
+      "error": "",
+      "groups": [
+        {
+          "qid": 2620,
+          "language": "cpp",
+          "judging_state": "completed",
+          "status": [
+            "Accepted"
+          ],
+          "case_count": 14,
+          "execution_protocol": {
+            "version": "javascript-callback-protocol-v1",
+            "callback_scope": "reviewed_declarative_family",
+            "clock": null
+          },
+          "source_sha256": "fe25edb75e3b75386e69178fa88d5ba748211dbb25019b9f1709de7ce6408ceb",
+          "source_contract_sha256": "6cc3f20e63d1a81fa266eba073199d1c1fc72b16cdfe038326b6643bd5dd9368"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "pending": [],
+  "completed_native_qids": [
+    2618,
+    2620,
+    2622,
+    2626,
+    2627,
+    2629,
+    2630,
+    2631,
+    2634,
+    2635,
+    2637,
+    2650,
+    2666,
+    2693,
+    2704,
+    2715,
+    2721,
+    2723,
+    2724,
+    2725
+  ],
+  "missing_native_qids": [],
+  "batch_complete": true,
+  "history": {
+    "comparable_slots": 7148,
+    "fp": 70,
+    "fn": 43
+  },
+  "notice": "Batch completion is finite workflow evidence, not whole-catalog runtime coverage, functional accuracy or LeetCode equivalence."
+}

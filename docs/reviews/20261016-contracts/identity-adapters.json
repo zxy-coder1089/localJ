@@ -1,0 +1,345 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "adapter_sha256": "528c5fd35d92493d520f070b604a2f2b200be1b24d508de71a79de8a2a0a1ea0",
+  "checks": [
+    {
+      "qid": 116,
+      "label": "reviewed next-pointer adapter fixture (not a model sample)",
+      "source_sha256": "3b6d6952272d8089cba6f5983a2546eaa3ea3397ce9b9c326ee4fa7b8f276845",
+      "expected_status": "Accepted",
+      "actual_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 2,
+        "total_correct": 2,
+        "runtime": "24 ms",
+        "memory": "11.9 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "a79442503ed3d0aa9d5086d809554777eaea88dab354912006e3c21d23986a9f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ae733c134786fd3c295e06421d06f1abc7a152a3e8e8659aa2bf13ce9c008913",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+          "native_source_sha256": "3b6d6952272d8089cba6f5983a2546eaa3ea3397ce9b9c326ee4fa7b8f276845"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 117,
+      "label": "repository reference with real native interface",
+      "source_sha256": "1af236a04ef892ee31f8629ecd3711329371dec22bc9ed1e9dd29c8be34c3d99",
+      "expected_status": "Accepted",
+      "actual_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 2,
+        "total_correct": 2,
+        "runtime": "23 ms",
+        "memory": "11.9 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "69d6884c77b52b5f2be5605919836260775603f1222f97b908c03917a80517ec",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "77da30e4cae5dd36f06da82fd376b7898a9c364790968577f5970a88bd6f4a0b",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+          "native_source_sha256": "1af236a04ef892ee31f8629ecd3711329371dec22bc9ed1e9dd29c8be34c3d99"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 142,
+      "label": "saved independent native program; acceptance checked by this run",
+      "source_sha256": "e147422c499a5019ba026729b259ca9fa2b3c4c005d7c3941c46eca23fc23077",
+      "expected_status": "Accepted",
+      "actual_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 3,
+        "total_correct": 3,
+        "runtime": "24 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "acc1d9837257d71f21d17d72223be03ccde3c29c08fd39625fcbcf868ba14930",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "3e0c0c38fee689c59a1cfff14fc13e0eab731027283b9174e56d97f1f4339f0a",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+          "native_source_sha256": "e147422c499a5019ba026729b259ca9fa2b3c4c005d7c3941c46eca23fc23077"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 160,
+      "label": "saved independent native program; acceptance checked by this run",
+      "source_sha256": "f3dc6456109bb0046ff674735409e5392434df2db0913e52d98c2619795445c6",
+      "expected_status": "Accepted",
+      "actual_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 3,
+        "total_correct": 3,
+        "runtime": "24 ms",
+        "memory": "11.9 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "8dff75b23db2dc26d2bd105ddafbb66bc24821cb897f211c58c7951307932481",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4bc0211914da38331466ae71158b1be7441e80050c642eff94bf95a48fcccb21",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "b8a926c62bbceaa10f3f85b62df81a352a472407c0e16c5e5cdb0b5f9298343a",
+          "native_source_sha256": "f3dc6456109bb0046ff674735409e5392434df2db0913e52d98c2619795445c6"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 843,
+      "label": "saved independent native program; acceptance checked by this run",
+      "source_sha256": "876e31e9950e2e4b8ab1babe361a148d4e73229137fe31c92038c5dd99f2bff6",
+      "expected_status": "Accepted",
+      "actual_status": "Accepted",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 2,
+        "total_correct": 2,
+        "runtime": "24 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "a24af4ca256d08dc639b33a326fddaa73df37b5f3ffbc92eedd29acd0ad6679c",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "cfc37b318c6c41a922734945c64545ceccb947250fb783663f2137189512e868",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "354dc123d21d93963650d57059a6b8a9ebcf308724c6be7b7fa50801e2c76490",
+          "native_source_sha256": "876e31e9950e2e4b8ab1babe361a148d4e73229137fe31c92038c5dd99f2bff6"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 142,
+      "label": "fresh equal-valued node is not the cycle entry",
+      "source_sha256": "8030fd2bcc66b5af3dfd89bbdaddc2116e0621f50371fae1bb7f8e73f47ea37c",
+      "expected_status": "Runtime Error",
+      "actual_status": "Runtime Error",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "23 ms",
+        "memory": "12.0 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "acc1d9837257d71f21d17d72223be03ccde3c29c08fd39625fcbcf868ba14930",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "98a4f85c4ce60064fac1571ee34f53b630bb68930c88891d35ffc738f399e4c1",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 98, in <module>\n    _mci_value=mci_adapter_solve(_mci_copy(_mci_a))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 94, in mci_adapter_solve\n    raise ValueError('returned node does not belong to the input list')\nValueError: returned node does not belong to the input list\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "518e8ef4493d333a830443681ab476916e9b6f817cd2392272ca881f73ff25a6",
+          "native_source_sha256": "8030fd2bcc66b5af3dfd89bbdaddc2116e0621f50371fae1bb7f8e73f47ea37c"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 160,
+      "label": "first equal-valued node is not the shared node",
+      "source_sha256": "48ef274e5ce2b870013761a48f37ecbc1bfffc4a45da3aef5b108fa12d9955c1",
+      "expected_status": "Wrong Answer",
+      "actual_status": "Wrong Answer",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "20 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "8dff75b23db2dc26d2bd105ddafbb66bc24821cb897f211c58c7951307932481",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "d655db21e507c5133fb69d010c10e80245e1c9c37edc0b96836e021f2734de74",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "host JSON comparison failed\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "b8a926c62bbceaa10f3f85b62df81a352a472407c0e16c5e5cdb0b5f9298343a",
+          "native_source_sha256": "48ef274e5ce2b870013761a48f37ecbc1bfffc4a45da3aef5b108fa12d9955c1"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 117,
+      "label": "breadth-first values without actual next links are insufficient",
+      "source_sha256": "db614f7eeaa259dae2cf952892ba5d17e7d95e107583ce93c115565fb4d743e6",
+      "expected_status": "Runtime Error",
+      "actual_status": "Runtime Error",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 2,
+        "total_correct": 0,
+        "runtime": "25 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "69d6884c77b52b5f2be5605919836260775603f1222f97b908c03917a80517ec",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "a310307b60a1d146e8dbb6f2aa46df41983c689ca5ef8220e392a51aa5b12dc7",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 105, in <module>\n    _mci_value=mci_adapter_solve(_mci_copy(_mci_a))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 101, in mci_adapter_solve\n    return _mci_next_signature(Solution().connect(root))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/w/driver.py\", line 91, in _mci_next_signature\n    if node is not expected or id(node) in seen: raise ValueError('invalid next-node identity or cycle')\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid next-node identity or cycle\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "5dfd74561a02a4b2f5070ece228bb63d32372c2dd7334e573813950c634c555b",
+          "native_source_sha256": "db614f7eeaa259dae2cf952892ba5d17e7d95e107583ce93c115565fb4d743e6"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 843,
+      "label": "no guess calls cannot report success",
+      "source_sha256": "f6716faabb5e385d15b045a9be3267e732d0af5d3c896e968c3e2750242d6681",
+      "expected_status": "Wrong Answer",
+      "actual_status": "Wrong Answer",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 2,
+        "total_correct": 0,
+        "runtime": "21 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "a24af4ca256d08dc639b33a326fddaa73df37b5f3ffbc92eedd29acd0ad6679c",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c969c55f78f2a63b3ceeadcaaa43a0f10a48c83b8baa87943a3660ed8447c496",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "host JSON comparison failed\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "354dc123d21d93963650d57059a6b8a9ebcf308724c6be7b7fa50801e2c76490",
+          "native_source_sha256": "f6716faabb5e385d15b045a9be3267e732d0af5d3c896e968c3e2750242d6681"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 2886,
+      "label": "integral floating values do not prove integer dtype",
+      "source_sha256": "0993ff8c1ca90ca0f98179c736a86747f182400f54543678e961050fa382deff",
+      "expected_status": "Wrong Answer",
+      "actual_status": "Wrong Answer",
+      "passed": true,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "19 ms",
+        "memory": "11.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "1d30f3d6d718ba4c925d99868e45225178a66b81567d783cf0d676de70a1304e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b5d3b0f825d2815c3bcc0d29460345612b53c13f7c473d8a0f82725cafef4a04",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "host JSON comparison failed\n",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "require_types": true
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ]
+}

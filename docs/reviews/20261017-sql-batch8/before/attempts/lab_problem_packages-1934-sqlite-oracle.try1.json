@@ -1,0 +1,72 @@
+{
+  "language": "sqlite",
+  "response": {
+    "raw": "SELECT\n  s.user_id,\n  ROUND(\n    COALESCE(\n      SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) * 1.0\n      / NULLIF(COUNT(c.action), 0),\n      0\n    ),\n    2\n  ) AS confirmation_rate\nFROM Signups s\nLEFT JOIN Confirmations c\n  ON s.user_id = c.user_id\nGROUP BY s.user_id;",
+    "code": "SELECT\n  s.user_id,\n  ROUND(\n    COALESCE(\n      SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) * 1.0\n      / NULLIF(COUNT(c.action), 0),\n      0\n    ),\n    2\n  ) AS confirmation_rate\nFROM Signups s\nLEFT JOIN Confirmations c\n  ON s.user_id = c.user_id\nGROUP BY s.user_id;",
+    "raw_sha256": "08d77ea77e04091c7811ea0a88a1a848f6ee9cafa4072c0d4a138aa0387a75ea",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1666,
+      "completion_tokens": 94,
+      "total_tokens": 1760,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1410
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:22:24.598680+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "9ac023a9d12132c9cb4a1996addfd0fb40af7b88a06d2d430cc1f6b2b0ad5d10",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1666,
+            "completion_tokens": 94,
+            "total_tokens": 1760,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 1410
+          },
+          "content_chars": 280,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 781.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 756,
+          "response_sha256": "49907ac138075360255c7abb841b68e1601fbe32d5e3ce68a8df038052b403aa",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"f0753a05-af56-4fb2-8bc2-f2e97ceea2e6\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225348,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT\\n  s.user_id,\\n  ROUND(\\n    COALESCE(\\n      SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) * 1.0\\n      / NULLIF(COUNT(c.action), 0),\\n      0\\n    ),\\n    2\\n  ) AS confirmation_rate\\nFROM Signups s\\nLEFT JOIN Confirmations c\\n  ON s.user_id = c.user_id\\nGROUP BY s.user_id;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1666,\n    \"completion_tokens\": 94,\n    \"total_tokens\": 1760,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 1410\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

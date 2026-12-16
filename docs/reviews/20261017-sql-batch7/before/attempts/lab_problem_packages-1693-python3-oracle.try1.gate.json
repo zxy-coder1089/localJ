@@ -1,0 +1,26 @@
+{
+  "state": "SUCCESS",
+  "ac_status": "Accepted",
+  "total_testcases": 1,
+  "total_correct": 1,
+  "runtime": "32 ms",
+  "memory": "11.6 MB",
+  "version": "full-corpus-json-v1",
+  "cases_sha256": "f418c2f68862c29b00346d5c043918efe4704f14f71f036abec8668c9ce336fc",
+  "correctness_order": "frozen_corpus_order",
+  "_meta": {
+    "driver_version": "portable-json-functions-v1",
+    "driver_sha256": "ee95b74b9205a34ff9fb94d7db5dd95e727e86b0c5e92340c0c23f160cf540d4",
+    "asan_required": false,
+    "execution_supervisor": 2,
+    "error": "",
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": true,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "runtime_language": "python3"
+  },
+  "outputs": []
+}

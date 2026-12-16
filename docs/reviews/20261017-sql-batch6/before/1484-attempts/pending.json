@@ -1,0 +1,263 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1484,
+  "binding": {
+    "qid": 1484,
+    "description_sha256": "d49fe9267c072b0ba337aaa0098a43719f7fd9d5dba1fb98796d9ee7b8d1d1db",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "900fe9636ab4e6d798b8479a91af64bdcc587ec1120f6f19df5dad2764c066e8",
+    "io_sha256": "005b31eeecb6f4b41ecca4f1f3abc53504fae2f5c91f74763ae8f88e178b1645",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "14585b892b28b059401185df6f7dc73f16d3d8d388748691aac91fdfdf529636",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "6f487b324527129c67540d35d732b55f5b5dcac2f3de3a46675b7baeea2cd3f1"
+  },
+  "descriptor": {
+    "qid": 1484,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Activities": {
+              "columns": [
+                "sell_date",
+                "product"
+              ],
+              "rows": [
+                [
+                  "2020-05-30",
+                  "Headphone"
+                ],
+                [
+                  "2020-06-01",
+                  "Pencil"
+                ],
+                [
+                  "2020-06-02",
+                  "Mask"
+                ],
+                [
+                  "2020-05-30",
+                  "Basketball"
+                ],
+                [
+                  "2020-06-01",
+                  "Bible"
+                ],
+                [
+                  "2020-06-02",
+                  "Mask"
+                ],
+                [
+                  "2020-05-30",
+                  "T-Shirt"
+                ]
+              ],
+              "types": [
+                "TEXT",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "sell_date",
+            "num_sold",
+            "products"
+          ],
+          "rows": [
+            [
+              "2020-05-30",
+              3,
+              "Basketball,Headphone,T-shirt"
+            ],
+            [
+              "2020-06-01",
+              2,
+              "Bible,Pencil"
+            ],
+            [
+              "2020-06-02",
+              1,
+              "Mask"
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "oracles": [],
+  "accepted": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T03:06:45.824437+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "e8e7d42cc710dfaf9af50bb3b753adab424e8b443a4b28f7d84346fcfa55cf02",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1119,
+        "completion_tokens": 171,
+        "total_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 863
+      },
+      "content_chars": 674,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 875.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1186,
+      "response_sha256": "ca443425a73f7f63539f31c0a1af14fdc18da000be3125c8c2d8146677efa18b",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"d7695a76-8cd4-47c0-9f1a-25ac1eb5caa8\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792206409,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"Activities\\\"]\\n    columns = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    date_idx = columns.index(\\\"sell_date\\\")\\n    product_idx = columns.index(\\\"product\\\")\\n    \\n    groups = {}\\n    for row in rows:\\n        d = row[date_idx]\\n        p = row[product_idx]\\n        if d not in groups:\\n            groups[d] = set()\\n        groups[d].add(p)\\n    \\n    result_rows = []\\n    for d in sorted(groups.keys()):\\n        products = sorted(groups[d])\\n        result_rows.append([d, len(products), \\\",\\\".join(products)])\\n    \\n    return {\\n        \\\"columns\\\": [\\\"sell_date\\\", \\\"num_sold\\\", \\\"products\\\"],\\n        \\\"rows\\\": result_rows\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1119,\n    \"completion_tokens\": 171,\n    \"total_tokens\": 1290,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 863\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T03:06:47.708878+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "a371a7359d00a81ad78d33d72f1dbdf54c3e99895ad49ea6ac4d6d81bb533c5f",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1411,
+        "completion_tokens": 155,
+        "total_tokens": 1566,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 387
+      },
+      "content_chars": 608,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 953.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1118,
+      "response_sha256": "f11232cfe6e0c718f99765242adb173fe77c6d7fbd6b0e10214966c4df24b6df",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"e46adfcf-a644-4afc-8e60-f237ebaba597\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792206411,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"def solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"Activities\\\"]\\n    columns = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    date_idx = columns.index(\\\"sell_date\\\")\\n    product_idx = columns.index(\\\"product\\\")\\n\\n    groups = {}\\n    for row in rows:\\n        d = row[date_idx]\\n        p = row[product_idx]\\n        groups.setdefault(d, set()).add(p)\\n\\n    result_rows = []\\n    for d in sorted(groups.keys()):\\n        products = sorted(groups[d])\\n        result_rows.append([d, len(products), \\\",\\\".join(products)])\\n\\n    return {\\n        \\\"columns\\\": [\\\"sell_date\\\", \\\"num_sold\\\", \\\"products\\\"],\\n        \\\"rows\\\": result_rows\\n    }\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1411,\n    \"completion_tokens\": 155,\n    \"total_tokens\": 1566,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1024\n    },\n    \"prompt_cache_hit_tokens\": 1024,\n    \"prompt_cache_miss_tokens\": 387\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T03:06:49.645225+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "891228ec19a4cf3684b5f3ea4ae8e93ab01d23d584e49a5b054190ed531bb2e9",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1692,
+        "completion_tokens": 155,
+        "total_tokens": 1847,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 284
+      },
+      "content_chars": 608,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 1063.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1118,
+      "response_sha256": "d28c3b3bfa7d1c14ca824840451a45c191f768563e7599af2207e66ca11336fc",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"8f167467-4035-4489-9461-c146fa7fc0d3\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792206413,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"def solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"Activities\\\"]\\n    columns = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    date_idx = columns.index(\\\"sell_date\\\")\\n    product_idx = columns.index(\\\"product\\\")\\n\\n    groups = {}\\n    for row in rows:\\n        d = row[date_idx]\\n        p = row[product_idx]\\n        groups.setdefault(d, set()).add(p)\\n\\n    result_rows = []\\n    for d in sorted(groups.keys()):\\n        products = sorted(groups[d])\\n        result_rows.append([d, len(products), \\\",\\\".join(products)])\\n\\n    return {\\n        \\\"columns\\\": [\\\"sell_date\\\", \\\"num_sold\\\", \\\"products\\\"],\\n        \\\"rows\\\": result_rows\\n    }\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1692,\n    \"completion_tokens\": 155,\n    \"total_tokens\": 1847,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1408\n    },\n    \"prompt_cache_hit_tokens\": 1408,\n    \"prompt_cache_miss_tokens\": 284\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    }
+  ],
+  "rejected": [],
+  "state": "building",
+  "profile": {
+    "id": "99f2deec8d144833836ca4cd35394438",
+    "name": "DeepSeek Flash · 关闭思考",
+    "model_name": "deepseek-flash",
+    "api_url": "https://api.deepseek.com"
+  }
+}

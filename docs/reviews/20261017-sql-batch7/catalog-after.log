@@ -1,0 +1,30 @@
+{"cold_profiled_seconds": 5.91438879998168, "before_cold_profiled_seconds": 6.282, "counts": {"total": 2944, "ready": 200, "historical": 100, "extension": 100, "generated_ready": 15, "can_generate_tests": 15, "can_generate": 2944, "protocol_ready": 20, "independent_package_ready": 72}, "scope": "one_profiled_local_read_not_a_latency_SLA"}
+         3322471 function calls (3318322 primitive calls) in 5.912 seconds
+
+   Ordered by: cumulative time
+   List reduced from 923 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.083    0.083    5.913    5.913 D:\MCIBench-main\local\lab\catalog.py:138(catalog)
+    24452    0.038    0.000    2.496    0.000 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:886(is_file)
+    24938    0.018    0.000    2.487    0.000 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:835(stat)
+    25315    1.947    0.000    2.481    0.000 {built-in method nt.stat}
+     2944    0.011    0.000    2.112    0.001 D:\MCIBench-main\local\lab\problem_io.py:24(languages)
+     2944    0.025    0.000    2.101    0.001 D:\MCIBench-main\local\lab\problem_io.py:15(kind)
+     3151    0.008    0.000    1.061    0.000 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1022(read_text)
+      100    0.001    0.000    1.036    0.010 D:\MCIBench-main\local\judge.py:87(load_cases)
+      100    0.008    0.000    1.023    0.010 D:\MCIBench-main\local\common.py:70(load_json)
+       17    0.038    0.002    0.919    0.054 D:\MCIBench-main\local\harness\identity.py:50(judge_source_closure)
+      106    0.003    0.000    0.890    0.008 D:\MCIBench-main\local\lab\catalog.py:117(lab_package_evidence)
+     1319    0.002    0.000    0.785    0.001 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\__init__.py:299(loads)
+     1319    0.003    0.000    0.782    0.001 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:333(decode)
+     1472    0.775    0.001    0.775    0.001 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\json\decoder.py:344(raw_decode)
+     3151    0.670    0.000    0.725    0.000 {method 'read' of '_io.TextIOWrapper' objects}
+       15    0.001    0.000    0.639    0.043 D:\MCIBench-main\local\lab\correctness_audit.py:173(evidence)
+       15    0.000    0.000    0.622    0.041 D:\MCIBench-main\local\lab\correctness_audit.py:156(receipt)
+       15    0.001    0.000    0.609    0.041 D:\MCIBench-main\local\lab\correctness_audit.py:18(binding)
+    28516    0.019    0.000    0.595    0.000 C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:447(__fspath__)
+       15    0.000    0.000    0.581    0.039 D:\MCIBench-main\local\lab\audited_judging.py:13(profile)
+
+
+

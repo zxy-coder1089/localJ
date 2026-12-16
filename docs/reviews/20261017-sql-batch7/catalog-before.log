@@ -1,0 +1,29 @@
+catalog_seconds 6.282 problems 2944
+         4854566 function calls (4849953 primitive calls) in 6.279 seconds
+
+   Ordered by: cumulative time
+   List reduced from 919 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.058    0.058    6.279    6.279 catalog.py:137(catalog)
+    52375    0.055    0.000    2.360    0.000 pathlib.py:886(is_file)
+    52866    0.028    0.000    2.325    0.000 pathlib.py:835(stat)
+    53217    1.483    0.000    2.308    0.000 {built-in method nt.stat}
+       45    0.101    0.002    2.107    0.047 identity.py:50(judge_source_closure)
+       15    0.004    0.000    1.686    0.112 testcase_workflow.py:120(read_bundle)
+      106    0.003    0.000    1.393    0.013 catalog.py:116(lab_package_evidence)
+     5597    0.014    0.000    1.182    0.000 pathlib.py:1022(read_text)
+      106    0.002    0.000    1.115    0.011 problem_packages.py:52(read)
+      106    0.008    0.000    1.044    0.010 problem_packages.py:27(binding)
+     2944    0.008    0.000    1.032    0.000 problem_io.py:24(languages)
+     2944    0.017    0.000    1.024    0.000 problem_io.py:15(kind)
+    60811    0.030    0.000    0.920    0.000 pathlib.py:447(__fspath__)
+    61304    0.102    0.000    0.890    0.000 pathlib.py:437(__str__)
+       15    0.002    0.000    0.863    0.058 catalog.py:19(_extension)
+        6    0.000    0.000    0.775    0.129 threading.py:1117(join)
+        6    0.000    0.000    0.774    0.129 threading.py:1155(_wait_for_tstate_lock)
+    56571    0.050    0.000    0.737    0.000 pathlib.py:551(drive)
+       15    0.001    0.000    0.705    0.047 correctness_audit.py:173(evidence)
+       15    0.002    0.000    0.704    0.047 catalog.py:61(base_cases)
+
+

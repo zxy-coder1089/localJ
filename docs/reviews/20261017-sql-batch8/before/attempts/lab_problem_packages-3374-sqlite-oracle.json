@@ -1,0 +1,72 @@
+{
+  "language": "sqlite",
+  "response": {
+    "raw": "WITH RECURSIVE\n  chars(content_id, original_text, pos, len, out, prev) AS (\n    SELECT content_id, content_text, 1, length(content_text), '', ' '\n    FROM user_content\n    UNION ALL\n    SELECT\n      content_id,\n      original_text,\n      pos + 1,\n      len,\n      out || CASE\n        WHEN prev IN (' ', '-') THEN upper(substr(original_text, pos, 1))\n        ELSE lower(substr(original_text, pos, 1))\n      END,\n      substr(original_text, pos, 1)\n    FROM chars\n    WHERE pos <= len\n  )\nSELECT\n  content_id,\n  original_text,\n  out AS converted_text\nFROM chars\nWHERE pos = len + 1\nORDER BY content_id;",
+    "code": "WITH RECURSIVE\n  chars(content_id, original_text, pos, len, out, prev) AS (\n    SELECT content_id, content_text, 1, length(content_text), '', ' '\n    FROM user_content\n    UNION ALL\n    SELECT\n      content_id,\n      original_text,\n      pos + 1,\n      len,\n      out || CASE\n        WHEN prev IN (' ', '-') THEN upper(substr(original_text, pos, 1))\n        ELSE lower(substr(original_text, pos, 1))\n      END,\n      substr(original_text, pos, 1)\n    FROM chars\n    WHERE pos <= len\n  )\nSELECT\n  content_id,\n  original_text,\n  out AS converted_text\nFROM chars\nWHERE pos = len + 1\nORDER BY content_id;",
+    "raw_sha256": "442e1949ce3db2b7b1bc568b5abc676e3aedc55e4be389a97609a65ee5b1ba81",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1818,
+      "completion_tokens": 168,
+      "total_tokens": 1986,
+      "prompt_tokens_details": {
+        "cached_tokens": 1152
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 666
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:28:39.055863+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "6226aa2e426e08612bf9058bda926d8c8146c73a93ec3581eb127c1f62d98e47",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1818,
+            "completion_tokens": 168,
+            "total_tokens": 1986,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 666
+          },
+          "content_chars": 600,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1343.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1089,
+          "response_sha256": "c42e37573a7b435ec3347b299d691f656d81a99287a526abfbddec3ad9333528",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"142226e6-575a-4ca0-95e9-839c6f8377c7\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225722,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"WITH RECURSIVE\\n  chars(content_id, original_text, pos, len, out, prev) AS (\\n    SELECT content_id, content_text, 1, length(content_text), '', ' '\\n    FROM user_content\\n    UNION ALL\\n    SELECT\\n      content_id,\\n      original_text,\\n      pos + 1,\\n      len,\\n      out || CASE\\n        WHEN prev IN (' ', '-') THEN upper(substr(original_text, pos, 1))\\n        ELSE lower(substr(original_text, pos, 1))\\n      END,\\n      substr(original_text, pos, 1)\\n    FROM chars\\n    WHERE pos <= len\\n  )\\nSELECT\\n  content_id,\\n  original_text,\\n  out AS converted_text\\nFROM chars\\nWHERE pos = len + 1\\nORDER BY content_id;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1818,\n    \"completion_tokens\": 168,\n    \"total_tokens\": 1986,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1152\n    },\n    \"prompt_cache_hit_tokens\": 1152,\n    \"prompt_cache_miss_tokens\": 666\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

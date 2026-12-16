@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    table = data[\"tables\"][\"DailySales\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    di = cols.index(\"date_id\")\n    mi = cols.index(\"make_name\")\n    li = cols.index(\"lead_id\")\n    pi = cols.index(\"partner_id\")\n    groups = {}\n    order = []\n    for r in rows:\n        key = (r[di], r[mi])\n        if key not in groups:\n            groups[key] = [set(), set()]\n            order.append(key)\n        groups[key][0].add(r[li])\n        groups[key][1].add(r[pi])\n    out_rows = []\n    for key in order:\n        out_rows.append([key[0], key[1], len(groups[key][0]), len(groups[key][1])])\n    return {\n        \"columns\": [\"date_id\", \"make_name\", \"unique_leads\", \"unique_partners\"],\n        \"rows\": out_rows,\n    }\n```",
+    "code": "def solve(data: dict):\n    table = data[\"tables\"][\"DailySales\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    di = cols.index(\"date_id\")\n    mi = cols.index(\"make_name\")\n    li = cols.index(\"lead_id\")\n    pi = cols.index(\"partner_id\")\n    groups = {}\n    order = []\n    for r in rows:\n        key = (r[di], r[mi])\n        if key not in groups:\n            groups[key] = [set(), set()]\n            order.append(key)\n        groups[key][0].add(r[li])\n        groups[key][1].add(r[pi])\n    out_rows = []\n    for key in order:\n        out_rows.append([key[0], key[1], len(groups[key][0]), len(groups[key][1])])\n    return {\n        \"columns\": [\"date_id\", \"make_name\", \"unique_leads\", \"unique_partners\"],\n        \"rows\": out_rows,\n    }",
+    "raw_sha256": "0c5a9d45cfb7a93c66ec8e15f9009bc932ac4d1068f903c419ebbcfc2a85aac1",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1485,
+      "completion_tokens": 214,
+      "total_tokens": 1699,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1229
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T07:17:35.820200+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "5893169e46328028de109eaa9475911e220b67dd1dc673933bc95b613e620fde",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1485,
+            "completion_tokens": 214,
+            "total_tokens": 1699,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 1229
+          },
+          "content_chars": 756,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1969.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1273,
+          "response_sha256": "af467103619376b9503eb6b6d8a4b40ca058e99baf3142814d52bab69caf9574",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"9bb29481-c9da-4fe2-b97f-a72b0c4fbf04\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221459,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"DailySales\\\"]\\n    cols = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    di = cols.index(\\\"date_id\\\")\\n    mi = cols.index(\\\"make_name\\\")\\n    li = cols.index(\\\"lead_id\\\")\\n    pi = cols.index(\\\"partner_id\\\")\\n    groups = {}\\n    order = []\\n    for r in rows:\\n        key = (r[di], r[mi])\\n        if key not in groups:\\n            groups[key] = [set(), set()]\\n            order.append(key)\\n        groups[key][0].add(r[li])\\n        groups[key][1].add(r[pi])\\n    out_rows = []\\n    for key in order:\\n        out_rows.append([key[0], key[1], len(groups[key][0]), len(groups[key][1])])\\n    return {\\n        \\\"columns\\\": [\\\"date_id\\\", \\\"make_name\\\", \\\"unique_leads\\\", \\\"unique_partners\\\"],\\n        \\\"rows\\\": out_rows,\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1485,\n    \"completion_tokens\": 214,\n    \"total_tokens\": 1699,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 1229\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

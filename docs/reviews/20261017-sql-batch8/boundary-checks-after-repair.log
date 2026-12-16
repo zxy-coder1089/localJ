@@ -1,0 +1,16 @@
+1934 published_answer_oracle python3 PASS
+1934 published_answer_oracle sqlite PASS
+1934 published_answer_oracle mysql PASS
+1934 published_constraint_validator python3 PASS
+1934 published_native_reference mysql PASS
+3374 published_answer_oracle python3 PASS
+3374 published_answer_oracle sqlite PASS
+3374 published_answer_oracle mysql PASS
+3374 published_constraint_validator python3 PASS
+3374 published_native_reference mysql PASS
+3436 published_answer_oracle python3 PASS
+3436 published_answer_oracle sqlite PASS
+3436 published_answer_oracle mysql PASS
+3436 published_constraint_validator python3 PASS
+3436 published_native_reference mysql PASS
+Boundary checks 50 retained issues 5

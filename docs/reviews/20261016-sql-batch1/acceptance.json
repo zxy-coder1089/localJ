@@ -1,0 +1,52 @@
+{
+  "status": "progress_full_goal_not_complete",
+  "served_build": {
+    "build_id": "e6aac00f2895ec16f84e493ce77b578bba2125e63d1993d2debe4e07c48a08e1"
+  },
+  "new_sql_workflows": 21,
+  "new_sql_candidate_statuses": {
+    "Accepted": 21
+  },
+  "model_generated_extra_inputs": 252,
+  "sql_cases_across_new_workflows": 275,
+  "sql_operation_checks": 15,
+  "sql_public_schemas_structurally_checked": 98,
+  "explicit_primary_key_problem_count": 63,
+  "sql_translation_targets": {
+    "Accepted": 1,
+    "Wrong Answer": 1
+  },
+  "new_frozen_replays": 23,
+  "legacy_frozen_replays": 19,
+  "replay_failures": 0,
+  "source_closure_unchanged": true,
+  "sql_existing_packages_revalidated": 21,
+  "protocol_corpora_revalidated": 20,
+  "catalog_counts_at_snapshot": {
+    "total": 2944,
+    "ready": 200,
+    "historical": 100,
+    "extension": 100,
+    "generated_ready": 15,
+    "can_generate_tests": 15,
+    "can_generate": 2944,
+    "protocol_ready": 20,
+    "independent_package_ready": 25
+  },
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "fp": 70,
+    "fn": 43
+  },
+  "inspected_runtime_pairs": 62,
+  "full_regressions": 352,
+  "limits": [
+    "not_all_2944_problem_language_pairs_verified",
+    "mysql_sqlite_semantic_equivalence_not_established",
+    "validators_outside_reviewed_structure_remain_model_proposed",
+    "arbitrary_js_callbacks_and_equal_deadlines_remain_limited",
+    "old_failed_task_results_not_rewritten"
+  ],
+  "targeted_update_regressions": 47,
+  "public_format_count": 2944
+}

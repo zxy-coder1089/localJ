@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCIBench 评测报告 · 闭环链-翻译 python3到cpp</title><style>body{font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:24px;max-width:1080px;color:#222}h1{font-size:20px}h2{font-size:16px;margin-top:28px}b{font-weight:600}table{border-collapse:collapse;margin:8px 0}th,td{border:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}th{background:#f6f6f6;font-weight:600}pre{background:#f7f7f7;border:1px solid #e5e5e5;padding:8px;overflow:auto;white-space:pre-wrap}.muted{color:#666;font-size:12px}.matrix td{text-align:center}.cand{border-top:1px solid #eee;padding-top:12px;margin-top:12px}</style></head><body><h1>MCIBench 评测报告</h1><p class="muted">离线生成；不加载任何外部资源或脚本。</p><table><tr><th>任务</th><td>63b73aad3c834f49bd47ce6a6629d5e6</td></tr><tr><th>状态</th><td>completed</td></tr><tr><th>类型</th><td>generate/translate</td></tr><tr><th>创建时间</th><td>2026-10-18T10:19:17+00:00</td></tr><tr><th>操作人</th><td>legacy/unknown</td></tr><tr><th>父任务</th><td>-</td></tr><tr><th>派生任务</th><td>无</td></tr><tr><th>模型</th><td>[&#x27;99f2deec8d144833836ca4cd35394438&#x27;]</td></tr><tr><th>题目</th><td>[3235]</td></tr><tr><th>语言</th><td>[&#x27;cpp&#x27;]</td></tr></table><section><h2>候选 1 · q3235 / cpp</h2><table><tr><th>谱熵 U</th><td>0.0</td></tr><tr><th>method</th><td>code-mue-v1-spec-normalized</td></tr><tr><th>sample / probe</th><td>2 / 2</td></tr></table><p class="muted">低 U 只表示候选在探测输入上行为一致，不能证明代码正确。</p><h4>行为矩阵</h4><table class="matrix"><tr><th></th><th>1</th><th>2</th></tr><tr><th>1</th><td>1.00</td><td>1.00</td></tr><tr><th>2</th><td>1.00</td><td>1.00</td></tr></table><h4>答案依据</h4><table><tr><th>证据级别</th><td>official_examples_only</td></tr><tr><th>答案来源</th><td>3235/判断矩形的两个角落是否可达(English) [check-if-the-rectangle-corner-is-reachable].txt</td></tr><tr><th>答案 sha256</th><td>719de6d6bb2ccf3a</td></tr><tr><th>已通过独立参考执行的语言</th><td>c, cpp, csharp, golang, java, javascript, python3, rust</td></tr><tr><th>尚无参考执行的语言</th><td>无</td></tr></table><table><tr><th>语言</th><th>gate</th><th>correct</th><th>dropped</th></tr><tr><td>c</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>cpp</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>csharp</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>golang</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>java</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>javascript</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>python3</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>rust</td><td>Accepted</td><td>4/4</td><td>0</td></tr></table><p class="muted">答案限制: finite_tests_not_proof; oracle_agreement_can_share_errors</p><section class="cand"><h3>候选 1</h3><table><tr><th>判定</th><td>Accepted <span class="muted">(4/4, full-corpus-verdict-v1)</span></td></tr><tr><th>AC</th><td>True</td></tr><tr><th>sha256</th><td>42ace1e87ac590e1</td></tr></table><h4>保存的源码</h4><pre class="code">class Solution {
+public:
+    bool canReachCorner(int xCorner, int yCorner, vector&lt;vector&lt;int&gt;&gt;&amp; circles) {
+        auto pointInCircle = [](long long px, long long py, long long x, long long y, long long r) {
+            return (x - px) * (x - px) + (y - py) * (y - py) &lt;= r * r;
+        };
+
+        auto circleIntersectsTopLeftOfRectangle = [&amp;](long long x, long long y, long long r) {
+            return (std::llabs(x) &lt;= r &amp;&amp; 0 &lt;= y &amp;&amp; y &lt;= yCorner) ||
+                   (0 &lt;= x &amp;&amp; x &lt;= xCorner &amp;&amp; std::llabs(y - yCorner) &lt;= r) ||
+                   pointInCircle(x, y, 0, yCorner, r);
+        };
+
+        auto circleIntersectsBottomRightOfRectangle = [&amp;](long long x, long long y, long long r) {
+            return (std::llabs(y) &lt;= r &amp;&amp; 0 &lt;= x &amp;&amp; x &lt;= xCorner) ||
+                   (0 &lt;= y &amp;&amp; y &lt;= yCorner &amp;&amp; std::llabs(x - xCorner) &lt;= r) ||
+                   pointInCircle(x, y, xCorner, 0, r);
+        };
+
+        auto circlesIntersectInRectangle = [&amp;](long long x1, long long y1, long long r1,
+                                               long long x2, long long y2, long long r2) {
+            return (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) &lt;= (r1 + r2) * (r1 + r2) &amp;&amp;
+                   x1 * r2 + x2 * r1 &lt; (r1 + r2) * (long long)xCorner &amp;&amp;
+                   y1 * r2 + y2 * r1 &lt; (r1 + r2) * (long long)yCorner;
+        };
+
+        int n = circles.size();
+        vector&lt;bool&gt; visited(n, false);
+
+        std::function&lt;bool(int)&gt; dfs = [&amp;](int i) -&gt; bool {
+            long long x1 = circles[i][0], y1 = circles[i][1], r1 = circles[i][2];
+            if (circleIntersectsBottomRightOfRectangle(x1, y1, r1)) {
+                return true;
+            }
+            visited[i] = true;
+            for (int j = 0; j &lt; n; ++j) {
+                if (!visited[j]) {
+                    long long x2 = circles[j][0], y2 = circles[j][1], r2 = circles[j][2];
+                    if (circlesIntersectInRectangle(x1, y1, r1, x2, y2, r2) &amp;&amp; dfs(j)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+
+        for (int i = 0; i &lt; n; ++i) {
+            long long x = circles[i][0], y = circles[i][1], r = circles[i][2];
+            if (pointInCircle(0, 0, x, y, r) || pointInCircle(xCorner, yCorner, x, y, r)) {
+                return false;
+            }
+            if (!visited[i] &amp;&amp; circleIntersectsTopLeftOfRectangle(x, y, r) &amp;&amp; dfs(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+};</pre><table><tr><th>转译保持率</th><td>1.0000</td></tr><tr><th>源语言</th><td>python3</td></tr><tr><th>source sha256</th><td>d00c81154746d392</td></tr></table><h4>源程序</h4><pre class="code">class Solution:
+    def canReachCorner(self, xCorner: int, yCorner: int, circles: List[List[int]]) -&gt; bool:
+
+        def pointInCircle(px: int, py: int, x: int, y: int, r: int) -&gt; bool:
+            return (x - px) ** 2 + (y - py) ** 2 &lt;= r ** 2
+
+        def circleIntersectsTopLeftOfRectangle(x: int, y: int, r: int, xCorner: int, yCorner: int) -&gt; bool:
+            return (abs(x) &lt;= r and 0 &lt;= y &lt;= yCorner) or (0 &lt;= x &lt;= xCorner and abs(y - yCorner) &lt;= r) or pointInCircle(x, y, 0, yCorner, r)
+        
+        def circleIntersectsBottomRightOfRectangle(x: int, y: int, r: int, xCorner: int, yCorner: int) -&gt; bool:
+            return (abs(y) &lt;= r and 0 &lt;= x &lt;= xCorner) or (0 &lt;= y &lt;= yCorner and abs(x - xCorner) &lt;= r) or (pointInCircle(x, y, xCorner, 0, r))
+
+        def circlesIntersectInRectangle(x1: int, y1: int, r1: int, x2: int, y2: int, r2: int, xCorner: int, yCorner: int) -&gt; bool:
+            return (x1 - x2) ** 2 + (y1 - y2) ** 2 &lt;= (r1 + r2) ** 2 and x1 * r2 + x2 * r1 &lt; (r1 + r2) * xCorner and y1 * r2 + y2 * r1 &lt; (r1 + r2) * yCorner
+
+        visited = [False] * len(circles)
+        def dfs(i: int) -&gt; bool:
+            x1, y1, r1 = circles[i]
+            if circleIntersectsBottomRightOfRectangle(x1, y1, r1, xCorner, yCorner):
+                return True
+            visited[i] = True
+            for j, (x2, y2, r2) in enumerate(circles):
+                if (not visited[j]) and circlesIntersectInRectangle(x1, y1, r1, x2, y2, r2, xCorner, yCorner) and dfs(j):
+                    return True
+            return False
+
+        for i, (x, y, r) in enumerate(circles):
+            if pointInCircle(0, 0, x, y, r) or pointInCircle(xCorner, yCorner, x, y, r):
+                return False
+            if (not visited[i]) and circleIntersectsTopLeftOfRectangle(x, y, r, xCorner, yCorner) and dfs(i):
+                return False
+        return True</pre><h4>逐输入对比</h4><table><tr><th>#</th><th>源程序输出</th><th>目标程序输出</th><th>match</th></tr><tr><td>1</td><td>value false</td><td>value false</td><td>yes</td></tr><tr><td>2</td><td>value true</td><td>value true</td><td>yes</td></tr></table></section><section class="cand"><h3>候选 2</h3><table><tr><th>判定</th><td>Accepted <span class="muted">(4/4, full-corpus-verdict-v1)</span></td></tr><tr><th>AC</th><td>True</td></tr><tr><th>sha256</th><td>42ace1e87ac590e1</td></tr></table><h4>保存的源码</h4><pre class="code">class Solution {
+public:
+    bool canReachCorner(int xCorner, int yCorner, vector&lt;vector&lt;int&gt;&gt;&amp; circles) {
+        auto pointInCircle = [](long long px, long long py, long long x, long long y, long long r) {
+            return (x - px) * (x - px) + (y - py) * (y - py) &lt;= r * r;
+        };
+
+        auto circleIntersectsTopLeftOfRectangle = [&amp;](long long x, long long y, long long r) {
+            return (std::llabs(x) &lt;= r &amp;&amp; 0 &lt;= y &amp;&amp; y &lt;= yCorner) ||
+                   (0 &lt;= x &amp;&amp; x &lt;= xCorner &amp;&amp; std::llabs(y - yCorner) &lt;= r) ||
+                   pointInCircle(x, y, 0, yCorner, r);
+        };
+
+        auto circleIntersectsBottomRightOfRectangle = [&amp;](long long x, long long y, long long r) {
+            return (std::llabs(y) &lt;= r &amp;&amp; 0 &lt;= x &amp;&amp; x &lt;= xCorner) ||
+                   (0 &lt;= y &amp;&amp; y &lt;= yCorner &amp;&amp; std::llabs(x - xCorner) &lt;= r) ||
+                   pointInCircle(x, y, xCorner, 0, r);
+        };
+
+        auto circlesIntersectInRectangle = [&amp;](long long x1, long long y1, long long r1,
+                                               long long x2, long long y2, long long r2) {
+            return (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) &lt;= (r1 + r2) * (r1 + r2) &amp;&amp;
+                   x1 * r2 + x2 * r1 &lt; (r1 + r2) * (long long)xCorner &amp;&amp;
+                   y1 * r2 + y2 * r1 &lt; (r1 + r2) * (long long)yCorner;
+        };
+
+        int n = circles.size();
+        vector&lt;bool&gt; visited(n, false);
+
+        std::function&lt;bool(int)&gt; dfs = [&amp;](int i) -&gt; bool {
+            long long x1 = circles[i][0], y1 = circles[i][1], r1 = circles[i][2];
+            if (circleIntersectsBottomRightOfRectangle(x1, y1, r1)) {
+                return true;
+            }
+            visited[i] = true;
+            for (int j = 0; j &lt; n; ++j) {
+                if (!visited[j]) {
+                    long long x2 = circles[j][0], y2 = circles[j][1], r2 = circles[j][2];
+                    if (circlesIntersectInRectangle(x1, y1, r1, x2, y2, r2) &amp;&amp; dfs(j)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+
+        for (int i = 0; i &lt; n; ++i) {
+            long long x = circles[i][0], y = circles[i][1], r = circles[i][2];
+            if (pointInCircle(0, 0, x, y, r) || pointInCircle(xCorner, yCorner, x, y, r)) {
+                return false;
+            }
+            if (!visited[i] &amp;&amp; circleIntersectsTopLeftOfRectangle(x, y, r) &amp;&amp; dfs(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+};</pre><table><tr><th>转译保持率</th><td>1.0000</td></tr><tr><th>源语言</th><td>python3</td></tr><tr><th>source sha256</th><td>d00c81154746d392</td></tr></table><h4>源程序</h4><pre class="code">class Solution:
+    def canReachCorner(self, xCorner: int, yCorner: int, circles: List[List[int]]) -&gt; bool:
+
+        def pointInCircle(px: int, py: int, x: int, y: int, r: int) -&gt; bool:
+            return (x - px) ** 2 + (y - py) ** 2 &lt;= r ** 2
+
+        def circleIntersectsTopLeftOfRectangle(x: int, y: int, r: int, xCorner: int, yCorner: int) -&gt; bool:
+            return (abs(x) &lt;= r and 0 &lt;= y &lt;= yCorner) or (0 &lt;= x &lt;= xCorner and abs(y - yCorner) &lt;= r) or pointInCircle(x, y, 0, yCorner, r)
+        
+        def circleIntersectsBottomRightOfRectangle(x: int, y: int, r: int, xCorner: int, yCorner: int) -&gt; bool:
+            return (abs(y) &lt;= r and 0 &lt;= x &lt;= xCorner) or (0 &lt;= y &lt;= yCorner and abs(x - xCorner) &lt;= r) or (pointInCircle(x, y, xCorner, 0, r))
+
+        def circlesIntersectInRectangle(x1: int, y1: int, r1: int, x2: int, y2: int, r2: int, xCorner: int, yCorner: int) -&gt; bool:
+            return (x1 - x2) ** 2 + (y1 - y2) ** 2 &lt;= (r1 + r2) ** 2 and x1 * r2 + x2 * r1 &lt; (r1 + r2) * xCorner and y1 * r2 + y2 * r1 &lt; (r1 + r2) * yCorner
+
+        visited = [False] * len(circles)
+        def dfs(i: int) -&gt; bool:
+            x1, y1, r1 = circles[i]
+            if circleIntersectsBottomRightOfRectangle(x1, y1, r1, xCorner, yCorner):
+                return True
+            visited[i] = True
+            for j, (x2, y2, r2) in enumerate(circles):
+                if (not visited[j]) and circlesIntersectInRectangle(x1, y1, r1, x2, y2, r2, xCorner, yCorner) and dfs(j):
+                    return True
+            return False
+
+        for i, (x, y, r) in enumerate(circles):
+            if pointInCircle(0, 0, x, y, r) or pointInCircle(xCorner, yCorner, x, y, r):
+                return False
+            if (not visited[i]) and circleIntersectsTopLeftOfRectangle(x, y, r, xCorner, yCorner) and dfs(i):
+                return False
+        return True</pre><h4>逐输入对比</h4><table><tr><th>#</th><th>源程序输出</th><th>目标程序输出</th><th>match</th></tr><tr><td>1</td><td>value false</td><td>value false</td><td>yes</td></tr><tr><td>2</td><td>value true</td><td>value true</td><td>yes</td></tr></table></section></section><p class="muted">本任务产生的执行记录。</p><p class="muted">report lab-report-v3 · 2026-10-18T10:19:42+00:00</p></body></html>

@@ -1,0 +1,387 @@
+{
+  "original_job_id": "84e5a7abba884093ab799aa43807ca86",
+  "original_cases_sha256": "9a70047d0791351c794b1957f1189b886b050bfd5362c366a3f5343a3b09f60e",
+  "invalid_or_out_of_scope_cases": [
+    {
+      "index": 1,
+      "reason": "q602 main statement guarantees exactly one person with the most friends; tied/empty cases belong outside the main contract",
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "reason": "q602 main statement guarantees exactly one person with the most friends; tied/empty cases belong outside the main contract",
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                5,
+                6,
+                "2020/01/01"
+              ],
+              [
+                6,
+                7,
+                "2020/01/02"
+              ],
+              [
+                7,
+                8,
+                "2020/01/03"
+              ],
+              [
+                8,
+                5,
+                "2020/01/04"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "index": 4,
+      "reason": "q602 main statement guarantees exactly one person with the most friends; tied/empty cases belong outside the main contract",
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ],
+              [
+                2,
+                3,
+                "2016/06/08"
+              ],
+              [
+                3,
+                1,
+                "2016/06/09"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "reason": "q602 main statement guarantees exactly one person with the most friends; tied/empty cases belong outside the main contract",
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                100,
+                200,
+                "2022/12/31"
+              ],
+              [
+                200,
+                300,
+                "2022/12/31"
+              ],
+              [
+                300,
+                100,
+                "2022/12/31"
+              ],
+              [
+                100,
+                400,
+                "2023/01/01"
+              ],
+              [
+                400,
+                200,
+                "2023/01/01"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "index": 8,
+      "reason": "q602 self/repeated reverse friendship edges are outside the reviewed simple-graph scope; retained as unverified",
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                42,
+                43,
+                "2020/02/02"
+              ],
+              [
+                43,
+                42,
+                "2020/02/03"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "index": 10,
+      "reason": "q602 main statement guarantees exactly one person with the most friends; tied/empty cases belong outside the main contract",
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ],
+              [
+                2,
+                3,
+                "2016/06/04"
+              ],
+              [
+                3,
+                4,
+                "2016/06/05"
+              ],
+              [
+                4,
+                5,
+                "2016/06/06"
+              ],
+              [
+                5,
+                6,
+                "2016/06/07"
+              ],
+              [
+                6,
+                7,
+                "2016/06/08"
+              ],
+              [
+                7,
+                8,
+                "2016/06/09"
+              ],
+              [
+                8,
+                9,
+                "2016/06/10"
+              ],
+              [
+                9,
+                10,
+                "2016/06/11"
+              ],
+              [
+                10,
+                11,
+                "2016/06/12"
+              ],
+              [
+                11,
+                12,
+                "2016/06/13"
+              ],
+              [
+                12,
+                13,
+                "2016/06/14"
+              ],
+              [
+                13,
+                14,
+                "2016/06/15"
+              ],
+              [
+                14,
+                15,
+                "2016/06/16"
+              ],
+              [
+                15,
+                16,
+                "2016/06/17"
+              ],
+              [
+                16,
+                17,
+                "2016/06/18"
+              ],
+              [
+                17,
+                18,
+                "2016/06/19"
+              ],
+              [
+                18,
+                19,
+                "2016/06/20"
+              ],
+              [
+                19,
+                20,
+                "2016/06/21"
+              ],
+              [
+                20,
+                1,
+                "2016/06/22"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "index": 11,
+      "reason": "q602 self/repeated reverse friendship edges are outside the reviewed simple-graph scope; retained as unverified",
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ],
+              [
+                2,
+                1,
+                "2016/06/04"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "index": 12,
+      "reason": "q602 main statement guarantees exactly one person with the most friends; tied/empty cases belong outside the main contract",
+      "args": {
+        "tables": {
+          "RequestAccepted": {
+            "columns": [
+              "requester_id",
+              "accepter_id",
+              "accept_date"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                "2016/06/03"
+              ],
+              [
+                2,
+                3,
+                "2016/06/04"
+              ],
+              [
+                3,
+                4,
+                "2016/06/05"
+              ],
+              [
+                4,
+                1,
+                "2016/06/06"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

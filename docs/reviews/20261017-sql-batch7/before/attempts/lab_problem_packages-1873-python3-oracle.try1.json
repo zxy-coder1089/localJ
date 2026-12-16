@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    employees = data[\"tables\"][\"Employees\"]\n    cols = employees[\"columns\"]\n    rows = employees[\"rows\"]\n    idx_id = cols.index(\"employee_id\")\n    idx_name = cols.index(\"name\")\n    idx_salary = cols.index(\"salary\")\n    result = []\n    for row in rows:\n        eid = row[idx_id]\n        name = row[idx_name]\n        salary = row[idx_salary]\n        if eid % 2 == 1 and not name.startswith(\"M\"):\n            bonus = salary\n        else:\n            bonus = 0\n        result.append([eid, bonus])\n    result.sort(key=lambda x: x[0])\n    return {\"columns\": [\"employee_id\", \"bonus\"], \"rows\": result}\n```",
+    "code": "def solve(data: dict):\n    employees = data[\"tables\"][\"Employees\"]\n    cols = employees[\"columns\"]\n    rows = employees[\"rows\"]\n    idx_id = cols.index(\"employee_id\")\n    idx_name = cols.index(\"name\")\n    idx_salary = cols.index(\"salary\")\n    result = []\n    for row in rows:\n        eid = row[idx_id]\n        name = row[idx_name]\n        salary = row[idx_salary]\n        if eid % 2 == 1 and not name.startswith(\"M\"):\n            bonus = salary\n        else:\n            bonus = 0\n        result.append([eid, bonus])\n    result.sort(key=lambda x: x[0])\n    return {\"columns\": [\"employee_id\", \"bonus\"], \"rows\": result}",
+    "raw_sha256": "bf78cc9b06b3b9a432a76440fd546503c53c337236551742d7b29fc1f7703aae",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1021,
+      "completion_tokens": 166,
+      "total_tokens": 1187,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 765
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T07:25:43.841957+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "4de6165b7308806f39fe30247e56bd7ad60514258ba550e9ce5cd6513533a4c8",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1021,
+            "completion_tokens": 166,
+            "total_tokens": 1187,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 765
+          },
+          "content_chars": 631,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 906.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1138,
+          "response_sha256": "67a25e5f1d119deb211fb37a51188d60e7f8f1874a4fefab6b6ff6aa163c9c73",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"c26837be-12d4-417e-82d1-c7a5cf009951\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221947,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    employees = data[\\\"tables\\\"][\\\"Employees\\\"]\\n    cols = employees[\\\"columns\\\"]\\n    rows = employees[\\\"rows\\\"]\\n    idx_id = cols.index(\\\"employee_id\\\")\\n    idx_name = cols.index(\\\"name\\\")\\n    idx_salary = cols.index(\\\"salary\\\")\\n    result = []\\n    for row in rows:\\n        eid = row[idx_id]\\n        name = row[idx_name]\\n        salary = row[idx_salary]\\n        if eid % 2 == 1 and not name.startswith(\\\"M\\\"):\\n            bonus = salary\\n        else:\\n            bonus = 0\\n        result.append([eid, bonus])\\n    result.sort(key=lambda x: x[0])\\n    return {\\\"columns\\\": [\\\"employee_id\\\", \\\"bonus\\\"], \\\"rows\\\": result}\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1021,\n    \"completion_tokens\": 166,\n    \"total_tokens\": 1187,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 765\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

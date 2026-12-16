@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    logs = data[\"tables\"][\"logs\"]\n    cols = logs[\"columns\"]\n    rows = logs[\"rows\"]\n    ip_idx = cols.index(\"ip\")\n\n    def is_valid(ip):\n        parts = ip.split(\".\")\n        if len(parts) != 4:\n            return False\n        for p in parts:\n            if not p.isdigit():\n                return False\n            if len(p) > 1 and p[0] == \"0\":\n                return False\n            if int(p) > 255:\n                return False\n        return True\n\n    counts = {}\n    for row in rows:\n        ip = row[ip_idx]\n        if not is_valid(ip):\n            counts[ip] = counts.get(ip, 0) + 1\n\n    result_rows = [[ip, cnt] for ip, cnt in counts.items()]\n    result_rows.sort(key=lambda x: (x[1], x[0]), reverse=True)\n\n    return {\"columns\": [\"ip\", \"invalid_count\"], \"rows\": result_rows}\n```",
+    "code": "def solve(data: dict):\n    logs = data[\"tables\"][\"logs\"]\n    cols = logs[\"columns\"]\n    rows = logs[\"rows\"]\n    ip_idx = cols.index(\"ip\")\n\n    def is_valid(ip):\n        parts = ip.split(\".\")\n        if len(parts) != 4:\n            return False\n        for p in parts:\n            if not p.isdigit():\n                return False\n            if len(p) > 1 and p[0] == \"0\":\n                return False\n            if int(p) > 255:\n                return False\n        return True\n\n    counts = {}\n    for row in rows:\n        ip = row[ip_idx]\n        if not is_valid(ip):\n            counts[ip] = counts.get(ip, 0) + 1\n\n    result_rows = [[ip, cnt] for ip, cnt in counts.items()]\n    result_rows.sort(key=lambda x: (x[1], x[0]), reverse=True)\n\n    return {\"columns\": [\"ip\", \"invalid_count\"], \"rows\": result_rows}",
+    "raw_sha256": "d29168a4874da2b39e7d37141e98119360ebd64c60034576c2da4a84d90b2af7",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1152,
+      "completion_tokens": 225,
+      "total_tokens": 1377,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 896
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:31:48.914524+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "c1a9235f1f6358866f458fbb4e3580cd7bf08219bb2cc72a850da8e2ae646fed",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1152,
+            "completion_tokens": 225,
+            "total_tokens": 1377,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 896
+          },
+          "content_chars": 825,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1344.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1340,
+          "response_sha256": "805719b50450d318a62960f7146961cb9fb8b41dc8f49279011edf3d582a917b",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"93ef5248-fb6c-44e8-86ae-d528b25ff0c6\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225912,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    logs = data[\\\"tables\\\"][\\\"logs\\\"]\\n    cols = logs[\\\"columns\\\"]\\n    rows = logs[\\\"rows\\\"]\\n    ip_idx = cols.index(\\\"ip\\\")\\n\\n    def is_valid(ip):\\n        parts = ip.split(\\\".\\\")\\n        if len(parts) != 4:\\n            return False\\n        for p in parts:\\n            if not p.isdigit():\\n                return False\\n            if len(p) > 1 and p[0] == \\\"0\\\":\\n                return False\\n            if int(p) > 255:\\n                return False\\n        return True\\n\\n    counts = {}\\n    for row in rows:\\n        ip = row[ip_idx]\\n        if not is_valid(ip):\\n            counts[ip] = counts.get(ip, 0) + 1\\n\\n    result_rows = [[ip, cnt] for ip, cnt in counts.items()]\\n    result_rows.sort(key=lambda x: (x[1], x[0]), reverse=True)\\n\\n    return {\\\"columns\\\": [\\\"ip\\\", \\\"invalid_count\\\"], \\\"rows\\\": result_rows}\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1152,\n    \"completion_tokens\": 225,\n    \"total_tokens\": 1377,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 896\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

@@ -1,0 +1,168 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "checks": [
+    {
+      "label": "nested JSON roundtrip",
+      "language": "javascript",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "77 ms",
+        "memory": "47.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "519f023bee1a17fe6564ccd79adfde3b36158d7873d35c303ce348ff43bd7735",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "nested JSON roundtrip",
+      "language": "cpp",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "2 ms",
+        "memory": "10.1 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "804879953b15a732baa5e45e1919af9c391632d51f3dbeed27feb39190e00c7b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "cc536912ae6038cc5f5301cf0729a67388cbeb8437ab5897b988a56b58e0ea0b",
+          "asan_required": true,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "cpp",
+          "asan_status": "passed"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "reject lossy JSON conversion: Infinity",
+      "language": "javascript",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "70 ms",
+        "memory": "47.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "8f5ab7379d62b407cb1c4c12ddb7e2d078f3156170c1ad3be92a5a19fb36841e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "6644a0da7792dc9db3ae18a70a47b02b6c5b8fdca04ffdbf466fbcf21dbc1036",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: nonfinite JSON\n    at _mci_json_value (/w/driver.js:4:63)\n    at /w/driver.js:14:75\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "reject lossy JSON conversion: NaN",
+      "language": "javascript",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "66 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "8f5ab7379d62b407cb1c4c12ddb7e2d078f3156170c1ad3be92a5a19fb36841e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "bb546006772a902158cec5dc6db299741534238de06dbe4c0e1a2f27e37b1923",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: nonfinite JSON\n    at _mci_json_value (/w/driver.js:4:63)\n    at /w/driver.js:14:75\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "reject lossy JSON conversion: [undefined]",
+      "language": "javascript",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "67 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "10178001c1e2be86ecd131d56604fe1bba5ca0feb016b540015d0f1569b44c8d",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "cf376d70570f9c9feb60a0cabc1c76255fe904ab7c810d007b4e7df1fcc23404",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: non JSON value or cycle\n    at _mci_json_value (/w/driver.js:5:52)\n    at /w/driver.js:9:53\n    at Function.from (<anonymous>)\n    at _mci_json_value (/w/driver.js:9:39)\n    at /w/driver.js:14:75\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "label": "reject lossy JSON conversion: new Date(0)",
+      "language": "javascript",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "71 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b953635fe8eef8c9d900116f478dbf00a88b7c30af3d2deb7323200b2a40f401",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "1c9ed87753ff85b9e48fe1bce00bcaf5151f624d8f2b8479e47ab9c3e3133f28",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: non JSON object\n    at _mci_json_value (/w/driver.js:7:73)\n    at /w/driver.js:14:75\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript"
+        },
+        "outputs": []
+      }
+    }
+  ]
+}

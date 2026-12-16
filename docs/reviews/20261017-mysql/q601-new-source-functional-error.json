@@ -1,0 +1,148 @@
+{
+  "job_id": "033c31c4b320426aa0d1a5b8fb5e4800",
+  "qid": 601,
+  "source_sha256": "15766afd3612cd79ed9d6d30fa3c10040ab896b6536a21e1f1c87ad8720a35d8",
+  "source_unchanged": true,
+  "counterexample_origin": "official_example",
+  "input": {
+    "tables": {
+      "Stadium": {
+        "columns": [
+          "id",
+          "visit_date",
+          "people"
+        ],
+        "rows": [
+          [
+            1,
+            "2017-01-01",
+            10
+          ],
+          [
+            2,
+            "2017-01-02",
+            109
+          ],
+          [
+            3,
+            "2017-01-03",
+            150
+          ],
+          [
+            4,
+            "2017-01-04",
+            99
+          ],
+          [
+            5,
+            "2017-01-05",
+            145
+          ],
+          [
+            6,
+            "2017-01-06",
+            1455
+          ],
+          [
+            7,
+            "2017-01-07",
+            199
+          ],
+          [
+            8,
+            "2017-01-09",
+            188
+          ]
+        ],
+        "types": [
+          "INTEGER",
+          "TEXT",
+          "INTEGER"
+        ]
+      }
+    }
+  },
+  "expected": {
+    "columns": [
+      "id",
+      "visit_date",
+      "people"
+    ],
+    "rows": [
+      [
+        5,
+        "2017-01-05",
+        145
+      ],
+      [
+        6,
+        "2017-01-06",
+        1455
+      ],
+      [
+        7,
+        "2017-01-07",
+        199
+      ],
+      [
+        8,
+        "2017-01-09",
+        188
+      ]
+    ]
+  },
+  "observed": {
+    "columns": [
+      "id",
+      "visit_date",
+      "people"
+    ],
+    "rows": [
+      [
+        5,
+        "2017-01-05",
+        145
+      ],
+      [
+        6,
+        "2017-01-06",
+        1455
+      ]
+    ]
+  },
+  "runtime": {
+    "version": "native-mysql-isolated-v1",
+    "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+    "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+    "mysql_version": "8.0.36",
+    "client": "PyMySQL 1.1.2",
+    "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+    "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+    "network": "none",
+    "transport": "docker_exec_loopback_socketpair",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "collation": "utf8mb4_0900_ai_ci",
+    "query_budget_seconds": 5,
+    "schema_policy": "statement_type_families_explicit_keys_v1",
+    "limits": [
+      "finite_tests_not_proof",
+      "unspecified_varchar_lengths_and_decimal_precision_inferred",
+      "leetcode_server_configuration_not_verified"
+    ],
+    "verified_isolation": {
+      "network": "none",
+      "read_only_rootfs": true,
+      "user": "999:999",
+      "cap_drop": [
+        "ALL"
+      ],
+      "memory_bytes": 805306368,
+      "nano_cpus": 1000000000,
+      "host_binds": [],
+      "published_ports": {},
+      "mount_types": []
+    }
+  },
+  "reason": "The unconditional inner joins require two future IDs even for the OR branches, so valid trailing records are removed before WHERE evaluation.",
+  "not_a_dialect_failure": true
+}

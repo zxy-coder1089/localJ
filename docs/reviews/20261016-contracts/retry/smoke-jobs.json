@@ -1,0 +1,14 @@
+{
+  "cycle-entry": {
+    "id": "50fabec2b11e4f75a5dcb18fa735af2d",
+    "qid": 142,
+    "language": "python3",
+    "state": "completed"
+  },
+  "intersection": {
+    "id": "2216423bc6744aadbf022b5b0aee774c",
+    "qid": 160,
+    "language": "python3",
+    "state": "completed"
+  }
+}

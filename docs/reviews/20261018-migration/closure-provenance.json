@@ -1,0 +1,72 @@
+{
+ "version": "closure-provenance-v1",
+ "rows": [
+  {
+   "stage": "生成",
+   "job_id": "70742e9ad86c4ca2b0a0ba884aa3b8cb",
+   "state": "completed",
+   "code_sha256": [
+    "031b8c6159177e6fbd15fac1962964a759c938455311c6a5ce490a9f236e1737",
+    "40e71cfb46ba126ac2603c116d8047b2064f74facb3f5cf3d3b6650e6f66e094"
+   ],
+   "corpus_sha256": "719de6d6bb2ccf3a5638cda1180989c1ac82970252dbf818f357513b3fa80a7f",
+   "answer_cases_sha256": "719de6d6bb2ccf3a5638cda1180989c1ac82970252dbf818f357513b3fa80a7f",
+   "answer_level": "official_examples_only",
+   "executor": "combined_validation_probes",
+   "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+   "judge_closure_files": 25,
+   "lab_judge_version": "lab-int32-min-recheck-v1",
+   "model_calls": null
+  },
+  {
+   "stage": "复判",
+   "job_id": "c1669bb05fc246f6b2223305d8816c6e",
+   "state": "completed",
+   "code_sha256": [
+    "031b8c6159177e6fbd15fac1962964a759c938455311c6a5ce490a9f236e1737"
+   ],
+   "corpus_sha256": "719de6d6bb2ccf3a5638cda1180989c1ac82970252dbf818f357513b3fa80a7f",
+   "answer_cases_sha256": "719de6d6bb2ccf3a5638cda1180989c1ac82970252dbf818f357513b3fa80a7f",
+   "answer_level": "official_examples_only",
+   "executor": "combined_validation_probes",
+   "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+   "judge_closure_files": 0,
+   "lab_judge_version": "lab-int32-min-recheck-v1",
+   "model_calls": 0
+  },
+  {
+   "stage": "恢复",
+   "job_id": "f4e4b310c3254dc09b12fb87732a87e4",
+   "state": "completed",
+   "code_sha256": [
+    "031b8c6159177e6fbd15fac1962964a759c938455311c6a5ce490a9f236e1737",
+    "40e71cfb46ba126ac2603c116d8047b2064f74facb3f5cf3d3b6650e6f66e094"
+   ],
+   "corpus_sha256": "719de6d6bb2ccf3a5638cda1180989c1ac82970252dbf818f357513b3fa80a7f",
+   "answer_cases_sha256": "719de6d6bb2ccf3a5638cda1180989c1ac82970252dbf818f357513b3fa80a7f",
+   "answer_level": "official_examples_only",
+   "executor": "combined_validation_probes",
+   "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+   "judge_closure_files": 25,
+   "lab_judge_version": "resume-frozen-judging-v2",
+   "model_calls": 0
+  },
+  {
+   "stage": "翻译",
+   "job_id": "63b73aad3c834f49bd47ce6a6629d5e6",
+   "state": "completed",
+   "code_sha256": [
+    "42ace1e87ac590e1619864ad5263f0ccd691870d0e6fe5d95f073e8bb7c6c6af",
+    "42ace1e87ac590e1619864ad5263f0ccd691870d0e6fe5d95f073e8bb7c6c6af"
+   ],
+   "corpus_sha256": "719de6d6bb2ccf3a5638cda1180989c1ac82970252dbf818f357513b3fa80a7f",
+   "answer_cases_sha256": "719de6d6bb2ccf3a5638cda1180989c1ac82970252dbf818f357513b3fa80a7f",
+   "answer_level": "official_examples_only",
+   "executor": "combined_validation_probes",
+   "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+   "judge_closure_files": 25,
+   "lab_judge_version": "lab-int32-min-recheck-v1",
+   "model_calls": null
+  }
+ ]
+}

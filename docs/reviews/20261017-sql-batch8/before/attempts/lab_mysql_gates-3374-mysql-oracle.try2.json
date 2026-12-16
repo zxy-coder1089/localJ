@@ -1,0 +1,72 @@
+{
+  "language": "mysql",
+  "response": {
+    "raw": "```sql\nSELECT\n  content_id,\n  content_text AS original_text,\n  REGEXP_REPLACE(\n    LOWER(content_text),\n    '(^|[^a-z])([a-z])',\n    CONCAT('$1', UPPER('$2'))\n  ) AS converted_text\nFROM user_content\nORDER BY content_id;\n```",
+    "code": "SELECT\n  content_id,\n  content_text AS original_text,\n  REGEXP_REPLACE(\n    LOWER(content_text),\n    '(^|[^a-z])([a-z])',\n    CONCAT('$1', UPPER('$2'))\n  ) AS converted_text\nFROM user_content\nORDER BY content_id;",
+    "raw_sha256": "83ea7bd6ccf887e8194f1a3f9c4f2188b7ed290deaeb4bf4735335057192e686",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1568,
+      "completion_tokens": 73,
+      "total_tokens": 1641,
+      "prompt_tokens_details": {
+        "cached_tokens": 1280
+      },
+      "prompt_cache_hit_tokens": 1280,
+      "prompt_cache_miss_tokens": 288
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:29:07.066070+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "6b622eb14920abcda6722eaa71567a5db3723db89cc286cef47c2bb1865e39a6",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1568,
+            "completion_tokens": 73,
+            "total_tokens": 1641,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 288
+          },
+          "content_chars": 223,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 875.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 698,
+          "response_sha256": "1baaf84a20f4b686d59a5411a5beb04fb42aba3a756c5f453eb6e3de58c7b525",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"d822b1ca-b278-45a9-98f0-b4f690708b19\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225750,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nSELECT\\n  content_id,\\n  content_text AS original_text,\\n  REGEXP_REPLACE(\\n    LOWER(content_text),\\n    '(^|[^a-z])([a-z])',\\n    CONCAT('$1', UPPER('$2'))\\n  ) AS converted_text\\nFROM user_content\\nORDER BY content_id;\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1568,\n    \"completion_tokens\": 73,\n    \"total_tokens\": 1641,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1280\n    },\n    \"prompt_cache_hit_tokens\": 1280,\n    \"prompt_cache_miss_tokens\": 288\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

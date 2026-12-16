@@ -1,0 +1,1394 @@
+{
+  "runtime": {
+    "version": "native-mysql-isolated-v1",
+    "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+    "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+    "mysql_version": "8.0.36",
+    "client": "PyMySQL 1.1.2",
+    "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+    "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+    "network": "none",
+    "transport": "docker_exec_loopback_socketpair",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "collation": "utf8mb4_0900_ai_ci",
+    "query_budget_seconds": 5,
+    "schema_policy": "statement_type_families_explicit_keys_v1",
+    "limits": [
+      "finite_tests_not_proof",
+      "unspecified_varchar_lengths_and_decimal_precision_inferred",
+      "leetcode_server_configuration_not_verified"
+    ]
+  },
+  "checks": [
+    {
+      "label": "text_preserved",
+      "qid": 180,
+      "source_sha256": "b286c8799a3e434e448d5ea3003ae7b38e7cdb99353be60cf7b9030482ef87fb",
+      "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+      "wanted": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "2 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "b286c8799a3e434e448d5ea3003ae7b38e7cdb99353be60cf7b9030482ef87fb",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "ConsecutiveNums",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Logs",
+                  "ddl": "CREATE TABLE `Logs` (`id` INT,`num` VARCHAR(255),PRIMARY KEY (`id`))",
+                  "limits": [
+                    "num: unspecified text/enum width uses VARCHAR(255)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 1.7739000031724572,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "numeric_text_coercion_rejected",
+      "qid": 180,
+      "source_sha256": "2753724c0e912d59b295ed0fc2044c2e1be033e44796d34ec53d7bf12f26a0fa",
+      "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+      "wanted": "Wrong Answer",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "2 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "2753724c0e912d59b295ed0fc2044c2e1be033e44796d34ec53d7bf12f26a0fa",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "host JSON comparison failed",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "ConsecutiveNums",
+                  "mysql_type": 8,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Logs",
+                  "ddl": "CREATE TABLE `Logs` (`id` INT,`num` VARCHAR(255),PRIMARY KEY (`id`))",
+                  "limits": [
+                    "num: unspecified text/enum width uses VARCHAR(255)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 1.9800000009126961,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "syntax_failure",
+      "qid": 180,
+      "source_sha256": "5734856032687f3b5b772bd84dc239fd7d82c35a79dad6043ae11b80ebf23777",
+      "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+      "wanted": "Runtime Error",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "1 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "5734856032687f3b5b772bd84dc239fd7d82c35a79dad6043ae11b80ebf23777",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "(1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM Logs' at line 1\")",
+          "asan_required": false,
+          "column_metadata": [],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Logs",
+                  "ddl": "CREATE TABLE `Logs` (`id` INT,`num` VARCHAR(255),PRIMARY KEY (`id`))",
+                  "limits": [
+                    "num: unspecified text/enum width uses VARCHAR(255)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 1.1187999916728586,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "bounded_query_timeout",
+      "qid": 180,
+      "source_sha256": "6e26d3083a049a0752d81fadb96adaa81fba7988614a497c92df56cc5e4e8925",
+      "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+      "wanted": "Time Limit Exceeded",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Time Limit Exceeded",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "5280 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "6e26d3083a049a0752d81fadb96adaa81fba7988614a497c92df56cc5e4e8925",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "(2013, 'Lost connection to MySQL server during query (timed out)')",
+          "asan_required": false,
+          "column_metadata": [],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Logs",
+                  "ddl": "CREATE TABLE `Logs` (`id` INT,`num` VARCHAR(255),PRIMARY KEY (`id`))",
+                  "limits": [
+                    "num: unspecified text/enum width uses VARCHAR(255)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 5279.639899992617,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "invalid_input_ungraded",
+      "passed": true
+    },
+    {
+      "label": "native_delete_join",
+      "qid": 196,
+      "source_sha256": "c419fae1ecbbdd671296c1b270817a397601ba6ea76cb09c222e7f8fac7141a9",
+      "cases_sha256": "99aae2c0d266b5bc8568e6eadee4e922835c9071d50caadb3a456512867673ca",
+      "wanted": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "5 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "99aae2c0d266b5bc8568e6eadee4e922835c9071d50caadb3a456512867673ca",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "c419fae1ecbbdd671296c1b270817a397601ba6ea76cb09c222e7f8fac7141a9",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": true,
+            "result_table": "Person"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Person",
+                  "ddl": "CREATE TABLE `Person` (`id` INT,`email` VARCHAR(255),PRIMARY KEY (`id`))",
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 4.970100009813905,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "select_cannot_impersonate_delete",
+      "qid": 196,
+      "source_sha256": "8055af6e109660f1e6c278594f495f89b7f2e823ccc3bc6a917be9b8ac34d26a",
+      "cases_sha256": "99aae2c0d266b5bc8568e6eadee4e922835c9071d50caadb3a456512867673ca",
+      "wanted": "Runtime Error",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "0 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "99aae2c0d266b5bc8568e6eadee4e922835c9071d50caadb3a456512867673ca",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "8055af6e109660f1e6c278594f495f89b7f2e823ccc3bc6a917be9b8ac34d26a",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": true,
+            "result_table": "Person"
+          },
+          "error": "A DELETE mutation statement is required",
+          "asan_required": false,
+          "column_metadata": [],
+          "input_schemas": [],
+          "query_runtime_ms": 0.0,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "native_update_enum",
+      "qid": 627,
+      "source_sha256": "047114c3186e85d697eb338ce73b390e0bcb530d5028d46d0d2643aadc412899",
+      "cases_sha256": "b504c438f3d6150afcfaf45f297d2e233073b4b95cd528432860c21cbd3d7f72",
+      "wanted": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "3 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "b504c438f3d6150afcfaf45f297d2e233073b4b95cd528432860c21cbd3d7f72",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "047114c3186e85d697eb338ce73b390e0bcb530d5028d46d0d2643aadc412899",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": true,
+            "mutation_operation": "update",
+            "result_table": "Salary"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "sex",
+                  "mysql_type": 254,
+                  "flags": 256,
+                  "charset": 255,
+                  "length": 4,
+                  "scale": 0
+                },
+                {
+                  "name": "salary",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Salary",
+                  "ddl": "CREATE TABLE `Salary` (`id` INT,`name` VARCHAR(255),`sex` ENUM('m','f'),`salary` INT,PRIMARY KEY (`id`))",
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ]
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 2.70759999693837,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "native_scalar_function",
+      "qid": 177,
+      "source_sha256": "37607549ea8549734ea45afaf477ad9f2989d3a826a404f6e911821d589f5226",
+      "cases_sha256": "6a0d6652e18fa72af4dec9a05dd58ab4b1b1191bbe6d9a0831b0c334dea25363",
+      "wanted": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 2,
+        "total_correct": 2,
+        "runtime": "16 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "6a0d6652e18fa72af4dec9a05dd58ab4b1b1191bbe6d9a0831b0c334dea25363",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "37607549ea8549734ea45afaf477ad9f2989d3a826a404f6e911821d589f5226",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false,
+            "scalar_function_return": true
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "result",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "result",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+                  "limits": []
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 15.935899995383807,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "label": "q601_unchanged_original",
+      "qid": 601,
+      "source_sha256": "f8dd1ca650f7a27a6d4d8a92b1fbb5c53ed45412af90aadedf48919631ce647b",
+      "cases_sha256": "9b76d7ffd48f8dc5fc5490a85d0b21f13aed236a907af70a4afda0d0659bb912",
+      "wanted": "Accepted",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "35 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "9b76d7ffd48f8dc5fc5490a85d0b21f13aed236a907af70a4afda0d0659bb912",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v1",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v1",
+          "driver_sha256": "f8dd1ca650f7a27a6d4d8a92b1fbb5c53ed45412af90aadedf48919631ce647b",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "visit_date",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "people",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "Stadium",
+                  "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+                  "limits": []
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 34.985999984201044,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "passed": true
+    }
+  ],
+  "notice": "Runtime contract QA and finite frozen candidate evidence, not general correctness or LC equivalence.",
+  "q601": {
+    "source_unchanged": true,
+    "original_status": "Runtime Error",
+    "native_mysql_status": "Accepted",
+    "original_job_id": "84e5a7abba884093ab799aa43807ca86",
+    "public_and_supplementary_cases": 13
+  }
+}

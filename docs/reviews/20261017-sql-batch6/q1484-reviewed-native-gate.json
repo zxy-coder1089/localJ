@@ -1,0 +1,827 @@
+{
+  "binding": {
+    "qid": 1484,
+    "runtime": {
+      "version": "native-mysql-isolated-v2",
+      "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+      "mysql_version": "8.0.36",
+      "client": "PyMySQL 1.1.2",
+      "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+      "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+      "network": "none",
+      "transport": "docker_exec_loopback_socketpair",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "collation": "utf8mb4_0900_ai_ci",
+      "query_budget_seconds": 5,
+      "div_precision_increment": 4,
+      "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+      "schema_policy": "statement_type_families_explicit_keys_v1",
+      "limits": [
+        "finite_tests_not_proof",
+        "unspecified_varchar_lengths_and_decimal_precision_inferred",
+        "leetcode_server_configuration_not_verified"
+      ]
+    },
+    "descriptor_sha256": "e78da23941ae58558a5f79121633ed19cdef53c6005fe53f563540e5b2ba3374",
+    "cases_sha256": "456c34c2aadf61b6077c1502ae6d18c9a2a37c0dafb0d77d1723672db0230400",
+    "package_sha256": "78a0caa3c4200d2778222f8e9a439f653705b2d594908ce128258ee521cdb4c3",
+    "gate_builder_sha256": "8e371ca7f5a0ec05d3aed884f806781d4593a5fa38c1c77ade0ef035279023b4",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "reference_contract": {
+      "version": "portable-literal-product-collation-v1",
+      "collation": "utf8mb4_0900_bin",
+      "scope": "matches_existing_case_sensitive_portable_contract",
+      "leetcode_collation_equivalence": "not_established"
+    }
+  },
+  "oracle": {
+    "language": "mysql",
+    "code": "SELECT sell_date,COUNT(DISTINCT product COLLATE utf8mb4_0900_bin) AS num_sold,GROUP_CONCAT(DISTINCT product COLLATE utf8mb4_0900_bin ORDER BY product COLLATE utf8mb4_0900_bin SEPARATOR ',') AS products FROM Activities GROUP BY sell_date ORDER BY sell_date",
+    "code_sha256": "c5d0c841a19751c6492a4493ec77d85b80dd126a6858811ff8b4fe0b4320b3a1",
+    "origin": "reviewed_native_reference",
+    "reference_contract": {
+      "version": "portable-literal-product-collation-v1",
+      "collation": "utf8mb4_0900_bin",
+      "scope": "matches_existing_case_sensitive_portable_contract",
+      "leetcode_collation_equivalence": "not_established"
+    },
+    "official_gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 1,
+      "total_correct": 1,
+      "runtime": "2 ms",
+      "memory": "",
+      "version": "full-corpus-mysql-v1",
+      "cases_sha256": "4d260b0469e3266f17426afda569d2afcb1de4f2b3bb3ae1e3a015925f921e3f",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "runtime_language": "mysql",
+        "execution_environment": {
+          "version": "native-mysql-isolated-v2",
+          "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+          "mysql_version": "8.0.36",
+          "client": "PyMySQL 1.1.2",
+          "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+          "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+          "network": "none",
+          "transport": "docker_exec_loopback_socketpair",
+          "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+          "collation": "utf8mb4_0900_ai_ci",
+          "query_budget_seconds": 5,
+          "div_precision_increment": 4,
+          "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+          "schema_policy": "statement_type_families_explicit_keys_v1",
+          "limits": [
+            "finite_tests_not_proof",
+            "unspecified_varchar_lengths_and_decimal_precision_inferred",
+            "leetcode_server_configuration_not_verified"
+          ],
+          "verified_isolation": {
+            "network": "none",
+            "read_only_rootfs": true,
+            "user": "999:999",
+            "cap_drop": [
+              "ALL"
+            ],
+            "memory_bytes": 805306368,
+            "nano_cpus": 1000000000,
+            "host_binds": [],
+            "published_ports": {},
+            "mount_types": []
+          }
+        },
+        "driver_version": "native-mysql-isolated-v2",
+        "driver_sha256": "c5d0c841a19751c6492a4493ec77d85b80dd126a6858811ff8b4fe0b4320b3a1",
+        "comparison": {
+          "mode": "table",
+          "unordered_rows": false,
+          "dialect": "mysql",
+          "mutation": false
+        },
+        "error": "",
+        "asan_required": false,
+        "column_metadata": [
+          {
+            "case": 0,
+            "fields": [
+              {
+                "name": "sell_date",
+                "mysql_type": 10,
+                "flags": 128,
+                "charset": 63,
+                "length": 10,
+                "scale": 0
+              },
+              {
+                "name": "num_sold",
+                "mysql_type": 8,
+                "flags": 129,
+                "charset": 63,
+                "length": 21,
+                "scale": 0
+              },
+              {
+                "name": "products",
+                "mysql_type": 251,
+                "flags": 128,
+                "charset": 255,
+                "length": 16384,
+                "scale": 31
+              }
+            ]
+          }
+        ],
+        "input_schemas": [
+          {
+            "case": 0,
+            "tables": [
+              {
+                "table": "Activities",
+                "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+                "column_types": [
+                  "DATE",
+                  "VARCHAR(255)"
+                ],
+                "limits": [
+                  "product: unspecified text/enum width uses VARCHAR(255)"
+                ],
+                "normalized_date_cells": 0
+              }
+            ]
+          }
+        ],
+        "query_runtime_ms": 1.7477999936090782,
+        "expected_answers_entered_database": false
+      },
+      "outputs": []
+    }
+  },
+  "verdict": {
+    "state": "SUCCESS",
+    "ac_status": "Accepted",
+    "total_testcases": 13,
+    "total_correct": 13,
+    "runtime": "24 ms",
+    "memory": "",
+    "version": "full-corpus-mysql-v1",
+    "cases_sha256": "456c34c2aadf61b6077c1502ae6d18c9a2a37c0dafb0d77d1723672db0230400",
+    "correctness_order": "frozen_corpus_order",
+    "_meta": {
+      "runtime_language": "mysql",
+      "execution_environment": {
+        "version": "native-mysql-isolated-v2",
+        "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+        "mysql_version": "8.0.36",
+        "client": "PyMySQL 1.1.2",
+        "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+        "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+        "network": "none",
+        "transport": "docker_exec_loopback_socketpair",
+        "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+        "collation": "utf8mb4_0900_ai_ci",
+        "query_budget_seconds": 5,
+        "div_precision_increment": 4,
+        "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+        "schema_policy": "statement_type_families_explicit_keys_v1",
+        "limits": [
+          "finite_tests_not_proof",
+          "unspecified_varchar_lengths_and_decimal_precision_inferred",
+          "leetcode_server_configuration_not_verified"
+        ],
+        "verified_isolation": {
+          "network": "none",
+          "read_only_rootfs": true,
+          "user": "999:999",
+          "cap_drop": [
+            "ALL"
+          ],
+          "memory_bytes": 805306368,
+          "nano_cpus": 1000000000,
+          "host_binds": [],
+          "published_ports": {},
+          "mount_types": []
+        }
+      },
+      "driver_version": "native-mysql-isolated-v2",
+      "driver_sha256": "c5d0c841a19751c6492a4493ec77d85b80dd126a6858811ff8b4fe0b4320b3a1",
+      "comparison": {
+        "mode": "table",
+        "unordered_rows": false,
+        "dialect": "mysql",
+        "mutation": false
+      },
+      "error": "",
+      "asan_required": false,
+      "column_metadata": [
+        {
+          "case": 0,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "fields": [
+            {
+              "name": "sell_date",
+              "mysql_type": 10,
+              "flags": 128,
+              "charset": 63,
+              "length": 10,
+              "scale": 0
+            },
+            {
+              "name": "num_sold",
+              "mysql_type": 8,
+              "flags": 129,
+              "charset": 63,
+              "length": 21,
+              "scale": 0
+            },
+            {
+              "name": "products",
+              "mysql_type": 251,
+              "flags": 128,
+              "charset": 255,
+              "length": 16384,
+              "scale": 31
+            }
+          ]
+        }
+      ],
+      "input_schemas": [
+        {
+          "case": 0,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 6,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 7,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 8,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 9,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 10,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 11,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        },
+        {
+          "case": 12,
+          "tables": [
+            {
+              "table": "Activities",
+              "ddl": "CREATE TABLE `Activities` (`sell_date` DATE,`product` VARCHAR(255))",
+              "column_types": [
+                "DATE",
+                "VARCHAR(255)"
+              ],
+              "limits": [
+                "product: unspecified text/enum width uses VARCHAR(255)"
+              ],
+              "normalized_date_cells": 0
+            }
+          ]
+        }
+      ],
+      "query_runtime_ms": 24.402600014582276,
+      "expected_answers_entered_database": false
+    },
+    "outputs": []
+  },
+  "sha256": "978b7ce55531cb154620dac061688687569119a1d3ed9aeca4fd62dbc3a6bb82"
+}

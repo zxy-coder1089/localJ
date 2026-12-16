@@ -1,0 +1,5 @@
+from typing import List
+
+class Solution:
+    def isValid(self, s: str):
+        return all(s.count(a) == s.count(b) for a,b in [('(',')'),('[',']'),('{','}')])

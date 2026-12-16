@@ -1,0 +1,526 @@
+{
+  "version": {
+    "build_id": "45e9b858d8d4c31e0672e54567fc8b4a1f53e2678203861e5f2d5f9785ec0dc0"
+  },
+  "counts": {
+    "total": 2944,
+    "ready": 200,
+    "historical": 100,
+    "extension": 100,
+    "generated_ready": 15,
+    "can_generate_tests": 15,
+    "can_generate": 2944,
+    "protocol_ready": 20
+  },
+  "protocol_rows": [
+    {
+      "qid": 2618,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 16,
+        "generated_count": 12,
+        "package_sha256": "6fe302e7ca6e1c278d65bdd48af985ce34b9930e943e65632f2070f2f9adb963",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2620,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 14,
+        "generated_count": 12,
+        "package_sha256": "00d7b53141dd097c48869c15a6f38a50bbfe3035ba5943f9fc02dfdb744a7cad",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2622,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 14,
+        "generated_count": 12,
+        "package_sha256": "1785d8ccd0f84165b2829d2afc870bc3e0ce10c7bf0e9f483451cadf8234adbf",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-async-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": "deterministic_timer_order_v1"
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope",
+          "virtual_timing_not_leetcode_wall_clock_equivalence"
+        ]
+      }
+    },
+    {
+      "qid": 2626,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "cb21a92e522f2819c4420bdef43ffd730b2947f208cf95f3275b39aff7825284",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2627,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "928309b8b6a0c0418460534c19733fd6c971bf1701c1005a21ccf2fe9569b0f2",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-async-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": "deterministic_timer_order_v1"
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope",
+          "virtual_timing_not_leetcode_wall_clock_equivalence"
+        ]
+      }
+    },
+    {
+      "qid": 2629,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "f23484d7b1170f2b36aee0826a4da70d4f0102600c88c672ef39179a15d199d8",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2630,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "fdc301c84738a51461750d5d9779f1b23b8bfdc359344fa5e664fb7788ee9b24",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2631,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "da7f123d69980c276c07ab920bfa909161009963b12ffe60fe88e7c10610d0c5",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2634,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "838c56eb47a6c426f5ddb86261e9f6ed8a10608414c9af7554f3ff8141492bb1",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2635,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "a34ec1e4f2179b6f2ec84fe41fba5c4065f90913bddb0a69774223166042e7cd",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2637,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 16,
+        "generated_count": 12,
+        "package_sha256": "e541dff62d08998158f5cb8ff880e0b5bc227b57a50c0953e7242b7ddf2408d5",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-async-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": "deterministic_timer_order_v1"
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope",
+          "virtual_timing_not_leetcode_wall_clock_equivalence",
+          "equal_deadline_pending_verified_interpretation"
+        ]
+      }
+    },
+    {
+      "qid": 2650,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 18,
+        "generated_count": 12,
+        "package_sha256": "b665db321488ad8ec8e2050d8f9296b48038b4094d1f93d63b0efecc9d35ee8a",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-async-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": "deterministic_timer_order_v1"
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope",
+          "virtual_timing_not_leetcode_wall_clock_equivalence"
+        ]
+      }
+    },
+    {
+      "qid": 2666,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 14,
+        "generated_count": 12,
+        "package_sha256": "e666838f232ca611ebcd85af78fab505261f7b35ef8305009300aead88d468dc",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2693,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 14,
+        "generated_count": 12,
+        "package_sha256": "e6c5f7813844246c9bc0b0413344a23fa9b13d04c8fd14edd1c3dc260a6dfc1b",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2704,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "dfc9c37861463ce0227e486fb92410639dd0671a6e5f626d25a70f02ecf8832b",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2715,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "200c625f8ec9deedb0d620cf90b341f19491828e600563b22e389d1fc414b619",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-async-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": "deterministic_timer_order_v1"
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope",
+          "virtual_timing_not_leetcode_wall_clock_equivalence"
+        ]
+      }
+    },
+    {
+      "qid": 2721,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "4650b8f5342fe66ec1ab28b75a31f42088b1e9ce06d42e44bb7e7477c3f54620",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-async-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": "deterministic_timer_order_v1"
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope",
+          "virtual_timing_not_leetcode_wall_clock_equivalence"
+        ]
+      }
+    },
+    {
+      "qid": 2723,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 14,
+        "generated_count": 12,
+        "package_sha256": "3bff83e9b10355a7d3ac17da72867c40391379bb2f30aa2e5f2353631feef46c",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-async-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": "deterministic_timer_order_v1"
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope",
+          "virtual_timing_not_leetcode_wall_clock_equivalence"
+        ]
+      }
+    },
+    {
+      "qid": 2724,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "ce11d3308c63ee096d914ec79d90298a3d4aff4d49f6d289fdc6aca96c01e8cc",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-callback-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": null
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope"
+        ]
+      }
+    },
+    {
+      "qid": 2725,
+      "evidence": {
+        "evidence_level": "reviewed_protocol_oracles",
+        "case_count": 15,
+        "generated_count": 12,
+        "package_sha256": "971b1a940761569ca91b6333ebd32ab4aaff7aca5afbce8b38d076775a749dc2",
+        "reference_languages": [
+          "python3",
+          "javascript"
+        ],
+        "execution_protocol": {
+          "version": "javascript-async-protocol-v1",
+          "callback_scope": "reviewed_declarative_family",
+          "clock": "deterministic_timer_order_v1"
+        },
+        "limitations": [
+          "finite_tests_not_proof",
+          "oracles_can_share_controller_errors",
+          "arbitrary_callback_families_not_verified",
+          "not_audited15_mutation_evidence",
+          "undefined_final_values_outside_verified_scope",
+          "virtual_timing_not_leetcode_wall_clock_equivalence"
+        ]
+      }
+    }
+  ]
+}

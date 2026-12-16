@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    tables = data[\"tables\"]\n    signups = tables[\"Signups\"]\n    confirmations = tables[\"Confirmations\"]\n\n    su_cols = signups[\"columns\"]\n    su_uid = su_cols.index(\"user_id\")\n    user_ids = [row[su_uid] for row in signups[\"rows\"]]\n\n    co_cols = confirmations[\"columns\"]\n    co_uid = co_cols.index(\"user_id\")\n    co_action = co_cols.index(\"action\")\n\n    total = {}\n    confirmed = {}\n    for row in confirmations[\"rows\"]:\n        uid = row[co_uid]\n        total[uid] = total.get(uid, 0) + 1\n        if row[co_action] == \"confirmed\":\n            confirmed[uid] = confirmed.get(uid, 0) + 1\n\n    rows = []\n    for uid in user_ids:\n        t = total.get(uid, 0)\n        c = confirmed.get(uid, 0)\n        rate = round(c / t, 2) if t > 0 else 0.0\n        rows.append([uid, rate])\n\n    return {\"columns\": [\"user_id\", \"confirmation_rate\"], \"rows\": rows}\n```",
+    "code": "def solve(data: dict):\n    tables = data[\"tables\"]\n    signups = tables[\"Signups\"]\n    confirmations = tables[\"Confirmations\"]\n\n    su_cols = signups[\"columns\"]\n    su_uid = su_cols.index(\"user_id\")\n    user_ids = [row[su_uid] for row in signups[\"rows\"]]\n\n    co_cols = confirmations[\"columns\"]\n    co_uid = co_cols.index(\"user_id\")\n    co_action = co_cols.index(\"action\")\n\n    total = {}\n    confirmed = {}\n    for row in confirmations[\"rows\"]:\n        uid = row[co_uid]\n        total[uid] = total.get(uid, 0) + 1\n        if row[co_action] == \"confirmed\":\n            confirmed[uid] = confirmed.get(uid, 0) + 1\n\n    rows = []\n    for uid in user_ids:\n        t = total.get(uid, 0)\n        c = confirmed.get(uid, 0)\n        rate = round(c / t, 2) if t > 0 else 0.0\n        rows.append([uid, rate])\n\n    return {\"columns\": [\"user_id\", \"confirmation_rate\"], \"rows\": rows}",
+    "raw_sha256": "88c6062b54aa898e59880a90cb2f767870e28aae00e9059b8a1f35a9bc35a401",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1598,
+      "completion_tokens": 269,
+      "total_tokens": 1867,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 1342
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:22:22.255986+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "57e60e4c964b87d3d3df31a2841983ff609898c610a33d75cff82178f7b495d8",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1598,
+            "completion_tokens": 269,
+            "total_tokens": 1867,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 1342
+          },
+          "content_chars": 883,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1344.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1407,
+          "response_sha256": "0d3f886e8647820bee8d42b2f5e4cf57dc02752c91e3764d1cbb4c323f55605a",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"0d398ff8-f8f0-44ba-9c3c-6e54c2255ff5\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225346,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    tables = data[\\\"tables\\\"]\\n    signups = tables[\\\"Signups\\\"]\\n    confirmations = tables[\\\"Confirmations\\\"]\\n\\n    su_cols = signups[\\\"columns\\\"]\\n    su_uid = su_cols.index(\\\"user_id\\\")\\n    user_ids = [row[su_uid] for row in signups[\\\"rows\\\"]]\\n\\n    co_cols = confirmations[\\\"columns\\\"]\\n    co_uid = co_cols.index(\\\"user_id\\\")\\n    co_action = co_cols.index(\\\"action\\\")\\n\\n    total = {}\\n    confirmed = {}\\n    for row in confirmations[\\\"rows\\\"]:\\n        uid = row[co_uid]\\n        total[uid] = total.get(uid, 0) + 1\\n        if row[co_action] == \\\"confirmed\\\":\\n            confirmed[uid] = confirmed.get(uid, 0) + 1\\n\\n    rows = []\\n    for uid in user_ids:\\n        t = total.get(uid, 0)\\n        c = confirmed.get(uid, 0)\\n        rate = round(c / t, 2) if t > 0 else 0.0\\n        rows.append([uid, rate])\\n\\n    return {\\\"columns\\\": [\\\"user_id\\\", \\\"confirmation_rate\\\"], \\\"rows\\\": rows}\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1598,\n    \"completion_tokens\": 269,\n    \"total_tokens\": 1867,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 1342\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

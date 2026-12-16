@@ -1,0 +1,1790 @@
+{
+  "3465": {
+    "qid": 3465,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "products": {
+              "columns": [
+                "product_id",
+                "product_name",
+                "description"
+              ],
+              "rows": [
+                [
+                  1,
+                  "Widget A",
+                  "This is a sample product with SN1234-5678"
+                ],
+                [
+                  2,
+                  "Widget B",
+                  "A product with serial SN9876-1234 in the description"
+                ],
+                [
+                  3,
+                  "Widget C",
+                  "Product SN1234-56789 is available now"
+                ],
+                [
+                  4,
+                  "Widget D",
+                  "No serial number here"
+                ],
+                [
+                  5,
+                  "Widget E",
+                  "Check out SN4321-8765 in this description"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "product_id",
+            "product_name",
+            "description"
+          ],
+          "rows": [
+            [
+              1,
+              "Widget A",
+              "This is a sample product with SN1234-5678"
+            ],
+            [
+              2,
+              "Widget B",
+              "A product with serial SN9876-1234 in the description"
+            ],
+            [
+              5,
+              "Widget E",
+              "Check out SN4321-8765 in this description"
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3475": {
+    "qid": 3475,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Samples": {
+              "columns": [
+                "sample_id",
+                "dna_sequence",
+                "species"
+              ],
+              "rows": [
+                [
+                  1,
+                  "ATGCTAGCTAGCTAA",
+                  "Human"
+                ],
+                [
+                  2,
+                  "GGGTCAATCATC",
+                  "Human"
+                ],
+                [
+                  3,
+                  "ATATATCGTAGCTA",
+                  "Human"
+                ],
+                [
+                  4,
+                  "ATGGGGTCATCATAA",
+                  "Mouse"
+                ],
+                [
+                  5,
+                  "TCAGTCAGTCAG",
+                  "Mouse"
+                ],
+                [
+                  6,
+                  "ATATCGCGCTAG",
+                  "Zebrafish"
+                ],
+                [
+                  7,
+                  "CGTATGCGTCGTA",
+                  "Zebrafish"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "sample_id",
+            "dna_sequence",
+            "species",
+            "has_start",
+            "has_stop",
+            "has_atat",
+            "has_ggg"
+          ],
+          "rows": [
+            [
+              1,
+              "ATGCTAGCTAGCTAA",
+              "Human",
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              "GGGTCAATCATC",
+              "Human",
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              "ATATATCGTAGCTA",
+              "Human",
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              "ATGGGGTCATCATAA",
+              "Mouse",
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              5,
+              "TCAGTCAGTCAG",
+              "Mouse",
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              "ATATCGCGCTAG",
+              "Zebrafish",
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              7,
+              "CGTATGCGTCGTA",
+              "Zebrafish",
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3482": {
+    "qid": 3482,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Employees": {
+              "columns": [
+                "employee_id",
+                "employee_name",
+                "manager_id",
+                "salary",
+                "department"
+              ],
+              "rows": [
+                [
+                  1,
+                  "Alice",
+                  null,
+                  12000,
+                  "Executive"
+                ],
+                [
+                  2,
+                  "Bob",
+                  1,
+                  10000,
+                  "Sales"
+                ],
+                [
+                  3,
+                  "Charlie",
+                  1,
+                  10000,
+                  "Engineering"
+                ],
+                [
+                  4,
+                  "David",
+                  2,
+                  7500,
+                  "Sales"
+                ],
+                [
+                  5,
+                  "Eva",
+                  2,
+                  7500,
+                  "Sales"
+                ],
+                [
+                  6,
+                  "Frank",
+                  3,
+                  9000,
+                  "Engineering"
+                ],
+                [
+                  7,
+                  "Grace",
+                  3,
+                  8500,
+                  "Engineering"
+                ],
+                [
+                  8,
+                  "Hank",
+                  4,
+                  6000,
+                  "Sales"
+                ],
+                [
+                  9,
+                  "Ivy",
+                  6,
+                  7000,
+                  "Engineering"
+                ],
+                [
+                  10,
+                  "Judy",
+                  6,
+                  7000,
+                  "Engineering"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "INTEGER",
+                "INTEGER",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "employee_id",
+            "employee_name",
+            "level",
+            "team_size",
+            "budget"
+          ],
+          "rows": [
+            [
+              1,
+              "Alice",
+              1,
+              9,
+              84500
+            ],
+            [
+              3,
+              "Charlie",
+              2,
+              4,
+              41500
+            ],
+            [
+              2,
+              "Bob",
+              2,
+              3,
+              31000
+            ],
+            [
+              6,
+              "Frank",
+              3,
+              2,
+              23000
+            ],
+            [
+              4,
+              "David",
+              3,
+              1,
+              13500
+            ],
+            [
+              7,
+              "Grace",
+              3,
+              0,
+              8500
+            ],
+            [
+              5,
+              "Eva",
+              3,
+              0,
+              7500
+            ],
+            [
+              9,
+              "Ivy",
+              4,
+              0,
+              7000
+            ],
+            [
+              10,
+              "Judy",
+              4,
+              0,
+              7000
+            ],
+            [
+              8,
+              "Hank",
+              4,
+              0,
+              6000
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3497": {
+    "qid": 3497,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "UserActivity": {
+              "columns": [
+                "user_id",
+                "activity_date",
+                "activity_type",
+                "activity_duration"
+              ],
+              "rows": [
+                [
+                  1,
+                  "2023-01-01",
+                  "free_trial",
+                  45
+                ],
+                [
+                  1,
+                  "2023-01-02",
+                  "free_trial",
+                  30
+                ],
+                [
+                  1,
+                  "2023-01-05",
+                  "free_trial",
+                  60
+                ],
+                [
+                  1,
+                  "2023-01-10",
+                  "paid",
+                  75
+                ],
+                [
+                  1,
+                  "2023-01-12",
+                  "paid",
+                  90
+                ],
+                [
+                  1,
+                  "2023-01-15",
+                  "paid",
+                  65
+                ],
+                [
+                  2,
+                  "2023-02-01",
+                  "free_trial",
+                  55
+                ],
+                [
+                  2,
+                  "2023-02-03",
+                  "free_trial",
+                  25
+                ],
+                [
+                  2,
+                  "2023-02-07",
+                  "free_trial",
+                  50
+                ],
+                [
+                  2,
+                  "2023-02-10",
+                  "cancelled",
+                  0
+                ],
+                [
+                  3,
+                  "2023-03-05",
+                  "free_trial",
+                  70
+                ],
+                [
+                  3,
+                  "2023-03-06",
+                  "free_trial",
+                  60
+                ],
+                [
+                  3,
+                  "2023-03-08",
+                  "free_trial",
+                  80
+                ],
+                [
+                  3,
+                  "2023-03-12",
+                  "paid",
+                  50
+                ],
+                [
+                  3,
+                  "2023-03-15",
+                  "paid",
+                  55
+                ],
+                [
+                  3,
+                  "2023-03-20",
+                  "paid",
+                  85
+                ],
+                [
+                  4,
+                  "2023-04-01",
+                  "free_trial",
+                  40
+                ],
+                [
+                  4,
+                  "2023-04-03",
+                  "free_trial",
+                  35
+                ],
+                [
+                  4,
+                  "2023-04-05",
+                  "paid",
+                  45
+                ],
+                [
+                  4,
+                  "2023-04-07",
+                  "cancelled",
+                  0
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "TEXT",
+                "INTEGER"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "user_id",
+            "trial_avg_duration",
+            "paid_avg_duration"
+          ],
+          "rows": [
+            [
+              1,
+              45.0,
+              76.67
+            ],
+            [
+              3,
+              70.0,
+              63.33
+            ],
+            [
+              4,
+              37.5,
+              45.0
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3521": {
+    "qid": 3521,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "ProductPurchases": {
+              "columns": [
+                "user_id",
+                "product_id",
+                "quantity"
+              ],
+              "rows": [
+                [
+                  1,
+                  101,
+                  2
+                ],
+                [
+                  1,
+                  102,
+                  1
+                ],
+                [
+                  1,
+                  103,
+                  3
+                ],
+                [
+                  2,
+                  101,
+                  1
+                ],
+                [
+                  2,
+                  102,
+                  5
+                ],
+                [
+                  2,
+                  104,
+                  1
+                ],
+                [
+                  3,
+                  101,
+                  2
+                ],
+                [
+                  3,
+                  103,
+                  1
+                ],
+                [
+                  3,
+                  105,
+                  4
+                ],
+                [
+                  4,
+                  101,
+                  1
+                ],
+                [
+                  4,
+                  102,
+                  1
+                ],
+                [
+                  4,
+                  103,
+                  2
+                ],
+                [
+                  4,
+                  104,
+                  3
+                ],
+                [
+                  5,
+                  102,
+                  2
+                ],
+                [
+                  5,
+                  104,
+                  1
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER",
+                "INTEGER"
+              ]
+            },
+            "ProductInfo": {
+              "columns": [
+                "product_id",
+                "category",
+                "price"
+              ],
+              "rows": [
+                [
+                  101,
+                  "Electronics",
+                  100
+                ],
+                [
+                  102,
+                  "Books",
+                  20
+                ],
+                [
+                  103,
+                  "Clothing",
+                  35
+                ],
+                [
+                  104,
+                  "Kitchen",
+                  50
+                ],
+                [
+                  105,
+                  "Sports",
+                  75
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "REAL"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "product1_id",
+            "product2_id",
+            "product1_category",
+            "product2_category",
+            "customer_count"
+          ],
+          "rows": [
+            [
+              101,
+              102,
+              "Electronics",
+              "Books",
+              3
+            ],
+            [
+              101,
+              103,
+              "Electronics",
+              "Clothing",
+              3
+            ],
+            [
+              102,
+              104,
+              "Books",
+              "Kitchen",
+              3
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3554": {
+    "qid": 3554,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "ProductPurchases": {
+              "columns": [
+                "user_id",
+                "product_id",
+                "quantity"
+              ],
+              "rows": [
+                [
+                  1,
+                  101,
+                  2
+                ],
+                [
+                  1,
+                  102,
+                  1
+                ],
+                [
+                  1,
+                  201,
+                  3
+                ],
+                [
+                  1,
+                  301,
+                  1
+                ],
+                [
+                  2,
+                  101,
+                  1
+                ],
+                [
+                  2,
+                  102,
+                  2
+                ],
+                [
+                  2,
+                  103,
+                  1
+                ],
+                [
+                  2,
+                  201,
+                  5
+                ],
+                [
+                  3,
+                  101,
+                  2
+                ],
+                [
+                  3,
+                  103,
+                  1
+                ],
+                [
+                  3,
+                  301,
+                  4
+                ],
+                [
+                  3,
+                  401,
+                  2
+                ],
+                [
+                  4,
+                  101,
+                  1
+                ],
+                [
+                  4,
+                  201,
+                  3
+                ],
+                [
+                  4,
+                  301,
+                  1
+                ],
+                [
+                  4,
+                  401,
+                  2
+                ],
+                [
+                  5,
+                  102,
+                  2
+                ],
+                [
+                  5,
+                  103,
+                  1
+                ],
+                [
+                  5,
+                  201,
+                  2
+                ],
+                [
+                  5,
+                  202,
+                  3
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER",
+                "INTEGER"
+              ]
+            },
+            "ProductInfo": {
+              "columns": [
+                "product_id",
+                "category",
+                "price"
+              ],
+              "rows": [
+                [
+                  101,
+                  "Electronics",
+                  100
+                ],
+                [
+                  102,
+                  "Books",
+                  20
+                ],
+                [
+                  103,
+                  "Books",
+                  35
+                ],
+                [
+                  201,
+                  "Clothing",
+                  45
+                ],
+                [
+                  202,
+                  "Clothing",
+                  60
+                ],
+                [
+                  301,
+                  "Sports",
+                  75
+                ],
+                [
+                  401,
+                  "Kitchen",
+                  50
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "REAL"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "category1",
+            "category2",
+            "customer_count"
+          ],
+          "rows": [
+            [
+              "Books",
+              "Clothing",
+              3
+            ],
+            [
+              "Books",
+              "Electronics",
+              3
+            ],
+            [
+              "Clothing",
+              "Electronics",
+              3
+            ],
+            [
+              "Electronics",
+              "Sports",
+              3
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3564": {
+    "qid": 3564,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "sales": {
+              "columns": [
+                "sale_id",
+                "product_id",
+                "sale_date",
+                "quantity",
+                "price"
+              ],
+              "rows": [
+                [
+                  1,
+                  1,
+                  "2023-01-15",
+                  5,
+                  10.0
+                ],
+                [
+                  2,
+                  2,
+                  "2023-01-20",
+                  4,
+                  15.0
+                ],
+                [
+                  3,
+                  3,
+                  "2023-03-10",
+                  3,
+                  18.0
+                ],
+                [
+                  4,
+                  4,
+                  "2023-04-05",
+                  1,
+                  20.0
+                ],
+                [
+                  5,
+                  1,
+                  "2023-05-20",
+                  2,
+                  10.0
+                ],
+                [
+                  6,
+                  2,
+                  "2023-06-12",
+                  4,
+                  15.0
+                ],
+                [
+                  7,
+                  5,
+                  "2023-06-15",
+                  5,
+                  12.0
+                ],
+                [
+                  8,
+                  3,
+                  "2023-07-24",
+                  2,
+                  18.0
+                ],
+                [
+                  9,
+                  4,
+                  "2023-08-01",
+                  5,
+                  20.0
+                ],
+                [
+                  10,
+                  5,
+                  "2023-09-03",
+                  3,
+                  12.0
+                ],
+                [
+                  11,
+                  1,
+                  "2023-09-25",
+                  6,
+                  10.0
+                ],
+                [
+                  12,
+                  2,
+                  "2023-11-10",
+                  4,
+                  15.0
+                ],
+                [
+                  13,
+                  3,
+                  "2023-12-05",
+                  6,
+                  18.0
+                ],
+                [
+                  14,
+                  4,
+                  "2023-12-22",
+                  3,
+                  20.0
+                ],
+                [
+                  15,
+                  5,
+                  "2024-02-14",
+                  2,
+                  12.0
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER",
+                "TEXT",
+                "INTEGER",
+                "REAL"
+              ]
+            },
+            "products": {
+              "columns": [
+                "product_id",
+                "product_name",
+                "category"
+              ],
+              "rows": [
+                [
+                  1,
+                  "Warm Jacket",
+                  "Apparel"
+                ],
+                [
+                  2,
+                  "Designer Jeans",
+                  "Apparel"
+                ],
+                [
+                  3,
+                  "Cutting Board",
+                  "Kitchen"
+                ],
+                [
+                  4,
+                  "Smart Speaker",
+                  "Tech"
+                ],
+                [
+                  5,
+                  "Yoga Mat",
+                  "Fitness"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "season",
+            "category",
+            "total_quantity",
+            "total_revenue"
+          ],
+          "rows": [
+            [
+              "Fall",
+              "Apparel",
+              10,
+              120.0
+            ],
+            [
+              "Spring",
+              "Kitchen",
+              3,
+              54.0
+            ],
+            [
+              "Summer",
+              "Tech",
+              5,
+              100.0
+            ],
+            [
+              "Winter",
+              "Apparel",
+              9,
+              110.0
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3570": {
+    "qid": 3570,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "library_books": {
+              "columns": [
+                "book_id",
+                "title",
+                "author",
+                "genre",
+                "publication_year",
+                "total_copies"
+              ],
+              "rows": [
+                [
+                  1,
+                  "The Great Gatsby",
+                  "F. Scott",
+                  "Fiction",
+                  1925,
+                  3
+                ],
+                [
+                  2,
+                  "To Kill a Mockingbird",
+                  "Harper Lee",
+                  "Fiction",
+                  1960,
+                  3
+                ],
+                [
+                  3,
+                  "1984",
+                  "George Orwell",
+                  "Dystopian",
+                  1949,
+                  1
+                ],
+                [
+                  4,
+                  "Pride and Prejudice",
+                  "Jane Austen",
+                  "Romance",
+                  1813,
+                  2
+                ],
+                [
+                  5,
+                  "The Catcher in the Rye",
+                  "J.D. Salinger",
+                  "Fiction",
+                  1951,
+                  1
+                ],
+                [
+                  6,
+                  "Brave New World",
+                  "Aldous Huxley",
+                  "Dystopian",
+                  1932,
+                  4
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "TEXT",
+                "TEXT",
+                "INTEGER",
+                "INTEGER"
+              ]
+            },
+            "borrowing_records": {
+              "columns": [
+                "record_id",
+                "book_id",
+                "borrower_name",
+                "borrow_date",
+                "return_date"
+              ],
+              "rows": [
+                [
+                  1,
+                  1,
+                  "Alice Smith",
+                  "2024-01-15",
+                  null
+                ],
+                [
+                  2,
+                  1,
+                  "Bob Johnson",
+                  "2024-01-20",
+                  null
+                ],
+                [
+                  3,
+                  2,
+                  "Carol White",
+                  "2024-01-10",
+                  "2024-01-25"
+                ],
+                [
+                  4,
+                  3,
+                  "David Brown",
+                  "2024-02-01",
+                  null
+                ],
+                [
+                  5,
+                  4,
+                  "Emma Wilson",
+                  "2024-01-05",
+                  null
+                ],
+                [
+                  6,
+                  5,
+                  "Frank Davis",
+                  "2024-01-18",
+                  "2024-02-10"
+                ],
+                [
+                  7,
+                  1,
+                  "Grace Miller",
+                  "2024-02-05",
+                  null
+                ],
+                [
+                  8,
+                  6,
+                  "Henry Taylor",
+                  "2024-01-12",
+                  null
+                ],
+                [
+                  9,
+                  2,
+                  "Ivan Clark",
+                  "2024-02-12",
+                  null
+                ],
+                [
+                  10,
+                  2,
+                  "Jane Adams",
+                  "2024-02-15",
+                  null
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER",
+                "TEXT",
+                "TEXT",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "book_id",
+            "title",
+            "author",
+            "genre",
+            "publication_year",
+            "current_borrowers"
+          ],
+          "rows": [
+            [
+              1,
+              "The Great Gatsby",
+              "F. Scott",
+              "Fiction",
+              1925,
+              3
+            ],
+            [
+              3,
+              "1984",
+              "George Orwell",
+              "Dystopian",
+              1949,
+              1
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3580": {
+    "qid": 3580,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "employees": {
+              "columns": [
+                "employee_id",
+                "name"
+              ],
+              "rows": [
+                [
+                  1,
+                  "Alice Johnson"
+                ],
+                [
+                  2,
+                  "Bob Smith"
+                ],
+                [
+                  3,
+                  "Carol Davis"
+                ],
+                [
+                  4,
+                  "David Wilson"
+                ],
+                [
+                  5,
+                  "Emma Brown"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT"
+              ]
+            },
+            "performance_reviews": {
+              "columns": [
+                "review_id",
+                "employee_id",
+                "review_date",
+                "rating"
+              ],
+              "rows": [
+                [
+                  1,
+                  1,
+                  "2023-01-15",
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  "2023-04-15",
+                  3
+                ],
+                [
+                  3,
+                  1,
+                  "2023-07-15",
+                  4
+                ],
+                [
+                  4,
+                  1,
+                  "2023-10-15",
+                  5
+                ],
+                [
+                  5,
+                  2,
+                  "2023-02-01",
+                  3
+                ],
+                [
+                  6,
+                  2,
+                  "2023-05-01",
+                  2
+                ],
+                [
+                  7,
+                  2,
+                  "2023-08-01",
+                  4
+                ],
+                [
+                  8,
+                  2,
+                  "2023-11-01",
+                  5
+                ],
+                [
+                  9,
+                  3,
+                  "2023-03-10",
+                  1
+                ],
+                [
+                  10,
+                  3,
+                  "2023-06-10",
+                  2
+                ],
+                [
+                  11,
+                  3,
+                  "2023-09-10",
+                  3
+                ],
+                [
+                  12,
+                  3,
+                  "2023-12-10",
+                  4
+                ],
+                [
+                  13,
+                  4,
+                  "2023-01-20",
+                  4
+                ],
+                [
+                  14,
+                  4,
+                  "2023-04-20",
+                  4
+                ],
+                [
+                  15,
+                  4,
+                  "2023-07-20",
+                  4
+                ],
+                [
+                  16,
+                  5,
+                  "2023-02-15",
+                  3
+                ],
+                [
+                  17,
+                  5,
+                  "2023-05-15",
+                  2
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER",
+                "TEXT",
+                "INTEGER"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "employee_id",
+            "name",
+            "improvement_score"
+          ],
+          "rows": [
+            [
+              2,
+              "Bob Smith",
+              3
+            ],
+            [
+              1,
+              "Alice Johnson",
+              2
+            ],
+            [
+              3,
+              "Carol Davis",
+              2
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "3586": {
+    "qid": 3586,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "patients": {
+              "columns": [
+                "patient_id",
+                "patient_name",
+                "age"
+              ],
+              "rows": [
+                [
+                  1,
+                  "Alice Smith",
+                  28
+                ],
+                [
+                  2,
+                  "Bob Johnson",
+                  35
+                ],
+                [
+                  3,
+                  "Carol Davis",
+                  42
+                ],
+                [
+                  4,
+                  "David Wilson",
+                  31
+                ],
+                [
+                  5,
+                  "Emma Brown",
+                  29
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "INTEGER"
+              ]
+            },
+            "covid_tests": {
+              "columns": [
+                "test_id",
+                "patient_id",
+                "test_date",
+                "result"
+              ],
+              "rows": [
+                [
+                  1,
+                  1,
+                  "2023-01-15",
+                  "Positive"
+                ],
+                [
+                  2,
+                  1,
+                  "2023-01-25",
+                  "Negative"
+                ],
+                [
+                  3,
+                  2,
+                  "2023-02-01",
+                  "Positive"
+                ],
+                [
+                  4,
+                  2,
+                  "2023-02-05",
+                  "Inconclusive"
+                ],
+                [
+                  5,
+                  2,
+                  "2023-02-12",
+                  "Negative"
+                ],
+                [
+                  6,
+                  3,
+                  "2023-01-20",
+                  "Negative"
+                ],
+                [
+                  7,
+                  3,
+                  "2023-02-10",
+                  "Positive"
+                ],
+                [
+                  8,
+                  3,
+                  "2023-02-20",
+                  "Negative"
+                ],
+                [
+                  9,
+                  4,
+                  "2023-01-10",
+                  "Positive"
+                ],
+                [
+                  10,
+                  4,
+                  "2023-01-18",
+                  "Positive"
+                ],
+                [
+                  11,
+                  5,
+                  "2023-02-15",
+                  "Negative"
+                ],
+                [
+                  12,
+                  5,
+                  "2023-02-20",
+                  "Negative"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER",
+                "TEXT",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "patient_id",
+            "patient_name",
+            "age",
+            "recovery_time"
+          ],
+          "rows": [
+            [
+              1,
+              "Alice Smith",
+              28,
+              10
+            ],
+            [
+              3,
+              "Carol Davis",
+              42,
+              10
+            ],
+            [
+              2,
+              "Bob Johnson",
+              35,
+              11
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  }
+}

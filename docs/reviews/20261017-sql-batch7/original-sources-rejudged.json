@@ -1,0 +1,2192 @@
+{
+  "original_job_id": "12dc4408c7e545f19a18fc82fffbc553",
+  "scope": "unchanged_sources_with_new_versioned_evidence_not_historical_rewrites",
+  "checks": [
+    {
+      "qid": 1693,
+      "source_sha256": "37c8fcbc6015e949eaa55eaa5502ec99d6960ac2588e6882468cbc6bbc618165",
+      "source_unchanged": true,
+      "cases_sha256": "f5c59220c4589b9830ce27417434b4c840f890c12f3f9045c88e21dbf46b69de",
+      "case_count": 13,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "40 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "f5c59220c4589b9830ce27417434b4c840f890c12f3f9045c88e21dbf46b69de",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "37c8fcbc6015e949eaa55eaa5502ec99d6960ac2588e6882468cbc6bbc618165",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false,
+            "date_profile": "declared-date-canonical-iso-calendar-v1"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "date_id",
+                  "mysql_type": 10,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 10,
+                  "scale": 0
+                },
+                {
+                  "name": "make_name",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_leads",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                },
+                {
+                  "name": "unique_partners",
+                  "mysql_type": 8,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "DailySales",
+                  "ddl": "CREATE TABLE `DailySales` (`date_id` DATE,`make_name` VARCHAR(255),`lead_id` INT,`partner_id` INT)",
+                  "column_types": [
+                    "DATE",
+                    "VARCHAR(255)",
+                    "INT",
+                    "INT"
+                  ],
+                  "limits": [
+                    "make_name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 40.3303999628406,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1789,
+      "source_sha256": "b6fa1facebc063c71491e5e1d5256874673ff5cd0c9440df4456a8d02f32cc36",
+      "source_unchanged": true,
+      "cases_sha256": "cd5e7e336d4223b3b95531098e616a20e1758e46491a77dd91f2fc65f8ee53fc",
+      "case_count": 13,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "31 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "cd5e7e336d4223b3b95531098e616a20e1758e46491a77dd91f2fc65f8ee53fc",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "b6fa1facebc063c71491e5e1d5256874673ff5cd0c9440df4456a8d02f32cc36",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "department_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "Employee",
+                  "ddl": "CREATE TABLE `Employee` (`employee_id` INT,`department_id` INT,`primary_flag` VARCHAR(255),PRIMARY KEY (`employee_id`,`department_id`))",
+                  "column_types": [
+                    "INT",
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "primary_flag: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 31.242199998814613,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      }
+    },
+    {
+      "qid": 1873,
+      "source_sha256": "1934cfc7bb368764c62a27fac2bfff69b15c0cf2a92053ecfc04e84306cc9626",
+      "source_unchanged": true,
+      "cases_sha256": "c7830f3d65df8a78cf19728e7f83cb7613e6e56c4c27227efaabaaa1d4249ddd",
+      "case_count": 14,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 14,
+        "total_correct": 13,
+        "runtime": "32 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "c7830f3d65df8a78cf19728e7f83cb7613e6e56c4c27227efaabaaa1d4249ddd",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "1934cfc7bb368764c62a27fac2bfff69b15c0cf2a92053ecfc04e84306cc9626",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "host JSON comparison failed",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "fields": [
+                {
+                  "name": "employee_id",
+                  "mysql_type": 3,
+                  "flags": 20483,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "bonus",
+                  "mysql_type": 8,
+                  "flags": 128,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "tables": [
+                {
+                  "table": "Employees",
+                  "ddl": "CREATE TABLE `Employees` (`employee_id` INT,`name` VARCHAR(255),`salary` INT,PRIMARY KEY (`employee_id`))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "name: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 31.928100012009963,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "counterexamples": [
+        {
+          "case_index": 13,
+          "args": {
+            "tables": {
+              "Employees": {
+                "columns": [
+                  "employee_id",
+                  "name",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "mario",
+                    100
+                  ],
+                  [
+                    2,
+                    "Alice",
+                    200
+                  ],
+                  [
+                    3,
+                    "Mary",
+                    300
+                  ],
+                  [
+                    5,
+                    "M",
+                    400
+                  ],
+                  [
+                    7,
+                    "Bob",
+                    0
+                  ],
+                  [
+                    9,
+                    "Zed",
+                    900
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT",
+                  "INTEGER"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "employee_id",
+              "bonus"
+            ],
+            "rows": [
+              [
+                1,
+                100
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                9,
+                900
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "employee_id",
+              "bonus"
+            ],
+            "rows": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                9,
+                900
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "retained_DATE_oracles": [
+    {
+      "language": "python3",
+      "source_sha256": "36bf192aec043cca105dc383367b73916f23dd191402251f600aa70812418fe7",
+      "source_unchanged": true,
+      "gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "51 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f5c59220c4589b9830ce27417434b4c840f890c12f3f9045c88e21dbf46b69de",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "1db56b25b8c0d10f35a68737204cfb60e55c05a3cf8fa81a1d6878182ed2d871",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false,
+            "date_profile": "declared-date-canonical-iso-calendar-v1"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "language": "sqlite",
+      "source_sha256": "9ac4f450b97b9eff98c33a122a081ef62e34100cc89a9ebea2625dceefc3f10d",
+      "source_unchanged": true,
+      "gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "75 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f5c59220c4589b9830ce27417434b4c840f890c12f3f9045c88e21dbf46b69de",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c06c74dcac9df592da7a4efd28e7f7e444915987e3a87a456e0e5aaa4b1580f5",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false,
+            "date_profile": "declared-date-canonical-iso-calendar-v1"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    }
+  ]
+}

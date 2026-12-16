@@ -1,0 +1,1583 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "checks": [
+    {
+      "qid": 177,
+      "label": "vary n without conflating a display heading with behavior",
+      "source": "SELECT (SELECT DISTINCT salary FROM Employee ORDER BY salary DESC LIMIT 1 OFFSET :n-1) AS \"getNthHighestSalary(:n)\"",
+      "source_sha256": "94613cdaee95331cb8cafbc0eb0e33a2cc863eba694d42ee8577fd499da2b439",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Employee": {
+                "columns": [
+                  "id",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ],
+                  [
+                    2,
+                    200
+                  ],
+                  [
+                    3,
+                    300
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "INTEGER"
+                ]
+              }
+            },
+            "n": 2
+          },
+          "expected": {
+            "columns": [
+              "getNthHighestSalary"
+            ],
+            "rows": [
+              [
+                200
+              ]
+            ]
+          },
+          "origin": "official_example"
+        },
+        {
+          "args": {
+            "tables": {
+              "Employee": {
+                "columns": [
+                  "id",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "INTEGER"
+                ]
+              }
+            },
+            "n": 2
+          },
+          "expected": {
+            "columns": [
+              "getNthHighestSalary"
+            ],
+            "rows": [
+              [
+                null
+              ]
+            ]
+          },
+          "origin": "official_example"
+        },
+        {
+          "args": {
+            "tables": {
+              "Employee": {
+                "columns": [
+                  "id",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ],
+                  [
+                    2,
+                    200
+                  ],
+                  [
+                    3,
+                    300
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "INTEGER"
+                ]
+              }
+            },
+            "n": 1
+          },
+          "expected": {
+            "columns": [
+              "getNthHighestSalary"
+            ],
+            "rows": [
+              [
+                300
+              ]
+            ]
+          },
+          "origin": "official_example"
+        },
+        {
+          "args": {
+            "tables": {
+              "Employee": {
+                "columns": [
+                  "id",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ],
+                  [
+                    2,
+                    200
+                  ],
+                  [
+                    3,
+                    300
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "INTEGER"
+                ]
+              }
+            },
+            "n": 3
+          },
+          "expected": {
+            "columns": [
+              "getNthHighestSalary"
+            ],
+            "rows": [
+              [
+                100
+              ]
+            ]
+          },
+          "origin": "official_example"
+        },
+        {
+          "args": {
+            "tables": {
+              "Employee": {
+                "columns": [
+                  "id",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ],
+                  [
+                    2,
+                    200
+                  ],
+                  [
+                    3,
+                    300
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "INTEGER"
+                ]
+              }
+            },
+            "n": 4
+          },
+          "expected": {
+            "columns": [
+              "getNthHighestSalary"
+            ],
+            "rows": [
+              [
+                null
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 5,
+        "total_correct": 5,
+        "runtime": "26 ms",
+        "memory": "12.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "247d4d5144aae74a6c229af4b3fad190f94ed5e442926061bd0ad9170f9e5397",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b99de29e1caa33ba79bf8ee0d1285f259e8bc5c4d2b1da8f709b460208339df8",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false,
+            "scalar_function_return": true
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 177,
+      "label": "maximum salary is not the nth salary",
+      "source": "SELECT MAX(salary) AS answer FROM Employee",
+      "source_sha256": "d19ac65ac760340ddda57f3466ec522878a8b1bb630bc892bb17bc3e2cc8d35c",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Employee": {
+                "columns": [
+                  "id",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ],
+                  [
+                    2,
+                    200
+                  ],
+                  [
+                    3,
+                    300
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "INTEGER"
+                ]
+              }
+            },
+            "n": 2
+          },
+          "expected": {
+            "columns": [
+              "getNthHighestSalary"
+            ],
+            "rows": [
+              [
+                200
+              ]
+            ]
+          },
+          "origin": "official_example"
+        },
+        {
+          "args": {
+            "tables": {
+              "Employee": {
+                "columns": [
+                  "id",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "INTEGER"
+                ]
+              }
+            },
+            "n": 2
+          },
+          "expected": {
+            "columns": [
+              "getNthHighestSalary"
+            ],
+            "rows": [
+              [
+                null
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 2,
+        "total_correct": 0,
+        "runtime": "23 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "6a0d6652e18fa72af4dec9a05dd58ab4b1b1191bbe6d9a0831b0c334dea25363",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "45f6428df06a7b1b17e81ec7a4449f763d24f455487146385bdf33d914212f8a",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "host JSON comparison failed\n",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false,
+            "scalar_function_return": true
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 180,
+      "label": "VARCHAR public values remain text",
+      "source": "SELECT DISTINCT a.num AS ConsecutiveNums FROM Logs a JOIN Logs b ON b.id=a.id+1 AND b.num=a.num JOIN Logs c ON c.id=a.id+2 AND c.num=a.num",
+      "source_sha256": "6b9b169d5e48a4d2e667ec58b6f2e732c36db99d8cde3f1dc9b282e7112717b6",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Logs": {
+                "columns": [
+                  "id",
+                  "num"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "1"
+                  ],
+                  [
+                    2,
+                    "1"
+                  ],
+                  [
+                    3,
+                    "1"
+                  ],
+                  [
+                    4,
+                    "2"
+                  ],
+                  [
+                    5,
+                    "1"
+                  ],
+                  [
+                    6,
+                    "2"
+                  ],
+                  [
+                    7,
+                    "2"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "ConsecutiveNums"
+            ],
+            "rows": [
+              [
+                "1"
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "25 ms",
+        "memory": "12.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "3f28c279ec5ebf27d5879a4ec74f70769b0a00906ab2adcb8cbe0a08f722fff1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "562ec1c0bd8de0b5a21a7ac494cd263d84aa06400230c8e56b7c6b38576a6ebb",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 180,
+      "label": "leading zeros distinguish text values",
+      "source": "SELECT DISTINCT a.num AS ConsecutiveNums FROM Logs a JOIN Logs b ON b.id=a.id+1 AND b.num=a.num JOIN Logs c ON c.id=a.id+2 AND c.num=a.num",
+      "source_sha256": "6b9b169d5e48a4d2e667ec58b6f2e732c36db99d8cde3f1dc9b282e7112717b6",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Logs": {
+                "columns": [
+                  "id",
+                  "num"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "001"
+                  ],
+                  [
+                    2,
+                    "001"
+                  ],
+                  [
+                    3,
+                    "001"
+                  ],
+                  [
+                    4,
+                    "1"
+                  ],
+                  [
+                    5,
+                    "1"
+                  ],
+                  [
+                    6,
+                    "1"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "ConsecutiveNums"
+            ],
+            "rows": [
+              [
+                "001"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "26 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f8dedcf2741fb3780e8a22d12940b375d97a3412d4f142fcd07c7b34db7d0d3c",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ab595e7d219e2d62d0d76278473ec35812981e72057f0ff90d22cf03726af338",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 180,
+      "label": "numeric cast cannot erase text identity",
+      "source": "SELECT DISTINCT CAST(a.num AS INTEGER) AS ConsecutiveNums FROM Logs a JOIN Logs b ON b.id=a.id+1 AND b.num=a.num JOIN Logs c ON c.id=a.id+2 AND c.num=a.num",
+      "source_sha256": "f9cf542aa09846541f892b442a3dfa54cc4b294eb7a4aea37df6c5567eb6f5ea",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Logs": {
+                "columns": [
+                  "id",
+                  "num"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "001"
+                  ],
+                  [
+                    2,
+                    "001"
+                  ],
+                  [
+                    3,
+                    "001"
+                  ],
+                  [
+                    4,
+                    "1"
+                  ],
+                  [
+                    5,
+                    "1"
+                  ],
+                  [
+                    6,
+                    "1"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "ConsecutiveNums"
+            ],
+            "rows": [
+              [
+                "001"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "21 ms",
+        "memory": "12.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "f8dedcf2741fb3780e8a22d12940b375d97a3412d4f142fcd07c7b34db7d0d3c",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "e289e8915417fb89ecb14aee08b6ad987bb1b81ee298e718c12ff4a31020c9b6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "host JSON comparison failed\n",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 196,
+      "label": "DELETE returns final table without requiring result cursor",
+      "source": "DELETE FROM Person WHERE id NOT IN (SELECT MIN(id) FROM Person GROUP BY email)",
+      "source_sha256": "7a97c2ecac715cafb1bb93688bdec5af3f9d88104c0ae4c003d0ed7c70f0a21a",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Person": {
+                "columns": [
+                  "id",
+                  "email"
+                ],
+                "rows": [
+                  [
+                    8,
+                    "a"
+                  ],
+                  [
+                    3,
+                    "b"
+                  ],
+                  [
+                    1,
+                    "a"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "email"
+            ],
+            "rows": [
+              [
+                3,
+                "b"
+              ],
+              [
+                1,
+                "a"
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "25 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "c0cf78c7ed8aa401a44c2e933b154632ed16a68ea3971bc2b6a0c81d867309ff",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "982aabb48f131cce0054fa1b5535ab4568d4c85b8aa15e36c0ab5bb498247150",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "result_table": "Person"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 196,
+      "label": "oracle collection retains the mutation execution configuration",
+      "source": "DELETE FROM Person WHERE id NOT IN (SELECT MIN(id) FROM Person GROUP BY email)",
+      "source_sha256": "7a97c2ecac715cafb1bb93688bdec5af3f9d88104c0ae4c003d0ed7c70f0a21a",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Person": {
+                "columns": [
+                  "id",
+                  "email"
+                ],
+                "rows": [
+                  [
+                    8,
+                    "a"
+                  ],
+                  [
+                    3,
+                    "b"
+                  ],
+                  [
+                    1,
+                    "a"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "email"
+            ],
+            "rows": [
+              [
+                3,
+                "b"
+              ],
+              [
+                1,
+                "a"
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "26 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "c0cf78c7ed8aa401a44c2e933b154632ed16a68ea3971bc2b6a0c81d867309ff",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "982aabb48f131cce0054fa1b5535ab4568d4c85b8aa15e36c0ab5bb498247150",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "result_table": "Person"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": [
+          {
+            "columns": [
+              "id",
+              "email"
+            ],
+            "rows": [
+              [
+                3,
+                "b"
+              ],
+              [
+                1,
+                "a"
+              ]
+            ]
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "qid": 196,
+      "label": "SELECT cannot masquerade as a successful mutation",
+      "source": "SELECT * FROM Person",
+      "source_sha256": "8055af6e109660f1e6c278594f495f89b7f2e823ccc3bc6a917be9b8ac34d26a",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Person": {
+                "columns": [
+                  "id",
+                  "email"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "john@example.com"
+                  ],
+                  [
+                    2,
+                    "bob@example.com"
+                  ],
+                  [
+                    3,
+                    "john@example.com"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "email"
+            ],
+            "rows": [
+              [
+                1,
+                "john@example.com"
+              ],
+              [
+                2,
+                "bob@example.com"
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "25 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "99aae2c0d266b5bc8568e6eadee4e922835c9071d50caadb3a456512867673ca",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "a8d63a5470e409b4e48096b11be5260312b044f1bcc1c14d3df0dfb050963409",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 44, in <module>\n    print(\"MCIBENCH_OUTPUT_V1 \"+json.dumps({\"case\":i,\"op\":0,\"value\":solve(data)},allow_nan=False),flush=True)\n                                                                    ^^^^^^^^^^^\n  File \"/w/driver.py\", line 34, in solve\n    if not writes:raise ValueError('a '+MUTATION_OPERATION.upper()+' mutation statement is required')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: a DELETE mutation statement is required\n",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "result_table": "Person"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 196,
+      "label": "DELETE RETURNING observes final table instead of returned deleted rows",
+      "source": "DELETE FROM Person WHERE id NOT IN (SELECT MIN(id) FROM Person GROUP BY email) RETURNING *",
+      "source_sha256": "74ef5e2e89a8fc75d3bf7c1d9b4816bb7c5a9532a3c79d9d45100a446a83493b",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Person": {
+                "columns": [
+                  "id",
+                  "email"
+                ],
+                "rows": [
+                  [
+                    8,
+                    "a"
+                  ],
+                  [
+                    3,
+                    "b"
+                  ],
+                  [
+                    1,
+                    "a"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "email"
+            ],
+            "rows": [
+              [
+                3,
+                "b"
+              ],
+              [
+                1,
+                "a"
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "28 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "c0cf78c7ed8aa401a44c2e933b154632ed16a68ea3971bc2b6a0c81d867309ff",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "fe8201e798e7c9ecedf266d0bdb05f419279d396718146a2f29b8eca42271bb8",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "result_table": "Person"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 196,
+      "label": "UPDATE is not the required DELETE operation",
+      "source": "UPDATE Person SET email=email RETURNING *",
+      "source_sha256": "84a3bf67ae3b36bf7b5a30b27e2889771cf7b639f0940f0d2be2620b7a175e90",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Person": {
+                "columns": [
+                  "id",
+                  "email"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "john@example.com"
+                  ],
+                  [
+                    2,
+                    "bob@example.com"
+                  ],
+                  [
+                    3,
+                    "john@example.com"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "email"
+            ],
+            "rows": [
+              [
+                1,
+                "john@example.com"
+              ],
+              [
+                2,
+                "bob@example.com"
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "27 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "99aae2c0d266b5bc8568e6eadee4e922835c9071d50caadb3a456512867673ca",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4f33a6623698815b492687b29d7f642be8534b41101027d7a13e20e6b0e74ac0",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 44, in <module>\n    print(\"MCIBENCH_OUTPUT_V1 \"+json.dumps({\"case\":i,\"op\":0,\"value\":solve(data)},allow_nan=False),flush=True)\n                                                                    ^^^^^^^^^^^\n  File \"/w/driver.py\", line 32, in solve\n    cursor=db.execute(query,params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.DatabaseError: not authorized\n",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "result_table": "Person"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 176,
+      "label": "query text is preserved without textual template substitution",
+      "source": "SELECT 'if MUTATION:' AS sample",
+      "source_sha256": "5f865766eb57cb46c81187b975e0f5baf22d0228f33147922c0eb7c4c6dd1e2a",
+      "cases": [
+        {
+          "args": {
+            "tables": {}
+          },
+          "expected": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "if MUTATION:"
+              ]
+            ]
+          }
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "31 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "5b86ad67396315985b2d3741d00afc9201ef4803d55141079f697dafb2ee1fca",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ee3e9884aa89eda2b312d216c1d6b76a9abea204ddbe48268bec72c97b8702ee",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 627,
+      "label": "UPDATE observes final table state",
+      "source": "UPDATE Salary SET sex=CASE sex WHEN 'm' THEN 'f' ELSE 'm' END",
+      "source_sha256": "e47e636658fe1404e657db59717a3dc4a765a5b1ca8ce5c53ff869e59b1718a9",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Salary": {
+                "columns": [
+                  "id",
+                  "name",
+                  "sex",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "A",
+                    "m",
+                    2500
+                  ],
+                  [
+                    2,
+                    "B",
+                    "f",
+                    1500
+                  ],
+                  [
+                    3,
+                    "C",
+                    "m",
+                    5500
+                  ],
+                  [
+                    4,
+                    "D",
+                    "f",
+                    500
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT",
+                  "TEXT",
+                  "INTEGER"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "name",
+              "sex",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "f",
+                2500
+              ],
+              [
+                2,
+                "B",
+                "m",
+                1500
+              ],
+              [
+                3,
+                "C",
+                "f",
+                5500
+              ],
+              [
+                4,
+                "D",
+                "m",
+                500
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "26 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b504c438f3d6150afcfaf45f297d2e233073b4b95cd528432860c21cbd3d7f72",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "2196ab63db6de0ae26b93462aa2d88e18f6e5e01bb172ff62e525014a9d6afec",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "mutation_operation": "update",
+            "result_table": "Salary"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 627,
+      "label": "UPDATE RETURNING cannot substitute returned rows for final state",
+      "source": "UPDATE Salary SET sex=CASE sex WHEN 'm' THEN 'f' ELSE 'm' END RETURNING *",
+      "source_sha256": "5d61d203a54cd1d76670859f46f2e1a8b10154234fc3470f39ec506bba6b7c5d",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Salary": {
+                "columns": [
+                  "id",
+                  "name",
+                  "sex",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "A",
+                    "m",
+                    2500
+                  ],
+                  [
+                    2,
+                    "B",
+                    "f",
+                    1500
+                  ],
+                  [
+                    3,
+                    "C",
+                    "m",
+                    5500
+                  ],
+                  [
+                    4,
+                    "D",
+                    "f",
+                    500
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT",
+                  "TEXT",
+                  "INTEGER"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "name",
+              "sex",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "f",
+                2500
+              ],
+              [
+                2,
+                "B",
+                "m",
+                1500
+              ],
+              [
+                3,
+                "C",
+                "f",
+                5500
+              ],
+              [
+                4,
+                "D",
+                "m",
+                500
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "49 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b504c438f3d6150afcfaf45f297d2e233073b4b95cd528432860c21cbd3d7f72",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "46f6e495d442b819e42aa3185d3dc86a4dc5f50d2b490c8325e6ecfa3763cc7a",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "mutation_operation": "update",
+            "result_table": "Salary"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 627,
+      "label": "SELECT cannot masquerade as the required UPDATE",
+      "source": "SELECT id,name,CASE sex WHEN 'm' THEN 'f' ELSE 'm' END AS sex,salary FROM Salary",
+      "source_sha256": "0540f0db17ad8141b31dec3971c529085a4192190a5abe12f8e3c2dbe7a2e10d",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Salary": {
+                "columns": [
+                  "id",
+                  "name",
+                  "sex",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "A",
+                    "m",
+                    2500
+                  ],
+                  [
+                    2,
+                    "B",
+                    "f",
+                    1500
+                  ],
+                  [
+                    3,
+                    "C",
+                    "m",
+                    5500
+                  ],
+                  [
+                    4,
+                    "D",
+                    "f",
+                    500
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT",
+                  "TEXT",
+                  "INTEGER"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "name",
+              "sex",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "f",
+                2500
+              ],
+              [
+                2,
+                "B",
+                "m",
+                1500
+              ],
+              [
+                3,
+                "C",
+                "f",
+                5500
+              ],
+              [
+                4,
+                "D",
+                "m",
+                500
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "26 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b504c438f3d6150afcfaf45f297d2e233073b4b95cd528432860c21cbd3d7f72",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c5957a833caa3e04e42a6cd6a795d5a463fae358c92fd0e3994dbe9b7299a6ab",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nTraceback (most recent call last):\n  File \"/w/driver.py\", line 44, in <module>\n    print(\"MCIBENCH_OUTPUT_V1 \"+json.dumps({\"case\":i,\"op\":0,\"value\":solve(data)},allow_nan=False),flush=True)\n                                                                    ^^^^^^^^^^^\n  File \"/w/driver.py\", line 34, in solve\n    if not writes:raise ValueError('a '+MUTATION_OPERATION.upper()+' mutation statement is required')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: a UPDATE mutation statement is required\n",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "mutation_operation": "update",
+            "result_table": "Salary"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    },
+    {
+      "qid": 627,
+      "label": "wrong sex updates are detected",
+      "source": "UPDATE Salary SET sex='m'",
+      "source_sha256": "5a8253b82246539edac5d005fc6b0d65bed7efa9fe985755aa2fb9bed68682aa",
+      "cases": [
+        {
+          "args": {
+            "tables": {
+              "Salary": {
+                "columns": [
+                  "id",
+                  "name",
+                  "sex",
+                  "salary"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "A",
+                    "m",
+                    2500
+                  ],
+                  [
+                    2,
+                    "B",
+                    "f",
+                    1500
+                  ],
+                  [
+                    3,
+                    "C",
+                    "m",
+                    5500
+                  ],
+                  [
+                    4,
+                    "D",
+                    "f",
+                    500
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT",
+                  "TEXT",
+                  "INTEGER"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "id",
+              "name",
+              "sex",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                "f",
+                2500
+              ],
+              [
+                2,
+                "B",
+                "m",
+                1500
+              ],
+              [
+                3,
+                "C",
+                "f",
+                5500
+              ],
+              [
+                4,
+                "D",
+                "m",
+                500
+              ]
+            ]
+          },
+          "origin": "official_example"
+        }
+      ],
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "24 ms",
+        "memory": "12.1 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b504c438f3d6150afcfaf45f297d2e233073b4b95cd528432860c21cbd3d7f72",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "43364e7444704cc4b6b30c15779d40f73d08426d91e48509341c4499d5cd8a97",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "host JSON comparison failed\n",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": true,
+            "mutation_operation": "update",
+            "result_table": "Salary"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      },
+      "passed": true
+    }
+  ]
+}

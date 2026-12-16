@@ -1,0 +1,72 @@
+{
+  "language": "mysql",
+  "response": {
+    "raw": "```sql\nSELECT\n    machine_id,\n    ROUND(\n        SUM(CASE WHEN activity_type = 'end' THEN timestamp ELSE -timestamp END) / COUNT(DISTINCT process_id),\n        3\n    ) AS processing_time\nFROM Activity\nGROUP BY machine_id;\n```",
+    "code": "SELECT\n    machine_id,\n    ROUND(\n        SUM(CASE WHEN activity_type = 'end' THEN timestamp ELSE -timestamp END) / COUNT(DISTINCT process_id),\n        3\n    ) AS processing_time\nFROM Activity\nGROUP BY machine_id;",
+    "raw_sha256": "dcc9c13910c57bd08bedecd77b087866a4971fee4373059376be4ef7f27882b2",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1749,
+      "completion_tokens": 57,
+      "total_tokens": 1806,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 213
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T03:11:24.416165+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "e7a2b95e79fe60e42ccc2c8ec20e9310d7e1047496e532e9074e5444c3460a28",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1749,
+            "completion_tokens": 57,
+            "total_tokens": 1806,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 213
+          },
+          "content_chars": 224,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 875.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 697,
+          "response_sha256": "8f29b2104c72aab49707411c67e3e3ddbf4f7730bae22fd07d8f269299bd98a2",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"5d0b9494-3be1-44d8-8525-a60a77a2048d\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792206688,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```sql\\nSELECT\\n    machine_id,\\n    ROUND(\\n        SUM(CASE WHEN activity_type = 'end' THEN timestamp ELSE -timestamp END) / COUNT(DISTINCT process_id),\\n        3\\n    ) AS processing_time\\nFROM Activity\\nGROUP BY machine_id;\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1749,\n    \"completion_tokens\": 57,\n    \"total_tokens\": 1806,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1536\n    },\n    \"prompt_cache_hit_tokens\": 1536,\n    \"prompt_cache_miss_tokens\": 213\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

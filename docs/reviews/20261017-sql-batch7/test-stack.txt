@@ -1,0 +1,24 @@
+Process 18532: "C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -B -X utf8 -m unittest discover -s local/tests -p test_*.py
+Python v3.12.14 (C:\Users\33740\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe)
+
+Thread 36804 (idle): "MainThread"
+    open (pathlib.py:1013)
+    read_bytes (pathlib.py:1019)
+    cleanup (local\tools\gap_workflow.py:431)
+    test_cleanup_addition_requires_independent_answer_dev_target_and_nonregression (local\tests\test_routed_cleanup.py:96)
+    _callTestMethod (unittest\case.py:589)
+    run (unittest\case.py:634)
+    __call__ (unittest\case.py:690)
+    run (unittest\suite.py:122)
+    __call__ (unittest\suite.py:84)
+    run (unittest\suite.py:122)
+    __call__ (unittest\suite.py:84)
+    run (unittest\suite.py:122)
+    __call__ (unittest\suite.py:84)
+    run (unittest\runner.py:240)
+    runTests (unittest\main.py:281)
+    __init__ (unittest\main.py:105)
+    <module> (unittest\__main__.py:18)
+    _run_code (<frozen runpy>:88)
+    _run_module_as_main (<frozen runpy>:198)
+

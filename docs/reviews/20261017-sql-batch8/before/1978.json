@@ -1,0 +1,1034 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1978,
+  "binding": {
+    "qid": 1978,
+    "description_sha256": "614c94b3c08be6935e3abca38956c9d334a95c9ad5a45c1d6350a927be1e5985",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "1ba9cb0da06c052c850cd2828c29fbb44b72ce99a7dd3a7ea1d784110dd95250",
+    "io_sha256": "55e80a6cfe1d2c1dce3b60af900f64a9f3d08f786782ec1d0866d2a1620338f4",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "7fcf7319d849e813ed26c879ca0051891037243dfb528e195fdf70cf8c29e491",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "33d2147832ca36c0c3b7141db56ddeea3d8c6bd2854b6c93ea34ff5025e57719"
+  },
+  "descriptor": {
+    "qid": 1978,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Employees": {
+              "columns": [
+                "employee_id",
+                "name",
+                "manager_id",
+                "salary"
+              ],
+              "rows": [
+                [
+                  3,
+                  "Mila",
+                  9,
+                  60301
+                ],
+                [
+                  12,
+                  "Antonella",
+                  null,
+                  31000
+                ],
+                [
+                  13,
+                  "Emery",
+                  null,
+                  67084
+                ],
+                [
+                  1,
+                  "Kalel",
+                  11,
+                  21241
+                ],
+                [
+                  9,
+                  "Mikaela",
+                  null,
+                  50937
+                ],
+                [
+                  11,
+                  "Joziah",
+                  6,
+                  28485
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT",
+                "INTEGER",
+                "INTEGER"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "employee_id"
+          ],
+          "rows": [
+            [
+              11
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                3,
+                "Mila",
+                9,
+                60301
+              ],
+              [
+                12,
+                "Antonella",
+                null,
+                31000
+              ],
+              [
+                13,
+                "Emery",
+                null,
+                67084
+              ],
+              [
+                1,
+                "Kalel",
+                11,
+                21241
+              ],
+              [
+                9,
+                "Mikaela",
+                null,
+                50937
+              ],
+              [
+                11,
+                "Joziah",
+                6,
+                28485
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": [
+          [
+            11
+          ]
+        ]
+      },
+      "origin": "official_example"
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                null,
+                10000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                2,
+                29999
+              ],
+              [
+                2,
+                "B",
+                null,
+                50000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                2,
+                30000
+              ],
+              [
+                2,
+                "B",
+                null,
+                50000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                99,
+                100
+              ],
+              [
+                2,
+                "B",
+                99,
+                200
+              ],
+              [
+                3,
+                "C",
+                99,
+                300
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                5,
+                "E",
+                7,
+                100
+              ],
+              [
+                7,
+                "G",
+                null,
+                100
+              ],
+              [
+                2,
+                "B",
+                3,
+                200
+              ],
+              [
+                3,
+                "C",
+                null,
+                200
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                10,
+                "J",
+                null,
+                10000
+              ],
+              [
+                20,
+                "T",
+                10,
+                20000
+              ],
+              [
+                30,
+                "X",
+                20,
+                25000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                4,
+                "D",
+                8,
+                0
+              ],
+              [
+                8,
+                "H",
+                null,
+                40000
+              ],
+              [
+                1,
+                "A",
+                4,
+                29999
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                2,
+                "B",
+                1,
+                100
+              ],
+              [
+                1,
+                "A",
+                null,
+                100
+              ],
+              [
+                3,
+                "C",
+                2,
+                200
+              ],
+              [
+                4,
+                "D",
+                3,
+                300
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                2,
+                50000
+              ],
+              [
+                2,
+                "B",
+                1,
+                50000
+              ],
+              [
+                3,
+                "C",
+                4,
+                100
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": [
+          [
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                6,
+                "F",
+                6,
+                10000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                null,
+                29999
+              ],
+              [
+                2,
+                "B",
+                1,
+                100
+              ],
+              [
+                3,
+                "C",
+                2,
+                50
+              ],
+              [
+                4,
+                "D",
+                3,
+                0
+              ],
+              [
+                5,
+                "E",
+                4,
+                29998
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employees": {
+            "columns": [
+              "employee_id",
+              "name",
+              "manager_id",
+              "salary"
+            ],
+            "rows": [
+              [
+                1,
+                "A",
+                100,
+                29999
+              ],
+              [
+                2,
+                "B",
+                101,
+                29998
+              ],
+              [
+                3,
+                "C",
+                102,
+                1
+              ],
+              [
+                4,
+                "D",
+                1,
+                100
+              ],
+              [
+                5,
+                "E",
+                2,
+                200
+              ],
+              [
+                6,
+                "F",
+                3,
+                300
+              ],
+              [
+                7,
+                "G",
+                null,
+                40000
+              ],
+              [
+                8,
+                "H",
+                7,
+                500
+              ],
+              [
+                9,
+                "I",
+                8,
+                600
+              ],
+              [
+                10,
+                "J",
+                9,
+                700
+              ],
+              [
+                11,
+                "K",
+                10,
+                800
+              ],
+              [
+                12,
+                "L",
+                11,
+                900
+              ],
+              [
+                13,
+                "M",
+                12,
+                1000
+              ],
+              [
+                14,
+                "N",
+                13,
+                1100
+              ],
+              [
+                15,
+                "O",
+                14,
+                1200
+              ],
+              [
+                16,
+                "P",
+                15,
+                1300
+              ],
+              [
+                17,
+                "Q",
+                16,
+                1400
+              ],
+              [
+                18,
+                "R",
+                17,
+                1500
+              ],
+              [
+                19,
+                "S",
+                18,
+                1600
+              ],
+              [
+                20,
+                "T",
+                19,
+                1700
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT",
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id"
+        ],
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "cases_sha256": "67d11b8fbfe29825783df1b0dae30355f71889da2cc48f4b0453feaf0ef39ad0",
+  "comparison": {
+    "mode": "table",
+    "unordered_rows": false,
+    "dialect": "sqlite",
+    "mutation": false
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    tables = data.get(\"tables\", {})\n    emp = tables.get(\"Employees\", {})\n    columns = emp.get(\"columns\", [])\n    rows = emp.get(\"rows\", [])\n    \n    idx = {c: i for i, c in enumerate(columns)}\n    eid_i = idx.get(\"employee_id\")\n    mgr_i = idx.get(\"manager_id\")\n    sal_i = idx.get(\"salary\")\n    \n    existing = set()\n    for r in rows:\n        existing.add(r[eid_i])\n    \n    result = []\n    for r in rows:\n        eid = r[eid_i]\n        mgr = r[mgr_i]\n        sal = r[sal_i]\n        if sal is not None and sal < 30000 and mgr is not None and mgr not in existing:\n            result.append(eid)\n    \n    result.sort()\n    return {\"columns\": [\"employee_id\"], \"rows\": [[x] for x in result]}",
+      "code_sha256": "969f45fdd68d657c41896461f63e38260b3e2db97d5cf3aa8cd6a15ad3cf91cb",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "33 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "face8d72261626cd7a08011513e5a0411bc3c79e984de598fd6b5f18835a6145",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "8f63d0bd5a75e4204159e34cd085ab0b1e77186bf3e5df053155f5fb1434dd91",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT e.employee_id\nFROM Employees e\nWHERE e.salary < 30000\n  AND e.manager_id IS NOT NULL\n  AND NOT EXISTS (\n    SELECT 1 FROM Employees m WHERE m.employee_id = e.manager_id\n  )\nORDER BY e.employee_id;",
+      "code_sha256": "fa5208ace2b2005a00fc16e7f8e38fc606d15c65b543baf4985c3836d15183d8",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "29 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "face8d72261626cd7a08011513e5a0411bc3c79e984de598fd6b5f18835a6145",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "a6be0bbd176980832995a6f72d31f190537299ea9b91b20a1e441061f5a4e657",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates": [
+    {
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "40 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "67d11b8fbfe29825783df1b0dae30355f71889da2cc48f4b0453feaf0ef39ad0",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "e26ec1c40b99b9339e46c247ada480ddf1df87636843ed2fd95d5acdb1d876f6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "36 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "67d11b8fbfe29825783df1b0dae30355f71889da2cc48f4b0453feaf0ef39ad0",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b3d34f2ca23e5440797c514fd38e4c5b008ab2c58283cab6fbc9fbf6717efabe",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates_passed": true,
+  "generated_count": 12,
+  "reference_languages": [
+    "python3",
+    "sqlite"
+  ],
+  "evidence_level": "executed_oracle_agreement",
+  "constraint_evidence": "model_proposed_validator",
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"Employees\"}:\n        return False\n    emp = tables[\"Employees\"]\n    if not isinstance(emp, dict):\n        return False\n    if set(emp.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = emp[\"columns\"]\n    rows = emp[\"rows\"]\n    types = emp[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    expected_cols = [\"employee_id\", \"name\", \"manager_id\", \"salary\"]\n    if cols != expected_cols:\n        return False\n    expected_types = [\"INTEGER\", \"TEXT\", \"INTEGER\", \"INTEGER\"]\n    if types != expected_types:\n        return False\n    seen_ids = set()\n    for row in rows:\n        if not isinstance(row, list) or len(row) != 4:\n            return False\n        eid, name, mid, sal = row\n        # employee_id: int, not bool\n        if isinstance(eid, bool) or not isinstance(eid, int):\n            return False\n        # name: TEXT -> string\n        if not isinstance(name, str):\n            return False\n        # manager_id: int or null\n        if mid is not None:\n            if isinstance(mid, bool) or not isinstance(mid, int):\n                return False\n        # salary: int, not bool\n        if isinstance(sal, bool) or not isinstance(sal, int):\n            return False\n        # primary key uniqueness\n        if eid in seen_ids:\n            return False\n        seen_ids.add(eid)\n    return True",
+    "code_sha256": "452246653357a9049442823f42c79b111626d163c1c761fe95e5bbda4324cd5d",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "44 ms",
+      "memory": "11.6 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "e77663e8e5383d5252a929aed0a61639ae276b90c10ccaee440f9b3221cfb7f7",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "928957e956676d9cec93295d4cc3103db720742d73862a2e9bf4234fed5f7d40",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "leetcode_alignment": "not_measured",
+  "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors",
+    "model_proposed_constraints_not_manual_review"
+  ],
+  "package_sha256": "3f926c9fdb883aace3367e17f47ec811edddf3d19c896d5eee8698c508190005"
+}

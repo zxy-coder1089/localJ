@@ -1,0 +1,49 @@
+Docker image: sha256:test
+cleanup 1
+ -> published
+2 crash
+ -> verified_proposal
+Task states: {'pending': 3, 'verified_proposal': 1}
+Checkpoint: C:\Users\33740\AppData\Local\Temp\tmpdzlfz72k\job\job.json
+  stage: constraints_and_baseline
+  stage: generate_and_search
+  stage: shrink
+  stage: constraints_and_baseline
+  stage: generate_and_search
+  stage: shrink
+  stage: eight_language_references
+  stage: nonregression
+  stage: constraints_and_baseline
+  stage: generate_and_search
+  stage: shrink
+  stage: eight_language_references
+  stage: nonregression
+Docker image: sha256:test
+Task states: {'published': 1}
+Checkpoint: C:\Users\33740\AppData\Local\Temp\tmpmx2avecw\job\job.json
+  stage: constraints_and_baseline
+  stage: generate_and_search
+  stage: shrink
+  stage: eight_language_references
+  stage: nonregression
+  stage: constraints_and_baseline
+  stage: generate_and_search
+  stage: shrink
+  stage: eight_language_references
+  stage: nonregression
+  stage: constraints_and_baseline
+  stage: generate_and_search
+  stage: shrink
+  stage: eight_language_references
+  stage: nonregression
+  stage: constraints_and_baseline
+  stage: generate_and_search
+  stage: recheck_external_candidate
+  stage: eight_language_references
+  stage: nonregression
+  stage: constraints_and_baseline
+  stage: generate_and_search
+  stage: shrink
+  stage: eight_language_references
+  stage: nonregression
+........................................................F.............................................................................................

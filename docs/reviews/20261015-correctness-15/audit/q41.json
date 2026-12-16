@@ -1,0 +1,360 @@
+{
+  "version": "functional-correctness-audit-v1",
+  "assets_version": "reviewed-functional-fixtures-v1",
+  "qid": 41,
+  "binding": {
+    "qid": 41,
+    "cases_sha256": "dc9e52ba37223977984fe583366618f4d8be5fa2c505f8607af6b6ec3a2177eb",
+    "languages": [
+      "cpp",
+      "python3"
+    ],
+    "profile": {
+      "version": "full-corpus-executed-v2",
+      "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+      "host_python": "3.12.14",
+      "judge_closure": {
+        "local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/common.py": "cd419d9a740eaec6942b22cfb951b6938cb9aa360623f4c0a2eb83f44f7573c9",
+        "local/gen_testcases/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/gen_testcases/design_cases.py": "598358c2248fb629c94f5d8be4fdb308c41c8fff2136a626f21fd5e03b46116a",
+        "local/gen_testcases/differential.py": "b6ec2b81469c034dcc20ec0097e9bf559fdcdb4ad0416ed3dd289d6aa9d86900",
+        "local/gen_testcases/parse_io.py": "14e0e0b3904908465fb16b2dc262b24ac662f10c11899d8e60e6547b22519802",
+        "local/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "local/harness/container_supervisor.py": "ac61143b627a6c1934fc4b7a95c6919ff914cee2a5911107cf6bf7ac0c54fce8",
+        "local/harness/dataio.py": "fdeabda563d8be1e8cf33932cbfff7fc1db157218776c17d6432303fe17a3224",
+        "local/harness/output_c.py": "d5cde24852bcb1f5281f166dcffb5d38717d9c7eb026aab66feb45fc437cee4b",
+        "local/harness/output_cpp.py": "120aaa96658dca722893c809f37ac33c58a5297727e5eba1baa220b44a9ceda9",
+        "local/harness/output_csharp.py": "81764b202b6bcfe30289fd52b888cd917ba174059d7274da08d83a425c3ec86d",
+        "local/harness/output_drivers.py": "b73d8e4f00dd167e50135ddd27ee406f4e5ccfb86eb06715e2a9704c66f051ab",
+        "local/harness/output_go.py": "ee60600371c3b023078982e464b757c3d107efba5df6b858c4f47979644696e1",
+        "local/harness/output_java.py": "7fb6aa04590fb0e584cfe899917e4ff21593c1949045f9a33fd2ac4b9ddd9121",
+        "local/harness/output_javascript.py": "a350f256f4218a9bb13907948b077eff318b51df582cc11454adba32e56ea5ca",
+        "local/harness/output_protocol.py": "5421838e506550b5c821e8a37538468e3ab0527506f0ba9a6877d2440d5e3572",
+        "local/harness/output_rust.py": "597d1bb3f462534598d6f50e92c6c583ec9c055518747d8065ad1fcd93e37773",
+        "local/harness/process_capture.py": "4c29e2c3ec9e091dfeab280d4a3a32add08b2ff01e808571dbde227239f5f6c8",
+        "local/harness/render.py": "1b1dd7692bd2ed47d4e064f6f318a2e1b3c9df225cfe249bc1a0ff82cf94a0b7",
+        "local/harness/runner.py": "b656f88e9c2ced397080dd120db20d20a877ed89d351fab6c8a4adc6cd42f058",
+        "local/harness/supervised_runner.py": "1f9b798d662c43b864f1e2cad924a392efea1f2f331db36f4baef623af406245",
+        "local/harness/typespec.py": "7d60c737be767984828b2bd220e4aaeda48eb41dffa42a92f255112f9e429e42",
+        "local/harness/validators.py": "b6b09a1e23e67f936d72476662bdd7ae225b82a536ea45d85815e430d0e33f79",
+        "local/judge.py": "57e66f3775cfd827ecb9c4cf89b5542413703d20ef1a8744eb965d5737167ccf"
+      },
+      "numeric_checker_sha256": "c38be490e628ed2d9ebbcb6306abd1551bb4014606bac23c0d25a12d94b4377f",
+      "execution_checker_sha256": "812c1f51e04dde1fec90fb34b084dbe638975084bce4ff6ad692a82a5b1a89af",
+      "run_timeout_s": 5,
+      "case_order": "frozen_corpus_order",
+      "asan": "required_for_accepted_c_and_cpp",
+      "truncation": false
+    },
+    "contracts_sha256": "b9e87b5b385a4875ddad65e4527a558da9a9dad80ac0d24b28ea0baf356c5b58",
+    "assets_sha256": "450aaa16ad38f448a5885bcb4580612cb275c4627792e98d17d81c9c023de734",
+    "audit_sha256": "8c10795ffa8fbd60c9b48e0adc6f28d88a9fa801c023321f6deccd78c0497675",
+    "references_sha256": {
+      "python3": "012871dfc88ab865514eee4d04aafef425a6aed7dff2129952d12397f2d89d19",
+      "cpp": "5831f258a00e1c029ae2a1f1113721d11d11a98d8eb3b050ee763f13719ebfc1"
+    }
+  },
+  "scope": {
+    "independent_oracle": "reviewed-input-and-oracle-v1",
+    "oracle_limit": null,
+    "limitations": [
+      "finite_regression_suite_not_correctness_probability",
+      "leetcode_alignment_not_measured"
+    ],
+    "input_subset": "reviewed_problem_constraints",
+    "answer_subset": null
+  },
+  "answer_checks": {
+    "oracle_checked": 15,
+    "outside_oracle_scope": 0
+  },
+  "references": [
+    {
+      "language": "python3",
+      "case_count": 16,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "175 ms",
+        "memory": "94.3 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "f050bd9216b78dd874ef39d3fdce19699ec04dae1bc00c07db2977d9d516382e",
+        "correctness_order": "frozen_corpus_order"
+      }
+    },
+    {
+      "language": "cpp",
+      "case_count": 16,
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "3 ms",
+        "memory": "10.2 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "f050bd9216b78dd874ef39d3fdce19699ec04dae1bc00c07db2977d9d516382e",
+        "correctness_order": "frozen_corpus_order"
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "q41-python3-correct-1",
+      "qid": 41,
+      "language": "python3",
+      "role": "correct",
+      "error_class": null,
+      "equivalence": "reviewed_algorithm",
+      "code_sha256": "3dd841e6365c62660ce52d8926ce5e83ee457e21f0fa74eb83dfb90f606b8cca",
+      "corpus_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "167 ms",
+        "memory": "94.2 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "f050bd9216b78dd874ef39d3fdce19699ec04dae1bc00c07db2977d9d516382e",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "state": "passed"
+    },
+    {
+      "id": "q41-python3-correct-2",
+      "qid": 41,
+      "language": "python3",
+      "role": "correct",
+      "error_class": null,
+      "equivalence": "single_call_delegation",
+      "code_sha256": "259a37c575cf3b9f8db644d02c7d589aae3d4aafadb100dca20ae5b23d59d7bc",
+      "corpus_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "160 ms",
+        "memory": "94.1 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "f050bd9216b78dd874ef39d3fdce19699ec04dae1bc00c07db2977d9d516382e",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "state": "passed"
+    },
+    {
+      "id": "q41-python3-starts_at_zero",
+      "qid": 41,
+      "language": "python3",
+      "role": "incorrect",
+      "error_class": "starts_at_zero",
+      "witness": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "code_sha256": "e8d5006c9965a16e12c9630d05ece1cf942551be0d2e07ca8730bbae41542247",
+      "witness_expected": 3,
+      "witness_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "20 ms",
+        "memory": "11.3 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "3f5716ebf772f7fc302f81eb409124f3748f96772ef83de4fe3b688e3ded12ef",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "non_equivalent_verified": true,
+      "corpus_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 15,
+        "total_correct": 1,
+        "runtime": "144 ms",
+        "memory": "94.1 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "dc9e52ba37223977984fe583366618f4d8be5fa2c505f8607af6b6ec3a2177eb",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "state": "killed"
+    },
+    {
+      "id": "q41-python3-missing_n_plus_one",
+      "qid": 41,
+      "language": "python3",
+      "role": "incorrect",
+      "error_class": "missing_n_plus_one",
+      "witness": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "code_sha256": "340aae2dd411df7e2b3589c0e20480c6ec1a2b79da787da531c81edebd99a182",
+      "witness_expected": 3,
+      "witness_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "20 ms",
+        "memory": "11.3 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "3f5716ebf772f7fc302f81eb409124f3748f96772ef83de4fe3b688e3ded12ef",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "non_equivalent_verified": true,
+      "corpus_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 15,
+        "total_correct": 3,
+        "runtime": "136 ms",
+        "memory": "94.1 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "dc9e52ba37223977984fe583366618f4d8be5fa2c505f8607af6b6ec3a2177eb",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "state": "killed"
+    },
+    {
+      "id": "q41-cpp-correct-1",
+      "qid": 41,
+      "language": "cpp",
+      "role": "correct",
+      "error_class": null,
+      "equivalence": "reviewed_algorithm",
+      "code_sha256": "3830d283c347fa158e6d66fd6c52139c736efb0dab269548df964f60c3ef067b",
+      "corpus_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "12 ms",
+        "memory": "10.2 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "f050bd9216b78dd874ef39d3fdce19699ec04dae1bc00c07db2977d9d516382e",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "state": "passed"
+    },
+    {
+      "id": "q41-cpp-correct-2",
+      "qid": 41,
+      "language": "cpp",
+      "role": "correct",
+      "error_class": null,
+      "equivalence": "single_call_delegation",
+      "code_sha256": "1fe2f983c3c4a0a5ffff38922fdf8472989441f0b8679b5730644158a8bed2f5",
+      "corpus_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "12 ms",
+        "memory": "10.1 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "f050bd9216b78dd874ef39d3fdce19699ec04dae1bc00c07db2977d9d516382e",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "state": "passed"
+    },
+    {
+      "id": "q41-cpp-starts_at_zero",
+      "qid": 41,
+      "language": "cpp",
+      "role": "incorrect",
+      "error_class": "starts_at_zero",
+      "witness": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "code_sha256": "b1cb10d5ecadc2e68e446b4f4232bcbaa6de71f44109e93730e526b5883678ba",
+      "witness_expected": 3,
+      "witness_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "2 ms",
+        "memory": "10.2 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "3f5716ebf772f7fc302f81eb409124f3748f96772ef83de4fe3b688e3ded12ef",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "non_equivalent_verified": true,
+      "corpus_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 15,
+        "total_correct": 1,
+        "runtime": "2 ms",
+        "memory": "10.2 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "dc9e52ba37223977984fe583366618f4d8be5fa2c505f8607af6b6ec3a2177eb",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "state": "killed"
+    },
+    {
+      "id": "q41-cpp-missing_n_plus_one",
+      "qid": 41,
+      "language": "cpp",
+      "role": "incorrect",
+      "error_class": "missing_n_plus_one",
+      "witness": {
+        "nums": [
+          1,
+          2
+        ]
+      },
+      "code_sha256": "3a04c7f394fa0e1d71d4448f142316136ffb0c53367662bb3326b18184f438e1",
+      "witness_expected": 3,
+      "witness_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 1,
+        "total_correct": 0,
+        "runtime": "2 ms",
+        "memory": "10.2 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "3f5716ebf772f7fc302f81eb409124f3748f96772ef83de4fe3b688e3ded12ef",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "non_equivalent_verified": true,
+      "corpus_verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 15,
+        "total_correct": 3,
+        "runtime": "2 ms",
+        "memory": "10.0 MB",
+        "version": "full-corpus-executed-v2",
+        "cases_sha256": "dc9e52ba37223977984fe583366618f4d8be5fa2c505f8607af6b6ec3a2177eb",
+        "correctness_order": "frozen_corpus_order"
+      },
+      "state": "killed"
+    }
+  ],
+  "passed": true,
+  "promoted": false,
+  "created_at": "2026-10-15T14:50:07.893156+00:00",
+  "summary": {
+    "incorrect_total": 4,
+    "verified_non_equivalent": 4,
+    "killed": 4,
+    "survived": 0,
+    "pending": 0,
+    "detection_rate": 1.0,
+    "correct_total": 4,
+    "correct_passed": 4
+  },
+  "report_sha256": "312607785e57738d7bfaa5367ee2286b89dcb6de95824a39c6c6b84637c05c7c"
+}

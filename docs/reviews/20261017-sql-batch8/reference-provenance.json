@@ -1,0 +1,31 @@
+{
+  "retrieved_at": "2026-10-17T08:39:26.671250+00:00",
+  "references": [
+    {
+      "local_snapshot": "q3374-public-community-reference.html",
+      "url": "https://leetcode.doocs.org/en/lc/3374/",
+      "version": "retrieved snapshot 5d615b60f4fe1834e8c5d5dd330ac7dfca6cb926b428f55665aad53fba48c094",
+      "license_or_use": "CC BY-SA 4.0, as displayed by this page"
+    },
+    {
+      "local_snapshot": "q3374-current-official-statement.json",
+      "url": "https://leetcode.com/problems/first-letter-capitalization-ii/",
+      "version": "retrieved snapshot 8c8700ed718267888eb44ca07074945ca5b9b91cbce0f44f4dba09c2aa75d391",
+      "license_or_use": "Official statement quoted as contract evidence; no solution code reused"
+    },
+    {
+      "local_snapshot": "q3436-current-official-statement.json",
+      "url": "https://leetcode.com/problems/find-valid-emails/",
+      "version": "retrieved snapshot c7f55de39777fbb3dc84a45f441033607614db43192ab32fe1d671f6329c13d3",
+      "license_or_use": "Official statement quoted as contract evidence; no solution code reused"
+    },
+    {
+      "local_snapshot": "q3451-current-official-statement.json",
+      "url": "https://leetcode.com/problems/find-invalid-ip-addresses/",
+      "version": "retrieved snapshot 231353d3dbe96ad22d90ab2257f0256abdbf3c3719f172d445dece840121076a",
+      "license_or_use": "Official statement quoted as contract evidence; no solution code reused"
+    }
+  ],
+  "code_reused_in_product": false,
+  "notice": "Community prose led to the official recheck. Its displayed solution does not implement all current clarified rules and is not used as authority or copied into the proposed references."
+}

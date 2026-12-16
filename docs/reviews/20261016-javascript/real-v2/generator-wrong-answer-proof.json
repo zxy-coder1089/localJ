@@ -1,0 +1,57 @@
+{
+  "job_id": "411e3fcd953441c2be21cfb8c692f59f",
+  "source_sha256": "6e2c6b4564b15734d963ac01640b14040bebb915635c46a28145ef621b0e88df",
+  "source": "/**\n * @param {Generator} generator\n * @return {[Function, Promise]}\n */\nvar cancellable = function(generator) {\n    let cancelled = false;\n    let cancel;\n\n    const promise = new Promise((resolve, reject) => {\n        cancel = () => {\n            cancelled = true;\n        };\n\n        const step = (method, arg) => {\n            if (cancelled) {\n                // If cancelled, throw \"Cancelled\" into the generator\n                try {\n                    const { value, done } = generator.throw(\"Cancelled\");\n                    if (done) {\n                        resolve(value);\n                    } else {\n                        Promise.resolve(value).then(\n                            val => step(\"next\", val),\n                            err => step(\"throw\", err)\n                        );\n                    }\n                } catch (e) {\n                    reject(e);\n                }\n                return;\n            }\n\n            let result;\n            try {\n                result = generator[method](arg);\n            } catch (e) {\n                reject(e);\n                return;\n            }\n\n            const { value, done } = result;\n            if (done) {\n                resolve(value);\n                return;\n            }\n\n            Promise.resolve(value).then(\n                val => step(\"next\", val),\n                err => step(\"throw\", err)\n            );\n        };\n\n        step(\"next\", undefined);\n    });\n\n    return [cancel, promise];\n};",
+  "collection_status": "Collected",
+  "mismatches": [
+    {
+      "index": 17,
+      "args": {
+        "program": [
+          {
+            "op": "try",
+            "body": [
+              {
+                "op": "yield",
+                "promise": {
+                  "delay": 80,
+                  "outcome": "reject",
+                  "value": "err"
+                }
+              }
+            ],
+            "error": "e",
+            "catch": [
+              {
+                "op": "yield",
+                "promise": {
+                  "delay": 20,
+                  "outcome": "resolve",
+                  "value": 3
+                },
+                "target": "a",
+                "mode": "set"
+              },
+              {
+                "op": "return",
+                "value": {
+                  "local": "a"
+                }
+              }
+            ]
+          }
+        ],
+        "cancelledAt": 40
+      },
+      "expected": {
+        "resolved": 3
+      },
+      "independent_python": {
+        "resolved": 3
+      },
+      "actual": {
+        "rejected": "Cancelled"
+      }
+    }
+  ]
+}

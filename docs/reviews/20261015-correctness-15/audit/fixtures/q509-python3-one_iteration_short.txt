@@ -1,0 +1,8 @@
+from typing import List
+
+class Solution:
+    def fib(self, n: int):
+        a, b = 0, 1
+        for _ in range(max(0,n-1)):
+            a, b = b, a+b
+        return a

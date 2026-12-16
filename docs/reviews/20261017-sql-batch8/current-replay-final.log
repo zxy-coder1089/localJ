@@ -1,0 +1,14 @@
+1907 mysql Accepted PASS
+1934 mysql Accepted PASS
+1965 mysql Accepted PASS
+1978 mysql Accepted PASS
+2356 mysql Accepted PASS
+3220 mysql Accepted PASS
+3374 mysql SKIPPED invalidated corpus
+3421 mysql Wrong Answer PASS
+3436 mysql Accepted PASS
+1934 mysql Accepted PASS
+3374 mysql Accepted PASS
+3436 mysql Wrong Answer PASS
+3451 mysql Accepted PASS
+frozen replay failures: 0; candidates: 12

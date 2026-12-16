@@ -1,0 +1,72 @@
+{
+  "language": "mysql",
+  "response": {
+    "raw": "SELECT user_id, email\nFROM Users\nWHERE email REGEXP '^[A-Za-z0-9_]+@[A-Za-z]+\\\\.com$'\nORDER BY user_id ASC;",
+    "code": "SELECT user_id, email\nFROM Users\nWHERE email REGEXP '^[A-Za-z0-9_]+@[A-Za-z]+\\\\.com$'\nORDER BY user_id ASC;",
+    "raw_sha256": "c2912ab6d2dc6b25119f90ab5c661f4777490721d3df47105e3acbe1bf2d45c1",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1214,
+      "completion_tokens": 43,
+      "total_tokens": 1257,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 190
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T08:30:57.985880+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "97884b36fa72faf8ef6aa543e1fd66eb84b246db8e6b77e6c987a45b480af87f",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1214,
+            "completion_tokens": 43,
+            "total_tokens": 1257,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 190
+          },
+          "content_chars": 107,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 890.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 576,
+          "response_sha256": "4c4992c825f8c45d734aae6152bfbd8c0130e82d61848f5cc52fd5484a443e15",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"f7905e83-1136-436d-a240-0563d46ce109\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792225861,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT user_id, email\\nFROM Users\\nWHERE email REGEXP '^[A-Za-z0-9_]+@[A-Za-z]+\\\\\\\\.com$'\\nORDER BY user_id ASC;\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1214,\n    \"completion_tokens\": 43,\n    \"total_tokens\": 1257,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1024\n    },\n    \"prompt_cache_hit_tokens\": 1024,\n    \"prompt_cache_miss_tokens\": 190\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

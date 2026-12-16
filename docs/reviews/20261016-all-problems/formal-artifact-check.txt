@@ -1,0 +1,7 @@
+Command: python -B -X utf8 local/tools/verify_release.py --artifacts-only
+Observed process exit code: 0
+Checked 8768 planned model slots
+Database coverage: {'planned': 7946, 'current': 7168, 'stale': 0, 'unverifiable': 778, 'missing': 0}
+verification failures: 0
+
+This is the captured result summary, not a new execution of all historical programs.

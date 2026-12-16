@@ -1,0 +1,17 @@
+test_all_database_public_inputs_pass_structural_rules (local.tests.test_sql_contracts.SQLContracts.test_all_database_public_inputs_pass_structural_rules) ... ok
+test_declared_text_is_parsed_before_numbers (local.tests.test_sql_contracts.SQLContracts.test_declared_text_is_parsed_before_numbers) ... ok
+test_explicit_primary_keys_are_independent_of_model_validator (local.tests.test_sql_contracts.SQLContracts.test_explicit_primary_keys_are_independent_of_model_validator) ... ok
+test_model_input_types_cannot_override_database_schema (local.tests.test_sql_contracts.SQLContracts.test_model_input_types_cannot_override_database_schema) ... ok
+test_scalar_alias_exception_is_versioned_and_specific (local.tests.test_sql_contracts.SQLContracts.test_scalar_alias_exception_is_versioned_and_specific) ... ok
+test_sql_text_numbers_are_not_accepted_as_integers (local.tests.test_sql_contracts.SQLContracts.test_sql_text_numbers_are_not_accepted_as_integers) ... ok
+test_corrupt_case_or_reference_binding_rejects_evidence (local.tests.test_lab_catalog.CatalogTests.test_corrupt_case_or_reference_binding_rejects_evidence) ... ok
+test_expanded_spec_and_disjoint_answer_blind_partition (local.tests.test_lab_catalog.CatalogTests.test_expanded_spec_and_disjoint_answer_blind_partition) ... ok
+test_expansion_preserves_historical_scope_and_reports_readiness (local.tests.test_lab_catalog.CatalogTests.test_expansion_preserves_historical_scope_and_reports_readiness) ... ok
+test_missing_and_stale_manifest_cannot_open_new_questions (local.tests.test_lab_catalog.CatalogTests.test_missing_and_stale_manifest_cannot_open_new_questions) ... ok
+test_protocol_evidence_is_separate_and_stale_evidence_is_hidden (local.tests.test_lab_catalog.CatalogTests.test_protocol_evidence_is_separate_and_stale_evidence_is_hidden) ... ok
+test_unverified_language_and_image_rejected_before_api_call (local.tests.test_lab_catalog.CatalogTests.test_unverified_language_and_image_rejected_before_api_call) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.772s
+
+OK

@@ -1,0 +1,12 @@
+{
+  "candidate": {
+    "id": "539be0d828d449c186703b900398646c",
+    "qid": 177,
+    "language": "python3"
+  },
+  "generate": {
+    "id": "0b74d3fe49e64614ac5a9e6973adecef",
+    "qid": 180,
+    "language": "cpp"
+  }
+}

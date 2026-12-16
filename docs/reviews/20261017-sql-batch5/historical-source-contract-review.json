@@ -1,0 +1,23 @@
+{
+  "scope": "read_only_real_frozen_contract_admission",
+  "checks": [
+    {
+      "job_id": "a40daf79fdaf409ea71480a6bca98dff",
+      "qid": 180,
+      "contract_sha256": "bbd28ca93213057e0c7458354e0b45b2d51b103b3920c4596e30b1a20aa8af32",
+      "failure_code": "source_contract_requires_review",
+      "message": "q180 历史源契约与已核实的公开规则冲突，需核实后迁移；代码已保留：input database cell type changed or exceeds runtime representation",
+      "contract_unchanged": true
+    },
+    {
+      "job_id": "e58048dbf8824df8b5d95ae90ed2d887",
+      "qid": 1179,
+      "contract_sha256": "c8b13cffb5bb4a5270217d3aad6388bf67921c7325978b25ee22020ac21c2398",
+      "failure_code": "source_contract_requires_review",
+      "message": "q1179 历史源契约与已核实的公开规则冲突，需核实后迁移；代码已保留：q1179 requires all 13 declared pivot columns, not a public ellipsis",
+      "contract_unchanged": true
+    }
+  ],
+  "no_models_called": true,
+  "no_stored_jobs_modified": true
+}

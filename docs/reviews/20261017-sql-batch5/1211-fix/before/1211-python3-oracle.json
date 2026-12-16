@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    table = data[\"tables\"][\"Queries\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    qi = cols.index(\"query_name\")\n    ri = cols.index(\"rating\")\n    pi = cols.index(\"position\")\n\n    groups = {}\n    for row in rows:\n        name = row[qi]\n        rating = row[ri]\n        position = row[pi]\n        if name not in groups:\n            groups[name] = [0.0, 0, 0]\n        g = groups[name]\n        g[0] += rating / position\n        g[1] += 1\n        if rating < 3:\n            g[2] += 1\n\n    out_rows = []\n    for name, (total, count, poor) in groups.items():\n        quality = round(total / count, 2)\n        poor_pct = round(poor / count * 100, 2)\n        out_rows.append([name, quality, poor_pct])\n\n    return {\n        \"columns\": [\"query_name\", \"quality\", \"poor_query_percentage\"],\n        \"rows\": out_rows,\n    }\n```",
+    "code": "def solve(data: dict):\n    table = data[\"tables\"][\"Queries\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    qi = cols.index(\"query_name\")\n    ri = cols.index(\"rating\")\n    pi = cols.index(\"position\")\n\n    groups = {}\n    for row in rows:\n        name = row[qi]\n        rating = row[ri]\n        position = row[pi]\n        if name not in groups:\n            groups[name] = [0.0, 0, 0]\n        g = groups[name]\n        g[0] += rating / position\n        g[1] += 1\n        if rating < 3:\n            g[2] += 1\n\n    out_rows = []\n    for name, (total, count, poor) in groups.items():\n        quality = round(total / count, 2)\n        poor_pct = round(poor / count * 100, 2)\n        out_rows.append([name, quality, poor_pct])\n\n    return {\n        \"columns\": [\"query_name\", \"quality\", \"poor_query_percentage\"],\n        \"rows\": out_rows,\n    }",
+    "raw_sha256": "8e20c121e817269d98fec8da89af9ace42d4a32dd80e9356f64d2ab836165560",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1185,
+      "completion_tokens": 245,
+      "total_tokens": 1430,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 929
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T01:58:59.413617+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "02f99acbb94b799a48e6b7fa92bb19b6f21669dcb4600cf08c7d897c2d86a2b4",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1185,
+            "completion_tokens": 245,
+            "total_tokens": 1430,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 929
+          },
+          "content_chars": 859,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1406.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1378,
+          "response_sha256": "cac9d36b659cd7dbf4d88a1169a59c72fe9e09c46ba0ba1c5bb3cce44b06336e",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"e59e4685-b44a-48c2-b18d-4f3cdc7332fd\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792202343,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"Queries\\\"]\\n    cols = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    qi = cols.index(\\\"query_name\\\")\\n    ri = cols.index(\\\"rating\\\")\\n    pi = cols.index(\\\"position\\\")\\n\\n    groups = {}\\n    for row in rows:\\n        name = row[qi]\\n        rating = row[ri]\\n        position = row[pi]\\n        if name not in groups:\\n            groups[name] = [0.0, 0, 0]\\n        g = groups[name]\\n        g[0] += rating / position\\n        g[1] += 1\\n        if rating < 3:\\n            g[2] += 1\\n\\n    out_rows = []\\n    for name, (total, count, poor) in groups.items():\\n        quality = round(total / count, 2)\\n        poor_pct = round(poor / count * 100, 2)\\n        out_rows.append([name, quality, poor_pct])\\n\\n    return {\\n        \\\"columns\\\": [\\\"query_name\\\", \\\"quality\\\", \\\"poor_query_percentage\\\"],\\n        \\\"rows\\\": out_rows,\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1185,\n    \"completion_tokens\": 245,\n    \"total_tokens\": 1430,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 929\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}

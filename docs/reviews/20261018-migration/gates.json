@@ -1,0 +1,1512 @@
+{
+ "version": "migration-run-v1",
+ "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+ "manifest_sha256": "7242205b64925429bfe1e3ee420c4f19c4dfef1619c2c0736dbb0b8aec257719",
+ "seed": 20261018,
+ "started_at": "2026-10-18T05:34:17+00:00",
+ "combinations": [
+  {
+   "qid": 8,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 5,
+   "total": 5,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 8,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 5,
+   "total": 5,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 165,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 165,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 171,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 171,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 209,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 209,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 219,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 219,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 268,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 268,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 300,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 300,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 318,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 318,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 322,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 322,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 330,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 330,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 335,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 335,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 452,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 452,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 457,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 457,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 464,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 464,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 517,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 517,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 552,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 552,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 594,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 594,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 600,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 600,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 709,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 709,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 719,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 719,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 743,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 743,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 757,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 757,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 787,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 787,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 793,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 793,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 810,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 810,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 825,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 825,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 844,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 844,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 852,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 852,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 859,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 859,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 862,
+   "language": "python3",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  },
+  {
+   "qid": 862,
+   "language": "cpp",
+   "gate": "Accepted",
+   "state": "SUCCESS",
+   "correct": 3,
+   "total": 3,
+   "dropped_unrepresentable": 0,
+   "error": ""
+  }
+ ],
+ "blocked": [
+  {
+   "qid": 8,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 8,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 8,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 8,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 8,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 8,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 165,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 165,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 165,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 165,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 165,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 165,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 171,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 171,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 171,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 171,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 171,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 171,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 209,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 209,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 209,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 209,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 209,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 209,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 219,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 219,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 219,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 219,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 219,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 219,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 268,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 268,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 268,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 268,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 268,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 268,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 300,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 300,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 300,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 300,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 300,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 300,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 318,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 318,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 318,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 318,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 318,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 318,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 322,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 322,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 322,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 322,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 322,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 322,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 330,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 330,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 330,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 330,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 330,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 330,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 335,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 335,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 335,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 335,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 335,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 335,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 452,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 452,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 452,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 452,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 452,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 452,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 457,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 457,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 457,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 457,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 457,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 457,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 464,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 464,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 464,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 464,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 464,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 464,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 517,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 517,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 517,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 517,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 517,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 517,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 552,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 552,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 552,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 552,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 552,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 552,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 594,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 594,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 594,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 594,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 594,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 594,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 600,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 600,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 600,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 600,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 600,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 600,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 709,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 709,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 709,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 709,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 709,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 709,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 719,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 719,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 719,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 719,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 719,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 719,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 743,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 743,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 743,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 743,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 743,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 743,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 757,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 757,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 757,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 757,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 757,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 757,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 787,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 787,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 787,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 787,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 787,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 787,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 793,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 793,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 793,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 793,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 793,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 793,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 810,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 810,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 810,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 810,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 810,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 810,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 825,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 825,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 825,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 825,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 825,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 825,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 844,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 844,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 844,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 844,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 844,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 844,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 852,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 852,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 852,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 852,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 852,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 852,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 859,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 859,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 859,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 859,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 859,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 859,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 862,
+   "language": "c",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 862,
+   "language": "java",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 862,
+   "language": "javascript",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 862,
+   "language": "csharp",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 862,
+   "language": "golang",
+   "reason": "language_not_admitted_by_reference_gate"
+  },
+  {
+   "qid": 862,
+   "language": "rust",
+   "reason": "language_not_admitted_by_reference_gate"
+  }
+ ],
+ "updated_at": "2026-10-18T05:37:27+00:00"
+}

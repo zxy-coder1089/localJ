@@ -1,0 +1,387 @@
+{
+  "scope": "all_catalog_database_public_schema_instantiation_only",
+  "runtime": {
+    "version": "native-mysql-isolated-v1",
+    "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+    "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+    "mysql_version": "8.0.36",
+    "client": "PyMySQL 1.1.2",
+    "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+    "executor_sha256": "69783bcc06e774d2472c0f28997af75b7ade68fa0b11d56c759a1ecf97624dc4",
+    "network": "none",
+    "transport": "docker_exec_loopback_socketpair",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "collation": "utf8mb4_0900_ai_ci",
+    "query_budget_seconds": 5,
+    "schema_policy": "statement_type_families_explicit_keys_v1",
+    "limits": [
+      "finite_tests_not_proof",
+      "unspecified_varchar_lengths_and_decimal_precision_inferred",
+      "leetcode_server_configuration_not_verified"
+    ]
+  },
+  "notice": "Actual DDL and public input insertion only. SELECT 1 is a transport fixture, not a solution or a functional correctness gate. Unspecified type widths/precision remain inferred.",
+  "checks": [
+    {
+      "qid": 175,
+      "schema": [
+        {
+          "table": "Person",
+          "ddl": "CREATE TABLE `Person` (`personId` INT,`lastName` VARCHAR(255),`firstName` VARCHAR(255),PRIMARY KEY (`personId`))",
+          "limits": [
+            "lastName: unspecified text/enum width uses VARCHAR(255)",
+            "firstName: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        },
+        {
+          "table": "Address",
+          "ddl": "CREATE TABLE `Address` (`addressId` INT,`personId` INT,`city` VARCHAR(255),`state` VARCHAR(255),PRIMARY KEY (`addressId`))",
+          "limits": [
+            "city: unspecified text/enum width uses VARCHAR(255)",
+            "state: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 176,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 176,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 177,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 177,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`salary` INT,PRIMARY KEY (`id`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 178,
+      "schema": [
+        {
+          "table": "Scores",
+          "ddl": "CREATE TABLE `Scores` (`id` INT,`score` DECIMAL(38,10),PRIMARY KEY (`id`))",
+          "limits": [
+            "score: unspecified decimal precision uses DECIMAL(38,10)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 180,
+      "schema": [
+        {
+          "table": "Logs",
+          "ddl": "CREATE TABLE `Logs` (`id` INT,`num` VARCHAR(255),PRIMARY KEY (`id`))",
+          "limits": [
+            "num: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 181,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`name` VARCHAR(255),`salary` INT,`managerId` INT,PRIMARY KEY (`id`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 182,
+      "schema": [
+        {
+          "table": "Person",
+          "ddl": "CREATE TABLE `Person` (`id` INT,`email` VARCHAR(255),PRIMARY KEY (`id`))",
+          "limits": [
+            "email: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 183,
+      "schema": [
+        {
+          "table": "Customers",
+          "ddl": "CREATE TABLE `Customers` (`id` INT,`name` VARCHAR(255),PRIMARY KEY (`id`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        },
+        {
+          "table": "Orders",
+          "ddl": "CREATE TABLE `Orders` (`id` INT,`customerId` INT,PRIMARY KEY (`id`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 184,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`name` VARCHAR(255),`salary` INT,`departmentId` INT,PRIMARY KEY (`id`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        },
+        {
+          "table": "Department",
+          "ddl": "CREATE TABLE `Department` (`id` INT,`name` VARCHAR(255),PRIMARY KEY (`id`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 185,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`name` VARCHAR(255),`salary` INT,`departmentId` INT,PRIMARY KEY (`id`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        },
+        {
+          "table": "Department",
+          "ddl": "CREATE TABLE `Department` (`id` INT,`name` VARCHAR(255),PRIMARY KEY (`id`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 196,
+      "schema": [
+        {
+          "table": "Person",
+          "ddl": "CREATE TABLE `Person` (`id` INT,`email` VARCHAR(255),PRIMARY KEY (`id`))",
+          "limits": [
+            "email: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 197,
+      "schema": [
+        {
+          "table": "Weather",
+          "ddl": "CREATE TABLE `Weather` (`id` INT,`recordDate` DATE,`temperature` INT)",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 262,
+      "schema": [
+        {
+          "table": "Trips",
+          "ddl": "CREATE TABLE `Trips` (`id` INT,`client_id` INT,`driver_id` INT,`city_id` INT,`status` VARCHAR(255),`request_at` VARCHAR(255),PRIMARY KEY (`id`))",
+          "limits": [
+            "status: unspecified text/enum width uses VARCHAR(255)",
+            "request_at: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        },
+        {
+          "table": "Users",
+          "ddl": "CREATE TABLE `Users` (`users_id` INT,`banned` VARCHAR(255),`role` VARCHAR(255),PRIMARY KEY (`users_id`))",
+          "limits": [
+            "banned: unspecified text/enum width uses VARCHAR(255)",
+            "role: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 511,
+      "schema": [
+        {
+          "table": "Activity",
+          "ddl": "CREATE TABLE `Activity` (`player_id` INT,`device_id` INT,`event_date` DATE,`games_played` INT,PRIMARY KEY (`player_id`,`event_date`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 550,
+      "schema": [
+        {
+          "table": "Activity",
+          "ddl": "CREATE TABLE `Activity` (`player_id` INT,`device_id` INT,`event_date` DATE,`games_played` INT,PRIMARY KEY (`player_id`,`event_date`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 570,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`id` INT,`name` VARCHAR(255),`department` VARCHAR(255),`managerId` INT,PRIMARY KEY (`id`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)",
+            "department: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 577,
+      "schema": [
+        {
+          "table": "Employee",
+          "ddl": "CREATE TABLE `Employee` (`empId` INT,`name` VARCHAR(255),`supervisor` INT,`salary` INT)",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        },
+        {
+          "table": "Bonus",
+          "ddl": "CREATE TABLE `Bonus` (`empId` INT,`bonus` INT)",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 584,
+      "schema": [
+        {
+          "table": "Customer",
+          "ddl": "CREATE TABLE `Customer` (`id` INT,`name` VARCHAR(255),`referee_id` INT,PRIMARY KEY (`id`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 585,
+      "schema": [
+        {
+          "table": "Insurance",
+          "ddl": "CREATE TABLE `Insurance` (`pid` INT,`tiv_2015` FLOAT,`tiv_2016` FLOAT,`lat` FLOAT,`lon` FLOAT,PRIMARY KEY (`pid`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 586,
+      "schema": [
+        {
+          "table": "Orders",
+          "ddl": "CREATE TABLE `Orders` (`order_number` INT,`customer_number` INT,PRIMARY KEY (`order_number`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 595,
+      "schema": [
+        {
+          "table": "World",
+          "ddl": "CREATE TABLE `World` (`name` VARCHAR(255),`continent` VARCHAR(255),`area` INT,`population` INT,`gdp` BIGINT,PRIMARY KEY (`name`))",
+          "limits": [
+            "name: unspecified text/enum width uses VARCHAR(255)",
+            "continent: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 596,
+      "schema": [
+        {
+          "table": "Courses",
+          "ddl": "CREATE TABLE `Courses` (`student` VARCHAR(255),`class` VARCHAR(255),PRIMARY KEY (`student`,`class`))",
+          "limits": [
+            "student: unspecified text/enum width uses VARCHAR(255)",
+            "class: unspecified text/enum width uses VARCHAR(255)"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 601,
+      "schema": [
+        {
+          "table": "Stadium",
+          "ddl": "CREATE TABLE `Stadium` (`id` INT,`visit_date` DATE,`people` INT)",
+          "limits": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "qid": 602,
+      "schema": [
+        {
+          "table": "RequestAccepted",
+          "ddl": "CREATE TABLE `RequestAccepted` (`requester_id` INT,`accepter_id` INT,`accept_date` DATE,PRIMARY KEY (`requester_id`,`accepter_id`))",
+          "limits": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

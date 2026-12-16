@@ -1,0 +1,54 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/version           --> github.com/m1inato/mcibench-board/internal/router.Setup.func1 (4 handlers)
+[GIN-debug] GET    /api/v1/stats/overview    --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetOverview-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/agreement   --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetAgreement-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/model/:model --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetModelStats-fm (4 handlers)
+[GIN-debug] GET    /api/v1/stats/completion  --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetCompletionStats-fm (4 handlers)
+[GIN-debug] GET    /api/v1/slots             --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListSlots-fm (4 handlers)
+[GIN-debug] GET    /api/v1/problems          --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListProblems-fm (4 handlers)
+[GIN-debug] GET    /api/v1/problems/:qid     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetProblem-fm (4 handlers)
+[GIN-debug] GET    /api/v1/local_results     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListLocalResults-fm (4 handlers)
+[GIN-debug] GET    /api/v1/fixes             --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).ListFixes-fm (4 handlers)
+[GIN-debug] GET    /api/v1/config/models     --> github.com/m1inato/mcibench-board/internal/handler.(*Handler).GetModels-fm (4 handlers)
+[GIN-debug] GET    /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] POST   /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] PUT    /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] PATCH  /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] HEAD   /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] OPTIONS /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] DELETE /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] CONNECT /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN-debug] TRACE  /api/v1/lab/*path         --> github.com/m1inato/mcibench-board/internal/lab.(*Service).Register.func3 (4 handlers)
+[GIN] 2026/10/17 - 15:09:50 | 200 |      2.0978ms |       127.0.0.1 | GET      "/api/v1/version"
+[GIN] 2026/10/17 - 15:10:26 | 200 |   36.3238514s |       127.0.0.1 | GET      "/api/v1/lab/catalog"
+[GIN] 2026/10/17 - 15:12:47 | 200 |      3.0324ms |       127.0.0.1 | GET      "/api/v1/version"
+[GIN] 2026/10/17 - 15:12:47 | 200 |       6.479ms |       127.0.0.1 | GET      "/api/v1/lab/health"
+[GIN] 2026/10/17 - 15:12:56 | 200 |    8.4312215s |       127.0.0.1 | GET      "/api/v1/lab/catalog"
+[GIN] 2026/10/17 - 15:12:57 | 200 |    996.6657ms |       127.0.0.1 | GET      "/api/v1/stats/overview"
+[GIN] 2026/10/17 - 15:13:04 | 200 |     45.5521ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/075d007f961a4eed9cb5b99e422a3ade"
+[GIN] 2026/10/17 - 15:13:04 | 200 |     65.4723ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/6684e5c16da54084883bbdb32ea014b8"
+[GIN] 2026/10/17 - 15:13:04 | 200 |      4.5571ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/c8bb9514742141f79f4ab13bd0b83832"
+[GIN] 2026/10/17 - 15:13:04 | 200 |     56.7109ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/6684e5c16da54084883bbdb32ea014b8"
+[GIN] 2026/10/17 - 15:13:04 | 200 |     18.0229ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/075d007f961a4eed9cb5b99e422a3ade"
+[GIN] 2026/10/17 - 15:13:05 | 200 |    161.0453ms |       127.0.0.1 | GET      "/api/v1/lab/jobs"
+[GIN] 2026/10/17 - 15:16:21 | 200 |    230.0042ms |       127.0.0.1 | GET      "/api/v1/lab/jobs"
+[GIN] 2026/10/17 - 15:16:21 | 201 |     43.9911ms |       127.0.0.1 | POST     "/api/v1/lab/jobs"
+[GIN] 2026/10/17 - 15:16:21 | 202 |     41.2982ms |       127.0.0.1 | POST     "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553/run"
+[GIN] 2026/10/17 - 15:17:04 | 200 |      9.5868ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:17:51 | 200 |     11.0812ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:18:38 | 200 |     10.1483ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:19:08 | 200 |      9.7953ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:20:17 | 200 |     28.6195ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:22:56 | 200 |     36.3377ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:23:12 | 200 |     48.4138ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:25:15 | 200 |     53.0997ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:26:49 | 200 |     52.5953ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:28:16 | 200 |     30.3871ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:29:05 | 200 |      61.681ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:29:27 | 200 |     66.0642ms |       127.0.0.1 | GET      "/api/v1/lab/jobs/12dc4408c7e545f19a18fc82fffbc553"
+[GIN] 2026/10/17 - 15:29:28 | 200 |    284.3457ms |       127.0.0.1 | GET      "/api/v1/lab/jobs"

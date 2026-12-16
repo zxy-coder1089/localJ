@@ -1,0 +1,11 @@
+from typing import List
+
+class Solution:
+    def isValid(self, s: str):
+        stack = []
+        for ch in s:
+            if ch in '([{':
+                stack.append(ch)
+            elif not stack or stack.pop() != {')':'(',']':'[','}':'{'}[ch]:
+                return False
+        return True

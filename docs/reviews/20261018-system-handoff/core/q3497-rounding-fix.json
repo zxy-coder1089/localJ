@@ -1,0 +1,156 @@
+{
+ "qid": 3497,
+ "issue": "python3 independent oracle used bankers rounding; a paid average of exactly 1/8 became 0.12 while MySQL/LeetCode ROUND gives 0.13",
+ "root_cause": "round(x, 2) in the frozen model-generated oracle vs ROUND(AVG(...), 2) in the sqlite oracle",
+ "why_gates_missed_it": "none of the 13 frozen cases contained an exact tie, so the two oracles never disagreed",
+ "previous_package_sha256": "0689a6e6996631c1a71d00a26074bde8241cdce27df0895c3b8c1f045aadbbdf",
+ "new_package_sha256": "9f6a092a135a1f31d34a007f6d03f2051184563da7ae0e23b50bd2899bca70cc",
+ "signature_valid": true,
+ "cases": 14,
+ "cases_sha256": "1392754863d8cd5049d419dee47cfe41ac45b430308b439257848f8c5e10aed6",
+ "archive": "local\\dashboard\\packages\\server\\data\\lab_problem_packages\\archive\\3497\\0689a6e6996631c1a71d00a26074bde8241cdce27df0895c3b8c1f045aadbbdf.json",
+ "archive_exists": true,
+ "previous_code_sha256": "7f0f44e6b72463898afb70564dd7dc45114c94eb1d65c445e3c1e676f12f6081",
+ "new_code_sha256": "1cbed8bb386d804c64eab464bcb9de3244ea668f4a1ec385e58f1b39bf05eead",
+ "gates": [
+  {
+   "language": "python3",
+   "ac_status": "Accepted",
+   "correct": 14,
+   "total": 14,
+   "version": "full-corpus-json-v1"
+  },
+  {
+   "language": "sqlite",
+   "ac_status": "Accepted",
+   "correct": 14,
+   "total": 14,
+   "version": "full-corpus-json-v1"
+  }
+ ],
+ "added_case": {
+  "args": {
+   "tables": {
+    "UserActivity": {
+     "columns": [
+      "user_id",
+      "activity_date",
+      "activity_type",
+      "activity_duration"
+     ],
+     "rows": [
+      [
+       1,
+       "2023-05-01",
+       "free_trial",
+       90
+      ],
+      [
+       1,
+       "2023-05-02",
+       "paid",
+       0
+      ],
+      [
+       1,
+       "2023-05-03",
+       "paid",
+       0
+      ],
+      [
+       1,
+       "2023-05-04",
+       "paid",
+       0
+      ],
+      [
+       1,
+       "2023-05-05",
+       "paid",
+       0
+      ],
+      [
+       1,
+       "2023-05-06",
+       "paid",
+       0
+      ],
+      [
+       1,
+       "2023-05-07",
+       "paid",
+       0
+      ],
+      [
+       1,
+       "2023-05-08",
+       "paid",
+       0
+      ],
+      [
+       1,
+       "2023-05-09",
+       "paid",
+       1
+      ]
+     ],
+     "types": [
+      "INTEGER",
+      "TEXT",
+      "TEXT",
+      "INTEGER"
+     ]
+    }
+   }
+  },
+  "expected": {
+   "columns": [
+    "user_id",
+    "trial_avg_duration",
+    "paid_avg_duration"
+   ],
+   "rows": [
+    [
+     1,
+     90.0,
+     0.13
+    ]
+   ]
+  },
+  "origin": "reviewed_boundary_regression"
+ },
+ "boundary_regression": [
+  {
+   "label": "1/8  = 0.125",
+   "python": 0.12,
+   "sqlite": 0.13,
+   "agree": false
+  },
+  {
+   "label": "5/8  = 0.625",
+   "python": 1.0,
+   "sqlite": 1.0,
+   "agree": true
+  },
+  {
+   "label": "3/8  = 0.375",
+   "python": 0.38,
+   "sqlite": 0.38,
+   "agree": true
+  },
+  {
+   "label": "7/8  = 0.875",
+   "python": 0.88,
+   "sqlite": 0.88,
+   "agree": true
+  }
+ ],
+ "reference_revision": {
+  "previous_package_sha256": "0689a6e6996631c1a71d00a26074bde8241cdce27df0895c3b8c1f045aadbbdf",
+  "issue": "bankers rounding produced 0.12 for a 1/8 average; MySQL/LeetCode give 0.13",
+  "fix": "python3 oracle now rounds half away from zero",
+  "regression_case": "reviewed_boundary_regression",
+  "unseen_transfer_eligible": false
+ },
+ "code_after_fix": "def solve(data: dict):\n    from decimal import Decimal, ROUND_HALF_UP\n    def _half_up(value):\n        return float(Decimal(str(value)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP))\n    table = data[\"tables\"][\"UserActivity\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    idx = {c: i for i, c in enumerate(cols)}\n    ui = idx[\"user_id\"]\n    ti = idx[\"activity_type\"]\n    di = idx[\"activity_duration\"]\n\n    from collections import defaultdict\n    trial = defaultdict(list)\n    paid = defaultdict(list)\n    for r in rows:\n        uid = r[ui]\n        typ = r[ti]\n        dur = r[di]\n        if typ == \"free_trial\":\n            trial[uid].append(dur)\n        elif typ == \"paid\":\n            paid[uid].append(dur)\n\n    out = []\n    for uid in sorted(set(trial) & set(paid)):\n        t = trial[uid]\n        p = paid[uid]\n        if not t or not p:\n            continue\n        ta = _half_up(sum(t) / len(t))\n        pa = _half_up(sum(p) / len(p))\n        out.append([uid, ta, pa])\n\n    return {\n        \"columns\": [\"user_id\", \"trial_avg_duration\", \"paid_avg_duration\"],\n        \"rows\": out,\n    }"
+}

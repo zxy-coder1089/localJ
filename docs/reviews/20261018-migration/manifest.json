@@ -1,0 +1,952 @@
+{
+ "version": "migration-freeze-v1",
+ "frozen_at": "2026-10-18T05:33:22+00:00",
+ "seed": 20261018,
+ "pool": {
+  "catalog_total": 2944,
+  "eligible_untouched": 86,
+  "excluded": {
+   "scope_pending": 2744,
+   "used_in_development": 14,
+   "scope_ft100": 100
+  }
+ },
+ "rules": {
+  "scope": "extension only (ft100 is development data, pending has no corpus)",
+  "exclusion": "qid referenced by any review/audit evidence, or in the audited 15-question set",
+  "order": "seeded shuffle over qid-sorted pool",
+  "selection": "largest-remainder allocation by difficulty",
+  "reserve": "next 30 in the same shuffled order",
+  "no_redraw": "reserve questions replace a failed question only before its first run"
+ },
+ "wanted_mix": {
+  "function": 20,
+  "tree": 6,
+  "linked_list": 4
+ },
+ "achieved_mix": {
+  "function": 30
+ },
+ "language_coverage": {
+  "per_problem": [
+   "['python3', 'cpp']"
+  ],
+  "feasible_combinations": 60,
+  "blocked_combinations": 180,
+  "requested_combinations": 240,
+  "note": "八语言要求目前无法满足：未接触的可评测题池只有 python3/cpp 的独立参考。其余 6 种语言记为 blocked_language，不计入通过，也不静默跳过。"
+ },
+ "selected": [
+  {
+   "qid": 8,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "String"
+   ],
+   "corpus_cases": 5,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 165,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Two Pointers",
+    "String"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 171,
+   "difficulty": "Easy",
+   "kind": "function",
+   "tags": [
+    "Math",
+    "String"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 209,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Sliding Window",
+    "Prefix Sum"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 219,
+   "difficulty": "Easy",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 268,
+   "difficulty": "Easy",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Binary Search",
+    "Bit Manipulation",
+    "Sorting"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 300,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Dynamic Programming"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 318,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "String",
+    "Bit Manipulation"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 322,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Breadth-First Search"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 330,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Greedy"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 335,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Math",
+    "Geometry"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 452,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Greedy",
+    "Sorting"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 457,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Two Pointers"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 464,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Math",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Memoization",
+    "Game Theory",
+    "Bitmask"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 517,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Greedy"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 552,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Dynamic Programming"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 594,
+   "difficulty": "Easy",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Sliding Window",
+    "Sorting",
+    "Counting"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 600,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Dynamic Programming"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 709,
+   "difficulty": "Easy",
+   "kind": "function",
+   "tags": [
+    "String"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 719,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 743,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph Theory",
+    "Heap (Priority Queue)",
+    "Shortest Path"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 757,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Greedy",
+    "Sorting"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 787,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Dynamic Programming",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph Theory",
+    "Heap (Priority Queue)",
+    "Shortest Path"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 793,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Math",
+    "Binary Search"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 810,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Math",
+    "Bit Manipulation",
+    "Brainteaser",
+    "Game Theory"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 825,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 844,
+   "difficulty": "Easy",
+   "kind": "function",
+   "tags": [
+    "Two Pointers",
+    "String",
+    "Stack",
+    "Simulation"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 852,
+   "difficulty": "Medium",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Binary Search"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 859,
+   "difficulty": "Easy",
+   "kind": "function",
+   "tags": [
+    "Hash Table",
+    "String"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  },
+  {
+   "qid": 862,
+   "difficulty": "Hard",
+   "kind": "function",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Queue",
+    "Sliding Window",
+    "Heap (Priority Queue)",
+    "Prefix Sum",
+    "Monotonic Queue"
+   ],
+   "corpus_cases": 3,
+   "evidence_level": "official_examples_only",
+   "judgeable_languages": [
+    "python3",
+    "cpp"
+   ],
+   "blocked_languages": [
+    "c",
+    "java",
+    "javascript",
+    "csharp",
+    "golang",
+    "rust"
+   ],
+   "blocked_reason": "没有该语言的独立参考与语料，无法签发判定"
+  }
+ ],
+ "reserve": [
+  {
+   "qid": 6,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 10,
+   "difficulty": "Hard",
+   "kind": "function"
+  },
+  {
+   "qid": 13,
+   "difficulty": "Easy",
+   "kind": "function"
+  },
+  {
+   "qid": 44,
+   "difficulty": "Hard",
+   "kind": "function"
+  },
+  {
+   "qid": 60,
+   "difficulty": "Hard",
+   "kind": "function"
+  },
+  {
+   "qid": 153,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 290,
+   "difficulty": "Easy",
+   "kind": "function"
+  },
+  {
+   "qid": 319,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 372,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 376,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 391,
+   "difficulty": "Hard",
+   "kind": "function"
+  },
+  {
+   "qid": 414,
+   "difficulty": "Easy",
+   "kind": "function"
+  },
+  {
+   "qid": 435,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 447,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 459,
+   "difficulty": "Easy",
+   "kind": "function"
+  },
+  {
+   "qid": 468,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 475,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 488,
+   "difficulty": "Hard",
+   "kind": "function"
+  },
+  {
+   "qid": 532,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 575,
+   "difficulty": "Easy",
+   "kind": "function"
+  },
+  {
+   "qid": 581,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 591,
+   "difficulty": "Hard",
+   "kind": "function"
+  },
+  {
+   "qid": 598,
+   "difficulty": "Easy",
+   "kind": "function"
+  },
+  {
+   "qid": 659,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 675,
+   "difficulty": "Hard",
+   "kind": "function"
+  },
+  {
+   "qid": 693,
+   "difficulty": "Easy",
+   "kind": "function"
+  },
+  {
+   "qid": 773,
+   "difficulty": "Hard",
+   "kind": "function"
+  },
+  {
+   "qid": 779,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 788,
+   "difficulty": "Medium",
+   "kind": "function"
+  },
+  {
+   "qid": 827,
+   "difficulty": "Hard",
+   "kind": "function"
+  }
+ ],
+ "list_sha256": "7242205b64925429bfe1e3ee420c4f19c4dfef1619c2c0736dbb0b8aec257719"
+}

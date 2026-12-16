@@ -1,0 +1,5 @@
+1934 retained 12 reviewed 5 corrections 0 PASS
+3374 retained 12 reviewed 1 corrections 3 PASS
+3436 retained 12 reviewed 1 corrections 0 PASS
+3451 retained 9 reviewed 1 corrections 0 PASS
+Explicit migrations verified; q3451 retains a three-input model gap.

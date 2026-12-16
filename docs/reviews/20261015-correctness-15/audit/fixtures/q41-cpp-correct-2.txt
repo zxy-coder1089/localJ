@@ -1,0 +1,9 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Solution { public:
+int firstMissingPositive(vector<int>& nums) { return evaluate(nums); }
+int evaluate(vector<int>& nums) {
+set<int> seen(nums.begin(),nums.end()); int missing=1;
+while(seen.count(missing))++missing;return missing;
+}
+};

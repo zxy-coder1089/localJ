@@ -1,0 +1,1644 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1633,
+  "binding": {
+    "qid": 1633,
+    "description_sha256": "c6ba228b0761e7070dce0978c1838f1e7eb0a19c15a0fef858ac667f170a6bd3",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "7824f5b5ff981863b7afb1b48d6898499bb093db8c355b53cb8fb06cd43cd2cf",
+    "io_sha256": "005b31eeecb6f4b41ecca4f1f3abc53504fae2f5c91f74763ae8f88e178b1645",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "14585b892b28b059401185df6f7dc73f16d3d8d388748691aac91fdfdf529636",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "6f487b324527129c67540d35d732b55f5b5dcac2f3de3a46675b7baeea2cd3f1"
+  },
+  "descriptor": {
+    "qid": 1633,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Users": {
+              "columns": [
+                "user_id",
+                "user_name"
+              ],
+              "rows": [
+                [
+                  6,
+                  "Alice"
+                ],
+                [
+                  2,
+                  "Bob"
+                ],
+                [
+                  7,
+                  "Alex"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "TEXT"
+              ]
+            },
+            "Register": {
+              "columns": [
+                "contest_id",
+                "user_id"
+              ],
+              "rows": [
+                [
+                  215,
+                  6
+                ],
+                [
+                  209,
+                  2
+                ],
+                [
+                  208,
+                  2
+                ],
+                [
+                  210,
+                  6
+                ],
+                [
+                  208,
+                  6
+                ],
+                [
+                  209,
+                  7
+                ],
+                [
+                  209,
+                  6
+                ],
+                [
+                  215,
+                  7
+                ],
+                [
+                  208,
+                  7
+                ],
+                [
+                  210,
+                  2
+                ],
+                [
+                  207,
+                  2
+                ],
+                [
+                  210,
+                  7
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "contest_id",
+            "percentage"
+          ],
+          "rows": [
+            [
+              208,
+              100.0
+            ],
+            [
+              209,
+              100.0
+            ],
+            [
+              210,
+              100.0
+            ],
+            [
+              215,
+              66.67
+            ],
+            [
+              207,
+              33.33
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": false,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                6,
+                "Alice"
+              ],
+              [
+                2,
+                "Bob"
+              ],
+              [
+                7,
+                "Alex"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                215,
+                6
+              ],
+              [
+                209,
+                2
+              ],
+              [
+                208,
+                2
+              ],
+              [
+                210,
+                6
+              ],
+              [
+                208,
+                6
+              ],
+              [
+                209,
+                7
+              ],
+              [
+                209,
+                6
+              ],
+              [
+                215,
+                7
+              ],
+              [
+                208,
+                7
+              ],
+              [
+                210,
+                2
+              ],
+              [
+                207,
+                2
+              ],
+              [
+                210,
+                7
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            208,
+            100.0
+          ],
+          [
+            209,
+            100.0
+          ],
+          [
+            210,
+            100.0
+          ],
+          [
+            215,
+            66.67
+          ],
+          [
+            207,
+            33.33
+          ]
+        ]
+      },
+      "origin": "official_example"
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                10,
+                1
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            10,
+            100.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                5,
+                1
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            5,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                3,
+                "C"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            1,
+            100.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                3,
+                "C"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                9,
+                2
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            9,
+            33.33
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                3,
+                "C"
+              ],
+              [
+                4,
+                "D"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            2,
+            100.0
+          ],
+          [
+            1,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                10,
+                "X"
+              ],
+              [
+                20,
+                "Y"
+              ],
+              [
+                30,
+                "Z"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                100,
+                10
+              ],
+              [
+                100,
+                20
+              ],
+              [
+                200,
+                20
+              ],
+              [
+                200,
+                30
+              ],
+              [
+                300,
+                10
+              ],
+              [
+                300,
+                30
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            100,
+            66.67
+          ],
+          [
+            200,
+            66.67
+          ],
+          [
+            300,
+            66.67
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                3,
+                "C"
+              ],
+              [
+                4,
+                "D"
+              ],
+              [
+                5,
+                "E"
+              ],
+              [
+                6,
+                "F"
+              ],
+              [
+                7,
+                "G"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            1,
+            42.86
+          ],
+          [
+            2,
+            42.86
+          ],
+          [
+            3,
+            42.86
+          ],
+          [
+            4,
+            14.29
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                3,
+                "C"
+              ],
+              [
+                4,
+                "D"
+              ],
+              [
+                5,
+                "E"
+              ],
+              [
+                6,
+                "F"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            7,
+            100.0
+          ],
+          [
+            3,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                101,
+                "A"
+              ],
+              [
+                102,
+                "B"
+              ],
+              [
+                103,
+                "C"
+              ],
+              [
+                104,
+                "D"
+              ],
+              [
+                105,
+                "E"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                50,
+                101
+              ],
+              [
+                50,
+                103
+              ],
+              [
+                50,
+                105
+              ],
+              [
+                10,
+                102
+              ],
+              [
+                10,
+                104
+              ],
+              [
+                20,
+                101
+              ],
+              [
+                20,
+                102
+              ],
+              [
+                20,
+                103
+              ],
+              [
+                20,
+                104
+              ],
+              [
+                20,
+                105
+              ],
+              [
+                30,
+                105
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            20,
+            100.0
+          ],
+          [
+            50,
+            60.0
+          ],
+          [
+            10,
+            40.0
+          ],
+          [
+            30,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                3,
+                "C"
+              ],
+              [
+                4,
+                "D"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            1,
+            100.0
+          ],
+          [
+            2,
+            100.0
+          ],
+          [
+            3,
+            100.0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                3,
+                "C"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                6,
+                3
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            4,
+            66.67
+          ],
+          [
+            5,
+            66.67
+          ],
+          [
+            6,
+            66.67
+          ],
+          [
+            1,
+            33.33
+          ],
+          [
+            2,
+            33.33
+          ],
+          [
+            3,
+            33.33
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Users": {
+            "columns": [
+              "user_id",
+              "user_name"
+            ],
+            "rows": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                3,
+                "C"
+              ],
+              [
+                4,
+                "D"
+              ],
+              [
+                5,
+                "E"
+              ],
+              [
+                6,
+                "F"
+              ],
+              [
+                7,
+                "G"
+              ],
+              [
+                8,
+                "H"
+              ],
+              [
+                9,
+                "I"
+              ],
+              [
+                10,
+                "J"
+              ],
+              [
+                11,
+                "K"
+              ],
+              [
+                12,
+                "L"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "TEXT"
+            ]
+          },
+          "Register": {
+            "columns": [
+              "contest_id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                1,
+                9
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                1,
+                11
+              ],
+              [
+                1,
+                12
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                3,
+                8
+              ],
+              [
+                3,
+                9
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                3,
+                11
+              ],
+              [
+                3,
+                12
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                12
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "contest_id",
+          "percentage"
+        ],
+        "rows": [
+          [
+            1,
+            100.0
+          ],
+          [
+            2,
+            50.0
+          ],
+          [
+            3,
+            50.0
+          ],
+          [
+            4,
+            16.67
+          ]
+        ]
+      }
+    }
+  ],
+  "cases_sha256": "1a4e106e1557dce4b3063dfa4aa151c21f916376e4051484c9985e06ee8cd2b0",
+  "comparison": {
+    "mode": "table",
+    "unordered_rows": false,
+    "dialect": "sqlite",
+    "mutation": false
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    tables = data[\"tables\"]\n    users = tables[\"Users\"]\n    register = tables[\"Register\"]\n    \n    # Total number of users\n    total_users = len(users[\"rows\"])\n    \n    # Count distinct users per contest\n    contest_users = {}\n    for row in register[\"rows\"]:\n        contest_id = row[0]\n        user_id = row[1]\n        if contest_id not in contest_users:\n            contest_users[contest_id] = set()\n        contest_users[contest_id].add(user_id)\n    \n    result_rows = []\n    for contest_id, user_set in contest_users.items():\n        percentage = round(len(user_set) * 100.0 / total_users, 2)\n        result_rows.append([contest_id, percentage])\n    \n    # Sort by percentage descending, then contest_id ascending\n    result_rows.sort(key=lambda x: (-x[1], x[0]))\n    \n    return {\n        \"columns\": [\"contest_id\", \"percentage\"],\n        \"rows\": result_rows\n    }",
+      "code_sha256": "16dc83957edc87ac48de16ae6d91476b894bcd9d1c24827efea1c418e3f53170",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "24 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "d5b9662094f4e7a11af7f00028dd6981827738ecec2016a7f19ca5d1aabac4b7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "7fab5e60cc568d528a65444a452209858279c85e4cb173e714c386041a916ee1",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT contest_id,\n       ROUND(COUNT(DISTINCT user_id) * 100.0 / (SELECT COUNT(*) FROM Users), 2) AS percentage\nFROM Register\nGROUP BY contest_id\nORDER BY percentage DESC, contest_id ASC;",
+      "code_sha256": "7eb7460043b7fa70dbdffe5fbf05641c05107f80843aefc3950990d1f3c79f30",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "21 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "d5b9662094f4e7a11af7f00028dd6981827738ecec2016a7f19ca5d1aabac4b7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c5f5fa39437c10449f103161f26b96ef7576a5f0f6c7de010363a045c7203eac",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates": [
+    {
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "25 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "1a4e106e1557dce4b3063dfa4aa151c21f916376e4051484c9985e06ee8cd2b0",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "fa5e7429e5110ace607a175a8d5c56b3ddf076c676f266bfc464bd35e88d3f73",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "22 ms",
+        "memory": "12.4 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "1a4e106e1557dce4b3063dfa4aa151c21f916376e4051484c9985e06ee8cd2b0",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "56fccec705f5ed2ebe9d6cfb4c26f5aeb5fdbe9db90d8ed47332f43fb02af746",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates_passed": true,
+  "generated_count": 12,
+  "reference_languages": [
+    "python3",
+    "sqlite"
+  ],
+  "evidence_level": "executed_oracle_agreement",
+  "constraint_evidence": "model_proposed_validator",
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"Users\", \"Register\"}:\n        return False\n\n    users = tables[\"Users\"]\n    register = tables[\"Register\"]\n\n    # Validate Users table structure\n    if not isinstance(users, dict):\n        return False\n    if set(users.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    if users[\"columns\"] != [\"user_id\", \"user_name\"]:\n        return False\n    if users[\"types\"] != [\"INTEGER\", \"TEXT\"]:\n        return False\n    if not isinstance(users[\"rows\"], list):\n        return False\n\n    user_ids = set()\n    for row in users[\"rows\"]:\n        if not isinstance(row, list) or len(row) != 2:\n            return False\n        uid, uname = row\n        if isinstance(uid, bool) or not isinstance(uid, int):\n            return False\n        if not isinstance(uname, str):\n            return False\n        if uid in user_ids:\n            return False\n        user_ids.add(uid)\n\n    # Validate Register table structure\n    if not isinstance(register, dict):\n        return False\n    if set(register.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    if register[\"columns\"] != [\"contest_id\", \"user_id\"]:\n        return False\n    if register[\"types\"] != [\"INTEGER\", \"INTEGER\"]:\n        return False\n    if not isinstance(register[\"rows\"], list):\n        return False\n\n    pairs = set()\n    for row in register[\"rows\"]:\n        if not isinstance(row, list) or len(row) != 2:\n            return False\n        cid, uid = row\n        if isinstance(cid, bool) or not isinstance(cid, int):\n            return False\n        if isinstance(uid, bool) or not isinstance(uid, int):\n            return False\n        if (cid, uid) in pairs:\n            return False\n        pairs.add((cid, uid))\n        # foreign key: user_id must exist in Users\n        if uid not in user_ids:\n            return False\n\n    return True",
+    "code_sha256": "157cc9dabc489a060f75b1f398720b27e01b31b59cd6452cf58bfec37c9ea78c",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "22 ms",
+      "memory": "11.8 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "183512260ad04b6eece2a141b91aa35814424f5d2a225b3ad6fb4b5896bd2db3",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "920aeb042a0dc31f035c164e55a1481f9eb72b5edb61467f70236e825f6f3997",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "leetcode_alignment": "not_measured",
+  "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors",
+    "model_proposed_constraints_not_manual_review"
+  ],
+  "package_sha256": "02f83af53b7437e850b5764f5ef815a71a33fec58455942f3935390fe2b62ff1"
+}

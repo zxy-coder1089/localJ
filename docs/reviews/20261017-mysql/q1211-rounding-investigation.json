@@ -1,0 +1,93 @@
+{
+  "qid": 1211,
+  "case_index": 5,
+  "case": {
+    "args": {
+      "tables": {
+        "Queries": {
+          "columns": [
+            "query_name",
+            "result",
+            "position",
+            "rating"
+          ],
+          "rows": [
+            [
+              "A",
+              "r1",
+              2,
+              3
+            ],
+            [
+              "A",
+              "r2",
+              3,
+              2
+            ],
+            [
+              "B",
+              "r3",
+              4,
+              3
+            ],
+            [
+              "B",
+              "r4",
+              5,
+              1
+            ]
+          ],
+          "types": [
+            "TEXT",
+            "TEXT",
+            "INTEGER",
+            "INTEGER"
+          ]
+        }
+      }
+    },
+    "origin": "model_input_independent_execution",
+    "expected": {
+      "columns": [
+        "query_name",
+        "quality",
+        "poor_query_percentage"
+      ],
+      "rows": [
+        [
+          "A",
+          1.08,
+          50.0
+        ],
+        [
+          "B",
+          0.47,
+          50.0
+        ]
+      ]
+    }
+  },
+  "native_mysql_observed": [
+    {
+      "columns": [
+        "query_name",
+        "quality",
+        "poor_query_percentage"
+      ],
+      "rows": [
+        [
+          "A",
+          1.08,
+          50
+        ],
+        [
+          "B",
+          0.48,
+          50
+        ]
+      ]
+    }
+  ],
+  "exact_B_quality_fraction": "19/40",
+  "review": "0.475 rounds to 0.48 with exact MySQL decimal half-up rounding; the old Python/SQLite 0.47 is not a valid answer for this native contract."
+}

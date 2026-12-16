@@ -1,0 +1,4351 @@
+{
+  "original_job_id": "ff364e4ea168450c824fb5eb0c08539d",
+  "scope": "explicit_review_only_not_automatic_source_contract_migration",
+  "checks": [
+    {
+      "qid": 1934,
+      "source_sha256": "c25d02d98e4537f13fd64fa8d29ec61a3ae8a7d1e903125671946c34423d45f4",
+      "source_unchanged": true,
+      "cases_sha256": "e165e05aad41c430549a864361dc18532421bb694ae06b7e0d6835c3b07c47a1",
+      "case_count": 18,
+      "old_input_contract_sha256": "07454a7d69c5834e7ee6834fe310d8f0570e7c3a7cbd4283196ee23b40bd6735",
+      "new_descriptor_sha256": "abace906ec46540d587fee3bd814c8225adfd2ab7fb9f6feb6b7a3ad568c309a",
+      "reviewed_migration": {
+        "version": "reviewed-sql-exact-rates-and-official-text-v4",
+        "previous_package_or_pending_sha256": "e3dad81fbc10210d7416470055db1ab4c14db2accf7b28cd2292da626bbd69b0",
+        "retained_model_input_sha256": [
+          "39d1ee0fccf74eea798edc57672c253be2f99b62272c1b6be4f06a97e29c8b15",
+          "c1a01b8e720761c6deb6c40eaa6fa1227d3c4531cb350232c2a3a70ff1134f28",
+          "954c85ca1d6f87e75b17fe60b8cd0d2afdd34aa9b70ae80f07cc046f8699ab4a",
+          "7a34e51fbda94f6f405b6ddc054d9e174d3855858642db3c7f7e7110e1656c82",
+          "1327c2a60eaab878c4e0388c7cb560d71843546db2749a7b8de27ed0972d27eb",
+          "33ffe8373c6f5d30688c0f6b8b5b8d93358e81805a3f08e2f202e99d8be058f7",
+          "e1478d0df8d002045cb8a2f9b81800b020f1516605238a7f1dd2c7d480476b34",
+          "64fd5dfafb223499f65560a08ca5a9466cb8b1c323551cd887a6664a46e4da63",
+          "40e26aad2387162f0dfd0a9b34c7fd82d599443884e66607d58ff351392e90fa",
+          "cb06aa01329fc6da21d112758ee67e3ee1f8577832a2b1c25c27fbbb6cce4c87",
+          "274e18a27582f780d96b5d3dc99ee5d33705957b2b2bf4c772822c798746295d",
+          "43c033f6e37774679ced3faf35e0eb3f88c0f9317901933f0bc911418f390aba"
+        ],
+        "target_model_input_count": 12,
+        "retained_model_input_count": 12,
+        "needs_model_input_resume": false,
+        "completed_model_input_count": 12,
+        "answer_corrections": [],
+        "statement_revision": null,
+        "historical_result_unchanged": true,
+        "binding_refreshes": [
+          {
+            "previous_signed_or_pending_sha256": "5113b06fbef6d6d98c63b60a97d6b10ec55420c263537837acb499633b001624",
+            "descriptor_sha256": "abace906ec46540d587fee3bd814c8225adfd2ab7fb9f6feb6b7a3ad568c309a",
+            "reason": "current_sources_and_explicit_unordered_word_query_result_contract"
+          }
+        ]
+      },
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 18,
+        "total_correct": 18,
+        "runtime": "83 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "e165e05aad41c430549a864361dc18532421bb694ae06b7e0d6835c3b07c47a1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "c25d02d98e4537f13fd64fa8d29ec61a3ae8a7d1e903125671946c34423d45f4",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false,
+            "numeric_profile": "exact-rational-confirmation-half-up2-v1"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 14,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 15,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 16,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            },
+            {
+              "case": 17,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 32768,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "confirmation_rate",
+                  "mysql_type": 246,
+                  "flags": 129,
+                  "charset": 63,
+                  "length": 28,
+                  "scale": 2
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ]
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 14,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 15,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 16,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 17,
+              "tables": [
+                {
+                  "table": "Signups",
+                  "ddl": "CREATE TABLE `Signups` (`user_id` INT,`time_stamp` DATETIME)",
+                  "column_types": [
+                    "INT",
+                    "DATETIME"
+                  ],
+                  "limits": [],
+                  "normalized_date_cells": 0
+                },
+                {
+                  "table": "Confirmations",
+                  "ddl": "CREATE TABLE `Confirmations` (`user_id` INT,`time_stamp` DATETIME,`action` VARCHAR(255),PRIMARY KEY (`user_id`,`time_stamp`))",
+                  "column_types": [
+                    "INT",
+                    "DATETIME",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "action: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 83.19679996930063,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "functional_wrong_answer": false
+    },
+    {
+      "qid": 3374,
+      "source_sha256": "44a64562c32fbb53c3b54ee7618a62eff04703ac87462048605e9eef54a5169c",
+      "source_unchanged": true,
+      "cases_sha256": "c4a8b066d9993a429a9eec0154d8e54e85cf4b940fa1b5bb2147cd77098b6ce3",
+      "case_count": 14,
+      "old_input_contract_sha256": "87f7627f44d3e904ec9bb1a9c4292a86e291c2dd176eec5ac97bcd1adddf1a28",
+      "new_descriptor_sha256": "0b5f06ca99e88ff636d080741d69fa39876762cd13b68aad2dcac54d46820b66",
+      "reviewed_migration": {
+        "version": "reviewed-sql-exact-rates-and-official-text-v4",
+        "previous_package_or_pending_sha256": "1f3161c48a4987de415911961fa42ddd0cbc05384ead51bd6bf75ef2cfbdf17a",
+        "retained_model_input_sha256": [
+          "0e765f748d5ad15fd55307c2f27dd491a98d3eaa7b6b2d9333e042a05b0f7ac5",
+          "1ba66d5bad3b33790399e71bb2780cb9e995eb8f85abe7722c8fed8c45bfbeb2",
+          "aac58e794909b7c72b751d24f5fedda3eb423516def5d740cb16e682fa3363d8",
+          "24007ac8f6a2ad85adc0978c7e08ccc9a8a687f78843e787f60da9a159248443",
+          "11055e6eea97ab68ab303c25e4b08c050592da2ac109fe7df637657551bbb045",
+          "06a50d857c840b6dcfeb162d11cec7f47a49f3851d59335b176eb5c422ff5402",
+          "ef09d8adc4308925d7606448d1af32336b42b2d287d031824151ca240ee16639",
+          "dd1ccdc0cff20dc83580f57fb7d0639a834d1fadfc3190abc9badc92ac662102",
+          "a7dd7d8791476626a1fcd3b9adc7a4fe23a60b72551eeb133e04b09e87ec3b28",
+          "12433aa187e12ef5214177e2a602c14a04923a59cbbbe416f88cf33eaa49aa12",
+          "137a6952347ed4baf94add846717d1ebddedffd13b31bfc709c9e8192d41c72c",
+          "7d7c0c7208c4b9509f6154de744bbbce8a80eb5a1a053bece26f158059c45938"
+        ],
+        "target_model_input_count": 12,
+        "retained_model_input_count": 12,
+        "needs_model_input_resume": false,
+        "completed_model_input_count": 12,
+        "answer_corrections": [
+          {
+            "model_input_index": 2,
+            "input_sha256": "aac58e794909b7c72b751d24f5fedda3eb423516def5d740cb16e682fa3363d8",
+            "previous_expected": {
+              "columns": [
+                "content_id",
+                "original_text",
+                "converted_text"
+              ],
+              "rows": [
+                [
+                  1,
+                  "top-rated",
+                  "Top-Rated"
+                ],
+                [
+                  2,
+                  "front-end",
+                  "Front-End"
+                ],
+                [
+                  3,
+                  "a-b-c",
+                  "A-B-C"
+                ],
+                [
+                  4,
+                  "x--y",
+                  "X--Y"
+                ]
+              ]
+            },
+            "reviewed_expected": {
+              "columns": [
+                "content_id",
+                "original_text",
+                "converted_text"
+              ],
+              "rows": [
+                [
+                  1,
+                  "top-rated",
+                  "Top-Rated"
+                ],
+                [
+                  2,
+                  "front-end",
+                  "Front-End"
+                ],
+                [
+                  3,
+                  "a-b-c",
+                  "A-B-C"
+                ],
+                [
+                  4,
+                  "x--y",
+                  "X--y"
+                ]
+              ]
+            },
+            "basis": {
+              "version": "official-rule-clarification-3374-20261017-v1",
+              "base_description_sha256": "39b113eded762f47a588cdd2c62a10e8ef205c4db7661daa7be1d7648378c697",
+              "old_excerpt": "Write a solution to transform the text in the content_text column by applying the following rules:\n\nConvert the first letter of each word to uppercase and the remaining letters to lowercase\nSpecial handling for words containing special characters:\n\nFor words connected with a hyphen -, both parts should be capitalized (e.g., top-rated → Top-Rated)\n\nAll other formatting and spacing should remain unchanged\n\n",
+              "new_excerpt": "A word is a maximal non-empty sequence of characters that does not contain a space.\n\nWrite a solution to transform the text in the content_text column by applying these rules to each word:\n\nIf the word starts with a character that is not an English letter, leave the entire word unchanged.\nOtherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -, convert the first letter of each part to uppercase and the remaining letters of each part to lowercase. For example, top-rated becomes Top-Rated and FR-ONT-end becomes Fr-Ont-End.\nOtherwise, convert the first letter of the word to uppercase and all remaining English letters to lowercase. Any special characters remain unchanged.\n\nAll other formatting and spacing must remain unchanged.\n\n",
+              "source": {
+                "url": "https://leetcode.com/problems/first-letter-capitalization-ii/",
+                "questionFrontendId": "3374",
+                "internalQuestionId": "3711",
+                "retrieved_at": "2026-10-17T08:31:03.997647+00:00",
+                "official_html_sha256": "4ea25cf08231c12796d626485568acd8809c9032d98158f93def4e772567e9d9",
+                "snapshot_sha256": "bfcbad3f1ead9b927c31db4eb429f03d38084dc4169595efe408b220a127a6d6",
+                "official_excerpts": [
+                  "A word is a maximal non-empty sequence of characters that does not contain a space.",
+                  "If the word starts with a character that is not an English letter, leave the entire word unchanged.",
+                  "Otherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -"
+                ]
+              }
+            }
+          },
+          {
+            "model_input_index": 4,
+            "input_sha256": "11055e6eea97ab68ab303c25e4b08c050592da2ac109fe7df637657551bbb045",
+            "previous_expected": {
+              "columns": [
+                "content_id",
+                "original_text",
+                "converted_text"
+              ],
+              "rows": [
+                [
+                  1,
+                  "back\\slash",
+                  "Back\\slash"
+                ],
+                [
+                  2,
+                  "a\\b",
+                  "A\\b"
+                ],
+                [
+                  3,
+                  "\\",
+                  "\\"
+                ],
+                [
+                  4,
+                  "x\\-y",
+                  "X\\-Y"
+                ]
+              ]
+            },
+            "reviewed_expected": {
+              "columns": [
+                "content_id",
+                "original_text",
+                "converted_text"
+              ],
+              "rows": [
+                [
+                  1,
+                  "back\\slash",
+                  "Back\\slash"
+                ],
+                [
+                  2,
+                  "a\\b",
+                  "A\\b"
+                ],
+                [
+                  3,
+                  "\\",
+                  "\\"
+                ],
+                [
+                  4,
+                  "x\\-y",
+                  "X\\-y"
+                ]
+              ]
+            },
+            "basis": {
+              "version": "official-rule-clarification-3374-20261017-v1",
+              "base_description_sha256": "39b113eded762f47a588cdd2c62a10e8ef205c4db7661daa7be1d7648378c697",
+              "old_excerpt": "Write a solution to transform the text in the content_text column by applying the following rules:\n\nConvert the first letter of each word to uppercase and the remaining letters to lowercase\nSpecial handling for words containing special characters:\n\nFor words connected with a hyphen -, both parts should be capitalized (e.g., top-rated → Top-Rated)\n\nAll other formatting and spacing should remain unchanged\n\n",
+              "new_excerpt": "A word is a maximal non-empty sequence of characters that does not contain a space.\n\nWrite a solution to transform the text in the content_text column by applying these rules to each word:\n\nIf the word starts with a character that is not an English letter, leave the entire word unchanged.\nOtherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -, convert the first letter of each part to uppercase and the remaining letters of each part to lowercase. For example, top-rated becomes Top-Rated and FR-ONT-end becomes Fr-Ont-End.\nOtherwise, convert the first letter of the word to uppercase and all remaining English letters to lowercase. Any special characters remain unchanged.\n\nAll other formatting and spacing must remain unchanged.\n\n",
+              "source": {
+                "url": "https://leetcode.com/problems/first-letter-capitalization-ii/",
+                "questionFrontendId": "3374",
+                "internalQuestionId": "3711",
+                "retrieved_at": "2026-10-17T08:31:03.997647+00:00",
+                "official_html_sha256": "4ea25cf08231c12796d626485568acd8809c9032d98158f93def4e772567e9d9",
+                "snapshot_sha256": "bfcbad3f1ead9b927c31db4eb429f03d38084dc4169595efe408b220a127a6d6",
+                "official_excerpts": [
+                  "A word is a maximal non-empty sequence of characters that does not contain a space.",
+                  "If the word starts with a character that is not an English letter, leave the entire word unchanged.",
+                  "Otherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -"
+                ]
+              }
+            }
+          },
+          {
+            "model_input_index": 7,
+            "input_sha256": "dd1ccdc0cff20dc83580f57fb7d0639a834d1fadfc3190abc9badc92ac662102",
+            "previous_expected": {
+              "columns": [
+                "content_id",
+                "original_text",
+                "converted_text"
+              ],
+              "rows": [
+                [
+                  1,
+                  "hello@-world",
+                  "Hello@-World"
+                ],
+                [
+                  2,
+                  "a-@b",
+                  "A-@b"
+                ],
+                [
+                  3,
+                  "x /y",
+                  "X /y"
+                ],
+                [
+                  4,
+                  "p,q-r",
+                  "P,q-R"
+                ]
+              ]
+            },
+            "reviewed_expected": {
+              "columns": [
+                "content_id",
+                "original_text",
+                "converted_text"
+              ],
+              "rows": [
+                [
+                  1,
+                  "hello@-world",
+                  "Hello@-world"
+                ],
+                [
+                  2,
+                  "a-@b",
+                  "A-@b"
+                ],
+                [
+                  3,
+                  "x /y",
+                  "X /y"
+                ],
+                [
+                  4,
+                  "p,q-r",
+                  "P,q-r"
+                ]
+              ]
+            },
+            "basis": {
+              "version": "official-rule-clarification-3374-20261017-v1",
+              "base_description_sha256": "39b113eded762f47a588cdd2c62a10e8ef205c4db7661daa7be1d7648378c697",
+              "old_excerpt": "Write a solution to transform the text in the content_text column by applying the following rules:\n\nConvert the first letter of each word to uppercase and the remaining letters to lowercase\nSpecial handling for words containing special characters:\n\nFor words connected with a hyphen -, both parts should be capitalized (e.g., top-rated → Top-Rated)\n\nAll other formatting and spacing should remain unchanged\n\n",
+              "new_excerpt": "A word is a maximal non-empty sequence of characters that does not contain a space.\n\nWrite a solution to transform the text in the content_text column by applying these rules to each word:\n\nIf the word starts with a character that is not an English letter, leave the entire word unchanged.\nOtherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -, convert the first letter of each part to uppercase and the remaining letters of each part to lowercase. For example, top-rated becomes Top-Rated and FR-ONT-end becomes Fr-Ont-End.\nOtherwise, convert the first letter of the word to uppercase and all remaining English letters to lowercase. Any special characters remain unchanged.\n\nAll other formatting and spacing must remain unchanged.\n\n",
+              "source": {
+                "url": "https://leetcode.com/problems/first-letter-capitalization-ii/",
+                "questionFrontendId": "3374",
+                "internalQuestionId": "3711",
+                "retrieved_at": "2026-10-17T08:31:03.997647+00:00",
+                "official_html_sha256": "4ea25cf08231c12796d626485568acd8809c9032d98158f93def4e772567e9d9",
+                "snapshot_sha256": "bfcbad3f1ead9b927c31db4eb429f03d38084dc4169595efe408b220a127a6d6",
+                "official_excerpts": [
+                  "A word is a maximal non-empty sequence of characters that does not contain a space.",
+                  "If the word starts with a character that is not an English letter, leave the entire word unchanged.",
+                  "Otherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -"
+                ]
+              }
+            }
+          }
+        ],
+        "statement_revision": {
+          "version": "official-rule-clarification-3374-20261017-v1",
+          "base_description_sha256": "39b113eded762f47a588cdd2c62a10e8ef205c4db7661daa7be1d7648378c697",
+          "old_excerpt": "Write a solution to transform the text in the content_text column by applying the following rules:\n\nConvert the first letter of each word to uppercase and the remaining letters to lowercase\nSpecial handling for words containing special characters:\n\nFor words connected with a hyphen -, both parts should be capitalized (e.g., top-rated → Top-Rated)\n\nAll other formatting and spacing should remain unchanged\n\n",
+          "new_excerpt": "A word is a maximal non-empty sequence of characters that does not contain a space.\n\nWrite a solution to transform the text in the content_text column by applying these rules to each word:\n\nIf the word starts with a character that is not an English letter, leave the entire word unchanged.\nOtherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -, convert the first letter of each part to uppercase and the remaining letters of each part to lowercase. For example, top-rated becomes Top-Rated and FR-ONT-end becomes Fr-Ont-End.\nOtherwise, convert the first letter of the word to uppercase and all remaining English letters to lowercase. Any special characters remain unchanged.\n\nAll other formatting and spacing must remain unchanged.\n\n",
+          "source": {
+            "url": "https://leetcode.com/problems/first-letter-capitalization-ii/",
+            "questionFrontendId": "3374",
+            "internalQuestionId": "3711",
+            "retrieved_at": "2026-10-17T08:31:03.997647+00:00",
+            "official_html_sha256": "4ea25cf08231c12796d626485568acd8809c9032d98158f93def4e772567e9d9",
+            "snapshot_sha256": "bfcbad3f1ead9b927c31db4eb429f03d38084dc4169595efe408b220a127a6d6",
+            "official_excerpts": [
+              "A word is a maximal non-empty sequence of characters that does not contain a space.",
+              "If the word starts with a character that is not an English letter, leave the entire word unchanged.",
+              "Otherwise, if the word consists of two or more non-empty parts of English letters connected by hyphens -"
+            ]
+          }
+        },
+        "historical_result_unchanged": true,
+        "binding_refreshes": [
+          {
+            "previous_signed_or_pending_sha256": "1c34dac4ecc4ce37b075fec9629c511a9daa4448c4da1d7aa82fe55adefb90f5",
+            "descriptor_sha256": "0b5f06ca99e88ff636d080741d69fa39876762cd13b68aad2dcac54d46820b66",
+            "reason": "current_sources_and_explicit_unordered_word_query_result_contract"
+          }
+        ]
+      },
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 14,
+        "total_correct": 0,
+        "runtime": "7 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "c4a8b066d9993a429a9eec0154d8e54e85cf4b940fa1b5bb2147cd77098b6ce3",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "44a64562c32fbb53c3b54ee7618a62eff04703ac87462048605e9eef54a5169c",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "mysql",
+            "mutation": false,
+            "text_case_profile": "official-space-words-nonletter-hyphen-20261017-v1"
+          },
+          "error": "host JSON comparison failed",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "content_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "original_text",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "converted_text",
+                  "mysql_type": 251,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 67108864,
+                  "scale": 31
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "user_content",
+                  "ddl": "CREATE TABLE `user_content` (`content_id` INT,`content_text` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "content_text: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 7.077499991282821,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "functional_wrong_answer": true,
+      "counterexamples": [
+        {
+          "case_index": 0,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "hello world of SQL"
+                  ],
+                  [
+                    2,
+                    "the QUICK-brown fox"
+                  ],
+                  [
+                    3,
+                    "modern-day DATA science"
+                  ],
+                  [
+                    4,
+                    "web-based FRONT-end development"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello world of SQL",
+                "Hello World Of Sql"
+              ],
+              [
+                2,
+                "the QUICK-brown fox",
+                "The Quick-Brown Fox"
+              ],
+              [
+                3,
+                "modern-day DATA science",
+                "Modern-Day Data Science"
+              ],
+              [
+                4,
+                "web-based FRONT-end development",
+                "Web-Based Front-End Development"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello world of SQL",
+                "hello world of sql"
+              ],
+              [
+                2,
+                "the QUICK-brown fox",
+                "the quick-brown fox"
+              ],
+              [
+                3,
+                "modern-day DATA science",
+                "modern-day data science"
+              ],
+              [
+                4,
+                "web-based FRONT-end development",
+                "web-based front-end development"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 1,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "a"
+                  ],
+                  [
+                    2,
+                    "A"
+                  ],
+                  [
+                    3,
+                    "a-b"
+                  ],
+                  [
+                    4,
+                    "A-B"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "a",
+                "A"
+              ],
+              [
+                2,
+                "A",
+                "A"
+              ],
+              [
+                3,
+                "a-b",
+                "A-B"
+              ],
+              [
+                4,
+                "A-B",
+                "A-B"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "a",
+                "a"
+              ],
+              [
+                2,
+                "A",
+                "a"
+              ],
+              [
+                3,
+                "a-b",
+                "a-b"
+              ],
+              [
+                4,
+                "A-B",
+                "a-b"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 2,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    10,
+                    "hello"
+                  ],
+                  [
+                    11,
+                    "HELLO"
+                  ],
+                  [
+                    12,
+                    "HeLLo"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                10,
+                "hello",
+                "Hello"
+              ],
+              [
+                11,
+                "HELLO",
+                "Hello"
+              ],
+              [
+                12,
+                "HeLLo",
+                "Hello"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                10,
+                "hello",
+                "hello"
+              ],
+              [
+                11,
+                "HELLO",
+                "hello"
+              ],
+              [
+                12,
+                "HeLLo",
+                "hello"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 3,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "top-rated"
+                  ],
+                  [
+                    2,
+                    "front-end"
+                  ],
+                  [
+                    3,
+                    "a-b-c"
+                  ],
+                  [
+                    4,
+                    "x--y"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "top-rated",
+                "Top-Rated"
+              ],
+              [
+                2,
+                "front-end",
+                "Front-End"
+              ],
+              [
+                3,
+                "a-b-c",
+                "A-B-C"
+              ],
+              [
+                4,
+                "x--y",
+                "X--y"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "top-rated",
+                "top-rated"
+              ],
+              [
+                2,
+                "front-end",
+                "front-end"
+              ],
+              [
+                3,
+                "a-b-c",
+                "a-b-c"
+              ],
+              [
+                4,
+                "x--y",
+                "x--y"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 4,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "hello@world"
+                  ],
+                  [
+                    2,
+                    "a/b"
+                  ],
+                  [
+                    3,
+                    "x^y"
+                  ],
+                  [
+                    4,
+                    "a,b"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello@world",
+                "Hello@world"
+              ],
+              [
+                2,
+                "a/b",
+                "A/b"
+              ],
+              [
+                3,
+                "x^y",
+                "X^y"
+              ],
+              [
+                4,
+                "a,b",
+                "A,b"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello@world",
+                "hello@world"
+              ],
+              [
+                2,
+                "a/b",
+                "a/b"
+              ],
+              [
+                3,
+                "x^y",
+                "x^y"
+              ],
+              [
+                4,
+                "a,b",
+                "a,b"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 5,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "back\\slash"
+                  ],
+                  [
+                    2,
+                    "a\\b"
+                  ],
+                  [
+                    3,
+                    "\\"
+                  ],
+                  [
+                    4,
+                    "x\\-y"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "back\\slash",
+                "Back\\slash"
+              ],
+              [
+                2,
+                "a\\b",
+                "A\\b"
+              ],
+              [
+                3,
+                "\\",
+                "\\"
+              ],
+              [
+                4,
+                "x\\-y",
+                "X\\-y"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "back\\slash",
+                "back\\slash"
+              ],
+              [
+                2,
+                "a\\b",
+                "a\\b"
+              ],
+              [
+                3,
+                "\\",
+                "\\"
+              ],
+              [
+                4,
+                "x\\-y",
+                "x\\-y"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 6,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "  hello   world  "
+                  ],
+                  [
+                    2,
+                    "a  b"
+                  ],
+                  [
+                    3,
+                    " lead"
+                  ],
+                  [
+                    4,
+                    "trail "
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "  hello   world  ",
+                "  Hello   World  "
+              ],
+              [
+                2,
+                "a  b",
+                "A  B"
+              ],
+              [
+                3,
+                " lead",
+                " Lead"
+              ],
+              [
+                4,
+                "trail ",
+                "Trail "
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "  hello   world  ",
+                "  hello   world  "
+              ],
+              [
+                2,
+                "a  b",
+                "a  b"
+              ],
+              [
+                3,
+                " lead",
+                " lead"
+              ],
+              [
+                4,
+                "trail ",
+                "trail "
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 7,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    5,
+                    "mIxEd-CaSe wOrDs"
+                  ],
+                  [
+                    6,
+                    "SQL-PYTHON-java"
+                  ],
+                  [
+                    7,
+                    "a-B-c-D"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                5,
+                "mIxEd-CaSe wOrDs",
+                "Mixed-Case Words"
+              ],
+              [
+                6,
+                "SQL-PYTHON-java",
+                "Sql-Python-Java"
+              ],
+              [
+                7,
+                "a-B-c-D",
+                "A-B-C-D"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                5,
+                "mIxEd-CaSe wOrDs",
+                "mixed-case words"
+              ],
+              [
+                6,
+                "SQL-PYTHON-java",
+                "sql-python-java"
+              ],
+              [
+                7,
+                "a-B-c-D",
+                "a-b-c-d"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 8,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "hello@-world"
+                  ],
+                  [
+                    2,
+                    "a-@b"
+                  ],
+                  [
+                    3,
+                    "x /y"
+                  ],
+                  [
+                    4,
+                    "p,q-r"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello@-world",
+                "Hello@-world"
+              ],
+              [
+                2,
+                "a-@b",
+                "A-@b"
+              ],
+              [
+                3,
+                "x /y",
+                "X /y"
+              ],
+              [
+                4,
+                "p,q-r",
+                "P,q-r"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "hello@-world",
+                "hello@-world"
+              ],
+              [
+                2,
+                "a-@b",
+                "a-@b"
+              ],
+              [
+                3,
+                "x /y",
+                "x /y"
+              ],
+              [
+                4,
+                "p,q-r",
+                "p,q-r"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 9,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "z"
+                  ],
+                  [
+                    2,
+                    "zz zz"
+                  ],
+                  [
+                    3,
+                    "z-z z"
+                  ],
+                  [
+                    4,
+                    "Z-Z Z"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "z",
+                "Z"
+              ],
+              [
+                2,
+                "zz zz",
+                "Zz Zz"
+              ],
+              [
+                3,
+                "z-z z",
+                "Z-Z Z"
+              ],
+              [
+                4,
+                "Z-Z Z",
+                "Z-Z Z"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "z",
+                "z"
+              ],
+              [
+                2,
+                "zz zz",
+                "zz zz"
+              ],
+              [
+                3,
+                "z-z z",
+                "z-z z"
+              ],
+              [
+                4,
+                "Z-Z Z",
+                "z-z z"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 10,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "one"
+                  ],
+                  [
+                    2,
+                    "two two"
+                  ],
+                  [
+                    3,
+                    "three-three"
+                  ],
+                  [
+                    4,
+                    "four/four"
+                  ],
+                  [
+                    5,
+                    "five@five"
+                  ],
+                  [
+                    6,
+                    "six,six"
+                  ],
+                  [
+                    7,
+                    "seven^seven"
+                  ],
+                  [
+                    8,
+                    "eight\\eight"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "one",
+                "One"
+              ],
+              [
+                2,
+                "two two",
+                "Two Two"
+              ],
+              [
+                3,
+                "three-three",
+                "Three-Three"
+              ],
+              [
+                4,
+                "four/four",
+                "Four/four"
+              ],
+              [
+                5,
+                "five@five",
+                "Five@five"
+              ],
+              [
+                6,
+                "six,six",
+                "Six,six"
+              ],
+              [
+                7,
+                "seven^seven",
+                "Seven^seven"
+              ],
+              [
+                8,
+                "eight\\eight",
+                "Eight\\eight"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "one",
+                "one"
+              ],
+              [
+                2,
+                "two two",
+                "two two"
+              ],
+              [
+                3,
+                "three-three",
+                "three-three"
+              ],
+              [
+                4,
+                "four/four",
+                "four/four"
+              ],
+              [
+                5,
+                "five@five",
+                "five@five"
+              ],
+              [
+                6,
+                "six,six",
+                "six,six"
+              ],
+              [
+                7,
+                "seven^seven",
+                "seven^seven"
+              ],
+              [
+                8,
+                "eight\\eight",
+                "eight\\eight"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 11,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "a b c d e f g h i j k l m n o p q r s t"
+                  ],
+                  [
+                    2,
+                    "alpha-beta gamma-delta epsilon-zeta"
+                  ],
+                  [
+                    3,
+                    "AA-BB CC-DD EE-FF"
+                  ],
+                  [
+                    4,
+                    "x/y z@w q,r s^t u\\v"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "a b c d e f g h i j k l m n o p q r s t",
+                "A B C D E F G H I J K L M N O P Q R S T"
+              ],
+              [
+                2,
+                "alpha-beta gamma-delta epsilon-zeta",
+                "Alpha-Beta Gamma-Delta Epsilon-Zeta"
+              ],
+              [
+                3,
+                "AA-BB CC-DD EE-FF",
+                "Aa-Bb Cc-Dd Ee-Ff"
+              ],
+              [
+                4,
+                "x/y z@w q,r s^t u\\v",
+                "X/y Z@w Q,r S^t U\\v"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "a b c d e f g h i j k l m n o p q r s t",
+                "a b c d e f g h i j k l m n o p q r s t"
+              ],
+              [
+                2,
+                "alpha-beta gamma-delta epsilon-zeta",
+                "alpha-beta gamma-delta epsilon-zeta"
+              ],
+              [
+                3,
+                "AA-BB CC-DD EE-FF",
+                "aa-bb cc-dd ee-ff"
+              ],
+              [
+                4,
+                "x/y z@w q,r s^t u\\v",
+                "x/y z@w q,r s^t u\\v"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 12,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "word"
+                  ],
+                  [
+                    2,
+                    "word-word"
+                  ],
+                  [
+                    3,
+                    "WORD-WORD"
+                  ],
+                  [
+                    4,
+                    "wOrD-wOrD"
+                  ],
+                  [
+                    5,
+                    "a"
+                  ],
+                  [
+                    6,
+                    "a-a"
+                  ],
+                  [
+                    7,
+                    "A-A"
+                  ],
+                  [
+                    8,
+                    "hello world hello"
+                  ],
+                  [
+                    9,
+                    "HELLO WORLD HELLO"
+                  ],
+                  [
+                    10,
+                    "h-e-l-l-o w-o-r-l-d"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "word",
+                "Word"
+              ],
+              [
+                2,
+                "word-word",
+                "Word-Word"
+              ],
+              [
+                3,
+                "WORD-WORD",
+                "Word-Word"
+              ],
+              [
+                4,
+                "wOrD-wOrD",
+                "Word-Word"
+              ],
+              [
+                5,
+                "a",
+                "A"
+              ],
+              [
+                6,
+                "a-a",
+                "A-A"
+              ],
+              [
+                7,
+                "A-A",
+                "A-A"
+              ],
+              [
+                8,
+                "hello world hello",
+                "Hello World Hello"
+              ],
+              [
+                9,
+                "HELLO WORLD HELLO",
+                "Hello World Hello"
+              ],
+              [
+                10,
+                "h-e-l-l-o w-o-r-l-d",
+                "H-E-L-L-O W-O-R-L-D"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "word",
+                "word"
+              ],
+              [
+                2,
+                "word-word",
+                "word-word"
+              ],
+              [
+                3,
+                "WORD-WORD",
+                "word-word"
+              ],
+              [
+                4,
+                "wOrD-wOrD",
+                "word-word"
+              ],
+              [
+                5,
+                "a",
+                "a"
+              ],
+              [
+                6,
+                "a-a",
+                "a-a"
+              ],
+              [
+                7,
+                "A-A",
+                "a-a"
+              ],
+              [
+                8,
+                "hello world hello",
+                "hello world hello"
+              ],
+              [
+                9,
+                "HELLO WORLD HELLO",
+                "hello world hello"
+              ],
+              [
+                10,
+                "h-e-l-l-o w-o-r-l-d",
+                "h-e-l-l-o w-o-r-l-d"
+              ]
+            ]
+          }
+        },
+        {
+          "case_index": 13,
+          "args": {
+            "tables": {
+              "user_content": {
+                "columns": [
+                  "content_id",
+                  "content_text"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "  hELLO   wORLD  "
+                  ],
+                  [
+                    2,
+                    "a--b-C"
+                  ],
+                  [
+                    3,
+                    "-mIXED-CASE-"
+                  ],
+                  [
+                    4,
+                    ""
+                  ],
+                  [
+                    5,
+                    " - "
+                  ],
+                  [
+                    6,
+                    "@MiXeD-Case"
+                  ],
+                  [
+                    7,
+                    "a/b-C"
+                  ],
+                  [
+                    8,
+                    "FOO\\BAR"
+                  ],
+                  [
+                    9,
+                    "FR-ONT-end"
+                  ],
+                  [
+                    10,
+                    "foo@BAR"
+                  ],
+                  [
+                    11,
+                    "foo-@BAR"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "  hELLO   wORLD  ",
+                "  Hello   World  "
+              ],
+              [
+                2,
+                "a--b-C",
+                "A--b-c"
+              ],
+              [
+                3,
+                "-mIXED-CASE-",
+                "-mIXED-CASE-"
+              ],
+              [
+                4,
+                "",
+                ""
+              ],
+              [
+                5,
+                " - ",
+                " - "
+              ],
+              [
+                6,
+                "@MiXeD-Case",
+                "@MiXeD-Case"
+              ],
+              [
+                7,
+                "a/b-C",
+                "A/b-c"
+              ],
+              [
+                8,
+                "FOO\\BAR",
+                "Foo\\bar"
+              ],
+              [
+                9,
+                "FR-ONT-end",
+                "Fr-Ont-End"
+              ],
+              [
+                10,
+                "foo@BAR",
+                "Foo@bar"
+              ],
+              [
+                11,
+                "foo-@BAR",
+                "Foo-@bar"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "content_id",
+              "original_text",
+              "converted_text"
+            ],
+            "rows": [
+              [
+                1,
+                "  hELLO   wORLD  ",
+                "  hello   world  "
+              ],
+              [
+                2,
+                "a--b-C",
+                "a--b-c"
+              ],
+              [
+                3,
+                "-mIXED-CASE-",
+                "-mixed-case-"
+              ],
+              [
+                4,
+                "",
+                ""
+              ],
+              [
+                5,
+                " - ",
+                " - "
+              ],
+              [
+                6,
+                "@MiXeD-Case",
+                "@mixed-case"
+              ],
+              [
+                7,
+                "a/b-C",
+                "a/b-c"
+              ],
+              [
+                8,
+                "FOO\\BAR",
+                "foo\\bar"
+              ],
+              [
+                9,
+                "FR-ONT-end",
+                "fr-ont-end"
+              ],
+              [
+                10,
+                "foo@BAR",
+                "foo@bar"
+              ],
+              [
+                11,
+                "foo-@BAR",
+                "foo-@bar"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": 3436,
+      "source_sha256": "e2b8f37be091289b374b1b6a2354e190d4a04c3c60b0ccb538942aa44b526dfd",
+      "source_unchanged": true,
+      "cases_sha256": "7b937e7f369e33ed12c1bd9d5049f248e0c73039b03a571480f863c6a1134826",
+      "case_count": 14,
+      "old_input_contract_sha256": "0487a5ef1ac0f193fbaa9e911b5bd713bcc52d15c0ec85a58e40dfadbeed91f6",
+      "new_descriptor_sha256": "b7f93e9ccfee4bd916b09e21ea53c6a950742e647afb8ca27bdf929a655e08f3",
+      "reviewed_migration": {
+        "version": "reviewed-sql-exact-rates-and-official-text-v4",
+        "previous_package_or_pending_sha256": "a9a8839f77a1b5e9df6177f7c5fd60c11c20200a5b7c7ae9377a495de3d21ea0",
+        "retained_model_input_sha256": [
+          "94dbe10ff683cbf27344d7fb27fb0608443b17cd494ea70f9e18cbf0ee08a9b2",
+          "758dbea353cb15941c17678b13bd3a870d36a838d03615d9e5c3c69e738f2631",
+          "5828ffd76513a6ae66bb793fe9e2a8f8e7b8cf16b413f3eaee420a63c0440a41",
+          "a3a7f6debd4e8e5c59c4e7a22c003e879fa8519443051f77b429df614c4e36ff",
+          "03431067b4ef12557c800f3d66531c0d9c09e8b045270e5d67ce6d817ee4f927",
+          "9ff2697d8d7a37639f34386bc56febe762d0daf6dd6b148090020012a53637bc",
+          "91dc1fd22b15f1805a7a4ecbb9a091aa24ff170d963f8201dce1ffffdee0d259",
+          "8f46791207094ee3eaa5fc6087b8f350175e7a50426b27d099bfb92a84598946",
+          "760547dea01802b22b6bd449e0d750f56f35c0057bbb7fe7702d038ad1db24fc",
+          "2b97cfd1924456698c7b339b223981b9a30c64083f23f7d3da5f7b8fb7311c9b",
+          "57cc681da946c71c74b713a24cb6ffe3bd4298b65ce0017f9f4c2b498ea8506a",
+          "3788e37a4235fbf22d8aca21e2c0ddedb9a671219883a28fb52e01cb094dfb09"
+        ],
+        "target_model_input_count": 12,
+        "retained_model_input_count": 12,
+        "needs_model_input_resume": false,
+        "completed_model_input_count": 12,
+        "answer_corrections": [],
+        "statement_revision": null,
+        "historical_result_unchanged": true,
+        "binding_refreshes": [
+          {
+            "previous_signed_or_pending_sha256": "2032700c8cc4fe2fd1886dbf8db0083201a907689240a5e56532b4a18d1601de",
+            "descriptor_sha256": "b7f93e9ccfee4bd916b09e21ea53c6a950742e647afb8ca27bdf929a655e08f3",
+            "reason": "current_sources_and_explicit_unordered_word_query_result_contract"
+          }
+        ]
+      },
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Wrong Answer",
+        "total_testcases": 14,
+        "total_correct": 13,
+        "runtime": "50 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "7b937e7f369e33ed12c1bd9d5049f248e0c73039b03a571480f863c6a1134826",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "e2b8f37be091289b374b1b6a2354e190d4a04c3c60b0ccb538942aa44b526dfd",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false
+          },
+          "error": "host JSON comparison failed",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "fields": [
+                {
+                  "name": "user_id",
+                  "mysql_type": 3,
+                  "flags": 0,
+                  "charset": 63,
+                  "length": 11,
+                  "scale": 0
+                },
+                {
+                  "name": "email",
+                  "mysql_type": 253,
+                  "flags": 0,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "tables": [
+                {
+                  "table": "Users",
+                  "ddl": "CREATE TABLE `Users` (`user_id` INT,`email` VARCHAR(255))",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)"
+                  ],
+                  "limits": [
+                    "email: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 50.40710003231652,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "functional_wrong_answer": true,
+      "counterexamples": [
+        {
+          "case_index": 13,
+          "args": {
+            "tables": {
+              "Users": {
+                "columns": [
+                  "user_id",
+                  "email"
+                ],
+                "rows": [
+                  [
+                    1,
+                    "A_9@ABC.com"
+                  ],
+                  [
+                    2,
+                    "1@domain.com"
+                  ],
+                  [
+                    3,
+                    "a@site.COM"
+                  ],
+                  [
+                    4,
+                    "a@site.com\n"
+                  ],
+                  [
+                    5,
+                    "a-b@site.com"
+                  ],
+                  [
+                    6,
+                    "a@si2te.com"
+                  ],
+                  [
+                    7,
+                    "a@si.te.com"
+                  ],
+                  [
+                    8,
+                    "a@@site.com"
+                  ],
+                  [
+                    9,
+                    "a@site.com "
+                  ],
+                  [
+                    10,
+                    "_@a.com"
+                  ]
+                ],
+                "types": [
+                  "INTEGER",
+                  "TEXT"
+                ]
+              }
+            }
+          },
+          "expected": {
+            "columns": [
+              "user_id",
+              "email"
+            ],
+            "rows": [
+              [
+                1,
+                "A_9@ABC.com"
+              ],
+              [
+                2,
+                "1@domain.com"
+              ],
+              [
+                10,
+                "_@a.com"
+              ]
+            ]
+          },
+          "actual": {
+            "columns": [
+              "user_id",
+              "email"
+            ],
+            "rows": [
+              [
+                1,
+                "A_9@ABC.com"
+              ],
+              [
+                2,
+                "1@domain.com"
+              ],
+              [
+                3,
+                "a@site.COM"
+              ],
+              [
+                4,
+                "a@site.com\n"
+              ],
+              [
+                10,
+                "_@a.com"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "qid": 3451,
+      "source_sha256": "466d7b060dd5c9a12f969af34d087444aaea4e4a46289588f2b880d2bfc0f86c",
+      "source_unchanged": true,
+      "cases_sha256": "f559d607cd82e48aeaf7e1c37c73342f57d5c2c4186219829bd5cc5cc327e0e9",
+      "case_count": 14,
+      "old_input_contract_sha256": "173363b5137556b1e59d824431bfaa57cd08d910457917af0cbed11ad21e1d43",
+      "new_descriptor_sha256": "4ae394072061ccf432bdd18ffcb3ca5ade37f8a85d2321ecfc7e647755874669",
+      "reviewed_migration": {
+        "version": "reviewed-sql-exact-rates-and-official-text-v4",
+        "previous_package_or_pending_sha256": "f2f75c9556e9dcb47058d1bf75b38b7e12c9fe5178611f266f7d893fc779cfbf",
+        "retained_model_input_sha256": [
+          "92f7128ee8629862fe50832f079297b788c3de568d92cbd0f13ff60268a53a1d",
+          "a2cecb90e817a5fb4993e3914fba2318a66c447175e36c08b85e504542c8799c",
+          "c9fcd5138088d58a4d8e0fbd22a24e4b7f67e82f958c2a31a289882b17654723",
+          "33a3a036fa95300cbd5d3d8952f4e1cc708207e4e852ff7c53a4d8d94119b1d2",
+          "1aaac61b0d52f423fb5b952c586f6095cec5a77f3d8bfbbd55f489a3e787a512",
+          "b7fc629a7ea6b130511a8050ef1fab8dd4e1a4ecdcfc0aad3f506f5df69e02ba",
+          "138162a9a004fdc906bf7edb48c43656a1266241f3b26275bc3bc073d126950b",
+          "a9ae838480ca1540374a827251169a684a96805a2528577a022c84a6f701430e",
+          "a402c7d8f5116784b3d794954f063606682b71e593a5b3584aaf5193d49ada72"
+        ],
+        "target_model_input_count": 12,
+        "retained_model_input_count": 9,
+        "needs_model_input_resume": false,
+        "completed_model_input_count": 12,
+        "answer_corrections": [],
+        "statement_revision": {
+          "version": "official-rule-clarification-3451-20261017-v1",
+          "base_description_sha256": "9025c3e9c492ec8d62d3032e5ec6bacf18d635ff5dce9aa6920feb2ad6cb0126",
+          "old_excerpt": "Write a solution to find invalid IP addresses. An IPv4 address is invalid if it meets any of these conditions:",
+          "new_excerpt": "Write a solution to find invalid IP addresses. Each octet in an IP address contains between 1 and 3 digits. An IPv4 address is invalid if it meets any of these conditions:",
+          "source": {
+            "url": "https://leetcode.com/problems/find-invalid-ip-addresses/",
+            "questionFrontendId": "3451",
+            "internalQuestionId": "3792",
+            "retrieved_at": "2026-10-17T08:35:21.103640+00:00",
+            "official_html_sha256": "67d3057341b771fd9b117e7010249809e5eeea08cbaa4624599417bbc658dd6a",
+            "snapshot_sha256": "fe377d99afe9f40f19413e0f50539fb3bab9b3d1c09f9905c0aa43a171ca16bd",
+            "official_excerpts": [
+              "Each octet in an IP address contains between 1 and 3 digits."
+            ]
+          }
+        },
+        "historical_result_unchanged": true,
+        "binding_refreshes": [
+          {
+            "previous_signed_or_pending_sha256": "8c4857eceda848a261416be7313d16e6603b11cb42f41a3ea9434c94137aae90",
+            "descriptor_sha256": "4ae394072061ccf432bdd18ffcb3ca5ade37f8a85d2321ecfc7e647755874669",
+            "reason": "current_sources_and_explicit_unordered_word_query_result_contract"
+          }
+        ],
+        "new_model_input_sha256_after_resume": [
+          "0f1498f82c453816d05d32998d0866fe7cd71a2e38263cd8247fbce6e824ae09",
+          "517c7b7fb179c47905893e8e54cbbe8eb6ffeb1df6a06a19c33a0384543d052a",
+          "4e6f00ed0b416543827b360a102b766909c2fb207193d791aa8846ea7372e405"
+        ]
+      },
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "33 ms",
+        "memory": "",
+        "version": "full-corpus-mysql-v1",
+        "cases_sha256": "f559d607cd82e48aeaf7e1c37c73342f57d5c2c4186219829bd5cc5cc327e0e9",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "runtime_language": "mysql",
+          "execution_environment": {
+            "version": "native-mysql-isolated-v2",
+            "image": "docker.io/library/mysql@sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "image_id": "sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd",
+            "mysql_version": "8.0.36",
+            "client": "PyMySQL 1.1.2",
+            "client_sha256": "e6b1d89711dd51f8f74b1631fe08f039e7d76cf67a42a323d3178f0f25762ed9",
+            "executor_sha256": "0e1d33ebcc9b568ed8c210eb10378467c0e47c576c5255d2c421e75e72621272",
+            "network": "none",
+            "transport": "docker_exec_loopback_socketpair",
+            "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+            "collation": "utf8mb4_0900_ai_ci",
+            "query_budget_seconds": 5,
+            "div_precision_increment": 4,
+            "date_codec": "iso-date-and-reviewed-q607-mdy-v1",
+            "schema_policy": "statement_type_families_explicit_keys_v1",
+            "limits": [
+              "finite_tests_not_proof",
+              "unspecified_varchar_lengths_and_decimal_precision_inferred",
+              "leetcode_server_configuration_not_verified"
+            ],
+            "verified_isolation": {
+              "network": "none",
+              "read_only_rootfs": true,
+              "user": "999:999",
+              "cap_drop": [
+                "ALL"
+              ],
+              "memory_bytes": 805306368,
+              "nano_cpus": 1000000000,
+              "host_binds": [],
+              "published_ports": {},
+              "mount_types": []
+            }
+          },
+          "driver_version": "native-mysql-isolated-v2",
+          "driver_sha256": "466d7b060dd5c9a12f969af34d087444aaea4e4a46289588f2b880d2bfc0f86c",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": false,
+            "dialect": "mysql",
+            "mutation": false,
+            "input_rule_profile": "official-one-to-three-digit-octets-20261017-v1"
+          },
+          "error": "",
+          "asan_required": false,
+          "column_metadata": [
+            {
+              "case": 0,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "fields": [
+                {
+                  "name": "ip",
+                  "mysql_type": 253,
+                  "flags": 32768,
+                  "charset": 255,
+                  "length": 1020,
+                  "scale": 0
+                },
+                {
+                  "name": "invalid_count",
+                  "mysql_type": 8,
+                  "flags": 1,
+                  "charset": 63,
+                  "length": 21,
+                  "scale": 0
+                }
+              ]
+            }
+          ],
+          "input_schemas": [
+            {
+              "case": 0,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 1,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 2,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 3,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 4,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 5,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 6,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 7,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 8,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 9,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 10,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 11,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 12,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            },
+            {
+              "case": 13,
+              "tables": [
+                {
+                  "table": "logs",
+                  "ddl": "CREATE TABLE `logs` (`log_id` INT,`ip` VARCHAR(255),`status_code` INT)",
+                  "column_types": [
+                    "INT",
+                    "VARCHAR(255)",
+                    "INT"
+                  ],
+                  "limits": [
+                    "ip: unspecified text/enum width uses VARCHAR(255)"
+                  ],
+                  "normalized_date_cells": 0
+                }
+              ]
+            }
+          ],
+          "query_runtime_ms": 33.37789993383922,
+          "expected_answers_entered_database": false
+        },
+        "outputs": []
+      },
+      "functional_wrong_answer": false
+    }
+  ],
+  "pending_qids": [],
+  "stored_tasks_unchanged": true
+}

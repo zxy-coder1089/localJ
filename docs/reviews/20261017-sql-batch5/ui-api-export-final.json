@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "job_id": "e58048dbf8824df8b5d95ae90ed2d887",
+      "export_matches_api": true,
+      "advisory_count": 2,
+      "behavior_version": null
+    },
+    {
+      "job_id": "6710a2f73ddb483fbcc41e273b7c3693",
+      "export_matches_api": true,
+      "advisory_count": 0,
+      "behavior_version": "code-mue-table-contract-v2"
+    },
+    {
+      "job_id": "4b0b64eba04a47f0b41e4714be676a26",
+      "original_result_unchanged_after_behavior_v2": true
+    },
+    {
+      "job_id": "bc27797e2d4f4cbfb6e7f4faa7fe5adc",
+      "original_result_unchanged_after_behavior_v2": true
+    }
+  ]
+}

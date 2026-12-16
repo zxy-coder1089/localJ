@@ -1,0 +1,39 @@
+{
+  "scope": "one_reviewed_boundary_input_per_problem_not_exhaustive",
+  "current_checks": 44,
+  "current_failures": 0,
+  "retired_checks": 11,
+  "retired_failures": 5,
+  "retired_failure_sources": [
+    {
+      "qid": 1934,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "f84e4af186bfe4ab1812938bb9eefd7594398bc00c269da1ebc512e95bbdf24b"
+    },
+    {
+      "qid": 3374,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "4b44908667e868853646b132e487a3bee9d82326fadaea408cc522454d920312"
+    },
+    {
+      "qid": 3374,
+      "role": "published_answer_oracle",
+      "language": "sqlite",
+      "source_sha256": "442e1949ce3db2b7b1bc568b5abc676e3aedc55e4be389a97609a65ee5b1ba81"
+    },
+    {
+      "qid": 3436,
+      "role": "published_answer_oracle",
+      "language": "python3",
+      "source_sha256": "f4cb915554eaea2f120fa77f61001b8177736617e1ab2af1ecedab2e4d4ac7a7"
+    },
+    {
+      "qid": 3436,
+      "role": "published_native_reference",
+      "language": "mysql",
+      "source_sha256": "c2912ab6d2dc6b25119f90ab5c661f4777490721d3df47105e3acbe1bf2d45c1"
+    }
+  ]
+}

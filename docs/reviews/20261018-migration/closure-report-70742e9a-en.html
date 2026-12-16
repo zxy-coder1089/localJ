@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCIBench evaluation report · 闭环链-生成 q3235</title><style>body{font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:24px;max-width:1080px;color:#222}h1{font-size:20px}h2{font-size:16px;margin-top:28px}b{font-weight:600}table{border-collapse:collapse;margin:8px 0}th,td{border:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}th{background:#f6f6f6;font-weight:600}pre{background:#f7f7f7;border:1px solid #e5e5e5;padding:8px;overflow:auto;white-space:pre-wrap}.muted{color:#666;font-size:12px}.matrix td{text-align:center}.cand{border-top:1px solid #eee;padding-top:12px;margin-top:12px}</style></head><body><h1>MCIBench evaluation report</h1><p class="muted">Generated offline; no external resources or scripts are loaded.</p><table><tr><th>Job</th><td>70742e9ad86c4ca2b0a0ba884aa3b8cb</td></tr><tr><th>State</th><td>completed</td></tr><tr><th>Type</th><td>generate/translate</td></tr><tr><th>Created</th><td>2026-10-18T10:10:56+00:00</td></tr><tr><th>Operator</th><td>legacy/unknown</td></tr><tr><th>Parent job</th><td>-</td></tr><tr><th>Derived jobs</th><td>none</td></tr><tr><th>Model</th><td>[&#x27;99f2deec8d144833836ca4cd35394438&#x27;]</td></tr><tr><th>Problem</th><td>[3235]</td></tr><tr><th>Language</th><td>[&#x27;python3&#x27;]</td></tr></table><section><h2>Candidates 1 · q3235 / python3</h2><table><tr><th>Spectral uncertainty U</th><td>0.81127812</td></tr><tr><th>method</th><td>code-mue-v1-spec-normalized</td></tr><tr><th>sample / probe</th><td>2 / 2</td></tr></table><p class="muted">Low U means the candidates agreed on the probe inputs. It does not prove correctness.</p><h4>Behaviour matrix</h4><table class="matrix"><tr><th></th><th>1</th><th>2</th></tr><tr><th>1</th><td>1.00</td><td>0.50</td></tr><tr><th>2</th><td>0.50</td><td>1.00</td></tr></table><h4>Answer evidence</h4><table><tr><th>Evidence level</th><td>official_examples_only</td></tr><tr><th>Answer source</th><td>3235/判断矩形的两个角落是否可达(English) [check-if-the-rectangle-corner-is-reachable].txt</td></tr><tr><th>Answer sha256</th><td>719de6d6bb2ccf3a</td></tr><tr><th>Languages with an independent reference run</th><td>c, cpp, csharp, golang, java, javascript, python3, rust</td></tr><tr><th>Languages without one</th><td>none</td></tr></table><table><tr><th>Language</th><th>gate</th><th>correct</th><th>dropped</th></tr><tr><td>c</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>cpp</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>csharp</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>golang</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>java</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>javascript</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>python3</td><td>Accepted</td><td>4/4</td><td>0</td></tr><tr><td>rust</td><td>Accepted</td><td>4/4</td><td>0</td></tr></table><p class="muted">Answer limitations: finite_tests_not_proof; oracle_agreement_can_share_errors</p><section class="cand"><h3>Candidates 1</h3><table><tr><th>Verdict</th><td>Wrong Answer <span class="muted">(1/4, full-corpus-verdict-v1)</span></td></tr><tr><th>AC</th><td>False</td></tr><tr><th>sha256</th><td>031b8c6159177e6f</td></tr></table><p class="note">Scoring: validation passes only. Probe cases are not counted unless every validation case passes, so this number is not the count of passing cases.</p><h4>Saved source</h4><pre class="code">from typing import List
+
+class Solution:
+    def canReachCorner(self, xCorner: int, yCorner: int, circles: List[List[int]]) -&gt; bool:
+        n = len(circles)
+        parent = list(range(n + 2))
+        LEFT_BOTTOM = n
+        RIGHT_TOP = n + 1
+
+        def find(a):
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[ra] = rb
+
+        def in_rect(x, y, r):
+            return 0 &lt;= x &lt;= xCorner and 0 &lt;= y &lt;= yCorner
+
+        for i in range(n):
+            xi, yi, ri = circles[i]
+            if xi - ri &lt;= 0 and yi &lt;= yCorner:
+                union(i, LEFT_BOTTOM)
+            if yi + ri &gt;= yCorner and xi &lt;= xCorner:
+                union(i, RIGHT_TOP)
+            if xi + ri &gt;= xCorner and yi &lt;= yCorner:
+                union(i, RIGHT_TOP)
+            if yi - ri &lt;= 0 and xi &lt;= xCorner:
+                union(i, LEFT_BOTTOM)
+
+        for i in range(n):
+            xi, yi, ri = circles[i]
+            for j in range(i + 1, n):
+                xj, yj, rj = circles[j]
+                dx, dy = xi - xj, yi - yj
+                if dx * dx + dy * dy &lt;= (ri + rj) ** 2:
+                    if in_rect((xi * rj + xj * ri) / (ri + rj),
+                               (yi * rj + yj * ri) / (ri + rj),
+                               0):
+                        union(i, j)
+
+        return find(LEFT_BOTTOM) != find(RIGHT_TOP)</pre></section><section class="cand"><h3>Candidates 2</h3><table><tr><th>Verdict</th><td>Wrong Answer <span class="muted">(3/4, full-corpus-verdict-v1)</span></td></tr><tr><th>AC</th><td>False</td></tr><tr><th>sha256</th><td>40e71cfb46ba126a</td></tr></table><p class="note">Scoring: validation passes only. Probe cases are not counted unless every validation case passes, so this number is not the count of passing cases.</p><h4>Saved source</h4><pre class="code">from typing import List
+
+class Solution:
+    def canReachCorner(self, xCorner: int, yCorner: int, circles: List[List[int]]) -&gt; bool:
+        n = len(circles)
+        parent = list(range(n + 2))
+        LEFT_TOP = n
+        RIGHT_BOTTOM = n + 1
+
+        def find(a):
+            while parent[a] != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[ra] = rb
+
+        def dist2(x1, y1, x2, y2):
+            dx = x1 - x2
+            dy = y1 - y2
+            return dx * dx + dy * dy
+
+        for i in range(n):
+            xi, yi, ri = circles[i]
+            if xi - ri &lt;= 0 or yi + ri &gt;= yCorner:
+                union(i, LEFT_TOP)
+            if xi + ri &gt;= xCorner or yi - ri &lt;= 0:
+                union(i, RIGHT_BOTTOM)
+
+        for i in range(n):
+            xi, yi, ri = circles[i]
+            for j in range(i + 1, n):
+                xj, yj, rj = circles[j]
+                if dist2(xi, yi, xj, yj) &lt;= (ri + rj) ** 2:
+                    union(i, j)
+
+        if find(LEFT_TOP) == find(RIGHT_BOTTOM):
+            return False
+
+        for i in range(n):
+            xi, yi, ri = circles[i]
+            if dist2(xi, yi, 0, 0) &lt;= ri * ri:
+                return False
+            if dist2(xi, yi, xCorner, yCorner) &lt;= ri * ri:
+                return False
+
+        return True</pre></section></section><p class="muted">Execution record produced by this job.</p><p class="muted">report lab-report-v3 · 2026-10-18T10:24:03+00:00</p></body></html>

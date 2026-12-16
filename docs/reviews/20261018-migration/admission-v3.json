@@ -1,0 +1,6387 @@
+{
+ "version": "frozen-admission-v1",
+ "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+ "manifest_sha256": "0ecce69776352b0d395faa081f76257b64ad212e967242431c63bef101feb4be",
+ "started_at": "2026-10-18T06:09:59+00:00",
+ "problems": {
+  "2040": {
+   "qid": 2040,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "nums1": [
+       2,
+       5
+      ],
+      "nums2": [
+       3,
+       4
+      ],
+      "k": 2
+     },
+     "expected": 8
+    },
+    {
+     "args": {
+      "nums1": [
+       -4,
+       -2,
+       0,
+       3
+      ],
+      "nums2": [
+       2,
+       4
+      ],
+      "k": 6
+     },
+     "expected": 0
+    },
+    {
+     "args": {
+      "nums1": [
+       -2,
+       -1,
+       0,
+       1,
+       2
+      ],
+      "nums2": [
+       -3,
+       -1,
+       2,
+       4,
+       5
+      ],
+      "k": 3
+     },
+     "expected": -6
+    }
+   ],
+   "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "49193f8a00cb51f0242c66046adc04f2785f5e88b813023cab16d23f3a46a283",
+      "snippet_sha256": "bdc78f65e4ea68e57ee247ff41c42cfb5363d36a2882f34ee529ec19f814f1a1",
+      "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "8d6ccd265380c572529206a2adb5621382e468bef45ea274363c6483e52bf6d3",
+      "snippet_sha256": "bdc78f65e4ea68e57ee247ff41c42cfb5363d36a2882f34ee529ec19f814f1a1",
+      "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "17523afccda0bfcc108c32830caa661789dfbe3511fab72d648dbef285f2e2f2",
+      "snippet_sha256": "bdc78f65e4ea68e57ee247ff41c42cfb5363d36a2882f34ee529ec19f814f1a1",
+      "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1bdb8f0f9d56a827b6e4ceef266f96fe81f9d6eac81cb7ffe67a40224066f074",
+      "snippet_sha256": "bdc78f65e4ea68e57ee247ff41c42cfb5363d36a2882f34ee529ec19f814f1a1",
+      "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "db1b995ba8f881356ec3e3b444334e8a6aab3cfba2d3469fbd1fd9cc15d5a5ec",
+      "snippet_sha256": "bdc78f65e4ea68e57ee247ff41c42cfb5363d36a2882f34ee529ec19f814f1a1",
+      "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f03b0fa79382bed2f378b6a26b2b86c1b3a0ebc3e6fff93562d74a74e9697b3d",
+      "snippet_sha256": "bdc78f65e4ea68e57ee247ff41c42cfb5363d36a2882f34ee529ec19f814f1a1",
+      "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "71ac0cec0fa545fcf22e66d9e3390b8788d25e9eccf3a9cb861c4278e30b93bb",
+      "snippet_sha256": "bdc78f65e4ea68e57ee247ff41c42cfb5363d36a2882f34ee529ec19f814f1a1",
+      "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "efff60fa8079004a76981ee900224d72712ce06b2b928caa918b3b6cd0a6b219",
+      "snippet_sha256": "bdc78f65e4ea68e57ee247ff41c42cfb5363d36a2882f34ee529ec19f814f1a1",
+      "cases_sha256": "e4d983c1c7c333820a7b4d6e39a1e5ce2269bc39340dd8c73d28c34c377794df",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2071": {
+   "qid": 2071,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "tasks": [
+       3,
+       2,
+       1
+      ],
+      "workers": [
+       0,
+       3,
+       3
+      ],
+      "pills": 1,
+      "strength": 1
+     },
+     "expected": 3
+    },
+    {
+     "args": {
+      "tasks": [
+       5,
+       4
+      ],
+      "workers": [
+       0,
+       0,
+       0
+      ],
+      "pills": 1,
+      "strength": 5
+     },
+     "expected": 1
+    },
+    {
+     "args": {
+      "tasks": [
+       10,
+       15,
+       30
+      ],
+      "workers": [
+       0,
+       10,
+       10,
+       10,
+       10
+      ],
+      "pills": 3,
+      "strength": 10
+     },
+     "expected": 2
+    }
+   ],
+   "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "0f9e40a4309040f5f1026439d3b3dc1060551ed372c8f4b691a11d21987d33f6",
+      "snippet_sha256": "e04c0f8e2aeff308da37be16ff37949e864e3349cb67b5081204476dfab6a5c4",
+      "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "069feef359bad752bce20248bb856398761856f60349a3547f9236ec1968a40f",
+      "snippet_sha256": "e04c0f8e2aeff308da37be16ff37949e864e3349cb67b5081204476dfab6a5c4",
+      "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "8b6fd1eaa2a9e7ed5196067cadb7ca523cd71685d79bdb7a2f6e8be52e4fbf51",
+      "snippet_sha256": "e04c0f8e2aeff308da37be16ff37949e864e3349cb67b5081204476dfab6a5c4",
+      "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "2de41aa9784f4466d1310fb436a6184208ef8367b989b2f1b96f6c552d6fe4d2",
+      "snippet_sha256": "e04c0f8e2aeff308da37be16ff37949e864e3349cb67b5081204476dfab6a5c4",
+      "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "21a85a84fb5ab74fb1c88e663dde0881b41c3589beb022413df65d2b757fd6f6",
+      "snippet_sha256": "e04c0f8e2aeff308da37be16ff37949e864e3349cb67b5081204476dfab6a5c4",
+      "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "7af8938eabb4715d6e6343bbd5aa074063a37278348b671154d75d29df8b8f49",
+      "snippet_sha256": "e04c0f8e2aeff308da37be16ff37949e864e3349cb67b5081204476dfab6a5c4",
+      "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "e060566737e6cb4ddba7e3ce812e571d08f1ff6f0bf0748fe7f5610e79ddb900",
+      "snippet_sha256": "e04c0f8e2aeff308da37be16ff37949e864e3349cb67b5081204476dfab6a5c4",
+      "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b4d0749fad627de4ac27bc05f9c0996dab84e8a01eea02a5adda44489b762dcf",
+      "snippet_sha256": "e04c0f8e2aeff308da37be16ff37949e864e3349cb67b5081204476dfab6a5c4",
+      "cases_sha256": "917c669bd18b286b67592267ec23a8f952b4ea223b349be04ba1361e9a2ecf5e",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2244": {
+   "qid": 2244,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "tasks": [
+       2,
+       2,
+       3,
+       3,
+       2,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     },
+     "expected": 4
+    },
+    {
+     "args": {
+      "tasks": [
+       2,
+       3,
+       3
+      ]
+     },
+     "expected": -1
+    }
+   ],
+   "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "a33d51730dfa03cc1accced88bf0d149efe8b849ad4e7ee16718bfd679cde1bf",
+      "snippet_sha256": "2b4654afc4e49516f55f714602675b1c7b6742b07a86f769e2f45d0fccec070b",
+      "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "ab1936269751ec6a07c8ff8ba027195d4b2510b870c14907452bd2a3a51816ea",
+      "snippet_sha256": "2b4654afc4e49516f55f714602675b1c7b6742b07a86f769e2f45d0fccec070b",
+      "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "ac4f03f74daf0ea04b0ed99c119efb1e7292576b5b2d438f70b0fc2306f273c3",
+      "snippet_sha256": "2b4654afc4e49516f55f714602675b1c7b6742b07a86f769e2f45d0fccec070b",
+      "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "dff49ceb24ed9843a0ca1a83f034bdcb98cd4d5b5ee792a3226ce5f0ac8ae5b4",
+      "snippet_sha256": "2b4654afc4e49516f55f714602675b1c7b6742b07a86f769e2f45d0fccec070b",
+      "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "68545cd9bb4797afcda9a316e4c5a5804ab1f76ddfda38706013d52eaf8df8d5",
+      "snippet_sha256": "2b4654afc4e49516f55f714602675b1c7b6742b07a86f769e2f45d0fccec070b",
+      "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d63014fae6ba05154932d7e2ab4fdceda5e80a2a966d81b18f4df1ca0293d19f",
+      "snippet_sha256": "2b4654afc4e49516f55f714602675b1c7b6742b07a86f769e2f45d0fccec070b",
+      "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "555ad486b634c299e403642fcb5e82bdf878ac69b05df6de70c5d349d7f819b1",
+      "snippet_sha256": "2b4654afc4e49516f55f714602675b1c7b6742b07a86f769e2f45d0fccec070b",
+      "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "bbea755bc67128eaadf3894a1ce678e7cece20e2b6945832b74bc5f122e92551",
+      "snippet_sha256": "2b4654afc4e49516f55f714602675b1c7b6742b07a86f769e2f45d0fccec070b",
+      "cases_sha256": "3176f643799717ec21e4b67b92ebbd80957071dc9b9ce4ff0cf35cae13aed6f4",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2312": {
+   "qid": 2312,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "m": 3,
+      "n": 5,
+      "prices": [
+       [
+        1,
+        4,
+        2
+       ],
+       [
+        2,
+        2,
+        7
+       ],
+       [
+        2,
+        1,
+        3
+       ]
+      ]
+     },
+     "expected": 19
+    },
+    {
+     "args": {
+      "m": 4,
+      "n": 6,
+      "prices": [
+       [
+        3,
+        2,
+        10
+       ],
+       [
+        1,
+        4,
+        2
+       ],
+       [
+        4,
+        1,
+        3
+       ]
+      ]
+     },
+     "expected": 32
+    }
+   ],
+   "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "0229170599fe39873a6eaa06606f717e67663e53e1a5ad5af030ce8e5a7245e3",
+      "snippet_sha256": "6a4ba542ef6ddce5ec6215c776ed962fb28aef7ba496534e55b1db18f0b46cd6",
+      "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "8e4d664dd557877dfa40908747691e3888f015724a21c4d94336c3016d2e1013",
+      "snippet_sha256": "6a4ba542ef6ddce5ec6215c776ed962fb28aef7ba496534e55b1db18f0b46cd6",
+      "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "5a7c0ee0410783806ae586818852450ba7272e2fd3c618ddc00ee8ba1497c5e1",
+      "snippet_sha256": "6a4ba542ef6ddce5ec6215c776ed962fb28aef7ba496534e55b1db18f0b46cd6",
+      "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "a7ea0fd6e8ea4a2b5b05b6c7bfc45d4374b65992e694428ca48d24332f9eb8c1",
+      "snippet_sha256": "6a4ba542ef6ddce5ec6215c776ed962fb28aef7ba496534e55b1db18f0b46cd6",
+      "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "fa079ee34c6b118c1e4f6068af085e19a4af5cd60e80450d84aac22ea1e67f65",
+      "snippet_sha256": "6a4ba542ef6ddce5ec6215c776ed962fb28aef7ba496534e55b1db18f0b46cd6",
+      "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "bd8cb932fa69827b7282afaaf141f13403ad34e3cfdeb9c488c2e4af4d8524ab",
+      "snippet_sha256": "6a4ba542ef6ddce5ec6215c776ed962fb28aef7ba496534e55b1db18f0b46cd6",
+      "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "4662923fd82c4599ca27b03830d989a5432813ce2b1f783b294f1fc62db283f1",
+      "snippet_sha256": "6a4ba542ef6ddce5ec6215c776ed962fb28aef7ba496534e55b1db18f0b46cd6",
+      "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b96743d1ec0296e88efdbf41d1159ef9c75c2fb840aa1d4268b75b6ceabbb016",
+      "snippet_sha256": "6a4ba542ef6ddce5ec6215c776ed962fb28aef7ba496534e55b1db18f0b46cd6",
+      "cases_sha256": "e794f6cbe806398e6776f3d2fd7cc38203937cfb3ebd0418e49a55939ee308a4",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2364": {
+   "qid": 2364,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "nums": [
+       4,
+       1,
+       3,
+       3
+      ]
+     },
+     "expected": 5
+    },
+    {
+     "args": {
+      "nums": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "expected": 0
+    }
+   ],
+   "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "8bef40e60433e61a7680b7d174f22c3f9b96a9791b490c873ac2fd2f1faf00eb",
+      "snippet_sha256": "ec26f411b7498c5c9f4a272f0b424cc3dca116696210adef4d5dfa7fe8e7c981",
+      "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1f261605e99770fe358c685019b37c453fe0ee12972e9d593634712365f30d5a",
+      "snippet_sha256": "ec26f411b7498c5c9f4a272f0b424cc3dca116696210adef4d5dfa7fe8e7c981",
+      "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "809e6de3d7115ffc5ce6974df1d0babd0cc32f9950044c2e7feab70b58cc0ca5",
+      "snippet_sha256": "ec26f411b7498c5c9f4a272f0b424cc3dca116696210adef4d5dfa7fe8e7c981",
+      "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "5d826731ca549377b3656b9603c552ecdc569e0c46fd200eddc161e82a49d522",
+      "snippet_sha256": "ec26f411b7498c5c9f4a272f0b424cc3dca116696210adef4d5dfa7fe8e7c981",
+      "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1e16f2bc2a26e30edb2d2113608aab663850e856a19ca25012858bd26e60c0bf",
+      "snippet_sha256": "ec26f411b7498c5c9f4a272f0b424cc3dca116696210adef4d5dfa7fe8e7c981",
+      "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "715dcecac4bcf5e6baf560f27dc1f7eaa07d7206d83c35d95d62d577fcbf2592",
+      "snippet_sha256": "ec26f411b7498c5c9f4a272f0b424cc3dca116696210adef4d5dfa7fe8e7c981",
+      "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "c6754798e75d3e180aa2abe5e26e5bd6baa2c9cab2c25ce59d30fb16f1e1c991",
+      "snippet_sha256": "ec26f411b7498c5c9f4a272f0b424cc3dca116696210adef4d5dfa7fe8e7c981",
+      "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "e940247f211978be786615b18f192ac341105593afba08702bdb0affc1dabf5e",
+      "snippet_sha256": "ec26f411b7498c5c9f4a272f0b424cc3dca116696210adef4d5dfa7fe8e7c981",
+      "cases_sha256": "038046f01000c7ff115b0f8ae7f2ca2c6814799acec489412ea538d87aa20ed8",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2673": {
+   "qid": 2673,
+   "kind": "tree",
+   "cases": [
+    {
+     "args": {
+      "n": 7,
+      "cost": [
+       1,
+       5,
+       2,
+       2,
+       3,
+       3,
+       1
+      ]
+     },
+     "expected": 6
+    },
+    {
+     "args": {
+      "n": 3,
+      "cost": [
+       5,
+       3,
+       3
+      ]
+     },
+     "expected": 0
+    }
+   ],
+   "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1674029b9037da34434deed9276b7497de5b3291f992035c18ec6ffccb5a1f9a",
+      "snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+      "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "bec8b774e34f695231f629d58ef1f1ade74e759c129c78cc4cddfd9031ed7c5e",
+      "snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+      "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b02d939ab1bba11ac32722251c06f36875ac265b44cd6c9241d8a2e17bc4adb0",
+      "snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+      "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "7585f9840ab8e94d738cda35d562a11a8f4a9370c2d7af06685d3b176fd2eb05",
+      "snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+      "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d724e5df82e8519bfeb87a4bcecdf69a7340b9ba61ab428b56fe2122b9274123",
+      "snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+      "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b6d977425615cc519b061ddd9d5f61d49032000e542525bd9c9b557562eddeb4",
+      "snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+      "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "45112ce240cb26be0863458fc7681447ce8a119d7663ff810e5e593731bee671",
+      "snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+      "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "0a76d8e6a446ad1922761579400e192745eb9cd47f6006651f177732b8723670",
+      "snippet_sha256": "5b8780b45d749cf014ad0c803ef083376e82f906adcf409d1f63a643f091cec4",
+      "cases_sha256": "078086ca1d448f8bdf88222b28485359daf3fa5e725ee4632ce593dd18627f67",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2748": {
+   "qid": 2748,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "nums": [
+       2,
+       5,
+       1,
+       4
+      ]
+     },
+     "expected": 5
+    },
+    {
+     "args": {
+      "nums": [
+       11,
+       21,
+       12
+      ]
+     },
+     "expected": 2
+    }
+   ],
+   "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "6d376b7395b03f0144bdbae46c76ff77cf5a522691287a8e3a0d583d83312cf6",
+      "snippet_sha256": "41ae6ef118ef1ef659d46e0fb18e827ab12b52f169b38f6cde08c3cd584109fe",
+      "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "0556d6aa56d2cf1138bd50360af2921cf552bbdee8b3eb856f474d3a5519bc02",
+      "snippet_sha256": "41ae6ef118ef1ef659d46e0fb18e827ab12b52f169b38f6cde08c3cd584109fe",
+      "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "32c4beb14463ee4b2bc8878f78af857fa6ea71babb0b367662c40889ff6ff519",
+      "snippet_sha256": "41ae6ef118ef1ef659d46e0fb18e827ab12b52f169b38f6cde08c3cd584109fe",
+      "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "e860d29313b2cb66803368e4b1b7471f924b14a133ce2e1ad21fcc7ffe0db4b0",
+      "snippet_sha256": "41ae6ef118ef1ef659d46e0fb18e827ab12b52f169b38f6cde08c3cd584109fe",
+      "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "78271d10f1e68be2480b2cd4e9f9d1ffcbb483aef603cf0ece0695c9e4b3f5f4",
+      "snippet_sha256": "41ae6ef118ef1ef659d46e0fb18e827ab12b52f169b38f6cde08c3cd584109fe",
+      "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "3d1b766dbf75ba2480e0e7caaf03856aacbcd196abe06048f1e9b3a0d62a45c8",
+      "snippet_sha256": "41ae6ef118ef1ef659d46e0fb18e827ab12b52f169b38f6cde08c3cd584109fe",
+      "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "363f86ddda14fbefb1c409d2e086447f91691a01f1a9a86e70ba04056680d557",
+      "snippet_sha256": "41ae6ef118ef1ef659d46e0fb18e827ab12b52f169b38f6cde08c3cd584109fe",
+      "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f28ce8167d97d9b609c9698e4ca3f6661e11b56459ab21cbb177c43ef53b810f",
+      "snippet_sha256": "41ae6ef118ef1ef659d46e0fb18e827ab12b52f169b38f6cde08c3cd584109fe",
+      "cases_sha256": "0bb3d7a1d579e212a6ab2cfbc481d606318faf3c74398c5d36e0078eaa93cecf",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2848": {
+   "qid": 2848,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "nums": [
+       [
+        3,
+        6
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        4,
+        7
+       ]
+      ]
+     },
+     "expected": 7
+    },
+    {
+     "args": {
+      "nums": [
+       [
+        1,
+        3
+       ],
+       [
+        5,
+        8
+       ]
+      ]
+     },
+     "expected": 7
+    }
+   ],
+   "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "06efc11be1d6e49f3b3c1031cbb45341da21c3352c9f56780a71d8a4bca02b99",
+      "snippet_sha256": "a1987cbc3d7aad8b9cc8e9ef240236e42f389a5243c43d536363ef6437416a9c",
+      "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "8125a89b048dea90a78f2880b8e346da56916143d46f317a3214b906d8c95a1a",
+      "snippet_sha256": "a1987cbc3d7aad8b9cc8e9ef240236e42f389a5243c43d536363ef6437416a9c",
+      "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "2111e8453474c127421137dfcc4b4b9a2122842955e56d3318821b0c50aeb29e",
+      "snippet_sha256": "a1987cbc3d7aad8b9cc8e9ef240236e42f389a5243c43d536363ef6437416a9c",
+      "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "36342ce6571c94cedda4bb9f3057d4efe9fdcbb407e71ac66ace8ee899e9e4ba",
+      "snippet_sha256": "a1987cbc3d7aad8b9cc8e9ef240236e42f389a5243c43d536363ef6437416a9c",
+      "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "9b41fa11ef051428b84b9e1fc0f0b286215c8d3be81feb2bac7e10dee6f01184",
+      "snippet_sha256": "a1987cbc3d7aad8b9cc8e9ef240236e42f389a5243c43d536363ef6437416a9c",
+      "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "00dc37700723463168f92d9804ffcafc8479233fd2a3e47d754ace865702fdae",
+      "snippet_sha256": "a1987cbc3d7aad8b9cc8e9ef240236e42f389a5243c43d536363ef6437416a9c",
+      "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "baacbbd6a15c165e24c4e14d9c77290ce6215adcc3d276fc7a2ccc790ca5b8c1",
+      "snippet_sha256": "a1987cbc3d7aad8b9cc8e9ef240236e42f389a5243c43d536363ef6437416a9c",
+      "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "fdd2169bb9d9d5bdcfe52ab6ad633e0fa87a58b9c0fc971da194e2e6f32d0202",
+      "snippet_sha256": "a1987cbc3d7aad8b9cc8e9ef240236e42f389a5243c43d536363ef6437416a9c",
+      "cases_sha256": "ca9d7eb4124129b110dcd780f28f46843b9e478779b5573bd18daa9ac72d99df",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2920": {
+   "qid": 2920,
+   "kind": "tree",
+   "cases": [
+    {
+     "args": {
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "coins": [
+       10,
+       10,
+       3,
+       3
+      ],
+      "k": 5
+     },
+     "expected": 11
+    },
+    {
+     "args": {
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "coins": [
+       8,
+       4,
+       4
+      ],
+      "k": 0
+     },
+     "expected": 16
+    }
+   ],
+   "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "11e31099482cca2591ea5d11eae648cd5bd76a37cb86881e3d2555ee2fb5f220",
+      "snippet_sha256": "a24771fcbdc286da74425d690bfaf166c199e734783a0d707af26c02d525f67d",
+      "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "26e5b0b5325f06c49eb0bb37f0c78072eb71797276cfba7c7ccbdf588b0ab8d9",
+      "snippet_sha256": "a24771fcbdc286da74425d690bfaf166c199e734783a0d707af26c02d525f67d",
+      "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1d457375e0d89933f40ee87f30404cb06b4db553931d6894b19eb94965c507dc",
+      "snippet_sha256": "a24771fcbdc286da74425d690bfaf166c199e734783a0d707af26c02d525f67d",
+      "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f5a348363bd476cd8c80397e78a1203e44db596590fb18822742ea06575a9b6f",
+      "snippet_sha256": "a24771fcbdc286da74425d690bfaf166c199e734783a0d707af26c02d525f67d",
+      "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "3fa03d3cb1f91dcef34fa3b3af6b3f064a198cf7e68efcef317cd088304024b0",
+      "snippet_sha256": "a24771fcbdc286da74425d690bfaf166c199e734783a0d707af26c02d525f67d",
+      "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "43d2fa1ce106d6a521238e9b08d49ad1bbec6fdcc1061e698e1daf66a111ba35",
+      "snippet_sha256": "a24771fcbdc286da74425d690bfaf166c199e734783a0d707af26c02d525f67d",
+      "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "dd272e8031d08026ab181450e0a0a40c00507b2c42fe2a0c81911d09a93bc9b2",
+      "snippet_sha256": "a24771fcbdc286da74425d690bfaf166c199e734783a0d707af26c02d525f67d",
+      "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "4ac184846a7d36b3fa87777b954c470004ec5122cd34d28f4315e13e8a499fba",
+      "snippet_sha256": "a24771fcbdc286da74425d690bfaf166c199e734783a0d707af26c02d525f67d",
+      "cases_sha256": "42666f41ebb39e7e688d3ad2627dafad239deb0be0a722eca61293df56b50eeb",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2938": {
+   "qid": 2938,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "s": "101"
+     },
+     "expected": 1
+    },
+    {
+     "args": {
+      "s": "100"
+     },
+     "expected": 2
+    },
+    {
+     "args": {
+      "s": "0111"
+     },
+     "expected": 0
+    }
+   ],
+   "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f0b24cf2af543cdeb9833d7161c92ea465793129548b85e5d723f059bb9c9059",
+      "snippet_sha256": "9daa283b58c8d0cfac8fde6404a8b3975111c89d6240c744912e54c55410d9b4",
+      "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "e98940408c7d09ae8b2d545fe76bd1010fd2983d51bfd04f3d22515c704c1a10",
+      "snippet_sha256": "9daa283b58c8d0cfac8fde6404a8b3975111c89d6240c744912e54c55410d9b4",
+      "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "ee98964486d6f6c2fe39a91aaa6084c33e77022040d852d42fc91ac907cefde7",
+      "snippet_sha256": "9daa283b58c8d0cfac8fde6404a8b3975111c89d6240c744912e54c55410d9b4",
+      "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "9485712e544fa2ab6492c096a2b18bba5969fa52015e9fd30f56a51bc8d6fa80",
+      "snippet_sha256": "9daa283b58c8d0cfac8fde6404a8b3975111c89d6240c744912e54c55410d9b4",
+      "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "22e83a719223d99a51d91f3191f943d6382f4117397bf370bd3338f4b0ee273d",
+      "snippet_sha256": "9daa283b58c8d0cfac8fde6404a8b3975111c89d6240c744912e54c55410d9b4",
+      "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d743f7aa67a6d838094e3897b98cc9a470ce5ee7643479703cae5890a6529b03",
+      "snippet_sha256": "9daa283b58c8d0cfac8fde6404a8b3975111c89d6240c744912e54c55410d9b4",
+      "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "6aef0d9361b2e3f4adb765574cbb1f9a6762460da1bf6adc956f6494c5171fe8",
+      "snippet_sha256": "9daa283b58c8d0cfac8fde6404a8b3975111c89d6240c744912e54c55410d9b4",
+      "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "7eccc1c7893b633443588e2f71120593b6c64cfa0e68d46831541ca42b8b0f89",
+      "snippet_sha256": "9daa283b58c8d0cfac8fde6404a8b3975111c89d6240c744912e54c55410d9b4",
+      "cases_sha256": "f26dc41a5ad2211991945b515a061416f76ff3eaad27116a4e895eb866a21502",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3067": {
+   "qid": 3067,
+   "kind": "tree",
+   "cases": [
+    {
+     "args": {
+      "edges": [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        2,
+        5
+       ],
+       [
+        2,
+        3,
+        13
+       ],
+       [
+        3,
+        4,
+        9
+       ],
+       [
+        4,
+        5,
+        2
+       ]
+      ],
+      "signalSpeed": 1
+     },
+     "expected": [
+      0,
+      4,
+      6,
+      6,
+      4,
+      0
+     ]
+    },
+    {
+     "args": {
+      "edges": [
+       [
+        0,
+        6,
+        3
+       ],
+       [
+        6,
+        5,
+        3
+       ],
+       [
+        0,
+        3,
+        1
+       ],
+       [
+        3,
+        2,
+        7
+       ],
+       [
+        3,
+        1,
+        6
+       ],
+       [
+        3,
+        4,
+        2
+       ]
+      ],
+      "signalSpeed": 3
+     },
+     "expected": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    }
+   ],
+   "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "eba6707725581152ccd7ae8f6854c92f1751b75c351dd298c50f47f56bda0956",
+      "snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+      "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "10743c337099f2b3d47d2707a6e3783fca0bbc6b44a0bff5a6a11cbbdbe8d51c",
+      "snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+      "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "72f0df79fa660d8fba704dcf4f01f35bd0a2e0c54fbecc5df24fa5ed868fb5b7",
+      "snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+      "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "fbc19539bdfe6717601eb8a2e35ac5d03716a49a7ec7c46c2fe73d9b84434e6c",
+      "snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+      "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "189c3bf84e51e8da77419d91872aeb6f2c75e89bec1f15c7cb398ebc0b3f0c37",
+      "snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+      "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "eed8c32320561d630728f47accb93c985bed7bc1f3c5866a251ddb908b0f70b5",
+      "snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+      "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d121331d366f84882cd86040f2aac97097c7c8c0d3696096eae8444a005593f0",
+      "snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+      "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "89b1af4636a68147603a5748add60296e0e9a2e9851e2cda2fa226d19efa0d0a",
+      "snippet_sha256": "d29ed71879c87c186c61e5e96bc63729e9196c84348452662c416fc37a2d78eb",
+      "cases_sha256": "485490355ebb1d5597894acdd12549dd61d9479f1b90238b44be58c31b044d86",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3068": {
+   "qid": 3068,
+   "kind": "tree",
+   "cases": [
+    {
+     "args": {
+      "nums": [
+       1,
+       2,
+       1
+      ],
+      "k": 3,
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "expected": 6
+    },
+    {
+     "args": {
+      "nums": [
+       2,
+       3
+      ],
+      "k": 7,
+      "edges": [
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "expected": 9
+    },
+    {
+     "args": {
+      "nums": [
+       7,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "k": 3,
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     "expected": 42
+    }
+   ],
+   "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "146e201881203b3df1fc77d011c92edb2ab82901c4a975c149ee6e4f8d770e4f",
+      "snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+      "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "37fbb55975d2cef858108ddbd4fe87498ff81bef1cd45fb63e90a7a72d98ba6c",
+      "snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+      "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "aedc06e1052d16cbb5432a577f56b57fc9eda8cebf57507e0b63969ebbf554b4",
+      "snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+      "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b4dca1bfdb88e39b608b70056f48a54bb071afcf830b505178c464fe8ea838c0",
+      "snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+      "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "58b6487c4a35dad50827939e6a7e009b7a3ec08c25dbad66cb1238ca405c855f",
+      "snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+      "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "c3a739b96af0c868c5bf1eccf127a5c7b77a8c42ed71440f036d3619c0a89637",
+      "snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+      "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "e59eee7a777e3348ca284ecfbcb690d24e5c02646a65d8fc9a9bc574eabf3d5b",
+      "snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+      "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "795d8be97c0c613528e69ae027695178a1a177f103e9e09c077a8063aaa7673a",
+      "snippet_sha256": "b73cfa61c719cd54be1ac82c19c79f9ea2e7eb84154669666ec9b4f5ff7d25d1",
+      "cases_sha256": "eae816f6072756a9ce7feae5a015754bd74f5cc93286cdf0aa19e5f3c386937a",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3085": {
+   "qid": 3085,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "word": "aabcaba",
+      "k": 0
+     },
+     "expected": 3
+    },
+    {
+     "args": {
+      "word": "dabdcbdcdcd",
+      "k": 2
+     },
+     "expected": 2
+    },
+    {
+     "args": {
+      "word": "aaabaaa",
+      "k": 2
+     },
+     "expected": 1
+    }
+   ],
+   "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "bf4fbb5d0585fd75c7ec9c14a9a58c6a87cb0b736e77ecbc4717ef69fd7163f4",
+      "snippet_sha256": "a0ca2c8ede38d292e9e754a4aeb8ef623122ca742c73fc48e2e8195a444375ed",
+      "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f4fdd9c4f62e07e25b5ebec3139efd00d1e272880d1fe93864abf164ad24cf47",
+      "snippet_sha256": "a0ca2c8ede38d292e9e754a4aeb8ef623122ca742c73fc48e2e8195a444375ed",
+      "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f73af95b79a13e047d1e458358bf7df9f6df340ede767c23d15c5994d2b282fd",
+      "snippet_sha256": "a0ca2c8ede38d292e9e754a4aeb8ef623122ca742c73fc48e2e8195a444375ed",
+      "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "4bb66593f4d93621e238a16c89ef18703d1d6ffba68e5f6bf940b70634093c8f",
+      "snippet_sha256": "a0ca2c8ede38d292e9e754a4aeb8ef623122ca742c73fc48e2e8195a444375ed",
+      "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "c4d47aecddabf517ca39b47e46d27be6a6a21c7a7dbcf471ec4e134a93503dc6",
+      "snippet_sha256": "a0ca2c8ede38d292e9e754a4aeb8ef623122ca742c73fc48e2e8195a444375ed",
+      "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "110a3dd88c2b5a1883a454a2af383f6a0d3710c894b1b01e3d1f1a6be5160719",
+      "snippet_sha256": "a0ca2c8ede38d292e9e754a4aeb8ef623122ca742c73fc48e2e8195a444375ed",
+      "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "0bdf9bb740ef376d389d9aaa0df0e84d08d7f2a65f75fc23a4b5d666a559c1a6",
+      "snippet_sha256": "a0ca2c8ede38d292e9e754a4aeb8ef623122ca742c73fc48e2e8195a444375ed",
+      "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "662e9243216385d73ba7e25e3c710a3b036df552386b6d5e812902a4df360cef",
+      "snippet_sha256": "a0ca2c8ede38d292e9e754a4aeb8ef623122ca742c73fc48e2e8195a444375ed",
+      "cases_sha256": "53da1282414c4f44c3dd47953e8facda3028a4f0b610282bdd907234332ce47b",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3096": {
+   "qid": 3096,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "possible": [
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     "expected": 1
+    },
+    {
+     "args": {
+      "possible": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "expected": 3
+    },
+    {
+     "args": {
+      "possible": [
+       0,
+       0
+      ]
+     },
+     "expected": -1
+    }
+   ],
+   "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "852e8a0981d4d9ce46d91b2ae54e58b87ea5c6952215190697c3fe414627ec5b",
+      "snippet_sha256": "2368dafc11e40e6160cac7792a5178230d82b4dee4ea418d49eda15f03faf919",
+      "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1726fe083664ecce51247225d79225497b8fd5d7c6eed23fa2f79cab7634a008",
+      "snippet_sha256": "2368dafc11e40e6160cac7792a5178230d82b4dee4ea418d49eda15f03faf919",
+      "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "046baccd940a739af2648cd97cc58ae24a44f6e83efea809b1ae5a84e8841c0c",
+      "snippet_sha256": "2368dafc11e40e6160cac7792a5178230d82b4dee4ea418d49eda15f03faf919",
+      "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1f8efa9ca10e5f38e366c03c89b4313ca0c1a6faaac6383535cdc1779fe0c20e",
+      "snippet_sha256": "2368dafc11e40e6160cac7792a5178230d82b4dee4ea418d49eda15f03faf919",
+      "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "5c2e3c67d1f0a5c42d4edcf164f99bfc97929219b0f68c989e8185fb250f7b8b",
+      "snippet_sha256": "2368dafc11e40e6160cac7792a5178230d82b4dee4ea418d49eda15f03faf919",
+      "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "43b66dd60ebe013ade3014e4c0736d400983e1802ce8642c2422c8b4a728d854",
+      "snippet_sha256": "2368dafc11e40e6160cac7792a5178230d82b4dee4ea418d49eda15f03faf919",
+      "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "5bc2d92fd6f7cf63652083511f5184608d9b0f2d13f448df9167b3a95ac56cd1",
+      "snippet_sha256": "2368dafc11e40e6160cac7792a5178230d82b4dee4ea418d49eda15f03faf919",
+      "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "de3fee7738006bf6d85e7f301b56f9e2fb3e02cd91de3d620aa287bcf67a6903",
+      "snippet_sha256": "2368dafc11e40e6160cac7792a5178230d82b4dee4ea418d49eda15f03faf919",
+      "cases_sha256": "e5941e61f0a07ff0619475c5c8780b526c6839493a2eaddec8403d96c7412964",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3097": {
+   "qid": 3097,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "nums": [
+       1,
+       2,
+       3
+      ],
+      "k": 2
+     },
+     "expected": 1
+    },
+    {
+     "args": {
+      "nums": [
+       2,
+       1,
+       8
+      ],
+      "k": 10
+     },
+     "expected": 3
+    },
+    {
+     "args": {
+      "nums": [
+       1,
+       2
+      ],
+      "k": 0
+     },
+     "expected": 1
+    }
+   ],
+   "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "93c9febf65cad938c1401dfb3d075e51bafecf468139f9f381d9b6e7a38b4f6d",
+      "snippet_sha256": "c63b6560793af096a4427cf866d41bb2271aaab72d354a1d5aa1dd1fe8ce22cb",
+      "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "955074f9b8fddeef80a3e5c93781540d3ed332ee89813952970777cb47df31fb",
+      "snippet_sha256": "c63b6560793af096a4427cf866d41bb2271aaab72d354a1d5aa1dd1fe8ce22cb",
+      "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1b5e21bd74036eb528e35d16b57f4b0c3ee06a0bde5d991a7f11b7ce8efc1fc9",
+      "snippet_sha256": "c63b6560793af096a4427cf866d41bb2271aaab72d354a1d5aa1dd1fe8ce22cb",
+      "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "39c4c9abf37f1f8d76dc346d6ef576d9fa229e099d0cead2d1618b6bf3e1baa5",
+      "snippet_sha256": "c63b6560793af096a4427cf866d41bb2271aaab72d354a1d5aa1dd1fe8ce22cb",
+      "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "5732d9596e61d3c2706ce3b646a424e902812f1f4f0ee0a1be0da1f017e06b4a",
+      "snippet_sha256": "c63b6560793af096a4427cf866d41bb2271aaab72d354a1d5aa1dd1fe8ce22cb",
+      "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "08fec0d952e24387abce0bbb6b88df7c53fd9c4482427d5cae0c2ffbf0999a1e",
+      "snippet_sha256": "c63b6560793af096a4427cf866d41bb2271aaab72d354a1d5aa1dd1fe8ce22cb",
+      "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "cde728106019d5f100c337750e6c32f3b54bc1ef874e26fb24e19f7b35995ae8",
+      "snippet_sha256": "c63b6560793af096a4427cf866d41bb2271aaab72d354a1d5aa1dd1fe8ce22cb",
+      "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "e196b2e82fb81176c1286f94e8e578f2cbe6cd2b96c889eba9eeee845b2f06bb",
+      "snippet_sha256": "c63b6560793af096a4427cf866d41bb2271aaab72d354a1d5aa1dd1fe8ce22cb",
+      "cases_sha256": "4ce8d0135338704e118ec872f3adbf67c53e1ccce2e184b46b697dc3ec411c6d",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3110": {
+   "qid": 3110,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "s": "hello"
+     },
+     "expected": 13
+    },
+    {
+     "args": {
+      "s": "zaz"
+     },
+     "expected": 50
+    }
+   ],
+   "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "4b1d9c649f50f5bdb57a739b6226d6ed7bbe97b6c0b2982d7bbeac061c169e2b",
+      "snippet_sha256": "83e6a4e384c782b7e7b073de649e40587f50d2f3e0a0f37a665c17f5c1fb841a",
+      "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f3e883118743d5c2389147f6dd3106f71fa44d710502ffa178a0553ecc9c5c7c",
+      "snippet_sha256": "83e6a4e384c782b7e7b073de649e40587f50d2f3e0a0f37a665c17f5c1fb841a",
+      "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "3d28b8aa9b120f0bc8baf32508f7c16adbab6d07f06a064e4b8347467258f0f6",
+      "snippet_sha256": "83e6a4e384c782b7e7b073de649e40587f50d2f3e0a0f37a665c17f5c1fb841a",
+      "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "adf33a70660392262bec3b10e7accff83788ae78b7814370a9448afd1cc286ba",
+      "snippet_sha256": "83e6a4e384c782b7e7b073de649e40587f50d2f3e0a0f37a665c17f5c1fb841a",
+      "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "36df701d405d1ea5cbd016e9f39b50c206e74df6d13f1219d044e9b43c9454e8",
+      "snippet_sha256": "83e6a4e384c782b7e7b073de649e40587f50d2f3e0a0f37a665c17f5c1fb841a",
+      "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "92f7a5372a64fb855fa55797dd97c17c53c6797185e087b3b28140e950009e3f",
+      "snippet_sha256": "83e6a4e384c782b7e7b073de649e40587f50d2f3e0a0f37a665c17f5c1fb841a",
+      "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "a5dc160bb23d1054b6254c228ef2d27d2d0d3722a64fa438161742367b02a4c8",
+      "snippet_sha256": "83e6a4e384c782b7e7b073de649e40587f50d2f3e0a0f37a665c17f5c1fb841a",
+      "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "ebad2262d76f490f4905dfb1eb1782f703aad50d62e2ebb2292a0a52f9cca0ec",
+      "snippet_sha256": "83e6a4e384c782b7e7b073de649e40587f50d2f3e0a0f37a665c17f5c1fb841a",
+      "cases_sha256": "47bc72a2303475efca967a19653491cf2b3f29e7e4a1d300a5ce9685163548ff",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3128": {
+   "qid": 3128,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "grid": [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ]
+     },
+     "expected": 2
+    },
+    {
+     "args": {
+      "grid": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "expected": 0
+    },
+    {
+     "args": {
+      "grid": [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     },
+     "expected": 2
+    }
+   ],
+   "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "10d7e2d5eb1044e4d07fe6c180af0a4eb5e43324fc4cec6c27c0d0ccf269ddb7",
+      "snippet_sha256": "6e990231d4fd3d64e609372b36ca5e39ef7ff8f8535ae1c9e5e7327d92df8ea3",
+      "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "07402a1e6adeb2ff88d593233790e8eec8811f6dd123f2920d3df5615a43dc40",
+      "snippet_sha256": "6e990231d4fd3d64e609372b36ca5e39ef7ff8f8535ae1c9e5e7327d92df8ea3",
+      "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f1ad3d8af82a38521f7b49dedcf0ac67f005bd9f2ac0f205d0ce24b34177df3f",
+      "snippet_sha256": "6e990231d4fd3d64e609372b36ca5e39ef7ff8f8535ae1c9e5e7327d92df8ea3",
+      "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d9e2203b4810f151688ae12ab56ee61513af18a345e5839ad324b15627934b8d",
+      "snippet_sha256": "6e990231d4fd3d64e609372b36ca5e39ef7ff8f8535ae1c9e5e7327d92df8ea3",
+      "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "c788218c464877213991caed8e79d4f09ca4ab16996adfd75bf9bc8987b6ce28",
+      "snippet_sha256": "6e990231d4fd3d64e609372b36ca5e39ef7ff8f8535ae1c9e5e7327d92df8ea3",
+      "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "cbdb46f5d48af26d053ca7ad4f7472c1f87e00e198b12fac05dfdbaebdfd07f5",
+      "snippet_sha256": "6e990231d4fd3d64e609372b36ca5e39ef7ff8f8535ae1c9e5e7327d92df8ea3",
+      "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "2591460f3a0c7413c2bdb5cdf56276e39f6bc4d8e58db1d9771e6c92fa5fa021",
+      "snippet_sha256": "6e990231d4fd3d64e609372b36ca5e39ef7ff8f8535ae1c9e5e7327d92df8ea3",
+      "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "85f149a19e00afe7a8e8ea69a01e7e6f60a6d4484891a2632a9667ade182642b",
+      "snippet_sha256": "6e990231d4fd3d64e609372b36ca5e39ef7ff8f8535ae1c9e5e7327d92df8ea3",
+      "cases_sha256": "78b8e6df1169bb88168dd7234bf82b3261b525a42ffb59aaebcbc38787c75877",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3194": {
+   "qid": 3194,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "nums": [
+       7,
+       8,
+       3,
+       4,
+       15,
+       13,
+       4,
+       1
+      ]
+     },
+     "expected": 5.5
+    },
+    {
+     "args": {
+      "nums": [
+       1,
+       9,
+       8,
+       3,
+       10,
+       5
+      ]
+     },
+     "expected": 5.5
+    },
+    {
+     "args": {
+      "nums": [
+       1,
+       2,
+       3,
+       7,
+       8,
+       9
+      ]
+     },
+     "expected": 5.0
+    }
+   ],
+   "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "e4ba37cad21f921b283cc8674bd525bd09363959fee131ea0606fbb2d13c2f9e",
+      "snippet_sha256": "c5178e46571dea3b81e23cfeabba99774ba8dd3b66206b515b1f64b749a94915",
+      "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "c4fb8cdf3f00f0b5daad4b5a620cebb597fabf0cd5ff6e4493d27ad8fad263d0",
+      "snippet_sha256": "c5178e46571dea3b81e23cfeabba99774ba8dd3b66206b515b1f64b749a94915",
+      "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "faccf236d71b095788a10b66d73812f21d53d30d92d0357911c97311b6c69843",
+      "snippet_sha256": "c5178e46571dea3b81e23cfeabba99774ba8dd3b66206b515b1f64b749a94915",
+      "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "868fa4c73002bad2f0a4f2d6ecb5588aa46c0405dff7b468380b476ae949da83",
+      "snippet_sha256": "c5178e46571dea3b81e23cfeabba99774ba8dd3b66206b515b1f64b749a94915",
+      "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d00b5ae68940dfa3f7a22867f6336b3193d5188f77c1ed4e26d4cbae5b22cf1c",
+      "snippet_sha256": "c5178e46571dea3b81e23cfeabba99774ba8dd3b66206b515b1f64b749a94915",
+      "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "2647312da5f0b69cc874e223aea11b21ee80d8e564f430227158d696e6f5bd87",
+      "snippet_sha256": "c5178e46571dea3b81e23cfeabba99774ba8dd3b66206b515b1f64b749a94915",
+      "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "52e18e38193a9765f428dd4efbe2d53c45f1a5b0406c7e919608a2543fb006e0",
+      "snippet_sha256": "c5178e46571dea3b81e23cfeabba99774ba8dd3b66206b515b1f64b749a94915",
+      "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "55f05eb6b26f851366c646640c853208e0097abad0632b6035ae0d52ef2a3dda",
+      "snippet_sha256": "c5178e46571dea3b81e23cfeabba99774ba8dd3b66206b515b1f64b749a94915",
+      "cases_sha256": "5ddb21402d3bd7895d1fd330cd0346745def43bb5226e96075366c81e5eb89a2",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3238": {
+   "qid": 3238,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "n": 4,
+      "pick": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     },
+     "expected": 2
+    },
+    {
+     "args": {
+      "n": 5,
+      "pick": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "expected": 0
+    },
+    {
+     "args": {
+      "n": 5,
+      "pick": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     },
+     "expected": 1
+    }
+   ],
+   "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Compile Error",
+     "correct": 0,
+     "total": 3,
+     "dropped": 0,
+     "error": "compile failed: cc1plus: warning: ‘-Werror=’ argument ‘-Werror=implicit-int’ is not valid for C++\ncc1plus: warning: ‘-Werror=’ argument ‘-Werror=implicit-function-declaration’ is not valid for C++\ndriver.cpp: In function ‘int main()’:\ndriver.cpp:85:1: error: ‘Solution’ was not declared in this scope"
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "1daf5ca2cbb16cfd392eb9e6d482057ed1844c1f0d6e1ba2fceb9f99bdb7d9e9",
+      "snippet_sha256": "2ebb6a5b7b306012d2db8989d10e45a93e365c6d6ad1f3eef7128ab0b7f7e344",
+      "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "9b962cc71fda4225d0b1bdeb9ba6cdc6f13441c2bc3eaa199ef4f389fd64172b",
+      "snippet_sha256": "2ebb6a5b7b306012d2db8989d10e45a93e365c6d6ad1f3eef7128ab0b7f7e344",
+      "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Compile Error",
+      "state": "SUCCESS",
+      "correct": 0,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "81950f235aa7e9eb9275833459cc986f291477fe0bfb5f7486ff313e22edd093",
+      "snippet_sha256": "2ebb6a5b7b306012d2db8989d10e45a93e365c6d6ad1f3eef7128ab0b7f7e344",
+      "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+      "error": "compile failed: cc1plus: warning: ‘-Werror=’ argument ‘-Werror=implicit-int’ is not valid for C++\ncc1plus: warning: ‘-Werror=’ argument ‘-Werror=implicit-function-declaration’ is not valid for C++\ndriver.cpp: In function ‘int main()’:\ndriver.cpp:85:1: error: ‘Solution’ was not declared in this scope"
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "4fc401cb4d50ff4af0444cd108937cafb3699fdc3021a4b7d260e2c24967b00e",
+      "snippet_sha256": "2ebb6a5b7b306012d2db8989d10e45a93e365c6d6ad1f3eef7128ab0b7f7e344",
+      "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d2494414805c54e8af4da216d3aeeec693254d59ce934ad80c854f7573acec7b",
+      "snippet_sha256": "2ebb6a5b7b306012d2db8989d10e45a93e365c6d6ad1f3eef7128ab0b7f7e344",
+      "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "ab0d5997f0e266df81eca400b144989f7d43aed73a7a2d8ee8ff09bf53a25ab9",
+      "snippet_sha256": "2ebb6a5b7b306012d2db8989d10e45a93e365c6d6ad1f3eef7128ab0b7f7e344",
+      "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "8ea1fbd388b6f4038615d5cc33933c12f32b3c393262692b5c6a3d2ff3d073a3",
+      "snippet_sha256": "2ebb6a5b7b306012d2db8989d10e45a93e365c6d6ad1f3eef7128ab0b7f7e344",
+      "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "a21e055afa2de45bfff0b0fc0e99a648b49b6b8ee0aa87ccb1709f085d95c8b4",
+      "snippet_sha256": "2ebb6a5b7b306012d2db8989d10e45a93e365c6d6ad1f3eef7128ab0b7f7e344",
+      "cases_sha256": "57e6d9b0a2139c89928f93dada5270f5f074170cb69d49b912df069a4f2c92db",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3249": {
+   "qid": 3249,
+   "kind": "tree",
+   "cases": [
+    {
+     "args": {
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ]
+      ]
+     },
+     "expected": 7
+    },
+    {
+     "args": {
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        8
+       ]
+      ]
+     },
+     "expected": 6
+    },
+    {
+     "args": {
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        7,
+        8
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        9,
+        10
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        10,
+        11
+       ]
+      ]
+     },
+     "expected": 12
+    }
+   ],
+   "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "87bcd5b4d49e3e19b1ec861bc8ad04427081b079a22ac4cd77a90b4bed171ed4",
+      "snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+      "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "efa88cd36ad5e537906b9588a129b3ead25f69689d542df56628b96c5a405910",
+      "snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+      "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "060a880d5a0d737eab13019c1e383e8b8de41341bc35588c4c488548c879166d",
+      "snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+      "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "daca1de97843aef900d0a5847e58e685d093385780f23511ae40999a4fc5da7d",
+      "snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+      "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "3e2082a473084bec200232141832881aa16ec9eaca2faa871f879a959d9be7d2",
+      "snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+      "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "33f4bf7ddf8d52beda06ed49d0415e136c0f7114ca54008c04c18c88756ae767",
+      "snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+      "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b6b651bb134a88e5ded65284239d9e7bfce9b393e73866f987490ddf1070b311",
+      "snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+      "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d8bcd1a73bd161cb556d6d19049a2df13301682cf1d3ff15d8425aaea45105cd",
+      "snippet_sha256": "632dec3b10c5bc1ac14828c3912d3a8ac71edb1649f75822c77c4efe9efcfeb5",
+      "cases_sha256": "0ad2d4b706afb2781ccf4367803f0bce19506460ecf0b054f6cc6bb67d59091c",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3254": {
+   "qid": 3254,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "nums": [
+       1,
+       2,
+       3,
+       4,
+       3,
+       2,
+       5
+      ],
+      "k": 3
+     },
+     "expected": [
+      3,
+      4,
+      -1,
+      -1,
+      -1
+     ]
+    },
+    {
+     "args": {
+      "nums": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "k": 4
+     },
+     "expected": [
+      -1,
+      -1
+     ]
+    },
+    {
+     "args": {
+      "nums": [
+       3,
+       2,
+       3,
+       2,
+       3,
+       2
+      ],
+      "k": 2
+     },
+     "expected": [
+      -1,
+      3,
+      -1,
+      3,
+      -1
+     ]
+    }
+   ],
+   "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "9ea82b639421708e8992ea4259f6513e3f5e3d53e83b692dca2038fff4370bca",
+      "snippet_sha256": "99aada9a093f3eaa6898dd27932688c354f8bfaa3535d743c28ce40a39630e82",
+      "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "14918731b512326a48407bc42ef369d1d093b57e6ae39926648b752737361a4c",
+      "snippet_sha256": "99aada9a093f3eaa6898dd27932688c354f8bfaa3535d743c28ce40a39630e82",
+      "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "4da4e8f8d93940a3f2b47139aa29c6f63d678d7c1ed6893c7cd70e68ef40211d",
+      "snippet_sha256": "99aada9a093f3eaa6898dd27932688c354f8bfaa3535d743c28ce40a39630e82",
+      "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "9d843b5068c348468ee11bb9ee987679ff620cff9b30d7553ed88ad14a1341e7",
+      "snippet_sha256": "99aada9a093f3eaa6898dd27932688c354f8bfaa3535d743c28ce40a39630e82",
+      "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "716e001846194b744c945875086b48c2dbdc1e40d910789d7fd3f40a1df0d285",
+      "snippet_sha256": "99aada9a093f3eaa6898dd27932688c354f8bfaa3535d743c28ce40a39630e82",
+      "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b98ee6a740a11f85ca0db68f07e76d58ae8e12fdfffbdfd16045e811e5d42f83",
+      "snippet_sha256": "99aada9a093f3eaa6898dd27932688c354f8bfaa3535d743c28ce40a39630e82",
+      "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "46c4fab5020db649bec10ceb8e2c54a56d06f677b97ddb4ca35308bd06319108",
+      "snippet_sha256": "99aada9a093f3eaa6898dd27932688c354f8bfaa3535d743c28ce40a39630e82",
+      "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d0e15c766f3ca15bdf72c9dd5db0cd0828ca9cc1da949e93f8830d743cf7f707",
+      "snippet_sha256": "99aada9a093f3eaa6898dd27932688c354f8bfaa3535d743c28ce40a39630e82",
+      "cases_sha256": "b270c80558eb2e0c4397d3983ef51f8ebff8c9e06a6ae3e6af3cf3e55c0bfad2",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3330": {
+   "qid": 3330,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "word": "abbcccc"
+     },
+     "expected": 5
+    },
+    {
+     "args": {
+      "word": "abcd"
+     },
+     "expected": 1
+    },
+    {
+     "args": {
+      "word": "aaaa"
+     },
+     "expected": 4
+    }
+   ],
+   "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 3,
+     "total": 3,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+    "case_count": 3,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "37402e0d550245137ef45c2c82c486aa529d97995c4b15b04fb37abc64aacfc5",
+      "snippet_sha256": "3f2e8fce1336bf53a916674dd9d2a158d44301b0de275382c53289f3d23c29f4",
+      "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "c9b9882ad0393dddf44051684e59ddc6f57355b330c08c4dc77122c6d6e509c9",
+      "snippet_sha256": "3f2e8fce1336bf53a916674dd9d2a158d44301b0de275382c53289f3d23c29f4",
+      "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "266cc2120ee2138a616777c62e1fb856469d6896bc237047796d05740b0dbbc6",
+      "snippet_sha256": "3f2e8fce1336bf53a916674dd9d2a158d44301b0de275382c53289f3d23c29f4",
+      "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "ca864030bbe4f13e0f8137c79025b49afb6ab8b9b00011b128cf0179dcdec94f",
+      "snippet_sha256": "3f2e8fce1336bf53a916674dd9d2a158d44301b0de275382c53289f3d23c29f4",
+      "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "9a7221be12f105a3b49ff62b1a9618e2cdd3628391ab6b571766c2e9ca8efc45",
+      "snippet_sha256": "3f2e8fce1336bf53a916674dd9d2a158d44301b0de275382c53289f3d23c29f4",
+      "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "6569a8b6bfe35b98c846aec7914938b70d60ea9d222752548c37e29570186f00",
+      "snippet_sha256": "3f2e8fce1336bf53a916674dd9d2a158d44301b0de275382c53289f3d23c29f4",
+      "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "016681d29491d0eda37441622c8688f197b8fa556dd2552c106774fc1fc6666a",
+      "snippet_sha256": "3f2e8fce1336bf53a916674dd9d2a158d44301b0de275382c53289f3d23c29f4",
+      "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 3,
+      "total": 3,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d1a42d3405881bff586fe5bb03a141431d457e931267c577ea330aebb047139d",
+      "snippet_sha256": "3f2e8fce1336bf53a916674dd9d2a158d44301b0de275382c53289f3d23c29f4",
+      "cases_sha256": "8829a2924ada16f3c8fd24872f7d133d2ff3d2e8223c18fb418ff1280fb1b57b",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3337": {
+   "qid": 3337,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "s": "abcyy",
+      "t": 2,
+      "nums": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2
+      ]
+     },
+     "expected": 7
+    },
+    {
+     "args": {
+      "s": "azbk",
+      "t": 1,
+      "nums": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "expected": 8
+    }
+   ],
+   "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "cfdba7dfcaea97517897c4c7d77dc429e6ab46acce7cff9475ed9b74df5cdb8f",
+      "snippet_sha256": "cfe8ebf3757e9a687c01615abc1045c9987e79daa010321534d6f0226b7a2b15",
+      "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "a2776bcd265b4fb64f07b9131c96fc5d8c059effffd8f8de3ebbe71f597d121d",
+      "snippet_sha256": "cfe8ebf3757e9a687c01615abc1045c9987e79daa010321534d6f0226b7a2b15",
+      "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "c530c362eb1eb41d8de3d0541bd254b65dc41370c6b68d442d8684b5ec33ed72",
+      "snippet_sha256": "cfe8ebf3757e9a687c01615abc1045c9987e79daa010321534d6f0226b7a2b15",
+      "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "017c60aef3190578882e5a066ed71f594a4566c373e33cb4a7ac17ef68ec5539",
+      "snippet_sha256": "cfe8ebf3757e9a687c01615abc1045c9987e79daa010321534d6f0226b7a2b15",
+      "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "62e9ae9e88a2968aff4c1052159b61538213fbc6cf1f0e381aa2416c4cd9771a",
+      "snippet_sha256": "cfe8ebf3757e9a687c01615abc1045c9987e79daa010321534d6f0226b7a2b15",
+      "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "661310f267afa186f54f3dff5092b9bc816b0db005ae8e555a29600f60a89df2",
+      "snippet_sha256": "cfe8ebf3757e9a687c01615abc1045c9987e79daa010321534d6f0226b7a2b15",
+      "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "42c49f45f55fe8ee8a75a1bab1e87beedeeb6ef977033027d8b6263e1d46c0be",
+      "snippet_sha256": "cfe8ebf3757e9a687c01615abc1045c9987e79daa010321534d6f0226b7a2b15",
+      "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "cf406a09e69a22aa2202f91b52e830743ef190b0cd4c71d62d7bf61ae60e0bfb",
+      "snippet_sha256": "cfe8ebf3757e9a687c01615abc1045c9987e79daa010321534d6f0226b7a2b15",
+      "cases_sha256": "c046a8786d691b6fc356c6d702a269ba431c888978f467f720d5615e292e55aa",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3372": {
+   "qid": 3372,
+   "kind": "tree",
+   "cases": [
+    {
+     "args": {
+      "edges1": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "edges2": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        6
+       ]
+      ],
+      "k": 2
+     },
+     "expected": [
+      9,
+      7,
+      9,
+      8,
+      8
+     ]
+    },
+    {
+     "args": {
+      "edges1": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "edges2": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "k": 1
+     },
+     "expected": [
+      6,
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   ],
+   "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "35eb3c431da590eaecaab0840b25037247dce2ae6e04cee25902c2aa1300cb80",
+      "snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+      "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "280b122f4efe33d5e64dd389ad47573f6a72e9d7d341f0d26baf249434f9c83d",
+      "snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+      "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "aba03e8142e8e4fa1b75f151b1471ccd16f54f6ca98abafbd72d6660193a6613",
+      "snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+      "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "f17a286bd67d4c59114841d88ab10e8645eb256ca4635d7d0817535267b8a492",
+      "snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+      "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d374a7f38d3f6880d200fad5ae207a9d3e528e7f0b7a0386652f2f8f2266335d",
+      "snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+      "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "3379b29a88f8066603a36b127f2c6187b5bed0700d7fab08568c3bf8c434db0a",
+      "snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+      "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "c920387c5b657a795fe963639bd8652ef157bc51a9817ca99fc5e512929f4a01",
+      "snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+      "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "d75557467f61fd2b229bd0e5a82e0e8d9304b98f9d11793430ec7925c52dcfd4",
+      "snippet_sha256": "6dba051ae9e0ce2f0c4c7ca3058e7553c15f553275b44157dfe9d3213347707f",
+      "cases_sha256": "14f50da2974292b1b08d7a13a12a7b0c17ec02deb40cdc1f607d86bab5cd3976",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3392": {
+   "qid": 3392,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "nums": [
+       1,
+       2,
+       1,
+       4,
+       1
+      ]
+     },
+     "expected": 1
+    },
+    {
+     "args": {
+      "nums": [
+       1,
+       1,
+       1
+      ]
+     },
+     "expected": 0
+    }
+   ],
+   "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "ae0e68dabb99a20a5d685268121ebd537fb73c636734f631b493388ea8ee65a7",
+      "snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+      "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "fbf27ab13199c22d45d54e68de029e6c142e5a8dd438243cb5ff11b33cfca807",
+      "snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+      "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "9e0f6db83f7c6457042af00b1f0b1d860f366562cdd2f70a1d6a6f6eaf596ca5",
+      "snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+      "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "088e80cb3dd4f6629b54faf786b8bbaee16cc7081dff2e48a898d0cb7b5eddc2",
+      "snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+      "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "68b58821dce2b1e548862116eae89077e5d99d2327f1732bc568dcf91b043ad0",
+      "snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+      "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "8c9c62ac162b87a70b8c287a07a97e7ff9f828f583d0d7c9f5968533063882ad",
+      "snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+      "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b048cc3e892376c8a5f9c8606a2d54c4f891f3b4df8185398ba824fdfa1c1815",
+      "snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+      "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "0917ace4b3ef40c1ec7c693971f1615aa305f80e7abc0d929d48bbc231c4e75f",
+      "snippet_sha256": "215069b22a05459bd129a84ccd20af5293bc1c97b243ccbacb58bf691e63cdd7",
+      "cases_sha256": "cb7f583d83af6fc9bf98bfa469abd091ba2b50d02e46f5a445fabc072cd91581",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "3443": {
+   "qid": 3443,
+   "kind": "function",
+   "cases": [
+    {
+     "args": {
+      "s": "NWSE",
+      "k": 1
+     },
+     "expected": 3
+    },
+    {
+     "args": {
+      "s": "NSWWEW",
+      "k": 3
+     },
+     "expected": 6
+    }
+   ],
+   "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+   "gates": {
+    "python3": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "c": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "cpp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "java": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "javascript": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "csharp": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "golang": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    },
+    "rust": {
+     "gate": "Accepted",
+     "correct": 2,
+     "total": 2,
+     "dropped": 0,
+     "error": ""
+    }
+   },
+   "state": "admitted",
+   "reason": null,
+   "raw_cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+   "answer_evidence": {
+    "version": "answer-evidence-v1",
+    "evidence_level": "official_examples_only",
+    "answer_source": "statement official examples, gated per language",
+    "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+    "case_count": 2,
+    "reference_languages": [
+     "c",
+     "cpp",
+     "csharp",
+     "golang",
+     "java",
+     "javascript",
+     "python3",
+     "rust"
+    ],
+    "limitations": [
+     "finite_tests_not_proof",
+     "oracle_agreement_can_share_errors"
+    ],
+    "language_gates": {
+     "python3": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "26e41c7bc7e0e60381227cc08bbd129c57b486ba984651fc5807a792dd8d630f",
+      "snippet_sha256": "0218d2fe891adc43d94adb46a5f2083396a31ea2c618e13026453ebe4a20d9b5",
+      "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+      "error": ""
+     },
+     "c": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "fc1267d5b8dd44392b845b0982ff1333c74d2829edc0ecd185685603e352a2d9",
+      "snippet_sha256": "0218d2fe891adc43d94adb46a5f2083396a31ea2c618e13026453ebe4a20d9b5",
+      "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+      "error": ""
+     },
+     "cpp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "10edf65017ce6b9be9430ee3fce4bf01bcd15ad0132d017db84b8eb213e5391a",
+      "snippet_sha256": "0218d2fe891adc43d94adb46a5f2083396a31ea2c618e13026453ebe4a20d9b5",
+      "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+      "error": ""
+     },
+     "java": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "b2801f938a58d809c31d7409bd8a31aba6af7e9c99d49cde99216c6b0e6c8e74",
+      "snippet_sha256": "0218d2fe891adc43d94adb46a5f2083396a31ea2c618e13026453ebe4a20d9b5",
+      "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+      "error": ""
+     },
+     "javascript": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "53129a1799c67485c4fa1f74d78a7b9a7d5af049673f4a7c11d51689eebb9ad4",
+      "snippet_sha256": "0218d2fe891adc43d94adb46a5f2083396a31ea2c618e13026453ebe4a20d9b5",
+      "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+      "error": ""
+     },
+     "csharp": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "abf96c6ff24b85f9a7b2aa49b107da6c1ab8fb9196ef792684257bb381d3ab5e",
+      "snippet_sha256": "0218d2fe891adc43d94adb46a5f2083396a31ea2c618e13026453ebe4a20d9b5",
+      "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+      "error": ""
+     },
+     "golang": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "fe5bcfa0cf59d6bfaca05a3db962868e961cbdfdbd9bcf4f36db66dc755df0b0",
+      "snippet_sha256": "0218d2fe891adc43d94adb46a5f2083396a31ea2c618e13026453ebe4a20d9b5",
+      "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+      "error": ""
+     },
+     "rust": {
+      "interface": "leetcode_method",
+      "gate": "Accepted",
+      "state": "SUCCESS",
+      "correct": 2,
+      "total": 2,
+      "dropped_unrepresentable": 0,
+      "reference_sha256": "efefc558ad52e7f16e93bf6c895073a8a25a3d90fb4d7b1107c87c34adbed285",
+      "snippet_sha256": "0218d2fe891adc43d94adb46a5f2083396a31ea2c618e13026453ebe4a20d9b5",
+      "cases_sha256": "a0669a09e24b8c03f46477a66adb2714ed3908e447f544f011e43a85b79a8193",
+      "error": ""
+     }
+    }
+   },
+   "passing_languages": [
+    "c",
+    "cpp",
+    "csharp",
+    "golang",
+    "java",
+    "javascript",
+    "python3",
+    "rust"
+   ]
+  },
+  "2642": {
+   "qid": 2642,
+   "kind": "design",
+   "cases": [],
+   "cases_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "gates": {},
+   "state": "blocked",
+   "reason": "no_official_example_matches_the_signature",
+   "raw_cases_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "2671": {
+   "qid": 2671,
+   "kind": "design",
+   "cases": [],
+   "cases_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "gates": {},
+   "state": "blocked",
+   "reason": "no_official_example_matches_the_signature",
+   "raw_cases_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "3242": {
+   "qid": 3242,
+   "kind": "design",
+   "cases": [],
+   "cases_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "gates": {},
+   "state": "blocked",
+   "reason": "no_official_example_matches_the_signature",
+   "raw_cases_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "3408": {
+   "qid": 3408,
+   "kind": "design",
+   "cases": [],
+   "cases_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "gates": {},
+   "state": "blocked",
+   "reason": "no_official_example_matches_the_signature",
+   "raw_cases_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+ },
+ "updated_at": "2026-10-18T06:18:00+00:00",
+ "finished_at": "2026-10-18T06:18:13+00:00",
+ "summary": {
+  "problems": 30,
+  "admitted": 26,
+  "blocked": 4,
+  "languages_passing": {
+   "c": 26,
+   "cpp": 25,
+   "csharp": 26,
+   "golang": 26,
+   "java": 26,
+   "javascript": 26,
+   "python3": 26,
+   "rust": 26
+  }
+ }
+}

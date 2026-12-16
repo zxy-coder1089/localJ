@@ -1,0 +1,1860 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1789,
+  "binding": {
+    "qid": 1789,
+    "description_sha256": "b5fed3c469a5d3365913625f9afaaa2f66cb8e05de5f4835ea3e9cf84abf78de",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "14c6087441437bc2b227ae0524661a6dba29b923555ba067e1c0f82121851ab4",
+    "io_sha256": "b56d0cfab74bccef99f133df97a7eb7e895cc50a6a6d477e2fbe7b070218231b",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "64902ea5959d308e3c6bfc954ccf4207b807d4381c8325cf4f92399ef801fc3b",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "d79d872fadbd7dc449a38122755012e80cc24624c58339faeb279ccc5719cc82"
+  },
+  "descriptor": {
+    "qid": 1789,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Employee": {
+              "columns": [
+                "employee_id",
+                "department_id",
+                "primary_flag"
+              ],
+              "rows": [
+                [
+                  1,
+                  1,
+                  "N"
+                ],
+                [
+                  2,
+                  1,
+                  "Y"
+                ],
+                [
+                  2,
+                  2,
+                  "N"
+                ],
+                [
+                  3,
+                  3,
+                  "N"
+                ],
+                [
+                  4,
+                  2,
+                  "N"
+                ],
+                [
+                  4,
+                  3,
+                  "Y"
+                ],
+                [
+                  4,
+                  4,
+                  "N"
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER",
+                "TEXT"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "employee_id",
+            "department_id"
+          ],
+          "rows": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": true,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    table = data[\"tables\"][\"Employee\"]\n    cols = table[\"columns\"]\n    rows = table[\"rows\"]\n    ei = cols.index(\"employee_id\")\n    di = cols.index(\"department_id\")\n    pi = cols.index(\"primary_flag\")\n\n    by_emp = {}\n    for row in rows:\n        emp = row[ei]\n        dept = row[di]\n        flag = row[pi]\n        by_emp.setdefault(emp, []).append((dept, flag))\n\n    result_rows = []\n    for emp in sorted(by_emp):\n        entries = by_emp[emp]\n        if len(entries) == 1:\n            result_rows.append([emp, entries[0][0]])\n        else:\n            for dept, flag in entries:\n                if flag == \"Y\":\n                    result_rows.append([emp, dept])\n                    break\n\n    return {\n        \"columns\": [\"employee_id\", \"department_id\"],\n        \"rows\": result_rows,\n    }",
+      "code_sha256": "25253c83fce978f9c08cd82a0517d20b96f9820dd9ff2ae705c89f6fc6116d84",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "44 ms",
+        "memory": "11.8 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "a2be13e8d88e06bca59d7b6235cf3ff13bb10c771ab0cd0fb3a6937b596af86e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "a0b0ebd111c5a7cb81d80fbf16af6869f7529448516bdf191a6dc5fdf898f5fb",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT employee_id, department_id\nFROM Employee\nWHERE primary_flag = 'Y'\n   OR employee_id IN (\n       SELECT employee_id\n       FROM Employee\n       GROUP BY employee_id\n       HAVING COUNT(*) = 1\n   );",
+      "code_sha256": "97415cef9a3e1b5e9d52dd6e312fb3ce148988b5f99b8be717f7e821772e7bf5",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "38 ms",
+        "memory": "12.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "a2be13e8d88e06bca59d7b6235cf3ff13bb10c771ab0cd0fb3a6937b596af86e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "21bf62edef0018f77d41bcf8471ae1f7eb8784a49ae85b36ca81782e3094b64e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "accepted": [
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                10,
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                5,
+                7,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            5,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                "N"
+              ],
+              [
+                1,
+                2,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                10,
+                100,
+                "N"
+              ],
+              [
+                10,
+                200,
+                "N"
+              ],
+              [
+                10,
+                300,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            10,
+            300
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                "Y"
+              ],
+              [
+                1,
+                2,
+                "N"
+              ],
+              [
+                2,
+                2,
+                "N"
+              ],
+              [
+                2,
+                3,
+                "Y"
+              ],
+              [
+                3,
+                9,
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                7,
+                1,
+                "N"
+              ],
+              [
+                7,
+                2,
+                "N"
+              ],
+              [
+                7,
+                3,
+                "N"
+              ],
+              [
+                7,
+                4,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            7,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                5,
+                "N"
+              ],
+              [
+                2,
+                5,
+                "N"
+              ],
+              [
+                3,
+                5,
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                "N"
+              ],
+              [
+                1,
+                2,
+                "Y"
+              ],
+              [
+                2,
+                1,
+                "Y"
+              ],
+              [
+                2,
+                2,
+                "N"
+              ],
+              [
+                3,
+                1,
+                "N"
+              ],
+              [
+                3,
+                2,
+                "N"
+              ],
+              [
+                3,
+                3,
+                "Y"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                4,
+                4,
+                "N"
+              ],
+              [
+                4,
+                5,
+                "Y"
+              ],
+              [
+                4,
+                6,
+                "N"
+              ],
+              [
+                4,
+                7,
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                100,
+                "N"
+              ],
+              [
+                2,
+                100,
+                "Y"
+              ],
+              [
+                2,
+                101,
+                "N"
+              ],
+              [
+                3,
+                101,
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            100
+          ],
+          [
+            3,
+            101
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                "N"
+              ],
+              [
+                2,
+                2,
+                "N"
+              ],
+              [
+                3,
+                3,
+                "N"
+              ],
+              [
+                4,
+                4,
+                "N"
+              ],
+              [
+                5,
+                5,
+                "N"
+              ],
+              [
+                6,
+                6,
+                "N"
+              ],
+              [
+                7,
+                7,
+                "N"
+              ],
+              [
+                8,
+                8,
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Employee": {
+            "columns": [
+              "employee_id",
+              "department_id",
+              "primary_flag"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                "N"
+              ],
+              [
+                1,
+                2,
+                "N"
+              ],
+              [
+                1,
+                3,
+                "Y"
+              ],
+              [
+                2,
+                3,
+                "N"
+              ],
+              [
+                2,
+                4,
+                "Y"
+              ],
+              [
+                3,
+                4,
+                "N"
+              ],
+              [
+                4,
+                1,
+                "N"
+              ],
+              [
+                4,
+                2,
+                "N"
+              ],
+              [
+                4,
+                5,
+                "Y"
+              ],
+              [
+                5,
+                5,
+                "N"
+              ],
+              [
+                5,
+                6,
+                "Y"
+              ],
+              [
+                6,
+                7,
+                "N"
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER",
+              "TEXT"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "employee_id",
+          "department_id"
+        ],
+        "rows": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T07:23:20.968812+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "5e24bfb1f9ddaf4baee9bd0e5d0bdf4c538f2e022535e8293eef1b1ef33f30a3",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1103,
+        "completion_tokens": 216,
+        "total_tokens": 1319,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 847
+      },
+      "content_chars": 829,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 1141.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 1347,
+      "response_sha256": "f175f9a3c9b34533612bb47d329829db335cc3871df0a787a5086a4dfb3f8651",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"fae57972-e462-47a5-924d-6014e1226663\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221804,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    table = data[\\\"tables\\\"][\\\"Employee\\\"]\\n    cols = table[\\\"columns\\\"]\\n    rows = table[\\\"rows\\\"]\\n    ei = cols.index(\\\"employee_id\\\")\\n    di = cols.index(\\\"department_id\\\")\\n    pi = cols.index(\\\"primary_flag\\\")\\n\\n    by_emp = {}\\n    for row in rows:\\n        emp = row[ei]\\n        dept = row[di]\\n        flag = row[pi]\\n        by_emp.setdefault(emp, []).append((dept, flag))\\n\\n    result_rows = []\\n    for emp in sorted(by_emp):\\n        entries = by_emp[emp]\\n        if len(entries) == 1:\\n            result_rows.append([emp, entries[0][0]])\\n        else:\\n            for dept, flag in entries:\\n                if flag == \\\"Y\\\":\\n                    result_rows.append([emp, dept])\\n                    break\\n\\n    return {\\n        \\\"columns\\\": [\\\"employee_id\\\", \\\"department_id\\\"],\\n        \\\"rows\\\": result_rows,\\n    }\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1103,\n    \"completion_tokens\": 216,\n    \"total_tokens\": 1319,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 847\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "solution",
+      "started_at": "2026-10-17T07:23:23.062087+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "3a1629a2805b58729a5dd84ad088762772ac941b5c8b07db3f4f10ff7315b987",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1171,
+        "completion_tokens": 50,
+        "total_tokens": 1221,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 915
+      },
+      "content_chars": 203,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 687.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 673,
+      "response_sha256": "92250ef2b561dfced6c834ab828cbe5a835b4772cbd160911a6bd59451d4f4f4",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"5ae27d7e-6bf1-466c-8ed6-1c9243f83cdc\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221806,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"SELECT employee_id, department_id\\nFROM Employee\\nWHERE primary_flag = 'Y'\\n   OR employee_id IN (\\n       SELECT employee_id\\n       FROM Employee\\n       GROUP BY employee_id\\n       HAVING COUNT(*) = 1\\n   );\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1171,\n    \"completion_tokens\": 50,\n    \"total_tokens\": 1221,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 256\n    },\n    \"prompt_cache_hit_tokens\": 256,\n    \"prompt_cache_miss_tokens\": 915\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "validator",
+      "started_at": "2026-10-17T07:23:24.618148+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.2,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "4dcc5b03ed412f1c33288be9bb75e392389546cf46bf0965643fca86be64db3a",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1117,
+        "completion_tokens": 379,
+        "total_tokens": 1496,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 733
+      },
+      "content_chars": 1466,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 1781.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 2013,
+      "response_sha256": "36faae9e9a62997305cef0dbcfe47c96f4f549f7473a2f1953dbc48e66ab0ac0",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"e00fef46-c5a9-4431-8383-f812cf45a48b\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221808,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict) -> bool:\\n    if not isinstance(data, dict):\\n        return False\\n    if set(data.keys()) != {\\\"tables\\\"}:\\n        return False\\n    tables = data[\\\"tables\\\"]\\n    if not isinstance(tables, dict):\\n        return False\\n    if set(tables.keys()) != {\\\"Employee\\\"}:\\n        return False\\n    emp = tables[\\\"Employee\\\"]\\n    if not isinstance(emp, dict):\\n        return False\\n    if set(emp.keys()) != {\\\"columns\\\", \\\"rows\\\", \\\"types\\\"}:\\n        return False\\n    cols = emp[\\\"columns\\\"]\\n    rows = emp[\\\"rows\\\"]\\n    types = emp[\\\"types\\\"]\\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\\n        return False\\n    if cols != [\\\"employee_id\\\", \\\"department_id\\\", \\\"primary_flag\\\"]:\\n        return False\\n    if types != [\\\"INTEGER\\\", \\\"INTEGER\\\", \\\"TEXT\\\"]:\\n        return False\\n    if len(cols) != 3 or len(types) != 3:\\n        return False\\n\\n    seen = set()\\n    for r in rows:\\n        if not isinstance(r, list) or len(r) != 3:\\n            return False\\n        eid, did, flag = r\\n        # bool is distinct from int\\n        if isinstance(eid, bool) or not isinstance(eid, int):\\n            return False\\n        if isinstance(did, bool) or not isinstance(did, int):\\n            return False\\n        if not isinstance(flag, str):\\n            return False\\n        if flag not in (\\\"Y\\\", \\\"N\\\"):\\n            return False\\n        key = (eid, did)\\n        if key in seen:\\n            return False\\n        seen.add(key)\\n\\n    return True\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1117,\n    \"completion_tokens\": 379,\n    \"total_tokens\": 1496,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 733\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "test_inputs",
+      "started_at": "2026-10-17T07:23:27.286346+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.7,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "04f00f5f4a10906f48ae25362c441246fb09b148d33bcf4a306f7271f6ad6c45",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1118,
+        "completion_tokens": 949,
+        "total_tokens": 2067,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 734
+      },
+      "content_chars": 2627,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 3328.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 3538,
+      "response_sha256": "23e1fa25b08fcf7753ae63e7b81255fcbcfb6119e2a91d0c23c22a25b4f55ab9",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"933d7069-2105-405e-a8bf-56bee9ef6988\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221811,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[1,2,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[1,2,\\\"N\\\"],[1,3,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[5,10,\\\"Y\\\"],[5,20,\\\"N\\\"],[6,20,\\\"N\\\"],[7,30,\\\"N\\\"],[7,40,\\\"N\\\"],[7,50,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[2,1,\\\"N\\\"],[3,1,\\\"N\\\"],[4,1,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"Y\\\"],[2,2,\\\"N\\\"],[3,3,\\\"Y\\\"],[4,4,\\\"N\\\"],[5,5,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[10,100,\\\"N\\\"],[10,200,\\\"Y\\\"],[10,300,\\\"N\\\"],[11,100,\\\"N\\\"],[12,200,\\\"N\\\"],[12,300,\\\"N\\\"],[12,400,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,2,\\\"N\\\"],[1,1,\\\"Y\\\"],[2,2,\\\"N\\\"],[2,1,\\\"N\\\"],[2,3,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[100,1,\\\"N\\\"],[100,2,\\\"N\\\"],[100,3,\\\"N\\\"],[100,4,\\\"Y\\\"],[101,1,\\\"N\\\"],[102,5,\\\"N\\\"],[102,6,\\\"Y\\\"],[103,7,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[2,1,\\\"Y\\\"],[2,2,\\\"N\\\"],[3,3,\\\"N\\\"],[4,2,\\\"N\\\"],[4,3,\\\"Y\\\"],[4,4,\\\"N\\\"],[5,1,\\\"Y\\\"],[5,5,\\\"N\\\"],[6,6,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[i,i%7+1,\\\"N\\\"] for i in range(1,101)] + [[i,i%7+1,\\\"Y\\\"] for i in range(1,101,3)]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"scale\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[i,i,\\\"N\\\"] for i in range(1,201)] + [[i,i+1000,\\\"Y\\\"] for i in range(1,201,2)]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1118,\n    \"completion_tokens\": 949,\n    \"total_tokens\": 2067,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 734\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    },
+    {
+      "attempt": 1,
+      "purpose": "test_inputs",
+      "started_at": "2026-10-17T07:23:30.717291+00:00",
+      "request": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "temperature": 0.7,
+        "max_tokens": 8192,
+        "enable_thinking": false,
+        "prompt_sha256": "29863920c73f70361eec85c3c077a1541446f9d82d25f90cf5912d8025ad6bf5",
+        "thinking_control": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1159,
+        "completion_tokens": 896,
+        "total_tokens": 2055,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 135
+      },
+      "content_chars": 2484,
+      "reasoning_chars": 0,
+      "retry_scheduled": false,
+      "duration_ms": 3125.0,
+      "code": "ok",
+      "message": "已返回代码",
+      "suggestion": "",
+      "retryable": false,
+      "response_bytes": 3395,
+      "response_sha256": "bf37365462a6d0dfe675b383e41ed074cf4b9ab29b64e08531b9cb39561fb03f",
+      "request_id": null,
+      "response_declared_bytes": null,
+      "response_read_complete": true,
+      "response_body": "{\n  \"id\": \"e97c1227-d8b9-4fe2-9f9f-61cd903005d9\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221814,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,10,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[5,7,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[1,2,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[10,100,\\\"N\\\"],[10,200,\\\"N\\\"],[10,300,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"Y\\\"],[1,2,\\\"N\\\"],[2,2,\\\"N\\\"],[2,3,\\\"Y\\\"],[3,9,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[7,1,\\\"N\\\"],[7,2,\\\"N\\\"],[7,3,\\\"N\\\"],[7,4,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,5,\\\"N\\\"],[2,5,\\\"N\\\"],[3,5,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[1,2,\\\"Y\\\"],[2,1,\\\"Y\\\"],[2,2,\\\"N\\\"],[3,1,\\\"N\\\"],[3,2,\\\"N\\\"],[3,3,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[4,4,\\\"N\\\"],[4,5,\\\"Y\\\"],[4,6,\\\"N\\\"],[4,7,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,100,\\\"N\\\"],[2,100,\\\"Y\\\"],[2,101,\\\"N\\\"],[3,101,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[2,2,\\\"N\\\"],[3,3,\\\"N\\\"],[4,4,\\\"N\\\"],[5,5,\\\"N\\\"],[6,6,\\\"N\\\"],[7,7,\\\"N\\\"],[8,8,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"scale\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[1,2,\\\"N\\\"],[1,3,\\\"Y\\\"],[2,3,\\\"N\\\"],[2,4,\\\"Y\\\"],[3,4,\\\"N\\\"],[4,1,\\\"N\\\"],[4,2,\\\"N\\\"],[4,5,\\\"Y\\\"],[5,5,\\\"N\\\"],[5,6,\\\"Y\\\"],[6,7,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1159,\n    \"completion_tokens\": 896,\n    \"total_tokens\": 2055,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1024\n    },\n    \"prompt_cache_hit_tokens\": 1024,\n    \"prompt_cache_miss_tokens\": 135\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+      "response_capture_truncated": false,
+      "response_capture_limit_chars": 262144,
+      "retry_delay_seconds": null
+    }
+  ],
+  "rejected": [
+    {
+      "reason": "Expecting value: line 1 column 2255 (char 2254)",
+      "round": 1,
+      "response": {
+        "raw": "{\"cases\":[{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"],[1,2,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"],[1,2,\"N\"],[1,3,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[5,10,\"Y\"],[5,20,\"N\"],[6,20,\"N\"],[7,30,\"N\"],[7,40,\"N\"],[7,50,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"],[2,1,\"N\"],[3,1,\"N\"],[4,1,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"Y\"],[2,2,\"N\"],[3,3,\"Y\"],[4,4,\"N\"],[5,5,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[10,100,\"N\"],[10,200,\"Y\"],[10,300,\"N\"],[11,100,\"N\"],[12,200,\"N\"],[12,300,\"N\"],[12,400,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,2,\"N\"],[1,1,\"Y\"],[2,2,\"N\"],[2,1,\"N\"],[2,3,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[100,1,\"N\"],[100,2,\"N\"],[100,3,\"N\"],[100,4,\"Y\"],[101,1,\"N\"],[102,5,\"N\"],[102,6,\"Y\"],[103,7,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"],[2,1,\"Y\"],[2,2,\"N\"],[3,3,\"N\"],[4,2,\"N\"],[4,3,\"Y\"],[4,4,\"N\"],[5,1,\"Y\"],[5,5,\"N\"],[6,6,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[i,i%7+1,\"N\"] for i in range(1,101)] + [[i,i%7+1,\"Y\"] for i in range(1,101,3)]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"scale\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[i,i,\"N\"] for i in range(1,201)] + [[i,i+1000,\"Y\"] for i in range(1,201,2)]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"scale\"}]}",
+        "code": "{\"cases\":[{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"],[1,2,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"boundary\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"],[1,2,\"N\"],[1,3,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[5,10,\"Y\"],[5,20,\"N\"],[6,20,\"N\"],[7,30,\"N\"],[7,40,\"N\"],[7,50,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"],[2,1,\"N\"],[3,1,\"N\"],[4,1,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"Y\"],[2,2,\"N\"],[3,3,\"Y\"],[4,4,\"N\"],[5,5,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[10,100,\"N\"],[10,200,\"Y\"],[10,300,\"N\"],[11,100,\"N\"],[12,200,\"N\"],[12,300,\"N\"],[12,400,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,2,\"N\"],[1,1,\"Y\"],[2,2,\"N\"],[2,1,\"N\"],[2,3,\"Y\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"adversarial\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[100,1,\"N\"],[100,2,\"N\"],[100,3,\"N\"],[100,4,\"Y\"],[101,1,\"N\"],[102,5,\"N\"],[102,6,\"Y\"],[103,7,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[1,1,\"N\"],[2,1,\"Y\"],[2,2,\"N\"],[3,3,\"N\"],[4,2,\"N\"],[4,3,\"Y\"],[4,4,\"N\"],[5,1,\"Y\"],[5,5,\"N\"],[6,6,\"N\"]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"random\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[i,i%7+1,\"N\"] for i in range(1,101)] + [[i,i%7+1,\"Y\"] for i in range(1,101,3)]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"scale\"},{\"args\":{\"tables\":{\"Employee\":{\"columns\":[\"employee_id\",\"department_id\",\"primary_flag\"],\"rows\":[[i,i,\"N\"] for i in range(1,201)] + [[i,i+1000,\"Y\"] for i in range(1,201,2)]],\"types\":[\"INTEGER\",\"INTEGER\",\"TEXT\"]}}},\"category\":\"scale\"}]}",
+        "raw_sha256": "376e3d0f3ad3c1e2e8c0b00de93ee36ea99f6c15238b94d01cdf01260c5b616a",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1118,
+          "completion_tokens": 949,
+          "total_tokens": 2067,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 734
+        },
+        "generation": {
+          "version": "generation-diagnostics-v2",
+          "attempts": [
+            {
+              "attempt": 1,
+              "purpose": "test_inputs",
+              "started_at": "2026-10-17T07:23:27.286346+00:00",
+              "request": {
+                "endpoint": "https://api.deepseek.com/chat/completions",
+                "model": "deepseek-flash",
+                "temperature": 0.7,
+                "max_tokens": 8192,
+                "enable_thinking": false,
+                "prompt_sha256": "04f00f5f4a10906f48ae25362c441246fb09b148d33bcf4a306f7271f6ad6c45",
+                "thinking_control": {
+                  "thinking": {
+                    "type": "disabled"
+                  }
+                }
+              },
+              "http_status": 200,
+              "finish_reason": "stop",
+              "usage": {
+                "prompt_tokens": 1118,
+                "completion_tokens": 949,
+                "total_tokens": 2067,
+                "prompt_tokens_details": {
+                  "cached_tokens": 384
+                },
+                "prompt_cache_hit_tokens": 384,
+                "prompt_cache_miss_tokens": 734
+              },
+              "content_chars": 2627,
+              "reasoning_chars": 0,
+              "retry_scheduled": false,
+              "duration_ms": 3328.0,
+              "code": "ok",
+              "message": "已返回代码",
+              "suggestion": "",
+              "retryable": false,
+              "response_bytes": 3538,
+              "response_sha256": "23e1fa25b08fcf7753ae63e7b81255fcbcfb6119e2a91d0c23c22a25b4f55ab9",
+              "request_id": null,
+              "response_declared_bytes": null,
+              "response_read_complete": true,
+              "response_body": "{\n  \"id\": \"933d7069-2105-405e-a8bf-56bee9ef6988\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792221811,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"cases\\\":[{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[1,2,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"boundary\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[1,2,\\\"N\\\"],[1,3,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[5,10,\\\"Y\\\"],[5,20,\\\"N\\\"],[6,20,\\\"N\\\"],[7,30,\\\"N\\\"],[7,40,\\\"N\\\"],[7,50,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[2,1,\\\"N\\\"],[3,1,\\\"N\\\"],[4,1,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"Y\\\"],[2,2,\\\"N\\\"],[3,3,\\\"Y\\\"],[4,4,\\\"N\\\"],[5,5,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[10,100,\\\"N\\\"],[10,200,\\\"Y\\\"],[10,300,\\\"N\\\"],[11,100,\\\"N\\\"],[12,200,\\\"N\\\"],[12,300,\\\"N\\\"],[12,400,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,2,\\\"N\\\"],[1,1,\\\"Y\\\"],[2,2,\\\"N\\\"],[2,1,\\\"N\\\"],[2,3,\\\"Y\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"adversarial\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[100,1,\\\"N\\\"],[100,2,\\\"N\\\"],[100,3,\\\"N\\\"],[100,4,\\\"Y\\\"],[101,1,\\\"N\\\"],[102,5,\\\"N\\\"],[102,6,\\\"Y\\\"],[103,7,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[1,1,\\\"N\\\"],[2,1,\\\"Y\\\"],[2,2,\\\"N\\\"],[3,3,\\\"N\\\"],[4,2,\\\"N\\\"],[4,3,\\\"Y\\\"],[4,4,\\\"N\\\"],[5,1,\\\"Y\\\"],[5,5,\\\"N\\\"],[6,6,\\\"N\\\"]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"random\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[i,i%7+1,\\\"N\\\"] for i in range(1,101)] + [[i,i%7+1,\\\"Y\\\"] for i in range(1,101,3)]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"scale\\\"},{\\\"args\\\":{\\\"tables\\\":{\\\"Employee\\\":{\\\"columns\\\":[\\\"employee_id\\\",\\\"department_id\\\",\\\"primary_flag\\\"],\\\"rows\\\":[[i,i,\\\"N\\\"] for i in range(1,201)] + [[i,i+1000,\\\"Y\\\"] for i in range(1,201,2)]],\\\"types\\\":[\\\"INTEGER\\\",\\\"INTEGER\\\",\\\"TEXT\\\"]}}},\\\"category\\\":\\\"scale\\\"}]}\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 1118,\n    \"completion_tokens\": 949,\n    \"total_tokens\": 2067,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 384\n    },\n    \"prompt_cache_hit_tokens\": 384,\n    \"prompt_cache_miss_tokens\": 734\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+              "response_capture_truncated": false,
+              "response_capture_limit_chars": 262144,
+              "retry_delay_seconds": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "state": "published",
+  "profile": {
+    "id": "99f2deec8d144833836ca4cd35394438",
+    "name": "DeepSeek Flash · 关闭思考",
+    "model_name": "deepseek-flash",
+    "api_url": "https://api.deepseek.com"
+  },
+  "validator_attempts": [
+    {
+      "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"Employee\"}:\n        return False\n    emp = tables[\"Employee\"]\n    if not isinstance(emp, dict):\n        return False\n    if set(emp.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = emp[\"columns\"]\n    rows = emp[\"rows\"]\n    types = emp[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if cols != [\"employee_id\", \"department_id\", \"primary_flag\"]:\n        return False\n    if types != [\"INTEGER\", \"INTEGER\", \"TEXT\"]:\n        return False\n    if len(cols) != 3 or len(types) != 3:\n        return False\n\n    seen = set()\n    for r in rows:\n        if not isinstance(r, list) or len(r) != 3:\n            return False\n        eid, did, flag = r\n        # bool is distinct from int\n        if isinstance(eid, bool) or not isinstance(eid, int):\n            return False\n        if isinstance(did, bool) or not isinstance(did, int):\n            return False\n        if not isinstance(flag, str):\n            return False\n        if flag not in (\"Y\", \"N\"):\n            return False\n        key = (eid, did)\n        if key in seen:\n            return False\n        seen.add(key)\n\n    return True",
+      "code_sha256": "c233ff875045d18f799458d5b7f083d986207b478fbe4f1eda4b99eadbbac7d4",
+      "gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 3,
+        "total_correct": 3,
+        "runtime": "46 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "1fbcbe003dd5fea36f65a2d32129bfdd31b7e808eacd267ecf192dafd96e1a12",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ae3b5c40311a06468710fae141c67e431cca7c48bf9b9defca1864ee5381d204",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"Employee\"}:\n        return False\n    emp = tables[\"Employee\"]\n    if not isinstance(emp, dict):\n        return False\n    if set(emp.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = emp[\"columns\"]\n    rows = emp[\"rows\"]\n    types = emp[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if cols != [\"employee_id\", \"department_id\", \"primary_flag\"]:\n        return False\n    if types != [\"INTEGER\", \"INTEGER\", \"TEXT\"]:\n        return False\n    if len(cols) != 3 or len(types) != 3:\n        return False\n\n    seen = set()\n    for r in rows:\n        if not isinstance(r, list) or len(r) != 3:\n            return False\n        eid, did, flag = r\n        # bool is distinct from int\n        if isinstance(eid, bool) or not isinstance(eid, int):\n            return False\n        if isinstance(did, bool) or not isinstance(did, int):\n            return False\n        if not isinstance(flag, str):\n            return False\n        if flag not in (\"Y\", \"N\"):\n            return False\n        key = (eid, did)\n        if key in seen:\n            return False\n        seen.add(key)\n\n    return True",
+    "code_sha256": "c233ff875045d18f799458d5b7f083d986207b478fbe4f1eda4b99eadbbac7d4",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "46 ms",
+      "memory": "11.6 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "1fbcbe003dd5fea36f65a2d32129bfdd31b7e808eacd267ecf192dafd96e1a12",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "ae3b5c40311a06468710fae141c67e431cca7c48bf9b9defca1864ee5381d204",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "input_batches": [
+    {
+      "input_sha256": "a4eeb92714dfcd35a4cef558cd795c919de82f39f7942e3db6aa4a7bb06d1d4f",
+      "validator": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 12,
+        "total_correct": 12,
+        "runtime": "39 ms",
+        "memory": "11.6 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "a4eeb92714dfcd35a4cef558cd795c919de82f39f7942e3db6aa4a7bb06d1d4f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "8a2a683c828dd5f4bb73cbecbb4ea49a1b44e8608d1ba84f8497e64d0bac591b",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "oracles": [
+        {
+          "language": "python3",
+          "execution": {
+            "state": "SUCCESS",
+            "ac_status": "Collected",
+            "total_testcases": 12,
+            "total_correct": 12,
+            "runtime": "39 ms",
+            "memory": "11.9 MB",
+            "version": "full-corpus-json-v1",
+            "cases_sha256": "a4eeb92714dfcd35a4cef558cd795c919de82f39f7942e3db6aa4a7bb06d1d4f",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "f6a35ba60dd9982f3baff29fc493f3f36bfb09deeff28ddc532e7849b0e62acb",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": true,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "runtime_language": "python3"
+            },
+            "outputs": [
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    10
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    5,
+                    7
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    10,
+                    300
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    9
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    7,
+                    4
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    5
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ],
+                  [
+                    2,
+                    100
+                  ],
+                  [
+                    3,
+                    101
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    7,
+                    7
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "language": "sqlite",
+          "execution": {
+            "state": "SUCCESS",
+            "ac_status": "Collected",
+            "total_testcases": 12,
+            "total_correct": 12,
+            "runtime": "38 ms",
+            "memory": "12.4 MB",
+            "version": "full-corpus-json-v1",
+            "cases_sha256": "a4eeb92714dfcd35a4cef558cd795c919de82f39f7942e3db6aa4a7bb06d1d4f",
+            "correctness_order": "frozen_corpus_order",
+            "_meta": {
+              "driver_version": "portable-json-functions-v1",
+              "driver_sha256": "3893bcf85782f4d008944c7d33272191c3ff4651790f09f1ad1bd87dab7b3cf6",
+              "asan_required": false,
+              "execution_supervisor": 2,
+              "error": "",
+              "comparison": {
+                "mode": "table",
+                "unordered_rows": true,
+                "dialect": "sqlite",
+                "mutation": false
+              },
+              "runtime_language": "python3"
+            },
+            "outputs": [
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    10
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    5,
+                    7
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    10,
+                    300
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    9
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    7,
+                    4
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    5
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    100
+                  ],
+                  [
+                    2,
+                    100
+                  ],
+                  [
+                    3,
+                    101
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    7,
+                    7
+                  ],
+                  [
+                    8,
+                    8
+                  ]
+                ]
+              },
+              {
+                "columns": [
+                  "employee_id",
+                  "department_id"
+                ],
+                "rows": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

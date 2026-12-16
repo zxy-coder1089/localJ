@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-17T14:59:11.453279+00:00",
+  "scope": "qid_0_synthetic_protocol_capabilities_not_question_answering_or_transfer_acceptance",
+  "real_sandbox_checks": 13,
+  "eight_language_json_roundtrips": 8,
+  "java_large_input_checks": 1,
+  "javascript_lossy_outputs_rejected": 4,
+  "model_calls": 0,
+  "all_expected_statuses_observed": true,
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "unseen_question_transfer_test": "not_yet_run",
+  "runtime_sources_changed": false
+}

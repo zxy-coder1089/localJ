@@ -1,0 +1,13 @@
+1393 mysql Accepted PASS
+1407 mysql Accepted PASS
+1527 mysql Accepted PASS
+1581 mysql Accepted PASS
+1587 mysql Accepted PASS
+1633 mysql Accepted PASS
+1661 mysql SKIPPED invalidated corpus
+1667 mysql Accepted PASS
+1517 mysql Wrong Answer PASS
+1633 mysql Accepted PASS
+1661 mysql Accepted PASS
+1484 mysql Wrong Answer PASS
+frozen replay failures: 0; candidates: 11

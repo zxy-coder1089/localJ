@@ -1,0 +1,41 @@
+{
+  "build": {
+    "build_id": "cda4d7a1abc87b84335e99acc8ab42d5e5e2c33df71107bbad956ced8494523a"
+  },
+  "build_errors": [],
+  "catalog_counts": {
+    "total": 2944,
+    "ready": 200,
+    "historical": 100,
+    "extension": 100
+  },
+  "historical_overview_unchanged": true,
+  "historical_metrics": {
+    "comparable_slots": 7148,
+    "agrees": 6914,
+    "same_neg": 121,
+    "false_ac": 70,
+    "false_wa": 43,
+    "no_lc": 20,
+    "tp": 4196,
+    "fn": 43,
+    "fp": 70,
+    "tn": 2839,
+    "exact_agree_rate": 0.9672635702294348,
+    "binary_agree_rate": 0.9841913822048125,
+    "miss_rate": 0.02406325197662427,
+    "false_reject_rate": 0.010143901863647086,
+    "rejected_but_lc_accepted_rate": 0.014920194309507287,
+    "miss_rate_applicable": true,
+    "false_reject_rate_applicable": true
+  },
+  "historical_coverage": {
+    "planned": 7946,
+    "current": 7168,
+    "stale": 0,
+    "unverifiable": 778,
+    "missing": 0
+  },
+  "formal_judge_closure_unchanged": true,
+  "formal_corpus_unchanged": true
+}

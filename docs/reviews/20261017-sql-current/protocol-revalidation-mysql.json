@@ -1,0 +1,3106 @@
+{
+  "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+  "checks": [
+    {
+      "qid": 2618,
+      "case_count": 16,
+      "previous_package_sha256": "47cfd5bf399924a8baf7427b8a94c856b31e0c7a3223f3ed40127de83dcdfb78",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "105 ms",
+        "memory": "47.6 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "a0d3ebe90202649c6935dc3d6a6af234b320501613f286d9957669b5b4d881d1",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "448c91eb6cb9fdd6658bac87a29c92547512ce776c2ebe3743380196b9c7ab80",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "9251757e68669ebc8d822151024ec3b121dfa5af7a355309f7c3551239c10331",
+          "native_source_sha256": "365b76ecc7b7a4eb8252c5cdf39959a6b7c489d036bc13354b6ef5289b265597"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 4,
+        "total_correct": 0,
+        "runtime": "100 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "affc6c7db58d82bb359d3c495519dbf682500ffbc82094d0efe6f6c6b0eb4c83",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "15d3508908beb49965889bc6de96d450a45e0368853e4d4226c6be451f538f15",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at checkIfInstanceOf (/w/driver.js:54:40)\n    at mci_adapter_solve (/w/driver.js:57:8)\n    at /w/driver.js:72:384\n    at Object.<anonymous> (/w/driver.js:72:505)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "9251757e68669ebc8d822151024ec3b121dfa5af7a355309f7c3551239c10331",
+          "native_source_sha256": "ffdc58f308113cc4b82b712e070d9cd285ece0b0afd2f5923b12e6aadb679f29"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          12,
+          13,
+          15
+        ],
+        "source_sha256": "72a866d172fcf7d155c8ca56f0659b16f0001ebfc1b67348371567bef30c630d",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 16,
+          "total_correct": 16,
+          "runtime": "98 ms",
+          "memory": "47.8 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "a0d3ebe90202649c6935dc3d6a6af234b320501613f286d9957669b5b4d881d1",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "3e0587feb24d04f18415e0b1108468016649563142b6ccf2fa54265200100b90",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "9251757e68669ebc8d822151024ec3b121dfa5af7a355309f7c3551239c10331",
+            "native_source_sha256": "72a866d172fcf7d155c8ca56f0659b16f0001ebfc1b67348371567bef30c630d"
+          },
+          "outputs": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2620,
+      "case_count": 14,
+      "previous_package_sha256": "25b341de777fa2dde621204bd2525bff2026bc176ba5119a1a9bdd7bdecbe3b1",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "105 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "a91a9251cf6c702c40b22b0cb5eb461755d4d4960d18c444d3c84ef8a29e3735",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "0f68d3792a48bc68fd7d91790ed070ff849fa04e29c9ea84a1536b359cc1b72e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "70e4fee900b584dabb52b7de8e8d246aeb7ff383738309e9e13bad233a4e7696",
+          "native_source_sha256": "36cf5e9aedafdb95e5b90553e6b22f121d292839b8b3d70fdd8804a42da8ccda"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 2,
+        "total_correct": 0,
+        "runtime": "127 ms",
+        "memory": "47.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "862acf6773f54886981b760e4e9fbdaa9b054342d8a67fbccdef27b902e4d9be",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "0dfa7e5eb842dc0927d8565c24d3c0cfbf1d6fa829c512392112d8a5a7383466",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at createCounter (/w/driver.js:54:36)\n    at mci_adapter_solve (/w/driver.js:57:15)\n    at /w/driver.js:72:201\n    at Object.<anonymous> (/w/driver.js:72:322)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "70e4fee900b584dabb52b7de8e8d246aeb7ff383738309e9e13bad233a4e7696",
+          "native_source_sha256": "15ca3d318f8471962688385ec9a9f6cceb35dafa0d1bce880b494903118d2b07"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "source_sha256": "9aeec2bba260bd447b5764b01fadb89e66f3da07671fb2670211b8aa3fc0b184",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 14,
+          "total_correct": 14,
+          "runtime": "123 ms",
+          "memory": "48.0 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "a91a9251cf6c702c40b22b0cb5eb461755d4d4960d18c444d3c84ef8a29e3735",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "5fe8f85c95ffb5da3445fb20a6b67e3bb821cf98b1aadc00e01d152b78ff23f9",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "70e4fee900b584dabb52b7de8e8d246aeb7ff383738309e9e13bad233a4e7696",
+            "native_source_sha256": "9aeec2bba260bd447b5764b01fadb89e66f3da07671fb2670211b8aa3fc0b184"
+          },
+          "outputs": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [],
+            [
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2622,
+      "case_count": 14,
+      "previous_package_sha256": "d55937cd627a9b1c5066dd2e0ba2be803cdba60c724afd693d81bfe5d8e31e4a",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "115 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "d980e8e5cfefca45375274b0efe52394ab6933f10d96896a5dcd4bdcb820ae92",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "a4f401a2519dfe04baec1b2eb9d18953d2d9b5d889973047acbc5f83ad71a15d",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "11569f95243bd25a6a22ac6dffb69cc95030d065bad5c8200230072f5db46082",
+          "native_source_sha256": "7c45aa18bd9ac9ac2e7d1c64e6d64dbc53c5c0e304e0908b683e963c7aead4ab"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 2,
+        "total_correct": 0,
+        "runtime": "93 ms",
+        "memory": "47.2 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "50c1ca1b1404e2881317568c8034d251af7e623d7908632aa734317259c31750",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "8d29826830358e2666d67a63b59ecf0268bcb13734d0e07fe792a8f8122633af",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at new TimeLimitedCache (/w/driver.js:135:39)\n    at mci_adapter_solve (/w/driver.js:140:13)\n    at /w/driver.js:159:423\n    at Object.<anonymous> (/w/driver.js:159:544)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "11569f95243bd25a6a22ac6dffb69cc95030d065bad5c8200230072f5db46082",
+          "native_source_sha256": "ce73151cf72be1b4b2978aa6523e4258eef566b55831dccffc885bb6646ab6e2"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "source_sha256": "f5899bf36fc8987d98bd7ca1a6b2f097b7afcf32471d0b339e752f927eecd73d",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 14,
+          "total_correct": 14,
+          "runtime": "107 ms",
+          "memory": "47.8 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "d980e8e5cfefca45375274b0efe52394ab6933f10d96896a5dcd4bdcb820ae92",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "976b8545015cbacb1acd80136b837081f8cccb9ac92eaa6da1759c5d7347e58b",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "11569f95243bd25a6a22ac6dffb69cc95030d065bad5c8200230072f5db46082",
+            "native_source_sha256": "f5899bf36fc8987d98bd7ca1a6b2f097b7afcf32471d0b339e752f927eecd73d"
+          },
+          "outputs": [
+            [
+              null,
+              false,
+              -1,
+              0,
+              -1
+            ],
+            [
+              null,
+              false,
+              false,
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            [
+              null,
+              false,
+              -1,
+              0,
+              -1
+            ],
+            [
+              null,
+              false,
+              false,
+              false,
+              0
+            ],
+            [
+              null,
+              false,
+              false,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              null,
+              false,
+              false,
+              -1,
+              0,
+              -1
+            ],
+            [
+              null,
+              false,
+              -1,
+              false,
+              -1,
+              0
+            ],
+            [
+              null,
+              false,
+              false,
+              false,
+              -1,
+              -1,
+              -1,
+              0
+            ],
+            [
+              null,
+              false,
+              -1,
+              0,
+              false,
+              -1,
+              0
+            ],
+            [
+              null,
+              false,
+              false,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            [
+              null,
+              false,
+              false,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              null,
+              false,
+              -1,
+              false,
+              -1,
+              0
+            ],
+            [
+              null,
+              false,
+              false,
+              false,
+              -1,
+              0,
+              -1,
+              0
+            ],
+            [
+              null,
+              false,
+              -1,
+              0,
+              false,
+              -1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2626,
+      "case_count": 15,
+      "previous_package_sha256": "618ac299a207a6a5c3d5cf83b0bb15dc85026164c69d52f241ea386078e70c9f",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "114 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "e13d39a1a3b8007978f50734133057d586be748fbd60adc0e3fe39eb68397645",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "3c7ce513013ff9d46f8e38baa0dac53c7f24397367c05159c91148e1d978484c",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "ec043a17a1dac2d0a60ab97d5791139443cd2d59de6b35a38f58e03e3f2cf20e",
+          "native_source_sha256": "0660a6c4091fd6fbc9c43b51663c3af8e57673b84a6689d9bd2707f5606c0cc8"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "100 ms",
+        "memory": "47.2 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "8a1382bc7d3dc1ca3f4233c1712ccd196638e71016f16c58f9ea240b06881e7d",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "6abd6e1eaebf4b09cd1ed50a21046ed647805c7d9bccba04b059f1ab3cf616bd",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at reduce (/w/driver.js:54:29)\n    at mci_adapter_solve (/w/driver.js:57:8)\n    at /w/driver.js:72:461\n    at Object.<anonymous> (/w/driver.js:72:582)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "ec043a17a1dac2d0a60ab97d5791139443cd2d59de6b35a38f58e03e3f2cf20e",
+          "native_source_sha256": "af6be1e4f8db4cfc52e038e28b242ede5a7f09b2985d63573e1d93fbf3a083c8"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "3d5e6a7d394f56b54db60a5f3432dd00038f13186607ede424917cb14fac21f6",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "116 ms",
+          "memory": "47.7 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "e13d39a1a3b8007978f50734133057d586be748fbd60adc0e3fe39eb68397645",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "ab0dbf1e18732627fc3913877f88a21082011ba64be8ee8ad0b98954cdc6330e",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "ec043a17a1dac2d0a60ab97d5791139443cd2d59de6b35a38f58e03e3f2cf20e",
+            "native_source_sha256": "3d5e6a7d394f56b54db60a5f3432dd00038f13186607ede424917cb14fac21f6"
+          },
+          "outputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2627,
+      "case_count": 15,
+      "previous_package_sha256": "5c925380c929bd25f8dd1663e125c43edde67efdf23dfbea71e3adb2c7db423e",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "101 ms",
+        "memory": "47.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "7272c40284d3b6bc98e8d6fab81d527dd736a508c30d2cf5d02572ada24143b7",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "9b5167bb912b8df76adb89bf804ab2d54d339fc9c9b887e46d8065cb098e8a44",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "9480caf6b8dae68c5b80bbef5a70f96d31f5dc23cba2df6204a8ec9487f2b24c",
+          "native_source_sha256": "a4329e2f84132b65eda5ce23d3ab712b71510276dd911bc320c7dfbd1060db1a"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "97 ms",
+        "memory": "47.2 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "bfec8bd99e3215aa22126699673813325ac5ffce403ebd2dd8306938837e36da",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ea46d3e64807bace741914d7bd0058975bb869fd43c173150f2937b8005ecdac",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at debounce (/w/driver.js:135:31)\n    at mci_adapter_solve (/w/driver.js:140:27)\n    at /w/driver.js:158:354\n    at Object.<anonymous> (/w/driver.js:158:475)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "9480caf6b8dae68c5b80bbef5a70f96d31f5dc23cba2df6204a8ec9487f2b24c",
+          "native_source_sha256": "acb66245c6eb21eedb0d0f63bfd4ef20bf886265d1824dac352f8f28e0f0ecd8"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "c86ebac37b36c1427ac0fa397503069fc2a873bd6f863866a6e3333fbad337f8",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "118 ms",
+          "memory": "47.8 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "7272c40284d3b6bc98e8d6fab81d527dd736a508c30d2cf5d02572ada24143b7",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "536277bdf2cdbd35186bd95403551fd68fd9c4e444c6a5b601c64098cabeef3d",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "9480caf6b8dae68c5b80bbef5a70f96d31f5dc23cba2df6204a8ec9487f2b24c",
+            "native_source_sha256": "c86ebac37b36c1427ac0fa397503069fc2a873bd6f863866a6e3333fbad337f8"
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2629,
+      "case_count": 15,
+      "previous_package_sha256": "d7f469f3b699de7d2a3845d77f2a4ec486751046ff1c0844a43717434353269c",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "105 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "58207f586214a8c4296a0c1b7ffc4da4ae03c1e6271ddc0234cd431b3580f065",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "096e14c2f1236b2abadc53eca08ab99b1d84bad07d43f57ed74240a228a365ff",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "a445f7de4f1577465375df67ae6d4075b19778b26406dbd54d4e011f04b4c9ce",
+          "native_source_sha256": "3b797b124946dfd1edee09f57ff0ad70355c8bb9fef0d13387919923f148c2cb"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "96 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "48d9f32776f4623b64a79430e7a1bffdaf3e2217d89e617f68992cc7c34d67c4",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "5ebfd085d0157d572a0afca19b2bd0eec2400dd41cd561d9a6cc5675489c26dc",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at compose (/w/driver.js:54:30)\n    at mci_adapter_solve (/w/driver.js:57:8)\n    at /w/driver.js:72:705\n    at Object.<anonymous> (/w/driver.js:72:826)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "a445f7de4f1577465375df67ae6d4075b19778b26406dbd54d4e011f04b4c9ce",
+          "native_source_sha256": "4f948ab40d00a8465d5f553d393c9ed30496604266fd03e2822a2c181701df75"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "b3d3081584e8f184e81e4ba35b8a6c01714cb69497f9f9a1c2f52f1c762dd6ae",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "105 ms",
+          "memory": "47.9 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "58207f586214a8c4296a0c1b7ffc4da4ae03c1e6271ddc0234cd431b3580f065",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "51c9f4ae630f1c7cbe599e5dd10f6403ed6403d794b874e33620048600b4800d",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "a445f7de4f1577465375df67ae6d4075b19778b26406dbd54d4e011f04b4c9ce",
+            "native_source_sha256": "b3d3081584e8f184e81e4ba35b8a6c01714cb69497f9f9a1c2f52f1c762dd6ae"
+          },
+          "outputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2630,
+      "case_count": 15,
+      "previous_package_sha256": "505861bcdc19166446a2c7e3e6b69f5b92983f24971f75e18f692629e7907728",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "111 ms",
+        "memory": "47.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "439afce7839af953df93fa08620f876570c9e37fbc79dfbbd0db5239a2871dde",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "f5b9f982d70de305011283e2166629244f0bb385c45c2fa8725e640b44f2fc75",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "c471acfcd3f377a309fc0004544769f28e96283d0be66da9db95703945838946",
+          "native_source_sha256": "eb3096f8588d6ebd94b5dfc9f84430c847e5714f346795c10c9b93060f764fcd"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "106 ms",
+        "memory": "47.3 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "a61cbfd9897b63ab6f109928769816e229c206c4973ee72b92a170e95bb97998",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "08b5b29525a2020938103788385b57ec6a4297afe820225560b4bdd802a1254a",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at memoize (/w/driver.js:54:30)\n    at mci_adapter_solve (/w/driver.js:58:15)\n    at /w/driver.js:74:490\n    at Object.<anonymous> (/w/driver.js:74:611)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "c471acfcd3f377a309fc0004544769f28e96283d0be66da9db95703945838946",
+          "native_source_sha256": "03e267574a396b3d378de5a49d425f6a72747b2f57bc940f2fbbb6654f2e6e7b"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "d65694f6ba6623196690abb502a73ddd10fc256d6d08b1be7f6da8b05ad0957e",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "105 ms",
+          "memory": "47.8 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "439afce7839af953df93fa08620f876570c9e37fbc79dfbbd0db5239a2871dde",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "a429d2a54e9afd183ce4a30d4e50218abb6a756d209da2086847a356f2bcc595",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "c471acfcd3f377a309fc0004544769f28e96283d0be66da9db95703945838946",
+            "native_source_sha256": "d65694f6ba6623196690abb502a73ddd10fc256d6d08b1be7f6da8b05ad0957e"
+          },
+          "outputs": [
+            [
+              {
+                "val": 4,
+                "calls": 1
+              },
+              {
+                "val": 4,
+                "calls": 2
+              },
+              {
+                "val": 3,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": {},
+                "calls": 1
+              },
+              {
+                "val": {},
+                "calls": 2
+              },
+              {
+                "val": {},
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": {},
+                "calls": 1
+              },
+              {
+                "val": {},
+                "calls": 2
+              },
+              {
+                "val": {},
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": 3,
+                "calls": 1
+              },
+              {
+                "val": 3,
+                "calls": 2
+              },
+              {
+                "val": 7,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": 0,
+                "calls": 1
+              },
+              {
+                "val": 0,
+                "calls": 2
+              },
+              {
+                "val": 0,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": {},
+                "calls": 1
+              },
+              {
+                "val": {},
+                "calls": 2
+              },
+              {
+                "val": {},
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": {
+                  "x": 1
+                },
+                "calls": 1
+              },
+              {
+                "val": {
+                  "x": 1
+                },
+                "calls": 2
+              },
+              {
+                "val": {
+                  "x": 1
+                },
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": 2,
+                "calls": 1
+              },
+              {
+                "val": 2,
+                "calls": 2
+              },
+              {
+                "val": -5,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": 2,
+                "calls": 1
+              },
+              {
+                "val": 2,
+                "calls": 2
+              },
+              {
+                "val": 0,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": 8,
+                "calls": 1
+              },
+              {
+                "val": 8,
+                "calls": 2
+              },
+              {
+                "val": 9,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": true,
+                "calls": 1
+              },
+              {
+                "val": true,
+                "calls": 2
+              },
+              {
+                "val": true,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": {
+                  "a": 1,
+                  "b": 2
+                },
+                "calls": 1
+              },
+              {
+                "val": {
+                  "a": 1,
+                  "b": 2
+                },
+                "calls": 2
+              },
+              {
+                "val": {
+                  "b": 2,
+                  "a": 1
+                },
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": 6,
+                "calls": 1
+              },
+              {
+                "val": 6,
+                "calls": 2
+              },
+              {
+                "val": 15,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": false,
+                "calls": 1
+              },
+              {
+                "val": false,
+                "calls": 2
+              },
+              {
+                "val": true,
+                "calls": 3
+              }
+            ],
+            [
+              {
+                "val": 50,
+                "calls": 1
+              },
+              {
+                "val": 50,
+                "calls": 2
+              },
+              {
+                "val": 0,
+                "calls": 3
+              }
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2631,
+      "case_count": 15,
+      "previous_package_sha256": "38c755627748c82620bfe90608c0fd15fa5b00136ad215112fad76559f45723b",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "118 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "08ba99572156ef80a454adceabdf9ff58a16bf2402106ba3a9855ae5830e934f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "d311045e6c6a1b3ac89e6c33c87c05be306152c41389aa1f4c672e2e8640abb6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "5eae9c00542d07a03d99f13fed62ab7865da2c4f53ff7325f53752f3c20efe64",
+          "native_source_sha256": "d9b4cf09fc2a8377c0350a6dc3a97acd51df43380641a5f890e33c1a793a964e"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "113 ms",
+        "memory": "47.1 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "0c49ec7b528bac5521a4c6980de6640bb709bed05a5d4e890fa1651c5d8f0810",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b665d4c3757c18eb641fdd0fca7f01c37a5d2bb556bc3410bb88d7889b7f877f",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at Array.groupBy (/w/driver.js:54:42)\n    at mci_adapter_solve (/w/driver.js:57:19)\n    at /w/driver.js:72:566\n    at Object.<anonymous> (/w/driver.js:72:687)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "5eae9c00542d07a03d99f13fed62ab7865da2c4f53ff7325f53752f3c20efe64",
+          "native_source_sha256": "811d80370be24138fefc985e5311b4ffaafb7f88239cfa874824298ac76fbd45"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "5242a4cd65928915c264f59deb34fa991f3fff83f47f2ff73e5440ad55d2700c",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "107 ms",
+          "memory": "47.9 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "08ba99572156ef80a454adceabdf9ff58a16bf2402106ba3a9855ae5830e934f",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "871579c872ab0b4f9660bf1f5c2c54a4a5f0623cc44c409f774be8cd29228a9d",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "5eae9c00542d07a03d99f13fed62ab7865da2c4f53ff7325f53752f3c20efe64",
+            "native_source_sha256": "5242a4cd65928915c264f59deb34fa991f3fff83f47f2ff73e5440ad55d2700c"
+          },
+          "outputs": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2634,
+      "case_count": 15,
+      "previous_package_sha256": "fd2ececf624952cca66df0651ce642d4fe4273d52aa53ed61d61b0f9e0333e1c",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "102 ms",
+        "memory": "47.9 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "64e52c7f1aa149e5ca2a4925a4d856843ab1b9c8e08a41febe133a47fb0bbaa4",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "4e36cd44f720bcb04aab3fcc169d6cb1d15ebffed48404e8719769a343a56922",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "4513f7bf2926ca76e0867bdcabb2b4cbb3857bdcc05550f0d28e5c86121990f1",
+          "native_source_sha256": "07c51b6b2fde10ee2c2115df16b6f1f3d81bb1a07f838d483c3c5e35d9401c78"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "95 ms",
+        "memory": "47.3 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "2b6c117a87cdffc91d3f6a60a98017456abeeb05302048b334310b7b3c175558",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "096110a9c0376116e629d01b9d220ac8cc85433faa9e118822f9c4bf35502ed3",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at filter (/w/driver.js:54:29)\n    at mci_adapter_solve (/w/driver.js:57:8)\n    at /w/driver.js:72:449\n    at Object.<anonymous> (/w/driver.js:72:570)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "4513f7bf2926ca76e0867bdcabb2b4cbb3857bdcc05550f0d28e5c86121990f1",
+          "native_source_sha256": "1d141003f3bcb410836327f2639f2b739f8885de0da6bece9e78c792a39e108f"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "491bfdc91b82347f8587c29ea91522e1c938290d9dd2d52551ab4a2a77ff0f42",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "102 ms",
+          "memory": "47.7 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "64e52c7f1aa149e5ca2a4925a4d856843ab1b9c8e08a41febe133a47fb0bbaa4",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "a2a90b63191bd50c14830a9b71b0b57a370487eca28e6add01ab0161a6c525a1",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "4513f7bf2926ca76e0867bdcabb2b4cbb3857bdcc05550f0d28e5c86121990f1",
+            "native_source_sha256": "491bfdc91b82347f8587c29ea91522e1c938290d9dd2d52551ab4a2a77ff0f42"
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2635,
+      "case_count": 15,
+      "previous_package_sha256": "56e890733829925195d83d0a7600c82b6b4d51dfa9eb614b345867a84cd9e543",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "103 ms",
+        "memory": "47.9 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "12062e8fe3c6ee5fc19fd7cda22369a3b828fc9fd1e7b24c15aa642168582796",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "27ebb6091f925aea30e69b2b08c11e71dda7e1369036bdde5550563e99ec9c59",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "8a9ed47691d0226526d0dff570f7aaf72ddac9ea0474473923faf2b00f99c3b4",
+          "native_source_sha256": "005afbaf73fac3652f548987f004b0fb5557ad486e85ea269a39734d34a5414c"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "97 ms",
+        "memory": "47.3 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "f29643382b0578383e5fad3aad056b3d65db2818a77cee300ea6a5344a450306",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "af44480fdd17d6dcb0f8fac27479239ed115bde7e3bd9d6d8ddc937f51e6ee62",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at map (/w/driver.js:54:26)\n    at mci_adapter_solve (/w/driver.js:57:8)\n    at /w/driver.js:72:389\n    at Object.<anonymous> (/w/driver.js:72:510)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "8a9ed47691d0226526d0dff570f7aaf72ddac9ea0474473923faf2b00f99c3b4",
+          "native_source_sha256": "dc783eb4af335469efd802d0740a96b5ed07900ea507f9c74ded10f22da6d053"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "be31d8005973e4c5c6eeff9c12c0a2b53bedf4f678c18898832d806ebeaf213f",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "101 ms",
+          "memory": "47.7 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "12062e8fe3c6ee5fc19fd7cda22369a3b828fc9fd1e7b24c15aa642168582796",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "81727175aff0734e3781d32fddcf595ff5693ae327e9b7d64a26ee520a278740",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "8a9ed47691d0226526d0dff570f7aaf72ddac9ea0474473923faf2b00f99c3b4",
+            "native_source_sha256": "be31d8005973e4c5c6eeff9c12c0a2b53bedf4f678c18898832d806ebeaf213f"
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2637,
+      "case_count": 16,
+      "previous_package_sha256": "03201f938f71db94c6222aaf66b8a7ff6eb3ad9b89866a213b98fc99e818ba0d",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 16,
+        "total_correct": 16,
+        "runtime": "124 ms",
+        "memory": "47.9 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "cb41a236f3e1c32a29a0719dfcc174f6532d9a996b5080bc022e50aaa0eb8a1b",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "63693bb8234e965c65c2065a62064a3cfbaab73453316e0ca390c961fb9ab7a3",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "60042a6daace67812b5ac1952af3731daad818313b1a8b6b1db6be330c423524",
+          "native_source_sha256": "746973f1b6ceff6feb979c4d3086241e71ca429c8005e2e50cd47626b9f75bc6"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 4,
+        "total_correct": 0,
+        "runtime": "106 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "b473d81e3b8e8262c3836b8b2dc787888a3c118c887d46585f5d5393b44b6932",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "415945bf81a53c936a0d4403e06ac5f958343a01894fbb7995e3c5a0b929b26a",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at timeLimit (/w/driver.js:135:32)\n    at mci_adapter_solve (/w/driver.js:143:29)\n    at /w/driver.js:159:659\n    at Object.<anonymous> (/w/driver.js:159:780)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "60042a6daace67812b5ac1952af3731daad818313b1a8b6b1db6be330c423524",
+          "native_source_sha256": "423f0e31f2ab8c1a711176f7fa9bbea1538b1f61df4cc3243255953e4c8ee28d"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "source_sha256": "d0fc86595c39b661078dd6185062162622760491b0cf3442cf746c5385414327",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 16,
+          "total_correct": 16,
+          "runtime": "106 ms",
+          "memory": "47.6 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "cb41a236f3e1c32a29a0719dfcc174f6532d9a996b5080bc022e50aaa0eb8a1b",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "1f6a2a0c979eed082ee5d84b3e3992f7abbe90ff893a7e893371776b9c29aef7",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "60042a6daace67812b5ac1952af3731daad818313b1a8b6b1db6be330c423524",
+            "native_source_sha256": "d0fc86595c39b661078dd6185062162622760491b0cf3442cf746c5385414327"
+          },
+          "outputs": [
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            },
+            {
+              "resolved": 0,
+              "time": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2650,
+      "case_count": 18,
+      "previous_package_sha256": "be2f788cc393231cfb28f4e05988e1fe83861fde6e773530a32ce6e1d014063a",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 18,
+        "total_correct": 18,
+        "runtime": "105 ms",
+        "memory": "48.2 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "9022d5a518098cb79f93a5e89e15994140859bacba9360f693267371920700d0",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "b1d033069cb2455cbfcbc915aec0f75bf26b13e7d7c63881f87231a3a9698d9d",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "d931e0c2f0c15f56f0bc4102ba6f377253f104f3e1cbb603905771535d07c9d2",
+          "native_source_sha256": "d4522ccd15e39e21cb8fbc694ae326d9cbf2c1001bdd62b13a9ac45cc0deaf26"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 6,
+        "total_correct": 0,
+        "runtime": "106 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "03ce95f09feb3676f6e38ca7a7cdea6a97ab99c4d4890900d4478ec514dce164",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "c485db2c718e0673007eb9b66509e6a000c863bfaf3472c51d66430d04ae864f",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at cancellable (/w/driver.js:135:34)\n    at mci_adapter_solve (/w/driver.js:140:12)\n    at /w/driver.js:159:2158\n    at Object.<anonymous> (/w/driver.js:159:2279)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "d931e0c2f0c15f56f0bc4102ba6f377253f104f3e1cbb603905771535d07c9d2",
+          "native_source_sha256": "21b4182075a3a25f9bf08ce9b952d507cbe3bc6c53e22f6cd6bc6adab7945370"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "source_sha256": "135e0f3ece3c1d22b13384207e7c616df466db11785055402ef0e606b3aaf1b4",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 18,
+          "total_correct": 18,
+          "runtime": "106 ms",
+          "memory": "48.0 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "9022d5a518098cb79f93a5e89e15994140859bacba9360f693267371920700d0",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "cb77e38b299e35f2cf70da0c53a1ae6eb46709720dbe5eb2ae08ee1126f091c6",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "d931e0c2f0c15f56f0bc4102ba6f377253f104f3e1cbb603905771535d07c9d2",
+            "native_source_sha256": "135e0f3ece3c1d22b13384207e7c616df466db11785055402ef0e606b3aaf1b4"
+          },
+          "outputs": [
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            },
+            {
+              "resolved": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2666,
+      "case_count": 14,
+      "previous_package_sha256": "fd5a467db60c8e67bb4598e6b297e2a7eb77eda58e70187e6abdef61aca1c88c",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "134 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "692ca3c89ee749824328cccd44ccece25d13776a93e4d749d5e8a118333b12e2",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "34a42e6b084bf746fca623350df0f396abd8319a0ea0ef408614677af55b6a71",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "57dd82d827bd06ca82236dae4bf38424a90d26b6e8f299645c778b7da029e613",
+          "native_source_sha256": "1a74934bee446ff8b08ad4be10bfd0ce7a6017d8fcb6d4960b7f92342aaa317e"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 2,
+        "total_correct": 0,
+        "runtime": "132 ms",
+        "memory": "47.3 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "6b0d0a1b7ef94c542052c5151c9803075561bdd3defe6b479d6c427c739b172c",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "719d8e1ac321ff740956c9e67d4b57407b9438cb2ae15dec7a1bf48402c4c180",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at once (/w/driver.js:54:27)\n    at mci_adapter_solve (/w/driver.js:58:16)\n    at /w/driver.js:76:432\n    at Object.<anonymous> (/w/driver.js:76:553)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "57dd82d827bd06ca82236dae4bf38424a90d26b6e8f299645c778b7da029e613",
+          "native_source_sha256": "cd9a91a7285cb15446831a4e244c40056a6678e9c8c738b99d11b981e9bada29"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13
+        ],
+        "source_sha256": "feeb88719f730f600fd742ae5c659c9505dc335d062df32ed493ecb87bd06cca",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 14,
+          "total_correct": 14,
+          "runtime": "112 ms",
+          "memory": "47.6 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "692ca3c89ee749824328cccd44ccece25d13776a93e4d749d5e8a118333b12e2",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "6857d0fd4eeffed79cbd9fb2217b0105ffab0271036f5197aa368d9c78c2958c",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "57dd82d827bd06ca82236dae4bf38424a90d26b6e8f299645c778b7da029e613",
+            "native_source_sha256": "feeb88719f730f600fd742ae5c659c9505dc335d062df32ed493ecb87bd06cca"
+          },
+          "outputs": [
+            [
+              {
+                "calls": 1,
+                "value": 6
+              },
+              {
+                "calls": 2,
+                "value": 11
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": 140
+              },
+              {
+                "calls": 2,
+                "value": 36
+              },
+              {
+                "calls": 3,
+                "value": 192
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": 1
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": -7
+              },
+              {
+                "calls": 2,
+                "value": -7
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": -7
+              },
+              {
+                "calls": 2,
+                "value": -1
+              },
+              {
+                "calls": 3,
+                "value": 0
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": "42"
+              },
+              {
+                "calls": 2,
+                "value": "43"
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": 81
+              },
+              {
+                "calls": 2,
+                "value": 100
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": 2
+              },
+              {
+                "calls": 2,
+                "value": 3
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": -8
+              },
+              {
+                "calls": 2,
+                "value": -9
+              },
+              {
+                "calls": 3,
+                "value": -10
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": 3000000
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": -12
+              },
+              {
+                "calls": 2,
+                "value": -12
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": 5
+              },
+              {
+                "calls": 2,
+                "value": 6
+              },
+              {
+                "calls": 3,
+                "value": 7
+              },
+              {
+                "calls": 4,
+                "value": 8
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": 100
+              },
+              {
+                "calls": 2,
+                "value": 101
+              },
+              {
+                "calls": 3,
+                "value": 102
+              },
+              {
+                "calls": 4,
+                "value": 103
+              },
+              {
+                "calls": 5,
+                "value": 104
+              }
+            ],
+            [
+              {
+                "calls": 1,
+                "value": 9
+              },
+              {
+                "calls": 2,
+                "value": 25
+              }
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2693,
+      "case_count": 14,
+      "previous_package_sha256": "15bea097fbc7f9abb82b1f81fd712b6bd437762b52538bad2e9c5f047f36e1a3",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "123 ms",
+        "memory": "47.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "e15ec9b5759093691902ef90b665a5eee3208f19b5e3374e4b4e12e24f8bc57e",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "fdcc5bcb4343f45773f70de9ffc40f8ec2b2866b680e2b0b3bd02b970ecccf74",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "1bc509fc6a66bb20acc23dbf50434d36c53ceaf6da12da9c800169019a49d8f3",
+          "native_source_sha256": "5be2f5d92673efd53bc14c5e099191dd04ab8e5a08e38e545ef8f84a7056e4d9"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 2,
+        "total_correct": 0,
+        "runtime": "115 ms",
+        "memory": "47.2 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "3925541f1b923aa9b4131e8c5aab52e983ff4da97acca8348cb87b9442afafab",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "6e420aa728574a43b0367324e526fbf3bd8fecaa1c5b39e254f19471e106e360",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at Function.callPolyfill (/w/driver.js:54:50)\n    at mci_adapter_solve (/w/driver.js:57:43)\n    at /w/driver.js:72:283\n    at Object.<anonymous> (/w/driver.js:72:404)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "1bc509fc6a66bb20acc23dbf50434d36c53ceaf6da12da9c800169019a49d8f3",
+          "native_source_sha256": "db17a9510502c6ecece60ef1e568bf125c15625d8d157b286e0d6c705e596de6"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "source_sha256": "1be4922617b26da1b4a22af430a314e998be4cd21992e7dbf68dd9e471fcac04",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 14,
+          "total_correct": 14,
+          "runtime": "106 ms",
+          "memory": "48.1 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "e15ec9b5759093691902ef90b665a5eee3208f19b5e3374e4b4e12e24f8bc57e",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "fca6a78ec45951c336e200a288287528070afd5576158c9928f07ac0ec104abf",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "1bc509fc6a66bb20acc23dbf50434d36c53ceaf6da12da9c800169019a49d8f3",
+            "native_source_sha256": "1be4922617b26da1b4a22af430a314e998be4cd21992e7dbf68dd9e471fcac04"
+          },
+          "outputs": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2704,
+      "case_count": 15,
+      "previous_package_sha256": "3dd5b9b4c1d342730d1d6853ac9326a38db005c346e62571b55830eba8f5a95d",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "102 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "43168f6d15cf36247bac9dae3b4f7d291fdc4ff1da60b1c5991286af4c41ade5",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "d544569130f06f3ac0a4d7fd37a7bca8aec53a49cf93a4c52f5f1bdf47d109cd",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "4da27818eb59d68f86a400847fe1a2be8db6cbd74c62d6deb2c1b5e1f9bfd8e1",
+          "native_source_sha256": "61ba744bef20fa192bb100d1def9dd5ae632a2fc48c18facd6e6143e044806a7"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Collected",
+        "total_testcases": 3,
+        "total_correct": 3,
+        "runtime": "101 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "bead03123985f730d7a64a789b19c54cd0ad41a59c550e6c3eefc633be30b90a",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "e18cfecfa7a1ac94d9450cfeebdd81c06e25b2f17b3f41fa498e5364b0df7e95",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "4da27818eb59d68f86a400847fe1a2be8db6cbd74c62d6deb2c1b5e1f9bfd8e1",
+          "native_source_sha256": "3f2b66f75d3fa1dccc5aae93964b725dfae70448e36481eea0919976ad029803"
+        },
+        "outputs": [
+          {
+            "error": "MCIBENCH_NATIVE_ENTRY_USED"
+          },
+          {
+            "error": "MCIBENCH_NATIVE_ENTRY_USED"
+          },
+          {
+            "error": "MCIBENCH_NATIVE_ENTRY_USED"
+          }
+        ]
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "3bac4c6ace0f9fa53d54b9570281d5b74418b5fae5eb9395411955c65a9750b6",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "105 ms",
+          "memory": "47.7 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "43168f6d15cf36247bac9dae3b4f7d291fdc4ff1da60b1c5991286af4c41ade5",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "ca2b819182c55ef2a7c327b16b4a9328b1eec88c23653a2baa65dde0561b14f6",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "4da27818eb59d68f86a400847fe1a2be8db6cbd74c62d6deb2c1b5e1f9bfd8e1",
+            "native_source_sha256": "3bac4c6ace0f9fa53d54b9570281d5b74418b5fae5eb9395411955c65a9750b6"
+          },
+          "outputs": [
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            },
+            {
+              "value": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2715,
+      "case_count": 15,
+      "previous_package_sha256": "ab2284eb0de6d52a80f94b3f701c0e1cb1fd6d15cfc5cd63d8f3fdc600e8d5ea",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "121 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "095e21f6bb0d7230ba7a9c4890476a547c079308ff4a961be05f6c4aa5f05534",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ed80f2eceab81baf257081a59f27f159edb5f6c615ef6755ab63678bfb8a1ced",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "0adc22411b4b1213c66285f4948683ce791f8096426d47e091e29b3ea30d7902",
+          "native_source_sha256": "543b84ce04adbf06643b3e82dde28e63ab1e0a4b3025323cc7cdefb0a2e043c2"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "127 ms",
+        "memory": "47.6 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "9d0ad3643efdbadd28a7fb3f0b495d926c61c4da7ba92b633aab867f9a1e3236",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "30b80784c6d3c93d39453850d0c9909f25ff3ef6669f60dbb858a063a7d2b2d8",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at cancellable (/w/driver.js:135:34)\n    at mci_adapter_solve (/w/driver.js:141:16)\n    at /w/driver.js:159:511\n    at Object.<anonymous> (/w/driver.js:159:632)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "0adc22411b4b1213c66285f4948683ce791f8096426d47e091e29b3ea30d7902",
+          "native_source_sha256": "21b4182075a3a25f9bf08ce9b952d507cbe3bc6c53e22f6cd6bc6adab7945370"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          2,
+          4,
+          5,
+          9,
+          11,
+          14
+        ],
+        "source_sha256": "d314f5dfd4383ae958182150f6de0ff67f05bf7ad598ed247a9f8390dde62997",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "125 ms",
+          "memory": "47.6 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "095e21f6bb0d7230ba7a9c4890476a547c079308ff4a961be05f6c4aa5f05534",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "43551871d58208af9d8ade762bc1ee8285b98254e0b0eaa633951520e3bb12f5",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "0adc22411b4b1213c66285f4948683ce791f8096426d47e091e29b3ea30d7902",
+            "native_source_sha256": "d314f5dfd4383ae958182150f6de0ff67f05bf7ad598ed247a9f8390dde62997"
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2721,
+      "case_count": 15,
+      "previous_package_sha256": "3bbdcf58a9ba96790adba6219c2f5ffdb107f1b4498963bb8e935675e4113d94",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "112 ms",
+        "memory": "47.9 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "b6741baa1debd471311d83c13e7d229587ebbaf9d92e1a0868963cb0d0514f57",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "3fb0e8639ab05e84ac8e40f704dfb24bba521f1e95f734fba0af3fb5aa554d19",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "61df49a2c05ca3e4477c20f83f70292ed4aa8a22df33e22983cc0539a211faa3",
+          "native_source_sha256": "ac9710bd976ebb4bc7e937bca6aaee7d0df20fc0d34e0e791b89d4d3606b9fe3"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "104 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "556eb311ac4350e2bac808b1c11334a37e6a4ba2190d531f926a935b49fd24d3",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "7293262774990373bb6708772ddef2ead07af9e5c0c48b0486260b4377af348f",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at promiseAll (/w/driver.js:135:33)\n    at mci_adapter_solve (/w/driver.js:140:27)\n    at /w/driver.js:156:450\n    at Object.<anonymous> (/w/driver.js:156:571)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "61df49a2c05ca3e4477c20f83f70292ed4aa8a22df33e22983cc0539a211faa3",
+          "native_source_sha256": "26882bfb217be889caae510eab9093392596e74816f65eba5fbd55f22c533061"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "878310989759d03c33c166ec682781614fa8d65d0b027e872572ff018954e981",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "110 ms",
+          "memory": "47.7 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "b6741baa1debd471311d83c13e7d229587ebbaf9d92e1a0868963cb0d0514f57",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "a84acddf985bd0b5b81694bae6ad91337c70252ddc9c2d6c5ff7c1b727109728",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "61df49a2c05ca3e4477c20f83f70292ed4aa8a22df33e22983cc0539a211faa3",
+            "native_source_sha256": "878310989759d03c33c166ec682781614fa8d65d0b027e872572ff018954e981"
+          },
+          "outputs": [
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            },
+            {
+              "resolved": [],
+              "t": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2723,
+      "case_count": 14,
+      "previous_package_sha256": "ef5587007789c6e8e2900cf094b0c5f2c778fac74b241dc5f1d1e024f233df63",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 14,
+        "total_correct": 14,
+        "runtime": "111 ms",
+        "memory": "47.7 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "831e74d4226863714a9080bb93c06bbcbf37d83dba44006989318a39be3e1849",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "ea9afd6ef02bf49d094665971b453b0aa252de5126c9dd8b4412ed76c3db746e",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "3d88a7f6c980e8b34cfc1511744c95a6fb81db6ba7ab2dd87346ee82de15e984",
+          "native_source_sha256": "cf93fee515764d4f7c68875dc1fc6842820cda70eb66a04b99af5192af251392"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 2,
+        "total_correct": 0,
+        "runtime": "102 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "1cd4774b17688a99fb909759bc4a5eabfe9d854de4e369040f03ac47a57d4cec",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "8490358db09eca02094d453368055ac7034164e5a77bda38a38189da2f4d0a1f",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at addTwoPromises (/w/driver.js:135:37)\n    at mci_adapter_solve (/w/driver.js:140:33)\n    at /w/driver.js:157:344\n    at Object.<anonymous> (/w/driver.js:157:465)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "3d88a7f6c980e8b34cfc1511744c95a6fb81db6ba7ab2dd87346ee82de15e984",
+          "native_source_sha256": "24550f1102f816bc225533fa92751a5de1e5848a01767b7490ba41cf5c7fda23"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          7,
+          9,
+          10,
+          11,
+          13
+        ],
+        "source_sha256": "44ebc1d4356c1f28f341440840c819baa8e03f74c6d2bcd39c70bc782fbb14f3",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 14,
+          "total_correct": 14,
+          "runtime": "103 ms",
+          "memory": "47.8 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "831e74d4226863714a9080bb93c06bbcbf37d83dba44006989318a39be3e1849",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "5808ef98ca82aeac0168d9c42afcbaa014502ce0cced1df8382f526fd7ad05b9",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "3d88a7f6c980e8b34cfc1511744c95a6fb81db6ba7ab2dd87346ee82de15e984",
+            "native_source_sha256": "44ebc1d4356c1f28f341440840c819baa8e03f74c6d2bcd39c70bc782fbb14f3"
+          },
+          "outputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2724,
+      "case_count": 15,
+      "previous_package_sha256": "56d54db97aef9c476afc946c9f4498b194993b43acd5fdf0df17d50fc1f06cb8",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "118 ms",
+        "memory": "47.5 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "13d99a3fa9a7a1b72031da53d7172c241c26cc3bc4543381f13d0e899916b655",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "8c59e181d40015d99da3e5f9ef3eda9fba4116cf9118cd953c1bdff962909f00",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "f6d4be785302c2dd0802fa40b6a95dd5323fa5afe20b75b6c4a2472337fa6fe1",
+          "native_source_sha256": "4a7c46ebdeef9fcbbb9c4027d4bc5e51c09761fab4a8072147f1f85a103951e3"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "96 ms",
+        "memory": "47.4 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "e8a9fe93081b6c38c2e45d18b78bdaf4324d08ee2a437b814b51e1cbdd4440c6",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "5627453487ce80c5b1096050a7f79bff80ec0ff16759dc8ab32101c7b71e6153",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at sortBy (/w/driver.js:54:29)\n    at mci_adapter_solve (/w/driver.js:57:8)\n    at /w/driver.js:72:431\n    at Object.<anonymous> (/w/driver.js:72:552)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "f6d4be785302c2dd0802fa40b6a95dd5323fa5afe20b75b6c4a2472337fa6fe1",
+          "native_source_sha256": "42c2f587ec8be89c8ce7b7128d61144dae060c4dd42e59eac1b9d3579a3056eb"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "a28518c54d1cd892a08eed89cafba7b55029c97f084aa8a4132fbd8f951f22b6",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "108 ms",
+          "memory": "47.8 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "13d99a3fa9a7a1b72031da53d7172c241c26cc3bc4543381f13d0e899916b655",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "93ef571e6dc6fb10de7d50bef97e9fad9f1409152fe9d63c0911812abe9013cc",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "f6d4be785302c2dd0802fa40b6a95dd5323fa5afe20b75b6c4a2472337fa6fe1",
+            "native_source_sha256": "a28518c54d1cd892a08eed89cafba7b55029c97f084aa8a4132fbd8f951f22b6"
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "qid": 2725,
+      "case_count": 15,
+      "previous_package_sha256": "96104b2cd56f09468a3aa6d3c62b4f3e3127d5204fb6dbcab9f1185850b18e8c",
+      "passed": true,
+      "reference": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 15,
+        "total_correct": 15,
+        "runtime": "108 ms",
+        "memory": "47.8 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "0f8335319b0e79e5267f1fc0d206852ac83d776ae7af03bb9c560751cd3a8268",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "e81a2bc4db8bf68212c346f5206e89cfd5bd3a7a421aceadddf802ce45a27813",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "1a0f796416fea28fa6f36cc3e2aef81f513db0344aa1448b7a6b0c67ecfc06b8",
+          "native_source_sha256": "b1e79974c5be9475561c7b131ddcb320bb885eca885246e17cdc04c0f9976434"
+        },
+        "outputs": []
+      },
+      "entry_injection": {
+        "state": "SUCCESS",
+        "ac_status": "Runtime Error",
+        "total_testcases": 3,
+        "total_correct": 0,
+        "runtime": "104 ms",
+        "memory": "47.5 MB",
+        "version": "full-corpus-native-v1",
+        "cases_sha256": "690727731cdb26018308aaeb3efe7ee7f25ffcb18f7bdf62eff57aa1b100ba9f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "25fcaf124ad275bdb867bbdc1849309c80e133c724228b80217bb13576e3e540",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "incomplete JSON execution\nError: MCIBENCH_NATIVE_ENTRY_USED\n    at cancellable (/w/driver.js:135:34)\n    at mci_adapter_solve (/w/driver.js:141:16)\n    at /w/driver.js:159:549\n    at Object.<anonymous> (/w/driver.js:159:670)\n    at Module._compile (node:internal/modules/cjs/loader:1356:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\n    at Module.load (node:internal/modules/cjs/loader:1197:32)\n    at Module._load (node:internal/modules/cjs/loader:1013:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n",
+          "comparison": {
+            "mode": "ordered"
+          },
+          "runtime_language": "javascript",
+          "adapter": "gated_native_bridge",
+          "adapter_sha256": "1a0f796416fea28fa6f36cc3e2aef81f513db0344aa1448b7a6b0c67ecfc06b8",
+          "native_source_sha256": "21b4182075a3a25f9bf08ce9b952d507cbe3bc6c53e22f6cd6bc6adab7945370"
+        },
+        "outputs": []
+      },
+      "output_sensitivity": {
+        "passed": true,
+        "counterexample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "source_sha256": "d314f5dfd4383ae958182150f6de0ff67f05bf7ad598ed247a9f8390dde62997",
+        "execution": {
+          "state": "SUCCESS",
+          "ac_status": "Collected",
+          "total_testcases": 15,
+          "total_correct": 15,
+          "runtime": "106 ms",
+          "memory": "48.0 MB",
+          "version": "full-corpus-native-v1",
+          "cases_sha256": "0f8335319b0e79e5267f1fc0d206852ac83d776ae7af03bb9c560751cd3a8268",
+          "correctness_order": "frozen_corpus_order",
+          "_meta": {
+            "driver_version": "portable-json-functions-v1",
+            "driver_sha256": "e25e0c917713d21f8558a45f6e5091e8d89f5e132219ebefa7c2334cbb12b06d",
+            "asan_required": false,
+            "execution_supervisor": 2,
+            "error": "",
+            "comparison": {
+              "mode": "ordered"
+            },
+            "runtime_language": "javascript",
+            "adapter": "gated_native_bridge",
+            "adapter_sha256": "1a0f796416fea28fa6f36cc3e2aef81f513db0344aa1448b7a6b0c67ecfc06b8",
+            "native_source_sha256": "d314f5dfd4383ae958182150f6de0ff67f05bf7ad598ed247a9f8390dde62997"
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    }
+  ]
+}

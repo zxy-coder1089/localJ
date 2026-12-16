@@ -1,0 +1,960 @@
+{
+  "version": "all-catalog-test-package-v1",
+  "qid": 1907,
+  "binding": {
+    "qid": 1907,
+    "description_sha256": "35bd4e66b173f5c0fab3b40d5e5cf056b56f2f96bfdb1f4b5b988bba5fcb43c5",
+    "image": "sha256:806c29c20527d8b38f04e9b02e03bd1a1366b31168f5ec0ac2bddd6a092dc596",
+    "descriptor_sha256": "5c7a4ca118a9a28a7354e6cc2c5e9f3c1779b7bbaa4b34e29e3c9371e110f89c",
+    "io_sha256": "55e80a6cfe1d2c1dce3b60af900f64a9f3d08f786782ec1d0866d2a1620338f4",
+    "literal_parser_sha256": "60aba7de34c3c9ca6eeef428f85fa31bb18e828ac97d3c8c6673008ca2f7f2d0",
+    "sql_answers_sha256": "7fcf7319d849e813ed26c879ca0051891037243dfb528e195fdf70cf8c29e491",
+    "javascript_protocol_sha256": "44c1df0f039db57d35599d985dbc7eebd3626e735357ba1f38f9823df9bc12d8",
+    "javascript_async_sha256": "2ce0efe3b958595befea444c73529dd49d9c4fc7f7224ad4bfaf16ccd19930ee",
+    "javascript_answers_sha256": "817edaf72c57ffac36a2fc6e2d1fe37779bc9cb6f35a6ba9fba36885bdccb8c7",
+    "javascript_references_sha256": "a2399181b5af7ff980b6e097949aae15aebb6b9c3f4d2976dc215f48eca50318",
+    "javascript_packages_sha256": "286470704c39902fbd004a73ec3fec5c4f7a7e8df6c12aa0c0279c4366a88669",
+    "native_javascript_sha256": "e34a184cdb7d8a6217a6dbc9a3974501a8beccec33b78ca1fe699fa643e8fc7a",
+    "native_executor_sha256": "2235ebaf4f29cfa29a13b7c5552a93f76606e907ccb03ca35158792cf7eda4b5",
+    "javascript_clock_sha256": "8ebff7832df42941ba0d31877f1033c6fb3a657c474f8e5df6c595911302a5d6",
+    "driver_sha256": "a7adb6f0b7f7e8f4aa7e79e99980204f116ac9a7f10624003c34067fcfdc8b5b",
+    "checker_sha256": "2d1e9ed30338745db4b8b2cd6a66f335fd357e4daa069a09c32eff20a6c9d0f1",
+    "semantics_sha256": "495c107d8a30cd147f1ebc09b0ad834c51420cf96244c784d7c21aeff8029f0d",
+    "builder_sha256": "33d2147832ca36c0c3b7141db56ddeea3d8c6bd2854b6c93ea34ff5025e57719"
+  },
+  "descriptor": {
+    "qid": 1907,
+    "kind": "database",
+    "official": [
+      {
+        "args": {
+          "tables": {
+            "Accounts": {
+              "columns": [
+                "account_id",
+                "income"
+              ],
+              "rows": [
+                [
+                  3,
+                  108939
+                ],
+                [
+                  2,
+                  12747
+                ],
+                [
+                  8,
+                  87709
+                ],
+                [
+                  6,
+                  91796
+                ]
+              ],
+              "types": [
+                "INTEGER",
+                "INTEGER"
+              ]
+            }
+          }
+        },
+        "expected": {
+          "columns": [
+            "category",
+            "accounts_count"
+          ],
+          "rows": [
+            [
+              "Low Salary",
+              1
+            ],
+            [
+              "Average Salary",
+              0
+            ],
+            [
+              "High Salary",
+              3
+            ]
+          ]
+        },
+        "origin": "official_example"
+      }
+    ],
+    "comparison": {
+      "mode": "table",
+      "unordered_rows": true,
+      "dialect": "sqlite",
+      "mutation": false
+    },
+    "interface_note": "Input data uses the args object and the exact output shape of the public JSON examples below. For design classes, process the ops/args trace and return the complete result array. For in-place methods, return the final required mutated result; counted prefixes use the {return,mutated} shape shown. TreeNode arrays use LeetCode level order: assign children only to NON-NULL queued parents. A null element is a MISSING child, never a zero-valued node; never link or visit null placeholders. ListNode arrays are the values from head to tail.\nDatabase inputs preserve declared column types: TEXT cells are strings even when displayed as digits; INTEGER cells are integers, never booleans. Preserve leading zeroes in TEXT and use null only for SQL NULL. Output column aliases are checked, except q177: its native contract returns a single scalar salary/null. The illustrated getNthHighestSalary(n) heading is a harness label, not candidate behavior; any one string column heading is accepted for q177 while row count, column count, value and type remain checked. The selected target language determines the SQL dialect: SQLite uses named :parameter inputs; native MySQL 8.0 uses @parameter session variables and the native stored-function interface for q177. Never mix the two dialects. For q180 ConsecutiveNums preserves VARCHAR Logs.num as a string; no numeric cast is implied by the sample display. For mutation tasks return the final table after executing the required mutation; do not substitute a SELECT solution. ",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                3,
+                108939
+              ],
+              [
+                2,
+                12747
+              ],
+              [
+                8,
+                87709
+              ],
+              [
+                6,
+                91796
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            1
+          ],
+          [
+            "Average Salary",
+            0
+          ],
+          [
+            "High Salary",
+            3
+          ]
+        ]
+      },
+      "origin": "official_example"
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                0
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            1
+          ],
+          [
+            "Average Salary",
+            0
+          ],
+          [
+            "High Salary",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                19999
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            1
+          ],
+          [
+            "Average Salary",
+            0
+          ],
+          [
+            "High Salary",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                20000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            0
+          ],
+          [
+            "Average Salary",
+            1
+          ],
+          [
+            "High Salary",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                50000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            0
+          ],
+          [
+            "Average Salary",
+            1
+          ],
+          [
+            "High Salary",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                50001
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            0
+          ],
+          [
+            "Average Salary",
+            0
+          ],
+          [
+            "High Salary",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                19999
+              ],
+              [
+                2,
+                20000
+              ],
+              [
+                3,
+                50000
+              ],
+              [
+                4,
+                50001
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            1
+          ],
+          [
+            "Average Salary",
+            2
+          ],
+          [
+            "High Salary",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                10000
+              ],
+              [
+                2,
+                15000
+              ],
+              [
+                3,
+                19000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            3
+          ],
+          [
+            "Average Salary",
+            0
+          ],
+          [
+            "High Salary",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                25000
+              ],
+              [
+                2,
+                30000
+              ],
+              [
+                3,
+                45000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            0
+          ],
+          [
+            "Average Salary",
+            3
+          ],
+          [
+            "High Salary",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                60000
+              ],
+              [
+                2,
+                75000
+              ],
+              [
+                3,
+                99999
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            0
+          ],
+          [
+            "Average Salary",
+            0
+          ],
+          [
+            "High Salary",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                20000
+              ],
+              [
+                3,
+                50000
+              ],
+              [
+                4,
+                50001
+              ],
+              [
+                5,
+                100000
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            1
+          ],
+          [
+            "Average Salary",
+            2
+          ],
+          [
+            "High Salary",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                19999
+              ],
+              [
+                2,
+                20000
+              ],
+              [
+                3,
+                20001
+              ],
+              [
+                4,
+                49999
+              ],
+              [
+                5,
+                50000
+              ],
+              [
+                6,
+                50001
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                999999
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            2
+          ],
+          [
+            "Average Salary",
+            4
+          ],
+          [
+            "High Salary",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "args": {
+        "tables": {
+          "Accounts": {
+            "columns": [
+              "account_id",
+              "income"
+            ],
+            "rows": [
+              [
+                1,
+                19999
+              ],
+              [
+                2,
+                20000
+              ],
+              [
+                3,
+                50000
+              ],
+              [
+                4,
+                50001
+              ],
+              [
+                5,
+                12345
+              ],
+              [
+                6,
+                23456
+              ],
+              [
+                7,
+                34567
+              ],
+              [
+                8,
+                45678
+              ],
+              [
+                9,
+                56789
+              ],
+              [
+                10,
+                67890
+              ]
+            ],
+            "types": [
+              "INTEGER",
+              "INTEGER"
+            ]
+          }
+        }
+      },
+      "origin": "model_input_independent_execution",
+      "expected": {
+        "columns": [
+          "category",
+          "accounts_count"
+        ],
+        "rows": [
+          [
+            "Low Salary",
+            2
+          ],
+          [
+            "Average Salary",
+            5
+          ],
+          [
+            "High Salary",
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "cases_sha256": "14f887500ab754cd8f1bfe5fde0b15aeaf03b4e9ac724a48cc9f58fc32cb7408",
+  "comparison": {
+    "mode": "table",
+    "unordered_rows": true,
+    "dialect": "sqlite",
+    "mutation": false
+  },
+  "oracles": [
+    {
+      "language": "python3",
+      "code": "def solve(data: dict):\n    rows = data[\"tables\"][\"Accounts\"][\"rows\"]\n    low = avg = high = 0\n    for r in rows:\n        income = r[1]\n        if income < 20000:\n            low += 1\n        elif income <= 50000:\n            avg += 1\n        else:\n            high += 1\n    return {\n        \"columns\": [\"category\", \"accounts_count\"],\n        \"rows\": [\n            [\"Low Salary\", low],\n            [\"Average Salary\", avg],\n            [\"High Salary\", high],\n        ],\n    }",
+      "code_sha256": "baed3fef735f2e5e4a0978b00b1e123836d89e00e7d117c8c30188f35059cdf0",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "30 ms",
+        "memory": "11.5 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b14a3d88abc8c26586fa9cfe20337945abaecaf37bb3c9fdf246f1273f21ee1f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "1162acbbcaca38bfe0dc033607e92d08feea4d240491c68c2ca897d24868f609",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "code": "SELECT 'Low Salary' AS category, COUNT(*) AS accounts_count FROM Accounts WHERE income < 20000\nUNION ALL\nSELECT 'Average Salary', COUNT(*) FROM Accounts WHERE income BETWEEN 20000 AND 50000\nUNION ALL\nSELECT 'High Salary', COUNT(*) FROM Accounts WHERE income > 50000;",
+      "code_sha256": "b636a461e36f9bb88a278b9df77e49993a9f9e18fe9c40fcee8a3058af8a5563",
+      "origin": "independently_generated_oracle",
+      "reference_sha256": null,
+      "official_gate": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 1,
+        "total_correct": 1,
+        "runtime": "26 ms",
+        "memory": "12.3 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "b14a3d88abc8c26586fa9cfe20337945abaecaf37bb3c9fdf246f1273f21ee1f",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "844947ca21d19e80108a49cbe956445d52b20e1d3ee154cbc6222143606ee11d",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates": [
+    {
+      "language": "python3",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "27 ms",
+        "memory": "11.7 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "14f887500ab754cd8f1bfe5fde0b15aeaf03b4e9ac724a48cc9f58fc32cb7408",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "6db05fcd69de9e12f0a14585d99ad4071a49456781b8d85bf7a5fca16fb8dae6",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    },
+    {
+      "language": "sqlite",
+      "verdict": {
+        "state": "SUCCESS",
+        "ac_status": "Accepted",
+        "total_testcases": 13,
+        "total_correct": 13,
+        "runtime": "29 ms",
+        "memory": "12.2 MB",
+        "version": "full-corpus-json-v1",
+        "cases_sha256": "14f887500ab754cd8f1bfe5fde0b15aeaf03b4e9ac724a48cc9f58fc32cb7408",
+        "correctness_order": "frozen_corpus_order",
+        "_meta": {
+          "driver_version": "portable-json-functions-v1",
+          "driver_sha256": "caf0a81ac9bea0504a231de084817b7c5a53d66f723624387a40a329e1f454df",
+          "asan_required": false,
+          "execution_supervisor": 2,
+          "error": "",
+          "comparison": {
+            "mode": "table",
+            "unordered_rows": true,
+            "dialect": "sqlite",
+            "mutation": false
+          },
+          "runtime_language": "python3"
+        },
+        "outputs": []
+      }
+    }
+  ],
+  "gates_passed": true,
+  "generated_count": 12,
+  "reference_languages": [
+    "python3",
+    "sqlite"
+  ],
+  "evidence_level": "executed_oracle_agreement",
+  "constraint_evidence": "model_proposed_validator",
+  "validator": {
+    "code": "def solve(data: dict) -> bool:\n    if not isinstance(data, dict):\n        return False\n    if set(data.keys()) != {\"tables\"}:\n        return False\n    tables = data[\"tables\"]\n    if not isinstance(tables, dict):\n        return False\n    if set(tables.keys()) != {\"Accounts\"}:\n        return False\n    t = tables[\"Accounts\"]\n    if not isinstance(t, dict):\n        return False\n    if set(t.keys()) != {\"columns\", \"rows\", \"types\"}:\n        return False\n    cols = t[\"columns\"]\n    rows = t[\"rows\"]\n    types = t[\"types\"]\n    if not isinstance(cols, list) or not isinstance(rows, list) or not isinstance(types, list):\n        return False\n    if cols != [\"account_id\", \"income\"]:\n        return False\n    if types != [\"INTEGER\", \"INTEGER\"]:\n        return False\n    seen = set()\n    for r in rows:\n        if not isinstance(r, list) or len(r) != 2:\n            return False\n        aid, inc = r\n        if isinstance(aid, bool) or not isinstance(aid, int):\n            return False\n        if isinstance(inc, bool) or not isinstance(inc, int):\n            return False\n        if aid in seen:\n            return False\n        seen.add(aid)\n    return True",
+    "code_sha256": "1172e386c34288a9bf369327f90bbf6eb6c0448bd00556ab1baa4e518d96ca42",
+    "gate": {
+      "state": "SUCCESS",
+      "ac_status": "Accepted",
+      "total_testcases": 3,
+      "total_correct": 3,
+      "runtime": "24 ms",
+      "memory": "11.6 MB",
+      "version": "full-corpus-json-v1",
+      "cases_sha256": "ffac89f2fc379a285839b2c07ca0718499fcfca1f6741b39749c1e4750839808",
+      "correctness_order": "frozen_corpus_order",
+      "_meta": {
+        "driver_version": "portable-json-functions-v1",
+        "driver_sha256": "52923b970154cd530662eae1cac67c6ce5b5f157b8b5b9254bee6adf609577a9",
+        "asan_required": false,
+        "execution_supervisor": 2,
+        "error": "",
+        "comparison": {
+          "mode": "ordered"
+        },
+        "runtime_language": "python3"
+      },
+      "outputs": []
+    }
+  },
+  "leetcode_alignment": "not_measured",
+  "limitations": [
+    "finite_tests_not_proof",
+    "oracle_agreement_can_share_errors",
+    "model_proposed_constraints_not_manual_review"
+  ],
+  "package_sha256": "a9c0258111a11b32d8405c4570edf9df9dc67989f78e8bc18f7c1d2d9da40044"
+}

@@ -1,0 +1,10 @@
+from typing import List
+
+class Solution:
+    def trailingZeroes(self, n: int):
+        total = 0
+        power = 5
+        while power <= n:
+            total += n // power
+            power *= 5
+        return total

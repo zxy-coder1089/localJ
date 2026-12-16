@@ -1,0 +1,72 @@
+{
+  "language": "python3",
+  "response": {
+    "raw": "```python\ndef solve(data: dict):\n    tables = data.get(\"tables\", {})\n    dept = tables.get(\"Department\", {})\n    columns = dept.get(\"columns\", [])\n    rows = dept.get(\"rows\", [])\n\n    idx = {c: i for i, c in enumerate(columns)}\n    id_i = idx.get(\"id\")\n    rev_i = idx.get(\"revenue\")\n    mon_i = idx.get(\"month\")\n\n    months = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\",\n              \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]\n\n    out_cols = [\"id\"] + [m + \"_Revenue\" for m in months]\n\n    data_map = {}\n    for r in rows:\n        did = r[id_i]\n        mon = r[mon_i]\n        rev = r[rev_i]\n        if did not in data_map:\n            data_map[did] = {}\n        data_map[did][mon] = rev\n\n    out_rows = []\n    for did in sorted(data_map.keys()):\n        row = [did]\n        for m in months:\n            row.append(data_map[did].get(m, None))\n        out_rows.append(row)\n\n    return {\"columns\": out_cols, \"rows\": out_rows}\n```",
+    "code": "def solve(data: dict):\n    tables = data.get(\"tables\", {})\n    dept = tables.get(\"Department\", {})\n    columns = dept.get(\"columns\", [])\n    rows = dept.get(\"rows\", [])\n\n    idx = {c: i for i, c in enumerate(columns)}\n    id_i = idx.get(\"id\")\n    rev_i = idx.get(\"revenue\")\n    mon_i = idx.get(\"month\")\n\n    months = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\",\n              \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]\n\n    out_cols = [\"id\"] + [m + \"_Revenue\" for m in months]\n\n    data_map = {}\n    for r in rows:\n        did = r[id_i]\n        mon = r[mon_i]\n        rev = r[rev_i]\n        if did not in data_map:\n            data_map[did] = {}\n        data_map[did][mon] = rev\n\n    out_rows = []\n    for did in sorted(data_map.keys()):\n        row = [did]\n        for m in months:\n            row.append(data_map[did].get(m, None))\n        out_rows.append(row)\n\n    return {\"columns\": out_cols, \"rows\": out_rows}",
+    "raw_sha256": "86992d4ac929733d21e0a41024924d1ad1b7cda2a42d9d6e3dc554bdf0378cb7",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2031,
+      "completion_tokens": 280,
+      "total_tokens": 2311,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 495
+    },
+    "generation": {
+      "version": "generation-diagnostics-v2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "purpose": "solution",
+          "started_at": "2026-10-17T01:56:51.245243+00:00",
+          "request": {
+            "endpoint": "https://api.deepseek.com/chat/completions",
+            "model": "deepseek-flash",
+            "temperature": 0.3,
+            "max_tokens": 8192,
+            "enable_thinking": false,
+            "prompt_sha256": "c073af0cef3d48e3ab1c812abffda93ab76d7eb7f1a2d4e44aa76bce35641f12",
+            "thinking_control": {
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          },
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 2031,
+            "completion_tokens": 280,
+            "total_tokens": 2311,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 495
+          },
+          "content_chars": 925,
+          "reasoning_chars": 0,
+          "retry_scheduled": false,
+          "duration_ms": 1735.0,
+          "code": "ok",
+          "message": "已返回代码",
+          "suggestion": "",
+          "retryable": false,
+          "response_bytes": 1470,
+          "response_sha256": "e22a026920776a76724daac2d692ab8088f9b87719c0b72d4abc7dc2b847c476",
+          "request_id": null,
+          "response_declared_bytes": null,
+          "response_read_complete": true,
+          "response_body": "{\n  \"id\": \"85b4e641-610a-4911-914a-44dd02d387d8\",\n  \"object\": \"chat.completion\",\n  \"created\": 1792202215,\n  \"model\": \"deepseek-flash\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"```python\\ndef solve(data: dict):\\n    tables = data.get(\\\"tables\\\", {})\\n    dept = tables.get(\\\"Department\\\", {})\\n    columns = dept.get(\\\"columns\\\", [])\\n    rows = dept.get(\\\"rows\\\", [])\\n\\n    idx = {c: i for i, c in enumerate(columns)}\\n    id_i = idx.get(\\\"id\\\")\\n    rev_i = idx.get(\\\"revenue\\\")\\n    mon_i = idx.get(\\\"month\\\")\\n\\n    months = [\\\"Jan\\\", \\\"Feb\\\", \\\"Mar\\\", \\\"Apr\\\", \\\"May\\\", \\\"Jun\\\",\\n              \\\"Jul\\\", \\\"Aug\\\", \\\"Sep\\\", \\\"Oct\\\", \\\"Nov\\\", \\\"Dec\\\"]\\n\\n    out_cols = [\\\"id\\\"] + [m + \\\"_Revenue\\\" for m in months]\\n\\n    data_map = {}\\n    for r in rows:\\n        did = r[id_i]\\n        mon = r[mon_i]\\n        rev = r[rev_i]\\n        if did not in data_map:\\n            data_map[did] = {}\\n        data_map[did][mon] = rev\\n\\n    out_rows = []\\n    for did in sorted(data_map.keys()):\\n        row = [did]\\n        for m in months:\\n            row.append(data_map[did].get(m, None))\\n        out_rows.append(row)\\n\\n    return {\\\"columns\\\": out_cols, \\\"rows\\\": out_rows}\\n```\"\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 2031,\n    \"completion_tokens\": 280,\n    \"total_tokens\": 2311,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1536\n    },\n    \"prompt_cache_hit_tokens\": 1536,\n    \"prompt_cache_miss_tokens\": 495\n  },\n  \"system_fingerprint\": \"e72d3c7f663d3e1383b00b3884cb4501\"\n}",
+          "response_capture_truncated": false,
+          "response_capture_limit_chars": 262144,
+          "retry_delay_seconds": null
+        }
+      ]
+    }
+  },
+  "reference_sha256": null
+}
