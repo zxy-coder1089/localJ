@@ -1,6 +1,6 @@
 # local/ — MCIBench 本地判题系统（十语言、离线、可复现）
 
-**当前题库与恢复方式**　公开仓库保留代码和 100 题基准用例。正式评测使用独立的 1,260 题 × 10 语言数据包（v2），包含评测提示、接口模板、测试用例和参考源码。请先阅读[版本清单与恢复说明](docs/benchmark-data.md)。下文的 500 题数据为早期版本。
+**当前题库与恢复方式**　公开仓库保留代码和 100 题基准用例。正式评测使用独立的 1,260 题 × 10 语言数据包（v3，2026-12-17），包含评测提示、接口模板、测试用例和参考源码；v3 修复了 fullref 回归的 P0/P1 问题并在最终判题闭包下验证 12,600/12,600 个参考解槽位。请先阅读[版本清单与恢复说明](docs/benchmark-data.md)。下文的 500 题数据为早期版本。
 
 大模型生成代码后，本地调用 **10 种语言**的编译器（Docker 沙箱、`--network none` 断网可跑）
 编译运行测试用例，判定 AC/WA/CE/RE/TLE，输出与历史 LeetCode 判题结果**同构**的 JSON。
@@ -95,7 +95,7 @@ python -m local.tools.run_batch --batch eval_xxx --models "kimi-k2.5,deepseek-v4
   --behavior-problems 5 --behavior-cases 5 --key sk-xxxx
 ```
 
-仪表盘（`local/dashboard`，端口 8091）里也能直接发起：模型、语言、题量（前 N 题）、
+仪表盘（`local/dashboard`，默认端口 8090；`config.eval500.yaml` 为 8091）里也能直接发起：模型、语言、题量（前 N 题）、
 指定题号、采样次数、行为矩阵题数都是表单参数。
 
 ## 代码翻译（trans）
