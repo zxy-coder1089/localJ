@@ -1,6 +1,6 @@
 # local/ — MCIBench 本地判题系统（十语言、离线、可复现）
 
-**当前题库与恢复方式**　公开仓库保留代码和 100 题基准用例。正式评测使用独立的 1,260 题 × 10 语言数据包（v3，2026-12-17），包含评测提示、接口模板、测试用例和参考源码；v3 修复了 fullref 回归的 P0/P1 问题并在最终判题闭包下验证 12,600/12,600 个参考解槽位。请先阅读[版本清单与恢复说明](docs/benchmark-data.md)。下文的 500 题数据为早期版本。
+**当前题库与恢复方式**　公开仓库保留代码和 100 题基准用例。正式评测使用独立的 1,260 题 × 10 语言数据包（v3，2026-12-17），包含评测提示、接口模板、测试用例和参考源码；v3 修复了 fullref 回归的 P0/P1 问题并在最终判题闭包下验证 12,600/12,600 个参考解槽位。请先阅读[版本清单与恢复说明](docs/benchmark-data.md)。
 
 大模型生成代码后，本地调用 **10 种语言**的编译器（Docker 沙箱、`--network none` 断网可跑）
 编译运行测试用例，判定 AC/WA/CE/RE/TLE，输出与历史 LeetCode 判题结果**同构**的 JSON。
@@ -157,19 +157,12 @@ Java 撞 64KB 单方法字节码上限、Rust 撞常量上限。`harness/dataio.
 | ArkTS | `number` 是 IEEE-754 双精度 | 位宽声明按 **53** 计算（与 JavaScript 一致），避免用完 64 位导致丢用例 |
 | ArkTS | 大驱动 | `tsc` 对 2 MB 驱动约 1.2 s，120 s 预算充足；判题器按 1.5 MB 分块 |
 
-## 参考解（reference）与生成工具链（历史 500 题版本）
+## 参考解（reference）与生成工具链
 
-十语言共 **5000 个槽位**（500 题 × 10 语言），参考解目录：
+参考解目录：
 `MCIBench-test/solutions/reference/<qid>/<qid>_<Label>_ans1.txt`（`load_reference` 的唯一路径）。
 
-| 语言 | 参考解 | 复核 |
-|---|---:|---|
-| 原 8 语言（历史） | 约 50%（Rust 248/500、C++ 269/500 …）| — |
-| **仓颉** | **500 / 500** | 全量复核 500/500 Accepted |
-| **ArkTS** | **500 / 500** | 全量复核 500/500 Accepted |
-
-> "500 题 8 语言参考解齐全"指的是主库 `references` 表；磁盘目录只有约一半。
-> 仓颉/ArkTS 是目前覆盖最全的语言。
+当前 v3 的参考解覆盖与校验见[版本清单与恢复说明](docs/benchmark-data.md)。
 
 生成流程（Agent 自己写、自己验、自己归档）：
 
@@ -197,15 +190,6 @@ powershell -File local/tools/refgen_codex.ps1 -Langs arkts -Shard 1 -Shards 3 -M
 
 多解题通过校验器的答案折叠成同一个 token；浮点统一 12 位有效数字，列表是否保序由题目规格决定。
 **U 低只说明行为集中，不代表代码正确。**
-
-## 与旧链路的对应
-
-| 旧（LeetCode） | 新（本地） |
-|---|---|
-| `CodeTest6.py -submit_gen/-submit_trans` | `local/judge.py -submit_gen/-submit_trans` |
-| cookie 池 / curl_cffi / CSRF / 分片脚本 | 全部不需要（旧脚本保留备用） |
-| LeetCode 隐藏测试 | 本地语料（500 题，经多语言差分 + 校验器验证） |
-| 判题 JSON（9 字段） | 本地生成同 schema JSON |
 
 ## 已知口径差异
 
