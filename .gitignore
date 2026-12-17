@@ -55,13 +55,13 @@ docs/reviews/**/*.db
 docs/reviews/**/model-plan-*.json
 
 
-# ÒÇ±íÅÌÊı¾İ¿âÊÇÉú³ÉÎï£¬Ìå»ı 100MB+£¬²»½ø°æ±¾¿â
+# ä»ªè¡¨ç›˜æ•°æ®åº“æ˜¯ç”Ÿæˆç‰©ï¼Œä½“ç§¯ 100MB+ï¼Œä¸è¿›ç‰ˆæœ¬åº“
 dashboard/packages/server/data/*.db
 dashboard/packages/server/data/*.db-wal
 dashboard/packages/server/data/*.db-shm
 
-# ½»½ÓÎÄµµÖ»ÔÚ±¾µØ±£Áô£¬²»Èë¿â
-docs/½»½ÓÎÄµµ*.md
+# äº¤æ¥æ–‡æ¡£åªåœ¨æœ¬åœ°ä¿ç•™ï¼Œä¸å…¥åº“
+docs/äº¤æ¥æ–‡æ¡£*.md
 # åˆ¤é¢˜é•œåƒçš„ç¦»çº¿ä¾èµ–åŒ…ï¼ˆä»“é¢‰ SDK / ohos-typescriptï¼Œçº¦ 275 MBï¼‰
 docker/vendor/
 
@@ -69,3 +69,15 @@ docs/reviews/**/*.sqlite3
 dashboard/dist-linux/
 tmp/
 tmp_duipai/
+
+# ç§æœ‰é¢˜åº“å¿«ç…§ä¸ä¸´æ—¶æ–‡ä»¶ã€‚å·²è·Ÿè¸ªçš„åŸºå‡†ç”¨ä¾‹ä»ç”± Git ç®¡ç†ã€‚
+/private-data/
+/testcases/[0-9]*/
+/testcases/.publication_history/
+/testcases/.publishing
+/_tmp_todo.txt
+/refgen_pilot.txt
+/refgen_todo.txt
+/.env
+/.env.*
+!/.env.example

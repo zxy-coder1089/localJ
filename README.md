@@ -1,5 +1,7 @@
 # local/ — MCIBench 本地判题系统（十语言、离线、可复现）
 
+**当前题库与恢复方式**　公开仓库保留代码和 100 题基准用例。正式评测使用独立的 1,260 题数据包，包含评测提示、接口模板、测试用例和参考源码。请先阅读[版本清单与恢复说明](docs/benchmark-data.md)。下文的 500 题数据为早期版本。
+
 大模型生成代码后，本地调用 **10 种语言**的编译器（Docker 沙箱、`--network none` 断网可跑）
 编译运行测试用例，判定 AC/WA/CE/RE/TLE，输出与历史 LeetCode 判题结果**同构**的 JSON。
 下游 pass@k、CSV、数据库导入、仪表盘零改动；历史 LeetCode 结果保留，仅新评测走本地口径。
@@ -155,7 +157,7 @@ Java 撞 64KB 单方法字节码上限、Rust 撞常量上限。`harness/dataio.
 | ArkTS | `number` 是 IEEE-754 双精度 | 位宽声明按 **53** 计算（与 JavaScript 一致），避免用完 64 位导致丢用例 |
 | ArkTS | 大驱动 | `tsc` 对 2 MB 驱动约 1.2 s，120 s 预算充足；判题器按 1.5 MB 分块 |
 
-## 参考解（reference）与生成工具链
+## 参考解（reference）与生成工具链（历史 500 题版本）
 
 十语言共 **5000 个槽位**（500 题 × 10 语言），参考解目录：
 `MCIBench-test/solutions/reference/<qid>/<qid>_<Label>_ans1.txt`（`load_reference` 的唯一路径）。
