@@ -985,7 +985,7 @@ _GO_USER_PKG_MARKERS = [
     ('"sort"', "sort."), ('"strings"', "strings."), ('"strconv"', "strconv."),
     ('"math"', "math."), ('"container/heap"', "heap."), ('"regexp"', "regexp."),
     ('"slices"', "slices."), ('"bytes"', "bytes."), ('"unicode"', "unicode."),
-    ('"container/list"', "list."),
+    ('"container/list"', "list."), ('"math/bits"', "bits."), ('"math/big"', "big."),
 ]
 
 

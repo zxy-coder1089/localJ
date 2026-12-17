@@ -17,6 +17,7 @@ inline void string_value(const std::string& s) {
 }
 template<class T> void value(const T& v) {
     if constexpr (std::is_same_v<T, std::string>) string_value(v);
+    else if constexpr (std::is_same_v<T, char>) string_value(std::string(1, v));
     else if constexpr (std::is_same_v<T, bool>) std::cout << (v ? "true" : "false");
     else if constexpr (std::is_integral_v<T>) std::cout << v;
     else if constexpr (std::is_floating_point_v<T>) {
@@ -41,6 +42,23 @@ template<class T> void emit(int c, int op, const T& v) {
 }
 }
 '''
+
+
+def _cpp_char_grid_literal(typ, value, j):
+    """The Python signature says List[List[str]], the C++ template char[][].
+
+    Build char literals from the one-character strings instead of passing
+    vector<vector<string>> to a vector<vector<char>> parameter (q3127).
+    """
+    if typ.replace(" ", "").replace("std::", "") != "vector<vector<char>>":
+        return None
+    if not isinstance(value, list):
+        return None
+    for row in value:
+        if not isinstance(row, list) or not all(isinstance(c, str) and len(c) == 1 for c in row):
+            return None
+    rows = ", ".join("{" + ", ".join("'" + c.replace("\\", "\\\\").replace("'", "\\'") + "'" for c in row) + "}" for row in value)
+    return f"{typ} _a{j} = {{{rows}}};\n"
 
 
 def render_cpp_output(sig, entry, inputs, user_code):
@@ -73,6 +91,10 @@ def render_cpp_output(sig, entry, inputs, user_code):
 }}
 """)
                         continue
+                grid = _cpp_char_grid_literal(typ, value, j)
+                if grid is not None:
+                    parts.append(grid)
+                    continue
                 parts.append(f'{typ} _a{j} = {_arg_expr("cpp", entry, sig, j, case["args"][p.name])};\n')
             args = ', '.join(f'_a{j}' for j in range(len(sig.params)))
             parts.append(f'Solution sol; auto _got = sol.{entry["method_name"]}({args});\n')

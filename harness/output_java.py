@@ -42,6 +42,17 @@ SERIALIZER = r'''
 '''
 
 
+PAIR_HELPER = r'''
+class Pair<K, V> {
+    private final K key;
+    private final V value;
+    public Pair(K key, V value) { this.key = key; this.value = value; }
+    public K getKey() { return key; }
+    public V getValue() { return value; }
+}
+'''
+
+
 def render_java_output(sig, entry, inputs, user_code):
     from local.harness import dataio
     from local.harness.render import PRELUDE, hoist_java_imports, _java_array_type
@@ -93,7 +104,10 @@ def render_java_output(sig, entry, inputs, user_code):
             blocks.append(''.join(body))
         calls = '\n'.join(f'run{i}();' for i in range(len(inputs)))
     encoded = ' '.join(tokens)
-    return (PRELUDE['java'] + '\n'.join(imports) + '\n' + code + '\npublic class Judge {\n'
+    # LeetCode Java snippets sometimes use Pair<K,V> without an import (q826,
+    # q854).  Supply a minimal comparable-compatible generic when referenced.
+    pair_helper = PAIR_HELPER if ('Pair<' in code and 'class Pair' not in code) else ''
+    return (PRELUDE['java'] + '\n'.join(imports) + '\n' + pair_helper + code + '\npublic class Judge {\n'
             + SERIALIZER + dataio.data_decl('java', encoded) + dataio.reader_source('java', encoded)
             + ''.join(blocks) + 'public static void main(String[] args) { __initRd(__ENC);\n'
             + calls + '\n}\n}\n')

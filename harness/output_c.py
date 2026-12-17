@@ -109,9 +109,25 @@ def _design_args(ctypes, values):
     return '\n'.join(declarations) + '\n', args
 
 
+def _c_leetcode_types(user_code):
+    # LeetCode's C runner pre-defines ListNode/TreeNode; some accepted C
+    # references use struct ListNode as a generic node without defining it
+    # (q241/736/828/886/1129/1345/1604/2808/2982).  Add the conventional
+    # definition only when referenced and not already defined by the user.
+    import re
+    extra = []
+    if ("struct ListNode" in user_code
+            and not re.search(r"struct\s+ListNode\s*\{", user_code)):
+        extra.append("struct ListNode { int val; struct ListNode *next; };\n")
+    if ("struct TreeNode" in user_code
+            and not re.search(r"struct\s+TreeNode\s*\{", user_code)):
+        extra.append("struct TreeNode { int val; struct TreeNode *left; struct TreeNode *right; };\n")
+    return "".join(extra)
+
+
 def render_c_output(sig, entry, inputs, user_code):
     from local.harness.render import PRELUDE, render_c_arguments, DESIGN_OPS
-    parts = [PRELUDE['c'], SERIALIZER, user_code, '\nint main(void) {\n']
+    parts = [PRELUDE['c'], SERIALIZER, _c_leetcode_types(user_code), user_code, '\nint main(void) {\n']
     if isinstance(sig, PlainSig):
         if sig.ret is None:
             raise UnsupportedProblemError('void plain output requires a mutation contract')

@@ -1,10 +1,13 @@
 """Go input-only driver, preserving explicitly declared import aliases."""
+import json
+
 from local.harness.typespec import PlainSig, UnsupportedProblemError
 
 
 def render_go_output(sig, entry, inputs, user_code):
     from local.harness.render import (harvest_go_imports, clean_go_user_code,
                                       _GO_USER_PKG_MARKERS, _arg_expr, value_expr)
+    from local.harness import dataio
     specs = harvest_go_imports(user_code)
     code = clean_go_user_code(user_code)
     if not specs:
@@ -30,6 +33,38 @@ def render_go_output(sig, entry, inputs, user_code):
     fmt = require('fmt', '_mci_fmt')
     js = require('encoding/json', '_mci_json')
     reflect = require('reflect', '_mci_reflect')
+    # Huge [][]int arguments become one compact token string parsed at run time.
+    # A 200k-row composite literal makes the Go compiler exceed its memory budget
+    # (q3480: compile killed in a 3 GB container). Only shapes declared as
+    # [][]int are compacted; everything else keeps the historical literal path.
+    param_types = entry.get("param_types") or []
+    big: dict[tuple[int, int], str] = {}
+    if isinstance(sig, PlainSig):
+        for i, case in enumerate(inputs):
+            for j, p in enumerate(sig.params):
+                if j < len(param_types) and param_types[j] == "[][]int":
+                    payload = dataio.large_integer_matrix(case["args"][p.name])
+                    if payload is not None:
+                        big[(i, j)] = payload
+    rows_helper = ""
+    if big:
+        strings_alias = require('strings', '_mci_strings')
+        strconv_alias = require('strconv', '_mci_strconv')
+        rows_helper = (
+            'func _mciRows(d string, rows int) [][]int {\n'
+            f'fs := {strings_alias}Fields(d)\n'
+            'p := 0\n'
+            'out := make([][]int, rows)\n'
+            'for i := 0; i < rows; i++ {\n'
+            f'n, _ := {strconv_alias}Atoi(fs[p]); p++\n'
+            'row := make([]int, n)\n'
+            'for j := 0; j < n; j++ {\n'
+            f'row[j], _ = {strconv_alias}Atoi(fs[p]); p++\n'
+            '}\n'
+            'out[i] = row\n'
+            '}\n'
+            'return out\n'
+            '}\n')
     parts = ['package main\nimport (\n', '\n'.join(specs), '\n)\n', code, '\n',
              'func _mci_normalize(value interface{}) interface{} {\n',
              'if value == nil { return nil }\n',
@@ -42,14 +77,30 @@ def render_go_output(sig, entry, inputs, user_code):
              f'data, err := {js}Marshal(map[string]interface{{}}{{"case":c,"op":op,"value":_mci_normalize(value)}})\n',
              'if err != nil { panic(err) }\n',
              f'{fmt}Println("MCIBENCH_OUTPUT_V1 " + string(data))\n',
-             '}\nfunc main() {\n']
+             '}\n', rows_helper, 'func main() {\n']
     if isinstance(sig, PlainSig):
         if sig.ret is None:
             raise UnsupportedProblemError('void plain output requires a mutation contract')
         for i, case in enumerate(inputs):
-            args = ', '.join(_arg_expr('golang', entry, sig, j, case['args'][p.name])
-                             for j, p in enumerate(sig.params))
-            parts.append(f'{{ got := {entry["method_name"]}({args}); _mci_emit({i}, 0, got) }}\n')
+            pre: list[str] = []
+            arg_exprs: list[str] = []
+            for j, p in enumerate(sig.params):
+                payload = big.get((i, j))
+                if payload is not None:
+                    text = payload
+                    chunks = [text[k:k + 48000] for k in range(0, len(text), 48000)]
+                    lit = strings_alias + 'Join([]string{' + ', '.join(json.dumps(c) for c in chunks) + '}, "")'
+                    name = f'_mci_a{j}'
+                    pre.append(f'{name} := _mciRows({lit}, {len(case["args"][p.name])})\n')
+                    arg_exprs.append(name)
+                else:
+                    arg_exprs.append(_arg_expr('golang', entry, sig, j, case['args'][p.name]))
+            args = ', '.join(arg_exprs)
+            if pre:
+                parts.append('{\n' + ''.join(pre)
+                             + f'got := {entry["method_name"]}({args}); _mci_emit({i}, 0, got)\n}}\n')
+            else:
+                parts.append(f'{{ got := {entry["method_name"]}({args}); _mci_emit({i}, 0, got) }}\n')
     else:
         methods = {name: (params, ret) for name, params, ret in sig.methods}
         for i, case in enumerate(inputs):

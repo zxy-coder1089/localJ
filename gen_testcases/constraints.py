@@ -487,6 +487,12 @@ VERIFIED: dict[int, dict] = {
         # `unparsed()` 会排除它们 —— 精确、可审计。
         "_verified_lines": ["0 <= p <= (nums.length)/2"],
     },
+    3011: {
+        # 题面原文是 2^8（上标在抓取时被拍平成 "28"），自动解析因此把上限读成 28。
+        # 合法上限为 256；q3011 现有 1..10 号用例（29..249）都是合法输入。
+        "nums": {"min_len": 1, "max_len": 100, "min_v": 1, "max_v": 256},
+        "_verified_lines": ["1 <= nums.length <= 100", "1 <= nums[i] <= 28"],
+    },
     1014: {
         # 题面：`1 <= values[i] <= 1000`（自动解析已能处理，此处仅作显式记录）
         "values": {"min_v": 1, "max_v": 1000},
