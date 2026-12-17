@@ -2,11 +2,11 @@
 """用指定模型为剩余 5 题生成参考解候选。"""
 from __future__ import annotations
 
-import argparse, json, sys, time
+import argparse, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-ROOT = Path("D:/MCIBench-main")
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "local/tools"))
 from gen_pilot import call, clean_code
 
@@ -15,8 +15,10 @@ ap.add_argument("--model", default="qwen3-coder-flash")
 ap.add_argument("--qids", default="2906,3235,3357,3449,3453")
 ap.add_argument("--workers", type=int, default=4)
 args = ap.parse_args()
+KEY = os.environ.get("MCIBENCH_API_KEY", "").strip()
+if not KEY:
+    ap.error("请先设置 MCIBENCH_API_KEY 环境变量")
 
-KEY = "sk-aVzRNsOanilfa4oJKbwk0kJSjABrpUL819IwfO89APzguLRa"
 QIDS = {int(x) for x in args.qids.split(",") if x.strip()}
 records = [json.loads(l) for l in (ROOT / "SFT/data/eval_materials/generation_lcb265.jsonl")
            .read_text(encoding="utf-8").splitlines() if l.strip()]

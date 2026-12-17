@@ -2,22 +2,24 @@
 """重试空生成：提高 max_tokens，空内容再试。"""
 from __future__ import annotations
 
-import argparse, json, sqlite3, sys, time
+import argparse, json, os, sqlite3, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-ROOT = Path("D:/MCIBench-main")
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "local/tools"))
 from gen_pilot import call, clean_code
 
 DB = ROOT / "MCIBench-test/dashboard/packages/server/data/mcibench.db"
-KEY = "sk-aVzRNsOanilfa4oJKbwk0kJSjABrpUL819IwfO89APzguLRa"
 MODEL = "deepseek-v4.1-flash-1017"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--apply", action="store_true")
 ap.add_argument("--workers", type=int, default=4)
 args = ap.parse_args()
+KEY = os.environ.get("MCIBENCH_API_KEY", "").strip()
+if not KEY:
+    ap.error("请先设置 MCIBENCH_API_KEY 环境变量")
 
 records = {}
 for line in (ROOT / "SFT/data/eval_materials/generation_lcb265.jsonl").read_text(encoding="utf-8").splitlines():
