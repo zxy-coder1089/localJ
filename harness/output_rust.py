@@ -17,6 +17,7 @@ impl MciJson for str {
     }
 }
 impl MciJson for String { fn json(&self) -> String { self.as_str().json() } }
+impl MciJson for char { fn json(&self) -> String { self.to_string().json() } }
 impl MciJson for bool { fn json(&self) -> String { self.to_string() } }
 impl MciJson for () { fn json(&self) -> String { "null".into() } }
 macro_rules! mci_int { ($($t:ty),*) => { $(impl MciJson for $t {
