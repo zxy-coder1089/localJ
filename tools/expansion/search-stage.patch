@@ -1,0 +1,13 @@
+--- a/harness/output_drivers.py
++++ b/harness/output_drivers.py
+@@ -25,0 +26,3 @@
++    if qid in (278,374):
++        from local.harness.search_api import wrap
++        sig,entry,user_code=wrap(lang,qid,sig,entry,user_code)
+--- a/harness/render.py
++++ b/harness/render.py
+@@ -132,0 +133,4 @@
++        if "fn first_bad_version(&self," in code:
++            code=code.replace("fn first_bad_version(&self,", "fn first_bad_version(")
++        if "unsafe fn guessNumber(" in code:
++            code=code.replace("unsafe fn guessNumber(", "pub fn guessNumber(")

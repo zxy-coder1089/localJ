@@ -1,0 +1,3 @@
+*.patch text eol=lf
+# Two added lines in this historical diff end in a space. Preserve their recorded source hashes.
+more-stage.patch whitespace=-blank-at-eol

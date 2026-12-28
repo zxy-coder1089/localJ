@@ -1,0 +1,13 @@
+--- a/harness/output_protocol.py
++++ b/harness/output_protocol.py
+@@ -74,0 +75 @@
++from local.harness.random_contract import CONTRACTS,Contract
+@@ -99,0 +101 @@
++        self.contract=Contract(qid) if qid in CONTRACTS else None
+@@ -141 +143,3 @@
+-            if self.special and 'ops' not in source:
++            if self.contract is not None:
++                accepted=self.contract.accept(source,op,got,final_op)
++            elif self.special and 'ops' not in source:
+@@ -186,0 +191 @@
++        self.contract=None

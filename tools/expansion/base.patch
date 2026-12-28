@@ -1,0 +1,57 @@
+--- a/harness/output_go.py
++++ b/harness/output_go.py
+@@ -4 +4,8 @@
+-from local.harness.typespec import PlainSig, UnsupportedProblemError
++from local.harness.typespec import PlainSig, UnsupportedProblemError, Str
++
++
++def _mci_go_return_expr(sig, method_name, args):
++    call = f'{method_name}({args})'
++    if isinstance(sig.ret, Str):
++        return f'_mci_char_to_string({call})'
++    return call
+@@ -75,0 +83,4 @@
++             f'func _mci_char_to_string(value interface{{}}) interface{{}} {{\n',
++             f'v := {reflect}ValueOf(value)\n',
++             f'if v.IsValid() && v.Kind() == {reflect}Uint8 {{ return string(rune(v.Uint())) }}\n',
++             'return value\n}\n',
+@@ -101 +112 @@
+-                             + f'got := {entry["method_name"]}({args}); _mci_emit({i}, 0, got)\n}}\n')
++                             + f'got := { _mci_go_return_expr(sig, entry["method_name"], args) }; _mci_emit({i}, 0, got)\n}}\n')
+@@ -103 +114 @@
+-                parts.append(f'{{ got := {entry["method_name"]}({args}); _mci_emit({i}, 0, got) }}\n')
++                parts.append(f'{{ got := { _mci_go_return_expr(sig, entry["method_name"], args) }; _mci_emit({i}, 0, got) }}\n')
+--- a/harness/output_java.py
++++ b/harness/output_java.py
+@@ -67,0 +68,4 @@
++            if typ=="char[]":
++                if not isinstance(val,list) or not all(isinstance(x,str) and len(x)==1 and x.isascii() for x in val):
++                    raise ValueError("invalid character vector")
++                reader='String.join("", rdsl()).toCharArray()'
+--- a/harness/output_rust.py
++++ b/harness/output_rust.py
+@@ -55,0 +56 @@
++                'Vec<char>': 'rd.sl().into_iter().map(|s| s.chars().next().expect("char")).collect::<Vec<char>>()',
+--- a/harness/render.py
++++ b/harness/render.py
+@@ -312,0 +313,6 @@
++        chars = {("cpp","vector<char>"):"", ("csharp","char[]"):"new char[]", ("golang","[]byte"):"[]byte"}
++        if (lang_key,ptype) in chars:
++            if not isinstance(v,list) or not all(isinstance(x,str) and len(x)==1 and x.isascii() for x in v):
++                raise ValueError("expected single ASCII characters")
++            prefix = chars[lang_key,ptype]
++            return prefix + "{" + ", ".join("'" + _esc_char(x) + "'" for x in v) + "}"
+@@ -705,0 +712,4 @@
++                if isinstance(val,list):
++                    if not all(isinstance(x,str) and len(x)==1 and x.isascii() and ord(x)>0 for x in val):
++                        raise ValueError("invalid character vector")
++                    val = "".join(val)
+--- a/harness/typespec.py
++++ b/harness/typespec.py
+@@ -252,0 +253,3 @@
++        # Two's complement carries one extra negative value. JS safe integers
++        # are symmetric, so do not extend their range to -(2**53).
++        lower = INT32_MIN if max_bits == 32 else INT64_MIN if max_bits == 64 else -limit
+@@ -254 +257 @@
+-                and not (-limit <= value <= limit))
++                and not (lower <= value <= limit))

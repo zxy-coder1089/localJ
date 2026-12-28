@@ -1,0 +1,52 @@
+--- a/harness/output_drivers.py
++++ b/harness/output_drivers.py
+@@ -25,0 +26,5 @@
++    if isinstance(sig, DesignSig) and qid in STATEFUL:
++        from local.harness.stateful_binding import plans,render_c,render_rust
++        if lang=='c':return render_c(qid,sig,inputs,user_code)
++        if lang=='rust':return render_rust(qid,sig,inputs,user_code)
++        for _ in plans(sig,inputs):pass
+@@ -90,0 +96,2 @@
++
++STATEFUL = frozenset([146, 155, 208, 211, 225, 232, 295, 303, 307, 352, 355, 380, 381, 384, 398, 432, 460, 478, 519, 528, 622, 641, 676, 677, 703, 705, 706, 707, 710, 715, 729, 731, 732, 745, 855, 895, 901, 911, 933, 981, 1032, 1157, 1172, 1286, 1357, 1381, 1396, 1600, 1603, 1622, 1670, 1825, 1845, 1865, 1912, 2034, 2043, 2166, 2227, 2276, 2286, 2296, 2336, 2349, 2353, 2502, 2671, 3408, 3484, 3508])
+--- a/harness/output_go.py
++++ b/harness/output_go.py
+@@ -4,8 +4 @@
+-from local.harness.typespec import PlainSig, UnsupportedProblemError, Str
+-
+-
+-def _mci_go_return_expr(sig, method_name, args):
+-    call = f'{method_name}({args})'
+-    if isinstance(sig.ret, Str):
+-        return f'_mci_char_to_string({call})'
+-    return call
++from local.harness.typespec import PlainSig, UnsupportedProblemError
+@@ -77,0 +71 @@
++             'if ch, ok := value.(byte); ok { return string(ch) }\n',
+@@ -83,4 +76,0 @@
+-             f'func _mci_char_to_string(value interface{{}}) interface{{}} {{\n',
+-             f'v := {reflect}ValueOf(value)\n',
+-             f'if v.IsValid() && v.Kind() == {reflect}Uint8 {{ return string(rune(v.Uint())) }}\n',
+-             'return value\n}\n',
+@@ -112 +102 @@
+-                             + f'got := { _mci_go_return_expr(sig, entry["method_name"], args) }; _mci_emit({i}, 0, got)\n}}\n')
++                             + f'got := {entry["method_name"]}({args}); _mci_emit({i}, 0, got)\n}}\n')
+@@ -114 +104 @@
+-                parts.append(f'{{ got := { _mci_go_return_expr(sig, entry["method_name"], args) }; _mci_emit({i}, 0, got) }}\n')
++                parts.append(f'{{ got := {entry["method_name"]}({args}); _mci_emit({i}, 0, got) }}\n')
+--- a/judge.py
++++ b/judge.py
+@@ -224 +224 @@
+-        if qid in DESIGN_QIDS:
++        if isinstance(sig, DesignSig):
+@@ -278,2 +278,2 @@
+-                if qid in DESIGN_QIDS:
+-                    d = render_output_driver(lang, sig, entry, sub, user_code)
++                if isinstance(sig, DesignSig):
++                    d = render_output_driver(lang, sig, entry, sub, user_code, qid=qid)
+@@ -281 +281 @@
+-                    d = render_output_driver(lang, sig, entry, sub, user_code)
++                    d = render_output_driver(lang, sig, entry, sub, user_code, qid=qid)
+@@ -347 +347 @@
+-                d = render_output_driver(lang, sig, entry, sub, user_code)
++                d = render_output_driver(lang, sig, entry, sub, user_code, qid=qid)

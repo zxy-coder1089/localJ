@@ -1,0 +1,67 @@
+--- a/harness/answer_rules.py
++++ b/harness/answer_rules.py
+@@ -9 +9 @@
+-def valid(qid, got, args, expected):
++def base_valid(qid, got, args, expected):
+@@ -180,0 +181,42 @@
++
++"""Host-only extension to answer_rules for the isolated multiple-answer batch."""
++from collections import Counter
++from itertools import groupby
++
++COMBINATIONS={39,77,78,216}
++ORDERED_ROWS={126,491}
++EXTRA_SPECIAL=COMBINATIONS|ORDERED_ROWS|{347,368,451,811,1092,1743}
++
++def extra_valid(qid,got,args,expected):
++    if qid in COMBINATIONS:
++        return Counter(tuple(sorted(v)) for v in got)==Counter(tuple(sorted(v)) for v in expected)
++    if qid in ORDERED_ROWS:
++        return Counter(map(tuple,got))==Counter(map(tuple,expected))
++    if qid in (347,811):
++        return Counter(got)==Counter(expected)
++    if qid==368:
++        seq=sorted(got)
++        return (len(got)==len(expected) and len(set(got))==len(got)
++                and set(got)<=set(args['nums']) and all(b%a==0 for a,b in zip(seq,seq[1:])))
++    if qid==451:
++        counts=Counter(args['s'])
++        if Counter(got)!=counts:return False
++        groups=[(k,sum(1 for _ in g)) for k,g in groupby(got)]
++        return len(groups)==len(counts) and all(a[1]>=b[1] for a,b in zip(groups,groups[1:]))
++    if qid==1092:
++        def contains(s):
++            it=iter(got)
++            return all(c in it for c in s)
++        return len(got)==len(expected) and contains(args['str1']) and contains(args['str2'])
++    if qid==1743:
++        pairs=args['adjacentPairs']
++        return (len(got)==len(pairs)+1 and len(set(got))==len(got)
++                and {frozenset(x) for x in pairs}=={frozenset(x) for x in zip(got,got[1:])})
++    raise ValueError(qid)
++
++
++assert not SPECIAL.intersection(EXTRA_SPECIAL)
++SPECIAL = SPECIAL | EXTRA_SPECIAL
++def valid(qid,got,args,expected):
++    if qid in EXTRA_SPECIAL:return extra_valid(qid,got,args,expected)
++    return base_valid(qid,got,args,expected)
+--- a/harness/output_cangjie.py
++++ b/harness/output_cangjie.py
+@@ -105,0 +106,8 @@
++func _mciTextRows(s: String): ArrayList<ArrayList<String>> {
++    let out = ArrayList<ArrayList<String>>()
++    for (row in s.split("~")) {
++        out.add(ArrayList<String>(row.split("|")))
++    }
++    return out
++}
++
+@@ -156,0 +165,7 @@
++        if (ty == "ArrayList<ArrayList<String>>" and v
++                and all(isinstance(row,list) and row and _strs_encodable(row)
++                        and all(x.isascii() and x.isprintable() and "~" not in x and "$" not in x for x in row)
++                        for row in v)):
++            flat = "~".join("|".join(row) for row in v)
++            assert [row.split("|") for row in flat.split("~")] == v
++            return "_mciTextRows(" + json.dumps(flat) + ")"

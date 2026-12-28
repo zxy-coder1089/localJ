@@ -1,0 +1,43 @@
+--- a/harness/output_c.py
++++ b/harness/output_c.py
+@@ -142,0 +143,3 @@
++        if sig.class_name=='PeekingIterator':
++            from local.harness.peek_binding import OPS
++            table=OPS
+--- a/harness/output_cangjie.py
++++ b/harness/output_cangjie.py
+@@ -298,0 +299,4 @@
++    if qid==284:
++        from local.harness.peek_binding import cj_case
++        parts.extend(cj_case(i,c) for i,c in enumerate(inputs))
++        return
+--- a/harness/output_drivers.py
++++ b/harness/output_drivers.py
+@@ -25,0 +26,5 @@
++    from local.harness.special_adapter import SPECIAL,wrap,transform_cases,virtual_sig
++    if qid in SPECIAL:
++        sig=virtual_sig(qid)
++        inputs=transform_cases(qid,inputs)
++        entry,user_code=wrap(lang,qid,user_code)
+--- a/harness/output_protocol.py
++++ b/harness/output_protocol.py
+@@ -99,0 +100,2 @@
++        from local.harness.special_adapter import RULED
++        self.ruled=qid if qid in RULED else None
+@@ -141 +143,4 @@
+-            if self.special and 'ops' not in source:
++            if self.ruled is not None:
++                from local.harness.special_rules import valid
++                accepted=valid(self.ruled,source,got)
++            elif self.special and 'ops' not in source:
+@@ -186,0 +192 @@
++        self.ruled=None
+--- a/tools/ref_check.py
++++ b/tools/ref_check.py
+@@ -52 +52,2 @@
+-    sig = parse_python_snippet(load_snippet(qid, "python3"))
++    from local.harness.special_adapter import SPECIAL,virtual_sig
++    sig = virtual_sig(qid) if qid in SPECIAL else parse_python_snippet(load_snippet(qid, "python3"))
+@@ -64 +65 @@
+-    entry = {} if isinstance(sig, DesignSig) else extract_plain_entry(lang, load_snippet(qid, lang))
++    entry = {} if qid in SPECIAL or isinstance(sig, DesignSig) else extract_plain_entry(lang, load_snippet(qid, lang))

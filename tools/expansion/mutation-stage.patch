@@ -1,0 +1,19 @@
+--- a/harness/output_drivers.py
++++ b/harness/output_drivers.py
+@@ -25,0 +26,3 @@
++    from local.harness.mutation_adapter import MUTATIONS,wrap
++    if qid in MUTATIONS:
++        sig,entry,user_code=wrap(lang,qid,sig,entry,user_code)
+--- a/harness/output_protocol.py
++++ b/harness/output_protocol.py
+@@ -13,0 +14 @@
++from local.harness.mutation_adapter import MUTATIONS,valid_mutation
+@@ -100 +101 @@
+-        self.special = qid if qid in answer_rules.SPECIAL else None
++        self.special = qid if qid in answer_rules.SPECIAL or qid in MUTATIONS else None
+@@ -114 +115 @@
+-                self.events.append((case_index, 0, case['expected'], True, signature.ret))
++                self.events.append((case_index, 0, case['expected'], True, ListT(Int()) if qid in MUTATIONS else signature.ret))
+@@ -142 +143 @@
+-                accepted = answer_rules.valid(self.special, got, source['args'], expected)
++                accepted = (valid_mutation if self.special in MUTATIONS else answer_rules.valid)(self.special, got, source['args'], expected)

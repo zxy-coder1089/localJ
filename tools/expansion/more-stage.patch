@@ -1,0 +1,49 @@
+--- a/harness/output_cpp.py
++++ b/harness/output_cpp.py
+@@ -115 +115,9 @@
+-                    parts.append(f'{_cpp_type(param.typ)} {name} = {_cpp_val(v, param.typ)};\n')
++                    if sig.class_name=='StreamChecker' and op=='query':
++                        assert len(v)==1 and 'a'<=v<='z'
++                        parts.append(f"char {name} = '{v}';")
++                    elif sig.class_name=='Encrypter' and op=='Encrypter' and k==0:
++                        assert all(len(ch)==1 and 'a'<=ch<='z' for ch in v)
++                        parts.append('vector<char> '+name+' = {'+', '.join(map(repr,v))+'};')
++                    elif sig.class_name=='Bank' and op=='Bank':
++                        parts.append('vector<long long> '+name+' = {'+', '.join(str(x)+'LL' for x in v)+'};')
++                    else:parts.append(f'{_cpp_type(param.typ)} {name} = {_cpp_val(v, param.typ)};\n')
+--- a/harness/output_csharp.py
++++ b/harness/output_csharp.py
+@@ -68,0 +69,10 @@
++                if sig.class_name=='StreamChecker' and op=='query':
++                    assert len(values[0])==1 and 'a'<=values[0]<='z'
++                    args=repr(values[0])
++                if sig.class_name=='Encrypter' and op=='Encrypter':
++                    assert all(len(ch)==1 and 'a'<=ch<='z' for ch in values[0])
++                    args='new char[] {'+', '.join(map(repr,values[0]))+'}, '+', '.join(_cs_val(v,p.typ) for p,v in zip(params[1:],values[1:]))
++                if sig.class_name=='Bank' and op=='Bank':
++                    args='new long[] {'+', '.join(str(x)+'L' for x in values[0])+'}'
++                if sig.class_name=='TaskManager' and op=='TaskManager':
++                    args='new List<IList<int>> {'+', '.join('new List<int> {'+', '.join(map(str,row))+'}' for row in values[0])+'}' 
+--- a/harness/output_go.py
++++ b/harness/output_go.py
+@@ -115,0 +116,8 @@
++                if sig.class_name=='StreamChecker' and op=='query':
++                    assert len(values[0])==1 and 'a'<=values[0]<='z'
++                    args=repr(values[0])
++                if sig.class_name=='Bank' and op=='Bank':
++                    args='[]int64{'+', '.join(str(x) for x in values[0])+'}'
++                if sig.class_name=='Encrypter' and op=='Encrypter':
++                    assert all(len(ch)==1 and 'a'<=ch<='z' for ch in values[0])
++                    args='[]byte{'+', '.join(map(repr,values[0]))+'}, '+', '.join(value_expr('golang',v,p.typ) for p,v in zip(params[1:],values[1:])) 
+--- a/harness/output_java.py
++++ b/harness/output_java.py
+@@ -96 +96,8 @@
+-                decls, args = read_args(params, values, [_java_array_type(p.typ) for p in params])
++                types=[_java_array_type(p.typ) for p in params]
++                if sig.class_name=='StreamChecker' and op=='query':types=['char']
++                if sig.class_name=='Encrypter' and op=='Encrypter':types[0]='char[]'
++                if sig.class_name=='TaskManager' and op=='TaskManager':types=['List<List<Integer>>']
++                if sig.class_name=='Bank':
++                    if op=='Bank':types=['long[]']
++                    else:types[-1]='long'
++                decls, args = read_args(params, values, types)

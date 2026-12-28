@@ -1,0 +1,26 @@
+--- a/harness/output_java.py
++++ b/harness/output_java.py
+@@ -5,0 +6,5 @@
++    static double[] mciReadDoubles() {
++        double[] a = new double[rdi()];
++        for(int i=0;i<a.length;i++) a[i]=rdf();
++        return a;
++    }
+@@ -72 +77,2 @@
+-            if reader is None or typ in ('boolean[]', 'double[]'):
++            if typ == 'double[]':reader='mciReadDoubles()'
++            if reader is None or typ == 'boolean[]':
+--- a/harness/output_rust.py
++++ b/harness/output_rust.py
+@@ -55,0 +56 @@
++                'Vec<f64>': '(0..rd.i()).map(|_| rd.f()).collect::<Vec<f64>>()',
+--- a/harness/render.py
++++ b/harness/render.py
+@@ -673,0 +674,7 @@
++            elif cp.ctype == "double*":
++                import math
++                if not isinstance(val,list) or not all(type(x) in (int,float) and math.isfinite(x) for x in val):
++                    raise ValueError("expected finite double array")
++                items = ", ".join(_c_scalar_literal(x, "double") for x in val) or "0.0"
++                decls.append(f"    double {cp.name}[] = {{{items}}};")
++                call_args.append(cp.name)
