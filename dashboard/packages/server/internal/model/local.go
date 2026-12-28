@@ -58,6 +58,7 @@ type Slot struct {
 	IdentityStatus string `gorm:"column:identity_status" json:"identity_status"`
 	IdentityReason string `gorm:"column:identity_reason" json:"identity_reason"`
 	HasCorpus      int    `gorm:"column:has_corpus" json:"has_corpus"`
+	SubstituteGenerator string `gorm:"column:substitute_generator" json:"substitute_generator,omitempty"`
 }
 
 func (Slot) TableName() string { return "slots" }
@@ -82,6 +83,7 @@ type LocalResult struct {
 	TotalCorrect   int    `gorm:"column:total_correct" json:"total_correct"`
 	Runtime        string `gorm:"column:runtime" json:"runtime"`
 	Memory         string `gorm:"column:memory" json:"memory"`
+	SubstituteGenerator string `gorm:"column:substitute_generator" json:"substitute_generator,omitempty"`
 }
 
 func (LocalResult) TableName() string { return "local_results" }

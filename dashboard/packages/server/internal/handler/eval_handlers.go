@@ -809,12 +809,14 @@ var labelToLangKey = map[string]string{
 }
 
 type transAttempt struct {
-	Attempt    int    `json:"attempt"`
-	Code       string `json:"code"`
-	SourceCode string `json:"source_code"`
-	Status     string `json:"status"`
-	Correct    int    `json:"correct"`
-	Total      int    `json:"total"`
+	Attempt                   int    `json:"attempt"`
+	Code                      string `json:"code"`
+	SourceCode                string `json:"source_code"`
+	Status                    string `json:"status"`
+	Correct                   int    `json:"correct"`
+	Total                     int    `json:"total"`
+	SubstituteGenerator       string `json:"substitute_generator,omitempty"`
+	SourceSubstituteGenerator string `json:"source_substitute_generator,omitempty"`
 }
 
 type transTarget struct {
@@ -931,6 +933,30 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 	}
 	sort.Strings(targetLabels)
 
+	// 代写来源：仅 substituted 库有 substitute_generator 列 / substitute_sources 表；patched 库没有则留空。
+	sourceSubs := map[int]string{}
+	var subDB *gorm.DB
+	hasTransSub, hasSourceSub := false, false
+	if bdb, err := h.openBatchDB(batch); err == nil {
+		subDB = bdb
+		var n int
+		subDB.Raw("SELECT count(*) FROM pragma_table_info('trans_slots') WHERE name='substitute_generator'").Scan(&n)
+		hasTransSub = n > 0
+		n = 0
+		subDB.Raw("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='substitute_sources'").Scan(&n)
+		hasSourceSub = n > 0
+	}
+	if subDB != nil && hasSourceSub {
+		var sources []struct {
+			Attempt   int
+			Generator string
+		}
+		subDB.Raw("SELECT attempt, COALESCE(generator_model,'') AS generator FROM substitute_sources WHERE qid=? AND slot_model=? AND src_lang=?", qid, model, srcKey).Scan(&sources)
+		for _, source := range sources {
+			sourceSubs[source.Attempt] = source.Generator
+		}
+	}
+
 	out := make([]transTarget, 0, len(targetLabels))
 	for _, label := range targetLabels {
 		key, ok := labelToLangKey[label]
@@ -948,6 +974,12 @@ func (h *Handler) GetTransDetail(c *gin.Context) {
 			code, _ := os.ReadFile(f)
 			src, _ := os.ReadFile(filepath.Join(srcDir, fmt.Sprintf("%d_%s_%d.txt", qid, srcLabel, attempt)))
 			item := transAttempt{Attempt: attempt, Code: string(code), SourceCode: string(src)}
+			item.SourceSubstituteGenerator = sourceSubs[attempt]
+			if subDB != nil && hasTransSub {
+				var sg string
+				subDB.Raw("SELECT COALESCE(substitute_generator,'') FROM trans_slots WHERE model=? AND qid=? AND src=? AND tgt=? AND attempt=?", model, qid, srcLabel, label, attempt).Scan(&sg)
+				item.SubstituteGenerator = sg
+			}
 			resPath := filepath.Join(resRoot, strconv.Itoa(qid),
 				fmt.Sprintf("%d_%s_%s_%d.json", qid, srcKey, key, attempt))
 			if data, err := os.ReadFile(resPath); err == nil {

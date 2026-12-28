@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const showcase = import.meta.env.VITE_SHOWCASE === '1'
 import { t, locale } from '@/i18n'
 import LanguageToggle from '@/components/LanguageToggle.vue'
 import en from 'element-plus/es/locale/lang/en'
@@ -42,6 +43,7 @@ const toggle = (path: string) => { expanded.value[path] = !isOpen(path) }
 
 
 const iconPaths: Record<string, string> = {
+  Grid: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',
   DataLine: 'M4 4h16v16H4z M4 9h16 M8 13l2 2-2 2 M13 17h3',
   TrendCharts: 'M4 4v16h16 M9 16v-4 M14 16V6 M19 16V9',
   Reading: 'M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
@@ -102,7 +104,7 @@ const iconPaths: Record<string, string> = {
         <div class="header-actions">
           <LanguageToggle />
           <el-tag v-if="authEnabled && currentUser" type="success" size="small" effect="plain">
-            {{ currentUser.username }} · {{ currentUser.role }}
+            {{ currentUser.username }} · {{ showcase ? (locale === 'en' ? 'Read only' : '只读展示') : currentUser.role }}
           </el-tag>
           <el-button v-if="authEnabled && currentUser" link size="small" @click="signOut">{{ t("退出") }}</el-button>
         </div>

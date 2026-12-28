@@ -46,7 +46,7 @@ onMounted(() => load())
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <el-input v-model="q" :placeholder='t("题号或标题")' style="width:220px" clearable
                   @keyup.enter="load(true)" @clear="load(true)" />
-        <el-checkbox v-model="ftOnly" @change="load(true)">{{ t("只看 100 题评测集") }}</el-checkbox>
+        <el-checkbox v-model="ftOnly" @change="load(true)">{{ t("只看历史 100 题子集") }}</el-checkbox>
         <el-checkbox v-model="fixedOnly" @change="load(true)">{{ t("只看本次修过语料的题") }}</el-checkbox>
         <el-button type="primary" @click="load(true)">{{ t("搜索") }}</el-button>
         <span style="font-size:12px;opacity:.6">

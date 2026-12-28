@@ -107,7 +107,7 @@ router.beforeEach(async (to) => {
   document.title = `${t(title)} - MCIBench`
   if (to.meta.layout === 'cover') return true   // public introduction and the login page
   const state = await refreshSession()
-  if (state === 'denied') return { path: '/login', query: { next: to.fullPath } }
+  if (state === 'denied' || (import.meta.env.VITE_SHOWCASE === '1' && state !== 'ok')) return { path: '/login', query: { next: to.fullPath } }
   return true
 })
 

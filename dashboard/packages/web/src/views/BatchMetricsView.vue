@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const showcase = import.meta.env.VITE_SHOWCASE === '1'
 import { t } from '@/i18n'
 import ReferenceSummary from '@/components/ReferenceSummary.vue'
 import * as echarts from 'echarts'
@@ -42,95 +43,100 @@ const qids = ref<number[]>([])
 const readyQids = ref<number[]>([])
 const qid = ref<number | null>(null)
 const behavior = ref<BehaviorMatrix | null>(null)
-const behaviorState = ref<'idle' | 'running' | 'done' | 'error'>('idle')
+const behaviorState = ref<'idle' | 'queued' | 'running' | 'done' | 'error'>('idle')
 const behaviorMsg = ref('')
 let pollTimer: ReturnType<typeof setTimeout> | undefined
 let revision = 0
 let detailRevision = 0
 
-function langsOf(model: string) {
-  const m = behavior.value?.models?.[model] || {}
-  return Object.keys(m)
+const activeQids = ref<number[]>([])
+const runningQid = ref<number | null>(null)
+const behaviorBusy = ref(false)
+const progress = ref({ done: 0, total: 0, ahead: 0 })
+const inQueue = computed(() => ['queued', 'running'].includes(behaviorState.value))
+const recent = (batch: string) => 'matrix-qid:' + batch
+let behaviorRequest = 0
+
+function updateLists(data: { ready?: number[]; active?: number[]; running?: number | null }) {
+  if (data.ready) readyQids.value = data.ready
+  if (data.active) activeQids.value = data.active
+  runningQid.value = data.running ?? null
+}
+function matrixLabel(q: number) {
+  const suffix = runningQid.value === q ? ' · ' + t('正在计算') : activeQids.value.includes(q) ? ' · ' + t('排队中') : readyQids.value.includes(q) ? ' ✓' : ''
+  return 'q' + q + suffix
 }
 
 async function loadQids(batch: string) {
   readyQids.value = []
+  activeQids.value = []
+  runningQid.value = null
   qids.value = []
   qid.value = null
   behavior.value = null
   behaviorState.value = 'idle'
+  const request = revision
   try {
-    const request = revision
     const res = await listBatchQids(batch)
     if (request !== revision) return
     const verified = metrics.value?.reference_sources
     qids.value = verified ? [...new Set(verified.map(r => r.qid))] : res.data.data || []
-    readyQids.value = res.data.ready || []
-    // 有预算好的题就直接打开第一道，点击即看
-    const first = readyQids.value[0]
-    if (!isTrans.value && (metrics.value?.samples ?? 0) > 1 && first != null) {
-      qid.value = first
-      await fetchBehavior()
+    updateLists(res.data)
+    if (!isTrans.value && (metrics.value?.samples ?? 0) > 1) {
+      const target = [Number(route.query.qid), Number(sessionStorage.getItem(recent(batch))), readyQids.value[0], qids.value[0]]
+        .find((q): q is number => q != null && qids.value.includes(q))
+      if (target) await pickQid(target)
+      if (request === revision && route.hash === '#behavior-matrix') {
+        await nextTick()
+        document.getElementById('behavior-matrix')?.scrollIntoView({ block: 'start' })
+      }
     }
-  } catch {
-    /* 批次库还没生成 */
+  } catch (e: any) {
+    if (request === revision) err.value = e?.response?.data?.error || e?.message || String(e)
   }
 }
 
-async function fetchBehavior(force = false) {
-  if (!current.value || !qid.value) return
-  const request = revision
+async function fetchBehavior(action: 'read' | 'compute' | 'replay' = 'read') {
+  const batch = current.value
   const question = qid.value
+  if (!batch || !question) return
+  const request = ++behaviorRequest
+  const page = revision
+  const valid = () => page === revision && request === behaviorRequest && question === qid.value
+  clearTimeout(pollTimer)
+  behaviorBusy.value = true
+  behaviorMsg.value = ''
   try {
-    const res = await getBehaviorMatrix(current.value, question, force)
-    if (request !== revision || question !== qid.value) return
-    if (res.status === 200 && (res.data as any).status === 'done') {
-      behavior.value = (res.data as any).data
-      behaviorState.value = 'done'
-    } else {
-      behaviorState.value = 'running'
-      pollTimer = setTimeout(fetchBehavior, 15000)
+    const { data } = await getBehaviorMatrix(batch, question, action)
+    if (!valid()) return
+    updateLists(data)
+    if (data.data) {
+      behavior.value = data.data
+      if (!readyQids.value.includes(question)) readyQids.value.push(question)
     }
+    progress.value = { done: data.completed ?? 0, total: data.total ?? 0, ahead: data.ahead ?? 0 }
+    behaviorState.value = data.status === 'failed' ? 'error' : data.status
+    behaviorMsg.value = data.message || ''
+    if (inQueue.value) pollTimer = setTimeout(() => void fetchBehavior(), 15000)
   } catch (e: any) {
-    if (request !== revision || question !== qid.value) return
-    const st = e?.response?.status
-    if (st === 202) {
-      behaviorState.value = 'running'
-      pollTimer = setTimeout(fetchBehavior, 15000)
-    } else {
-      behaviorState.value = 'error'
-      behaviorMsg.value = e?.response?.data?.error || e?.message || String(e)
-    }
+    if (!valid()) return
+    behaviorState.value = 'error'
+    behaviorMsg.value = e?.response?.data?.error || e?.message || String(e)
+  } finally {
+    if (valid()) behaviorBusy.value = false
   }
 }
 
 async function pickQid(val: number) {
-  if (pollTimer) clearTimeout(pollTimer)
+  clearTimeout(pollTimer)
+  ++behaviorRequest
   qid.value = val
+  sessionStorage.setItem(recent(current.value), String(val))
   behavior.value = null
-  // 已预算的题直接读缓存；没预算的不要自动开算（一次要几分钟），等用户点按钮
-  if (readyQids.value.includes(val)) {
-    behaviorState.value = 'running'
-    await fetchBehavior()
-  } else {
-    behaviorState.value = 'idle'
-  }
-}
-
-/** 用户显式要求计算某题的矩阵（未预算时） */
-async function computeBehavior() {
-  if (!current.value || !qid.value) return
-  behaviorState.value = 'running'
-  await fetchBehavior()
-}
-
-/** 强制用 Code-MUE 口径重算当前题（旧缓存是"通过/不通过"口径） */
-async function recomputeBehavior() {
-  if (!current.value || !qid.value) return
-  if (pollTimer) clearTimeout(pollTimer)
-  behavior.value = null
-  behaviorState.value = 'running'
-  await fetchBehavior(true)
+  behaviorBusy.value = false
+  behaviorState.value = 'idle'
+  behaviorMsg.value = ''
+  if (showcase || readyQids.value.includes(val)) await fetchBehavior()
 }
 
 const COLORS = { pass1: '#8ba0fa', passN: '#67c23a', correct: '#67c23a', wrong: '#f56c6c', unstable: '#e6a23c' }
@@ -545,6 +551,18 @@ onBeforeUnmount(() => {
     </el-card>
 
     <template v-if="metrics">
+      <el-alert v-if="metrics.gapfill?.view_mode === 'substitute-demo'" type="warning" :closable="false" show-icon style="margin-bottom:14px"
+                :title="metrics.gapfill?.note || t('含其他模型生成的示例，仅供演示')">
+        <div v-if="metrics.substitute?.counts" style="font-size:12px">
+          代写明细（按原模型槽位）：
+          <span v-for="(n, m) in metrics.substitute.counts" :key="m" style="margin-right:10px">{{ m }} {{ n }} 条</span>
+        </div>
+        <div style="font-size:12px">
+          judged {{ metrics.counts?.judged }} / {{ metrics.counts?.target }} · generated {{ metrics.counts?.generated }} · missing {{ metrics.counts?.missing }} · judge_failed {{ metrics.counts?.judge_failed }}
+        </div>
+      </el-alert>
+      <el-alert v-else-if="metrics.gapfill?.view_mode === 'original-model-patched'" type="info" :closable="false" show-icon style="margin-bottom:14px"
+                :title="metrics.gapfill?.note || t('按原模型统计，含补判与补样')" />
       <el-card v-if="isTrans" shadow="never" style="margin-bottom:14px">
         <template #header>
           <b>{{ t('翻译批次') }}</b>
@@ -643,18 +661,22 @@ onBeforeUnmount(() => {
               <template v-if="activeCode.total">（{{ activeCode.correct }}/{{ activeCode.total }}）</template>
             </el-tag>
             <el-button v-if="activeCode && activeCode.status && activeCode.status !== 'Accepted'"
-                       size="small" :loading="caseLoading" @click="loadCaseDetail">
+                       size="small" :loading="caseLoading" :disabled="showcase" @click="loadCaseDetail">
               {{ t('查看失败用例') }}
             </el-button>
           </div>
 
           <div v-if="activeCode" class="code-grid">
             <div>
-              <div class="code-title">{{ t('源程序') }} · {{ transDetail.src }}</div>
+              <div class="code-title">{{ t('源程序') }} · {{ transDetail.src }}
+                <el-tag v-if="activeCode.source_substitute_generator" size="small" type="warning" style="margin-left:6px">{{ activeCode.source_substitute_generator }} 代写</el-tag>
+              </div>
               <pre class="code-pane">{{ activeCode.source_code }}</pre>
             </div>
             <div>
-              <div class="code-title">{{ t('译文') }} · {{ activeCode.label }}</div>
+              <div class="code-title">{{ t('译文') }} · {{ activeCode.label }}
+                <el-tag v-if="activeCode.substitute_generator" size="small" type="warning" style="margin-left:6px">{{ activeCode.substitute_generator }} 代写</el-tag>
+              </div>
               <pre class="code-pane">{{ activeCode.code }}</pre>
             </div>
           </div>
@@ -713,37 +735,38 @@ onBeforeUnmount(() => {
         <div ref="stackEl" style="height:280px"></div>
       </el-card>
 
-      <el-card v-if="!isTrans && (metrics?.samples ?? 0) > 1 && qids.length > 0" shadow="never" style="margin-bottom:14px">
+      <el-card v-if="!isTrans && (metrics?.samples ?? 0) > 1 && qids.length > 0" id="behavior-matrix" shadow="never" style="margin-bottom:14px">
         <template #header>
-          <b>{{ t('行为相似性矩阵') }}</b>
-          <el-select v-model="qid" :placeholder="t('选择题目')" style="width:180px;margin-left:12px"
-                     filterable @change="pickQid">
-            <el-option v-for="q in qids" :key="q"
-                       :label="'q' + q + (readyQids.includes(q) ? ' ✓' : '')" :value="q" />
-          </el-select>
-          <el-button size="small" style="margin-left:8px" :loading="behaviorState === 'running'"
-                     @click="recomputeBehavior">{{ t('重算') }}</el-button>
-          <span style="margin-left:10px;color:var(--text-secondary);font-size:var(--font-help)">
-            {{ isTrans
-              ? t('翻译批次：源程序 + 各目标语言译文放在同一张矩阵，1.00 = 输出完全一致')
-              : t('Code-MUE：按输出语义 token 比较候选，值 = 5 个 probe 中输出相同的比例') }}
-          </span>
-        </template>
-        <div v-if="behaviorState === 'running'" style="color:#888;font-size:var(--font-help)">
-          {{ t('正在逐个用例重跑候选，约 5–10 分钟…') }}
-        </div>
-        <el-alert v-else-if="behaviorState === 'error'" type="error" :title="behaviorMsg" :closable="false" show-icon />
-        <div v-else-if="behaviorState === 'idle'" style="color:#888;font-size:var(--font-help)">
-          <template v-if="qid">
-            {{ t('这道题还没有预算矩阵。') }}
-            <el-button size="small" type="primary" plain style="margin-left:8px" @click="computeBehavior">
-              {{ t('计算本题矩阵') }}
+          <div class="matrix-head">
+            <b>{{ t('行为相似性矩阵') }}</b>
+            <span class="matrix-count">{{ t('已生成 {0} / {1} 题', [readyQids.length, qids.length]) }}</span>
+            <el-button v-if="runningQid && runningQid !== qid" link type="primary" @click="pickQid(runningQid)">
+              {{ t('查看 q{0} 进度', [runningQid]) }}
             </el-button>
-            <span style="margin-left:8px">{{ t('（约 1–5 分钟）') }}</span>
-          </template>
-          <template v-else>{{ t('先选一道题') }}</template>
+            <el-select v-model="qid" :placeholder="t('选择题目')" style="width:200px" aria-label="选择矩阵题目"
+                       filterable @change="pickQid">
+              <el-option v-for="q in qids" :key="q" :label="matrixLabel(q)" :value="q" />
+            </el-select>
+            <el-button v-if="qid && !inQueue" type="primary" :plain="!!behavior" :loading="behaviorBusy"
+                       :title="t('复用已保存的代码，不调用模型。')"
+                       @click="fetchBehavior(behavior ? 'replay' : 'compute')">
+              {{ behavior ? t('重算') : t('计算本题矩阵') }}
+            </el-button>
+            <el-button v-if="showcase" link type="primary" :disabled="behaviorBusy" @click="fetchBehavior()">{{ t('刷新状态') }}</el-button>
+          </div>
+        </template>
+        <p class="matrix-caption">{{ t('比较候选代码在 {0} 个测试输入上的实际输出，数值为语义一致的比例。', [behavior?.cases ?? 5]) }} {{ t('编译失败的候选与其他候选的相似度为 0。仓颉编译失败较多，解读时请同时查看编译通过率。') }}</p>
+        <div v-if="inQueue" class="matrix-notice" role="status">
+          <b>q{{ qid }} · {{ behaviorState === 'queued' ? t('排队中，前面还有 {0} 题', [progress.ahead]) : t('正在计算') }}</b>
+          <span v-if="progress.total">{{ t('已执行 {0} / {1} 份候选代码', [progress.done, progress.total]) }}</span>
+          <el-progress v-if="progress.total" :percentage="Math.floor(100 * progress.done / progress.total)" :stroke-width="6" />
+          <div>{{ t('可离开页面，任务会在后台继续。') }}{{ behavior ? t('下方保留上一次的矩阵。') : '' }}</div>
         </div>
-        <template v-else-if="behavior">
+        <el-alert v-else-if="behaviorState === 'error'" type="warning" :title="behaviorMsg" :closable="false" show-icon />
+        <div v-else-if="!behavior" class="matrix-notice">
+          {{ behaviorBusy ? t('正在查询矩阵…') : t('此题尚未计算。使用本批次保存的候选代码在沙箱中运行，不调用模型。') }}
+        </div>
+        <template v-if="behavior">
           <div v-for="(langs, model) in behavior.models" :key="model" class="behavior-model">
             <div class="behavior-model-name">{{ model }}</div>
             <div class="behavior-grid">
@@ -814,6 +837,16 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+#behavior-matrix { scroll-margin-top: 80px; }
+.matrix-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.matrix-head .el-button { margin:0; }
+.matrix-count, .matrix-caption { color:var(--text-secondary); font-size:var(--font-help); }
+.matrix-count { font-variant-numeric:tabular-nums; }
+.matrix-caption { margin:0 0 14px; line-height:1.6; }
+.matrix-notice { padding:14px 16px; background:var(--el-fill-color-light); color:var(--el-text-color-regular); border-radius:8px; line-height:1.9; font-size:14px; }
+.matrix-notice b { margin-right:16px; }
+.matrix-notice .el-progress { max-width:620px; margin:6px 0; }
+
 .translation-targets {margin-left:8px; max-width:100%; height:auto; line-height:1.6; white-space:normal}
 .translation-targets :deep(.el-tag__content) {white-space:normal}
 @media(max-width:720px) {

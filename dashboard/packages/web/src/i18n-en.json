@@ -282,6 +282,8 @@
   "已取消": "Cancelled",
   "已完成": "Completed",
   "失败": "Failed",
+  "未判定": "Unjudged",
+  "没有形成正式判定的槽位数（诊断、未验证或判题异常）": "Slots without a formal verdict (diagnostic / unverified or judging error)",
   "已中断": "Interrupted",
   "准备输入与环境": "Preparing inputs and environment",
   "自动构建补充测试": "Build supplementary tests",

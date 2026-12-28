@@ -71,7 +71,7 @@ watch(qid, () => { page.value = 1; load() })
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
             <span style="font-weight:700;font-size:16px">q{{ detail.problem.qid }}</span>
             <span style="font-size:16px">{{ problemTitle(detail.problem) }}</span>
-            <el-tag v-if="detail.problem.in_ft_test" type="success" size="small" effect="plain">{{ t("100 题评测集") }}</el-tag>
+            <el-tag v-if="detail.problem.in_ft_test" type="success" size="small" effect="plain">{{ t("历史 100 题子集") }}</el-tag>
             <el-tag v-if="detail.problem.difficulty" size="small" effect="plain">{{ detail.problem.difficulty }}</el-tag>
             <a v-if="detail.problem.url" :href="detail.problem.url" target="_blank"
                style="color:#409eff;font-size:13px">LeetCode ↗</a>

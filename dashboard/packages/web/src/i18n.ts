@@ -6,7 +6,7 @@ import titles from './problem-titles.json'
 export type Locale = 'en' | 'zh-CN'
 const storageKey = 'mcibench.locale'
 function initialLocale(): Locale {
-  try { return localStorage.getItem(storageKey) === 'zh-CN' ? 'zh-CN' : 'en' }
+  try { return (localStorage.getItem(storageKey) ?? (import.meta.env.VITE_SHOWCASE === '1' ? 'zh-CN' : 'en')) === 'zh-CN' ? 'zh-CN' : 'en' }
   catch { return 'en' }
 }
 export const locale = ref<Locale>(initialLocale())

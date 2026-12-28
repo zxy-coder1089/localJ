@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const showcase = import.meta.env.VITE_SHOWCASE === '1'
 import { computed, onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { t } from '@/i18n'
@@ -86,7 +87,7 @@ async function removeModel(profile: ModelProfile) {
         <span class="muted">{{ t('共 {0} 个配置，已启用 {1} 个', [profiles.length, enabledCount]) }}</span>
         <div class="actions">
           <el-button @click="reload">{{ t('刷新') }}</el-button>
-          <el-button type="primary" @click="editModel()">{{ t('添加模型') }}</el-button>
+          <el-button type="primary" v-if="!showcase" @click="editModel()">{{ t('添加模型') }}</el-button>
         </div>
       </div>
       <div class="mobile-list">
@@ -94,9 +95,9 @@ async function removeModel(profile: ModelProfile) {
         <article v-for="row in filtered" :key="row.id" class="mobile-record">
           <div class="record-title"><b>{{ row.name }}</b></div>
           <p v-if="row.name !== row.model_name">{{ row.model_name }}</p>
-          <p class="muted endpoint">{{ row.api_url }}</p>
-          <p>{{ row.enabled ? t('启用') : t('禁用') }} · {{ t('密钥：') }}{{ row.credential_configured ? t('已配置') : t('未配置') }}</p>
-          <div class="record-actions">
+          <p v-if="!showcase" class="muted endpoint">{{ row.api_url }}</p>
+          <p>{{ row.enabled ? t('启用') : t('禁用') }}<span v-if="!showcase"> · {{ t('密钥：') }}{{ row.credential_configured ? t('已配置') : t('未配置') }}</span></p>
+          <div v-if="!showcase" class="record-actions">
             <el-button link type="primary" @click="editModel(row)">{{ t('编辑') }}</el-button>
             <el-button link type="danger" @click="removeModel(row)">{{ t('删除') }}</el-button>
           </div>
@@ -105,8 +106,8 @@ async function removeModel(profile: ModelProfile) {
       <el-table class="desktop-table" :data="filtered" :empty-text="t('没有匹配的模型')">
         <el-table-column prop="name" :label="t('显示名称')" min-width="180" />
         <el-table-column prop="model_name" :label="t('API 模型名')" min-width="190" />
-        <el-table-column prop="api_url" :label="t('API 地址')" min-width="240" />
-        <el-table-column :label="t('密钥')" width="100">
+        <el-table-column v-if="!showcase" prop="api_url" :label="t('API 地址')" min-width="240" />
+        <el-table-column v-if="!showcase" :label="t('密钥')" width="100">
           <template #default="{ row }">{{ row.credential_configured ? t('已配置') : t('未配置') }}</template>
         </el-table-column>
         <el-table-column :label="t('状态')" width="100">
@@ -114,7 +115,7 @@ async function removeModel(profile: ModelProfile) {
             <el-tag :type="row.enabled ? 'success' : 'info'">{{ row.enabled ? t('启用') : t('禁用') }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="t('操作')" width="140" fixed="right">
+        <el-table-column v-if="!showcase" :label="t('操作')" width="140" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" @click="editModel(row)">{{ t('编辑') }}</el-button>
             <el-button link type="danger" @click="removeModel(row)">{{ t('删除') }}</el-button>

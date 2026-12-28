@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const showcase = import.meta.env.VITE_SHOWCASE === '1'
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -21,7 +22,7 @@ async function submit() {
     currentUser.value = data.user
     authEnabled.value = true
     password.value = ''
-    const next = typeof route.query.next === 'string' ? route.query.next : '/eval'
+    const next = typeof route.query.next === 'string' && /^\/(?![\/\\])/.test(route.query.next) ? route.query.next : (showcase ? '/' : '/eval')
     await router.replace(next)
   } catch (error: any) {
     const status = error?.response?.status
@@ -39,7 +40,8 @@ async function submit() {
     <div class="login-head"><LanguageToggle /></div>
     <el-card class="login-card" shadow="never">
       <h1>MCIBench</h1>
-      <p class="muted">{{ t('本地判题工作台需要登录。账号由管理员创建，不开放自助注册。') }}</p>
+      <p v-if="showcase" class="muted">{{ locale === 'en' ? 'Sign in to explore the benchmark results. This site is read-only.' : '登录后可查看题库和批次指标。展示账号仅提供查看权限。' }}</p>
+      <p v-else class="muted">{{ t('本地判题工作台需要登录。账号由管理员创建，不开放自助注册。') }}</p>
       <el-form label-position="top" @submit.prevent="submit">
         <el-form-item :label="t('账号')">
           <el-input v-model="username" autocomplete="username" :placeholder="t('请输入账号')" />

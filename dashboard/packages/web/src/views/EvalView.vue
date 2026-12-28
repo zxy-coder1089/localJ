@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const showcase = import.meta.env.VITE_SHOWCASE === '1'
 import { t } from '@/i18n'
 import ReferenceSummary from '@/components/ReferenceSummary.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
@@ -395,7 +396,7 @@ onBeforeUnmount(() => {
           <strong v-if="canStart">{{ t('计划评测 {0} 份代码', [(selected.length * ids.length * directions * samples).toLocaleString()]) }}</strong>
           <span v-if="batch">{{ t('批次') }} {{ batch }}</span>
         </div>
-        <el-button type="primary" :loading="starting" :disabled="running || !canStart" @click="start">
+        <el-button type="primary" :loading="starting" :disabled="showcase || running || !canStart" @click="start">
           {{ running ? t('评测进行中…') : t('开始评测') }}
         </el-button>
       </footer>
@@ -424,12 +425,19 @@ onBeforeUnmount(() => {
         {{ t('已判槽位') }}：{{ total }}
         <span v-if="status.message"> · {{ t(status.message) }}</span>
       </div>
+      <el-alert v-if="status.gapfill?.view_mode === 'substitute-demo'" type="warning" :closable="false" show-icon style="margin-bottom:8px"
+                :title="status.gapfill?.note || t('含其他模型生成的示例，仅供演示')" />
+      <el-alert v-else-if="status.gapfill?.view_mode === 'original-model-patched'" type="info" :closable="false" show-icon style="margin-bottom:8px"
+                :title="status.gapfill?.note || t('按原模型统计，含补判与补样')" />
       <ReferenceSummary v-if="status.references" :summary="status.references" />
       <el-table :data="Object.entries(status.models || {}).map(([name, m]) => ({ name, ...m }))" size="small" border>
         <el-table-column prop="name" :label="t('模型')" min-width="220" />
         <el-table-column prop="state" :label="t('状态')" width="120" />
-        <el-table-column prop="generated" :label="t('已生成')" width="110" />
+        <el-table-column prop="generated" :label="t('有候选')" width="110" />
         <el-table-column prop="judged" :label="t('已判')" width="110" />
+        <el-table-column prop="missing" :label="t('缺代码')" width="100" />
+        <el-table-column prop="judge_failed" :label="t('判题未完成')" width="110" />
+        <el-table-column v-if="status.gapfill?.view_mode === 'substitute-demo'" prop="substitute" :label="t('其中代写')" width="100" />
       </el-table>
       <div v-if="status.database" style="margin-top:10px;color:var(--text-secondary);font-size:var(--font-help)">
         {{ t('批次库') }}：{{ status.database }}
@@ -473,7 +481,12 @@ onBeforeUnmount(() => {
             <span v-else>{{ row.models?.[0] || '—' }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="t('失败')" width="90">
+        <el-table-column width="90">
+          <template #header>
+            <el-tooltip placement="top" :content="t('没有形成正式判定的槽位数（诊断、未验证或判题异常）')">
+              <span>{{ t('未判定') }}</span>
+            </el-tooltip>
+          </template>
           <template #default="{ row }">
             <el-tag v-if="row.failed > 0" type="danger" size="small">{{ row.failed }}</el-tag>
             <span v-else class="batch-stage">{{ row.failed ?? '—' }}</span>

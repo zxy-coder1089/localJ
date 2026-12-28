@@ -51,7 +51,7 @@ def observe(qid, language, code, probe, *, backend='docker', timeout=5, executor
     case = deepcopy(probe)
     # OutputCollector constructs the operation plan; no answers reach the driver.
     case['expected'] = [None] * len(case['ops']) if 'ops' in case else None
-    driver = render_output_driver(language, sig, entry, [case], code)
+    driver = render_output_driver(language, sig, entry, [case], code, qid=qid)
     collector = OutputCollector(qid, [case], signature=sig)
     try:
         result = (executor or run_submission)(language, driver, limit=1, backend='docker',

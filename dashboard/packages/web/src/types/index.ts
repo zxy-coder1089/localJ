@@ -82,6 +82,7 @@ export interface Slot {
     local: string
     klass: Klass
     has_corpus: number
+    substitute_generator?: string
 }
 
 export interface LocalResult {
@@ -100,6 +101,7 @@ export interface LocalResult {
     total_correct: number
     runtime: string
     memory: string
+    substitute_generator?: string
 }
 
 export interface CorpusFix {

@@ -4,6 +4,7 @@ import LanguageToggle from '@/components/LanguageToggle.vue'
 
 import { computed, ref } from 'vue'
 
+const showcase = import.meta.env.VITE_SHOWCASE === '1'
 const languages = ['Python', 'C', 'C++', 'C#', 'Java', 'JavaScript', 'Go', 'Rust', 'Cangjie', 'ArkTS']
 const features = computed(() => [
   { number: '01', title: t("同题十语，语义可比"), description: t("围绕同一道题、同一语义目标，比较十种语言的生成结果。既看各自是否通过，也看跨语言执行行为是否一致。"), paths: ['M4 5h7M7 3v2c0 5-2 8-5 10', 'M4 9c1 3 3 5 6 6', 'm12 21 5-12 5 12M14 17h6'] },
@@ -56,9 +57,9 @@ const matrixCells = computed(() => Array.from({ length: 25 }, (_, index) => {
             <div class="eyebrow"><span class="status-dot" /> {{ t("平台概览") }}</div>
             <p class="hero-product">MCIBench <span>{{ t("评测原型系统") }}</span></p>
             <h1 id="hero-title">{{ t("让代码能力，") }}<br />{{ t("在执行中") }}<span>{{ t("被看见。") }}</span></h1>
-            <p class="hero-description">{{ t("连接代码生成、定向转译、本地验证与行为不确定性，") }}<br class="desktop-break" />{{ t("观察大模型在不同语言中的正确性、一致性与潜在风险。") }}</p>
+            <p class="hero-description">{{ t("用代码生成和翻译任务验证多语言题库。") }}<br class="desktop-break" />{{ t("检查题目接口、测试用例和本地判题流程。") }}</p>
             <div class="hero-actions">
-              <router-link to="/eval" class="cover-button">{{ t("开始评测") }} <span aria-hidden="true">↗</span></router-link>
+              <router-link to="/eval" class="cover-button">{{ showcase ? t("进入评测平台") : t("开始评测") }} <span aria-hidden="true">↗</span></router-link>
             </div>
             <p class="hero-note">{{ t("同一问题 · 多种语言 · 可检查的执行证据") }}</p>
           </div>
@@ -97,9 +98,9 @@ const matrixCells = computed(() => Array.from({ length: 25 }, (_, index) => {
       <section class="scope-bar" :aria-label='t("平台评测范围")'>
         <div class="cover-container scope-grid">
           <div><strong>{{ languages.length }}<span>{{ t("种语言") }}</span></strong><p>{{ t("同题多语言执行") }}</p></div>
-          <div><strong class="scope-text">{{ t("可扩展题库") }}</strong><p>{{ t("历史 100 题 + 经门禁验证的新题") }}</p></div>
-          <div><strong>2<span>{{ t("类任务") }}</span></strong><p>{{ t("代码生成与定向转译") }}</p></div>
-          <div><strong class="scope-text">{{ t("双重观察") }}</strong><p>{{ t("正确性与行为稳定性") }}</p></div>
+          <div><strong>1,489<span>{{ t("道题") }}</span></strong><p>{{ t("生成评测题目总数") }}</p></div>
+          <div><strong>100<span>{{ t("道题") }}</span></strong><p>{{ t("稳定性与翻译验证共用的子集") }}</p></div>
+          <div><strong>90<span>{{ t("个翻译方向") }}</span></strong><p>{{ t("每种源语言译向其余 9 种语言") }}</p></div>
         </div>
       </section>
 

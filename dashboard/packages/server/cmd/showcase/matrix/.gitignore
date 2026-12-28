@@ -1,0 +1,6 @@
+/db/
+/work/
+/snapshot.json
+/matrix-ids.json
+*.db
+*.db-*

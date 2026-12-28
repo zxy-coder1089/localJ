@@ -2,9 +2,42 @@ import axios from 'axios'
 
 const api = axios.create({ baseURL: '/api/v1', timeout: 60000 })
 
+export interface GapfillCounts {
+  target?: number
+  generated?: number
+  judged?: number
+  missing?: number
+  judge_failed?: number
+  diagnostic?: number
+  failed?: number
+}
+
+export interface GapfillMeta {
+  view_mode?: 'original-model-patched' | 'substitute-demo' | string
+  stage?: string
+  note?: string
+  run?: string | string[]
+  substitute_model?: string
+  substitute_total?: number
+  counts?: GapfillCounts
+}
+
+export interface SubstituteMeta {
+  model?: string
+  total?: number
+  counts?: Record<string, number>
+  note?: string
+}
+
 export interface EvalBatchModel {
   generated?: number
   judged?: number
+  missing?: number
+  judge_failed?: number
+  diagnostic?: number
+  failed?: number
+  substitute?: number
+  original_judged?: number
   state?: string
 }
 
@@ -38,6 +71,9 @@ export interface EvalStatus extends TranslationInfo {
   /** 行为矩阵：已完成题数 / 总题数 */
   behavior_done?: number
   behavior_total?: number
+  gapfill?: GapfillMeta
+  counts?: GapfillCounts
+  substitute?: SubstituteMeta
   /** 任务类型：gen（默认）或 trans */
   task?: 'gen' | 'trans'
   /** 翻译批次：源语言标签与目标语言标签 */
@@ -101,6 +137,10 @@ export function getBatchSummary(batch: string) {
 export interface BatchMetrics extends TranslationInfo {
   reference_sources?: { qid: number; src: string; origin: string; sha256: string }[]
   samples: number
+  coverage?: Record<string, EvalBatchModel>
+  gapfill?: GapfillMeta
+  counts?: GapfillCounts
+  substitute?: SubstituteMeta
   similarity?: { models: string[]; matrix: (number | null)[][]; verdict: (number | null)[][] }
   models: Record<string, {
     slots: number
@@ -138,13 +178,27 @@ export interface BehaviorMatrix {
 
 /** 批次里出现过的题目 */
 export function listBatchQids(batch: string) {
-  return api.get<{ data: number[]; ready: number[] }>('/eval/qids', { params: { batch } })
+  return api.get<{ data: number[]; ready: number[]; active?: number[]; running?: number | null }>('/eval/qids', { params: { batch } })
 }
 
-/** 行为相似性矩阵：有缓存返回 done，否则后台开算并返回 running */
-export function getBehaviorMatrix(batch: string, qid: number, force = false) {
-  return api.get<{ status: 'done' | 'running'; data?: BehaviorMatrix; qid?: number }>(
-    '/eval/behavior', { params: { batch, qid, force: force ? 1 : undefined }, timeout: 60000 })
+interface MatrixResponse {
+  status: 'idle' | 'queued' | 'running' | 'failed' | 'done'
+  data?: BehaviorMatrix
+  qid?: number
+  active?: number[]
+  running?: number | null
+  ready?: number[]
+  completed?: number
+  total?: number
+  ahead?: number
+  message?: string
+}
+export function getBehaviorMatrix(batch: string, qid: number, action: 'read' | 'compute' | 'replay' = 'read') {
+  const params = { batch, qid, force: action === 'replay' ? 1 : undefined }
+  if (import.meta.env.VITE_SHOWCASE === '1' && action !== 'read') {
+    return api.post<MatrixResponse>('/eval/behavior', null, { params, headers: { 'X-Matrix-Request': '1' } })
+  }
+  return api.get<MatrixResponse>('/eval/behavior', { params, timeout: 60000 })
 }
 
 /** 翻译槽位的失败用例明细（按需执行，可能要几十秒） */
@@ -171,6 +225,7 @@ export function getTransDetail(batch: string, qid: number, model?: string, src?:
     targets: { key: string; label: string; attempts: {
       attempt: number; code: string; source_code: string
       status: string; correct: number; total: number
+      substitute_generator?: string; source_substitute_generator?: string
     }[] }[]
   }>('/eval/trans', { params: { batch, qid, model, src }, timeout: 60000 })
 }
