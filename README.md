@@ -1,10 +1,44 @@
-# local/ — MCIBench 本地判题系统（十语言、离线、可复现）
+# MCIBench 多语言题库与本地判题系统
 
-**当前题库与恢复方式**　公开仓库保留代码和 100 题基准用例。正式评测使用独立的 1,260 题 × 10 语言数据包（v3，2026-12-17），包含评测提示、接口模板、测试用例和参考源码；v3 修复了 fullref 回归的 P0/P1 问题并在最终判题闭包下验证 12,600/12,600 个参考解槽位。请先阅读[版本清单与恢复说明](docs/benchmark-data.md)。
+MCIBench 使用同一道题的测试用例评测多种语言的生成代码和跨语言译文。当前生成评测覆盖 **1,489 道题、10 种语言**。L1 和 L2 三个批次共取得 **288,900 条有效判定**。
 
-大模型生成代码后，本地调用 **10 种语言**的编译器（Docker 沙箱、`--network none` 断网可跑）
-编译运行测试用例，判定 AC/WA/CE/RE/TLE，输出与历史 LeetCode 判题结果**同构**的 JSON。
-下游 pass@k、CSV、数据库导入、仪表盘零改动；历史 LeetCode 结果保留，仅新评测走本地口径。
+## 题库范围与数据恢复
+
+| 范围 | 题数 | 内容与用途 |
+|---|---:|---|
+| [公开仓库的基准用例](testcases/) | 100 | 稳定性和翻译共用的题目子集，题号与 `MCIBench-test/metadata/TransCode_targ_ids.txt` 一致 |
+| [v3 数据包与恢复说明](docs/benchmark-data.md) | 1,260 | 2026-12-17 存档，12,600 个题目与语言组合的默认参考解均通过本地用例 |
+| 本次全库生成评测 | 1,489 | 在 v3 题目范围上新增 229 题，题号与 `MCIBench-test/metadata/GenCode_ids.txt` 一致 |
+
+**复现范围**　克隆本仓库可取得判题代码与 100 题基准用例。v3 数据包可恢复原有 1,260 题。复现本次全库评测还需另行取得新增题目的题面、接口、测试用例、参考解及配套判题配置。上表中的 `MCIBench-test/` 路径相对于工作区根目录。
+
+## 三批实验结果
+
+截至 2026-12-28，各批次均有 10 个模型参与，所有计划提交均已得到判定。通过率按通过本地测试的提交数除以有效判定数计算，编译错误、答案错误、运行错误和超时等均计入分母。
+
+| 批次 | 每个模型的评测范围 | 有效判定 | 通过数 | 通过率 |
+|---|---|---:|---:|---:|
+| L1 代码生成 `eval10_all_v2` | 1,489 题 × 10 种语言 × 1 次 | 148,900 | 124,621 | **83.69%** |
+| L1 生成稳定性 `stab10_all_v2` | 100 题 × 10 种语言 × 5 次 | 50,000 | 40,617 | **81.23%** |
+| L2 代码翻译 `trans10_all_v2` | 100 题 × 90 个有向语言对 × 1 次 | 90,000 | 72,412 | **80.46%** |
+
+- **生成**　新增 229 题只进入生成批次。生成批次使用 `glm-5.3-flash`，稳定性和翻译批次在对应位置使用 `gemma-3-4b-it-ssvip`，其余 9 个模型相同。跨批次比较时需控制题目和模型范围。
+- **稳定性**　同一模型在同一道题、同一种语言下的 5 次提交构成一组。10,000 组中，7,189 组全部通过，1,515 组部分通过，1,296 组全部未通过。至少一次通过的组占 **87.04%**，表中的 81.23% 按单份提交计算。
+- **翻译**　10 种源语言各对应 9 种目标语言。10,000 份源程序单独核验，未计入 90,000 份译文。源程序通过的 69,597 个配对中，61,543 份译文也通过，通过保持率为 **88.43%**。若把双方均未通过的 9,534 对也计为一致，全部配对的判定一致率为 **78.97%**。判定一致无法证明程序行为等价。
+
+本次统计包含历史补判与原模型补样。末轮 10 个位置均采用第一份可判代码，其中 3 份旧 C 提交因 ASan 检查超时重新采样。原始回执单独保留。各轮的判题版本和输出长度上限有差异，结果仅反映本地测试范围。
+
+### 仓颉编译错误与行为相似度
+
+稳定性批次的 5,000 份仓颉提交中，**1,107 份通过编译（22.14%）**，其中 1,017 份通过测试（编译后通过率 91.87%，全量通过率 20.34%）。同一批 100 道题的仓颉参考解在相同判题镜像下均通过历史回归。
+
+按每份失败提交的首条编译诊断统计，3,893 份编译失败中有 2,108 份（54.15%）在 `for`、`while` 或 `if` 处缺少圆括号，例如写成 `if remaining == 0 {`。这些错误在提交适配前就已出现。另有 395 份首条诊断为成员或方法不存在，涉及 `append`、`sort` 等调用。单份代码可能同时含有多种错误。
+
+编译失败会影响[行为相似性矩阵](#行为相似性矩阵)。仓颉的 10,000 个不重复候选对中，全部候选对的平均相似度为 **15.38%**。只保留双方均通过编译的 1,605 对时，均值为 **95.83%**。后者只覆盖 16.05% 的候选对，不能代表所有仓颉输出。
+
+## 本地判题环境
+
+判题器在 Docker 沙箱中编译、运行代码，可用 `--network none` 断网判题。结果沿用历史 LeetCode JSON 格式，便于导入数据库和[本地仪表盘](dashboard/README.md)。调用远程模型生成代码需要联网。
 
 | 语言 | key | 判题工具链 | 镜像内路径 |
 |---|---|---|---|
@@ -19,8 +53,7 @@
 | **仓颉 Cangjie** | `cangjie` | **cjc 1.0.5**（SDK 268 MB → `/opt/cangjie`）| `/opt/cangjie/bin/cjc` |
 | **ArkTS** | `arkts` | **ohos-typescript 4.9.5-r10**（TS 分支，纯 JS 实现）+ Node 执行 | `/opt/arkts/node_modules/ohos-typescript` |
 
-> ArkTS 走"华为 TypeScript 编译器 + Node 运行"，**不是**真机 ArkTS 字节码（es2abc/ark_js_vm 需要
-> 2.2 GB 的 HarmonyOS CLI 工具，见 §10）。题目接口用 `number[]`/`number[][]`，与平台语料一致。
+> ArkTS 使用 `ohos-typescript` 编译并由 Node 执行，验证范围限于函数和类接口，未覆盖真机运行或 ArkUI。
 
 ## 目录结构
 
@@ -50,14 +83,13 @@ local/
     behavior_matrix.py     行为相似性矩阵（Code-MUE 口径：语义 token + 谱熵 U）
   lab/                     Lab 侧：metrics.py（Code-MUE 内核）、behavior.py、catalog.py 等
   dashboard/               仪表盘（Go 服务 + Vue3 前端），批次评测与 Lab 页面
-  testcases/<qid>/cases.json  每题最终语料
+  testcases/<qid>/cases.json  每题基准测试用例或恢复后的语料
   results/                 参考解、批次、行为矩阵、回执等产物
 ```
 
-审计工具与全部实测结论见 `docs/对拍工作流.md`；交接说明见 `docs/交接文档-评测平台.md`
-（该文档按约定不入版本库）。
-
 ## 使用流程
+
+以下命令从工作区根目录执行，假定本仓库位于 `local/`，题面、接口和评测材料已按对应版本准备好。
 
 ### 1. 构建判题镜像（在线一次，离线部署用 docker save/load）
 
@@ -65,7 +97,7 @@ local/
 # 需要先把两个离线依赖放进 local/docker/vendor/（gitignore，不进版本库）
 #   cangjie-sdk-linux-x64-1.0.5.tar.gz        268.7 MB
 #   ohos-typescript-4.9.5-r10.tgz               6.9 MB
-cd local/docker && docker build -t local-judge:2 .
+docker build -t local-judge:2 local/docker
 docker save local-judge:2 | gzip > local-judge-2.tar.gz   # 4.52 GB，拷到离线机
 docker load < local-judge-2.tar.gz
 ```
@@ -75,65 +107,51 @@ docker load < local-judge-2.tar.gz
 ### 2. 判题（新评测产物 → 同构结果 JSON）
 
 ```bash
-python local/judge.py -submit_gen   <run_name> --max_cases 30 --max_workers 4
-python local/judge.py -submit_trans <run_name> --max_cases 30 --max_workers 4
+python local/judge.py -submit_gen   demo_gen --max_cases 30 --max_workers 4
+python local/judge.py -submit_trans demo_trans --max_cases 30 --max_workers 4
 # 分批并行：-id_list "40,624,1014"
 ```
 
-结果写入 `Submit_Result/Submit_Results[_Trans]_<run_name>/<qid>/<qid>_<lang>[_<src>_<tgt>]_<n>.json`，
-与旧约定完全一致；断点续跑 = 结果文件存在即跳过。每个结果目录附 `judge_meta.json`
-（judge 版本、镜像 digest、语料哈希、时间）——**判题源码一变，旧结果的 identity 即失效**，
-这是设计如此，不是 bug。
+结果写入 `Submit_Result/Submit_Results[_Trans]_<run_name>/` 下的题号目录。判题器会跳过已有结果文件。比较不同版本时请使用新的运行名称，并核对 `judge_meta.json` 中的判题版本、镜像和语料哈希。
 
-### 3. 批量评测（平台）
+### 3. 批量评测
 
-```powershell
-python -m local.tools.run_batch --batch eval_xxx --models "kimi-k2.5,deepseek-v4.1-flash-1017" \
+显式指定 `--qids-file`，每行一个题号。请先准备题号清单和环境变量 `MCIBENCH_API_KEY`。示例会调用模型，可能产生费用，模型名称以实际服务配置为准。
+
+```bash
+python -m local.tools.run_batch --batch eval_demo --models "kimi-k2.5" \
   --languages "Python3,C,C++,C#,Java,JavaScript,Golang,Rust,Cangjie,ArkTS" \
-  --qids-file local/results/batches/eval_xxx.qids.txt \
+  --qids-file local/results/batches/demo.qids.txt \
   --samples 5 --temperature 0.7 --workers 4 \
-  --behavior-problems 5 --behavior-cases 5 --key sk-xxxx
+  --behavior-problems 5 --behavior-cases 5
 ```
 
-仪表盘（`local/dashboard`，默认端口 8090；`config.eval500.yaml` 为 8091）里也能直接发起：模型、语言、题量（前 N 题）、
-指定题号、采样次数、行为矩阵题数都是表单参数。
+也可通过本地仪表盘选择模型、语言、题号、采样次数和行为矩阵题数。默认服务端口为 8090。
 
 ## 代码翻译（trans）
 
-除代码生成外，平台也支持**代码翻译**评测：把源语言代码翻成目标语言，按目标语言跑同一套用例。
+历史批次 `trans10_all_v2` 使用各模型自己的源程序快照，源程序可能未通过测试。当前 [`run_batch.py`](tools/run_batch.py) 新建翻译任务仅支持 `--source-mode verified_reference`，各模型使用同题、同源语言下经过验证的参考源码。两种取源方式会影响通过率，比较时应注明批次及取源方式。
 
 ```bash
-# 单源语言：Python3 -> Rust/Cangjie
-python -m local.tools.run_batch --batch trans_demo --models deepseek-v4.1-flash-1017 \
+# 单一源语言，Python 3 译为 Rust 和仓颉
+python -m local.tools.run_batch --batch trans_demo --models kimi-k2.5 \
   --task trans --src-lang python3 --languages "Rust,Cangjie" \
-  --qids-file local/results/batches/demo.qids.txt --samples 1 --key sk-xxx
+  --qids-file local/results/batches/demo.qids.txt --samples 1
 
-# 全语言对（10 个源 × 9 个目标 = 90 对）
+# 对题号清单中的每道题展开全部 90 个方向
 python -m local.tools.run_batch --batch trans_all --models kimi-k2.5 \
-  --task trans --src-lang all --qids-file ... --samples 1 --key sk-xxx
+  --task trans --src-lang all --source-mode verified_reference \
+  --qids-file local/results/batches/demo.qids.txt --samples 1
 ```
 
-| 环节 | 说明 |
-|---|---|
-| 源程序 | 复用该模型已有的生成结果（`gen_codes`）；`--source-mode generate` 时缺失的源语言代码会先现场生成并判题 |
-| 翻译 | `local/tools/trans_pilot.py`，提示词与 SFT 训练数据一致（`build_translation_prompt`），空输出翻倍重试 |
-| 判题 | `local.judge -submit_trans`：译文按目标语言编译运行，与生成判题同一套用例 |
-| 指标 | pass@1 / pass@N / 稳定性 / **行为保持率**（译文与源程序判定一致的比例）/ 源程序 pass@1 |
-| 产物 | `local/results/trans/<batch>/{sources,codes,results}/<model>/`；独立库 `local_<batch>.db`（`trans_slots` 表） |
-| 行为矩阵 | 源程序 + 各目标语言译文放在同一张矩阵（Code-MUE 口径），编译失败的译文被隔离 |
-| 详情页 | `GET /eval/trans?batch=&qid=&model=` 返回源程序/译文/逐候选判题结果，前端双栏对照 |
-
-实测（deepseek，10 题 × Python3→9 语言）：8 种语言译文 100% 保持，`Python3→Cangjie` 70%（3 份译文输出被截断/含省略号，编译失败）。
+[`translation_references.py`](tools/translation_references.py) 负责选择和验证参考源码。译文按目标语言运行同一题的测试用例。可在批次详情中对照源程序、译文及判定，相关文件位于 `local/results/trans/<batch>/`。
 
 ## 判题语义
 
-- 测试形式：**函数级测试**——驱动构造语言原生参数直接调用、比对返回值，不经过文本序列化。
-- 判定 = 编译 + 全部用例通过（二值 oracle）；编译失败→CE、超时→TLE、OOM→MLE、
-  崩溃→RE、输出不符→WA、全过→AC。
-- 组合类输出（List[List[...]]）按行集合匹配（顺序不敏感、行为等价）。
-- 每题默认最多 30 个用例（`--max_cases`），首个失败即停。
-- 沙箱：`--network none`、**1536 MB**、单核、进程数限制、编译/运行分别限时。
-  内存上限必须容得下**编译**（实测 gcc 峰值 1.16 GB、g++ 1.00 GB）；批量时并发要下调。
+- 测试驱动按题目接口构造原生参数，调用函数或类方法，再按题目规格核对结果。
+- 常见判定包括通过（AC）、答案错误（WA）、编译错误（CE）、运行错误（RE）、超时（TLE）和内存超限（MLE）。
+- `judge.py` 默认每题最多使用 30 个用例，可通过 `--max_cases` 设置上限。历史批次的具体设置以对应回执为准。
+- Docker 沙箱默认使用单核和 3,072 MiB 内存，限制进程数，编译与运行分别限时。批量运行时应为编译阶段预留内存。
 
 ## 输入规模上限与编码通路
 
@@ -162,40 +180,37 @@ Java 撞 64KB 单方法字节码上限、Rust 撞常量上限。`harness/dataio.
 参考解目录：
 `MCIBench-test/solutions/reference/<qid>/<qid>_<Label>_ans1.txt`（`load_reference` 的唯一路径）。
 
-当前 v3 的参考解覆盖与校验见[版本清单与恢复说明](docs/benchmark-data.md)。
+原 1,260 题的参考解覆盖与校验见 [v3 存档说明](docs/benchmark-data.md)。
 
-生成流程（Agent 自己写、自己验、自己归档）：
+可用以下工具检查参考解覆盖范围，并按题目和语言验证候选文件。
 
 ```powershell
 python -m local.tools.refgen_status                        # 覆盖矩阵
 python -m local.tools.refgen_todo --langs arkts            # 缺哪些
-python -m local.tools.ref_check --qid 40 --lang arkts --file <候选> --json
+python -m local.tools.ref_check --qid 40 --lang arkts --file MCIBench-test/solutions/reference/40/40_ArkTS_ans1.txt --json
 powershell -File local/tools/refgen_run.ps1   -Langs arkts -Shard 1 -Shards 3 -TwoPass -Json   # GLM 路线
 powershell -File local/tools/refgen_codex.ps1 -Langs arkts -Shard 1 -Shards 3 -Model gpt-6-luna # Codex 路线
 ```
 
-防作弊约束写在 `.claude/skills/ref-solution/SKILL.md`：只读题面/存根/参考解，
-不得读 `cases.json` 的 `expected` 反推，不得改 harness/判题器，不得联网。
+编写参考解时只使用题面、接口和允许查阅的参考资料。不得从 `cases.json` 的 `expected` 反推答案，也不得修改判题规则来通过测试。
 
-## 行为相似性矩阵（Code-MUE 口径）
+## 行为相似性矩阵
 
-批次评测可以为每道题预算"候选之间行为是否一致"的矩阵（`--behavior-problems N`，
-批次结束即算好，前端点开即读缓存）。口径与 Lab 的 Code-MUE 一致：
+[`behavior_matrix.py`](tools/behavior_matrix.py) 使用 Code-MUE 方法，在相同的探测输入上执行多份候选代码。可通过 `--behavior-problems` 和 `--behavior-cases` 指定题数和每题的探针数。
 
-1. 对每个候选，在 K 个 probe 上执行，收集**输出**并归一化成 token：
-   正常返回→`('value', semantic_key)`、异常→`('exception', 类型)`、
-   编译失败/超时/未分类→`('isolated', 候选, probe)`；
-2. `w[i][j]` = 两候选 token 相同的 probe 比例（对角线 1）；
-3. 谱熵 `U = -Σ p log p / log n`（p 为 `w/n` 特征值归一化），0=行为集中、1=完全分散。
+1. 将每个探针的输出按题目规格归一化。多解题中通过校验的等价答案归为同类，异常按类型比较。编译失败、超时和未分类失败分别隔离。
+2. 两份候选的相似度为归一化结果相同的探针比例。对角线为 1，编译失败的候选与其他候选的相似度为 0。
+3. 用相似度矩阵的归一化特征值计算谱熵 `U`，衡量候选行为的分散程度。低谱熵表示在这些输入上行为集中，仍需结合测试通过率判断正确性。
 
-多解题通过校验器的答案折叠成同一个 token；浮点统一 12 位有效数字，列表是否保序由题目规格决定。
-**U 低只说明行为集中，不代表代码正确。**
+本次稳定性实验使用每题 5 个探针，100 题共 10,000 组 5 × 5 矩阵。每组取 10 个不同的候选对，不计对角线。补入 39 份候选后，更新了 21 题的 38 组，其余 9,962 组保留原缓存。
+
+复核发现，q2288 的两份 GPT-5 Go 提交在历史判题中报 `undefined: big`，探针执行时有输出。两个版本对 `math/big` 的自动导入规则不同，涉及该组的 7 个候选对。统计保留历史正式判定。
 
 ## 已知口径差异
 
 1. 测试用例与 LeetCode 隐藏测试不同 → 与历史结果不可直接混比，报告需注明 judge 版本
    （见 `judge_meta.json`）。
-2. 组合类输出顺序不敏感 → 行为等价语义，稍宽松。
+2. 列表顺序与多解答案的处理由具体题目的校验规则决定。
 3. runtime/memory 为本地容器实测，percentile 置 0.0。
 4. `submit_id` 置 0（下游只用文件名和 `ac_status`）。
 5. ArkTS 用 `ohos-typescript` + Node 执行，与真机 ArkTS 运行时存在差异（语言语义一致，
